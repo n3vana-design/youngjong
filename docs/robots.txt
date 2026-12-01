@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# 검색엔진에 알려 줄 사이트맵
+Sitemap: https://yeongjonginfo.com/sitemap.xml

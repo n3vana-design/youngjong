@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>영종인포</title>
+  <subtitle>영종구·인천 생활소식과 지원금을 한곳에</subtitle>
+  <link href="https://yeongjonginfo.com/"/>
+  <link rel="self" href="https://yeongjonginfo.com/feed.xml"/>
+  <id>https://yeongjonginfo.com/</id>
+  <updated>2026-12-02T09:00:00+09:00</updated>
+  <author><name>영종인포 편집부</name></author>
+  <entry>
+    <title>[영종구 생활] 12월 무료 법률·세무상담 및 영종국제도서관·청년내일기지 문화행사 안내</title>
+    <link href="https://yeongjonginfo.com/posts/2026-12-02-yeongjong-legal-tax-counseling-culture.html"/>
+    <id>https://yeongjonginfo.com/posts/2026-12-02-yeongjong-legal-tax-counseling-culture.html</id>
+    <updated>2026-12-02T09:00:00+09:00</updated>
+    <summary>12월 영종구청 무료 법률상담은 2일과 16일, 세무상담은 16일 오후 2~4시에 열립니다. 3일 청년내일기지 LED 향초 만들기와 5일 영종국제도서관 송년 프로그램까지 신청 기간과 장소를 정리했습니다.</summary>
+  </entry>
+  <entry>
+    <title>[지원금·혜택] 2026 겨울 도시가스 캐시백 &amp; 배려대상자 요금경감, 인천 i-패스 확대 정리</title>
+    <link href="https://yeongjonginfo.com/posts/2026-12-02-winter-gas-cashback-ipass.html"/>
+    <id>https://yeongjonginfo.com/posts/2026-12-02-winter-gas-cashback-ipass.html</id>
+    <updated>2026-12-02T09:00:00+09:00</updated>
+    <summary>12월부터 도시가스 절약 캐시백이 시작됐고, 배려대상자 요금경감은 동절기 월 최대 14만 8천 원까지 적용됩니다. 인천은 기온 보정이 붙어 실제로는 더 많이 줄여야 환급됩니다. i-패스·모두의카드 청소년 확대까지 정리했습니다.</summary>
+  </entry>
+  <entry>
+    <title>[영종구 소식] 영종 DRT 명칭 공모전(최우수 30만원) &amp; 크리스마스 경관조명 9곳 총정리</title>
+    <link href="https://yeongjonginfo.com/posts/2026-12-02-drt-naming-christmas-lights.html"/>
+    <id>https://yeongjonginfo.com/posts/2026-12-02-drt-naming-christmas-lights.html</id>
+    <updated>2026-12-02T09:00:00+09:00</updated>
+    <summary>영종구가 2027년 1월 시범운행을 앞둔 수요응답형 버스(DRT)의 이름을 12월 15일까지 공모합니다. 최우수 30만 원 등 6명을 뽑고, 크리스마스 경관조명은 1월 31일까지 9곳에서 운영됩니다.</summary>
+  </entry>
+</feed>

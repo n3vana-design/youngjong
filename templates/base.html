@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{TITLE}}</title>
+  <meta name="description" content="{{DESCRIPTION}}">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="{{CANONICAL}}">
+
+  <meta property="og:type" content="{{OG_TYPE}}">
+  <meta property="og:site_name" content="{{SITE_NAME}}">
+  <meta property="og:title" content="{{OG_TITLE}}">
+  <meta property="og:description" content="{{DESCRIPTION}}">
+  <meta property="og:url" content="{{CANONICAL}}">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="{{OG_TITLE}}">
+  <meta name="twitter:description" content="{{DESCRIPTION}}">
+  <meta name="theme-color" content="#0f5b4e">
+
+  <link rel="icon" href="{{REL}}static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="{{REL}}static/style.css">
+  <link rel="alternate" type="application/atom+xml" title="{{SITE_NAME}} 새 글 피드" href="{{REL}}feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet">
+
+  <!-- 애드센스 사이트 소유 확인용 메타 태그가 필요하면 이 아래에 넣으세요. -->
+  <!-- 애드센스 승인 후 사이트 전체 광고 스크립트를 아래 주석 안에 넣으세요.
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+  -->
+  {{HEAD_EXTRA}}
+  <script type="application/ld+json">{{JSONLD}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="{{REL}}index.html" aria-label="{{SITE_NAME}} 홈">
+        <span class="brand-mark" aria-hidden="true">영</span>
+        <span class="brand-text">
+          <strong>{{SITE_NAME}}</strong>
+          <small>{{TAGLINE}}</small>
+        </span>
+      </a>
+      <nav class="nav" aria-label="주요 메뉴">
+        {{NAV}}
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+{{BODY}}
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <p class="footer-name">{{SITE_NAME}} <span>{{SITE_NAME_EN}}</span></p>
+        <p class="footer-desc">{{SITE_DESC}}</p>
+      </div>
+      <nav class="footer-nav" aria-label="바닥글 메뉴">
+        {{FOOTER_NAV}}
+      </nav>
+    </div>
+    <div class="wrap footer-legal">
+      <p>공개된 공지와 보도를 확인해 정리하며, 글마다 확인일과 출처를 남깁니다. 게시된 일정·금액은 기관 사정으로 달라질 수 있습니다.</p>
+      <p>{{BUILD_NOTICE}} · © {{YEAR}} {{SITE_NAME}}. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>

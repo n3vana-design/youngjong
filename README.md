@@ -1,0 +1,122 @@
+# 영종인포 (yeongjonginfo.com)
+
+영종구·인천 생활소식과 지원금을 정리하는 정적 웹매거진입니다. 서버·데이터베이스 없이
+`posts/` 의 마크다운 글을 `build.py` 로 HTML 로 바꿔 `docs/` 에 내보냅니다.
+
+## 폴더 구조
+
+```
+yeongjong-site/
+├── site.json            사이트 이름·주소·문의 채널 설정
+├── build.py             정적 사이트 생성기 (파이썬 표준 라이브러리만 사용)
+├── posts/               글 원본 (마크다운 + 머리말)
+├── pages/               소개·개인정보처리방침·문의 (마크다운)
+├── templates/base.html  공통 뼈대 (머리말·바닥글·메타 태그)
+├── static/              CSS·파비콘 (docs/ 로 복사됨)
+├── docs/                생성된 사이트 — 이 폴더를 배포합니다
+│   ├── index.html
+│   ├── posts/*.html
+│   ├── category/{life,benefits,culture,traffic}.html
+│   ├── about.html privacy.html contact.html 404.html
+│   ├── robots.txt sitemap.xml ads.txt feed.xml .nojekyll
+│   └── static/
+└── README.md
+```
+
+## 빌드
+
+```bash
+cd yeongjong-site
+python3 build.py          # docs/ 새로 생성 + 내부 링크·필수 파일 검사
+python3 build.py --serve  # 빌드 후 http://localhost:8000 미리보기
+```
+
+빌드는 `docs/` 를 통째로 다시 만듭니다. `docs/` 안의 파일은 직접 고치지 말고
+`posts/`·`pages/`·`static/`·`templates/` 를 고친 뒤 다시 빌드하세요.
+
+## 새 글 추가
+
+`posts/` 에 `YYYY-MM-DD-영문-슬러그.md` 파일을 만들고 맨 위에 머리말을 씁니다.
+
+```markdown
+---
+title: "[생활소식] 글 제목"
+date: 2026-12-05
+updated: 2026-12-05
+summary: "목록과 검색 결과에 나갈 한두 문장 요약"
+categories: [생활소식, 문화·행사]
+tags: [영종구, 무료행사]
+featured: false
+---
+
+본문...
+```
+
+- `categories` 는 `생활소식`, `지원금·혜택`, `문화·행사`, `교통·공고` 중에서 고릅니다. 두 개 이상도 됩니다.
+- `featured: true` 를 붙인 가장 최근 글이 첫 화면 큰 카드(이번 호)로 올라갑니다.
+- 파일 이름의 날짜와 `date` 가 다르면 `date` 를 기준으로 정렬합니다.
+
+### 본문에서 쓸 수 있는 문법
+
+| 문법 | 결과 |
+| --- | --- |
+| `## 제목` / `### 소제목` | 목차에 자동으로 들어갑니다 |
+| `**굵게**`, `*강조*`, `` `코드` `` | 인라인 서식 |
+| `[문구](https://...)` | 링크 |
+| `| 표 | ... |` | 표 (헤더 구분선 필요) |
+| `- 항목` / `1. 항목` | 목록 |
+| `> 인용` | 인용문 |
+| `<!--AD-->` | 그 자리에 본문 중간 애드센스 슬롯 주석 삽입 |
+| `::: note 한눈에 보기` … `:::` | 강조 상자 (`note`, `warn`) |
+
+글 상단·중간·하단 애드센스 슬롯은 빌드할 때 자동으로 주석과 함께 들어갑니다.
+
+## 배포
+
+### Cloudflare Pages
+
+1. 이 폴더를 GitHub 저장소에 올립니다.
+2. Cloudflare Pages → Create a project → 저장소 연결.
+3. Build command: `python3 build.py` (빌드 이미지에 파이썬이 없으면 `exit 0` 으로 두고, 미리 빌드해 둔 `docs` 를 그대로 배포해도 됩니다)
+4. Build output directory: `docs`
+5. 커스텀 도메인에 `yeongjonginfo.com` 을 연결합니다.
+
+### GitHub Pages
+
+1. 저장소 Settings → Pages → Source: `Deploy from a branch`.
+2. Branch: `main`, Folder: `/docs`.
+3. `docs/.nojekyll` 가 포함되어 있어 Jekyll 처리 없이 그대로 배포됩니다.
+4. 커스텀 도메인을 쓰려면 `docs/CNAME` 파일에 `yeongjonginfo.com` 을 넣고 저장소 Settings → Pages 에 도메인을 입력합니다.
+
+배포 후 `site.json` 의 `base_url` 이 실제 주소와 같은지 확인하고 다시 빌드하세요.
+canonical, OpenGraph URL, `sitemap.xml`, `robots.txt`, `feed.xml` 이 모두 이 값을 씁니다.
+
+## 설정 (`site.json`)
+
+| 키 | 설명 |
+| --- | --- |
+| `name`, `name_en` | 사이트 이름 |
+| `tagline`, `description` | 머리말·검색 설명·구조화 데이터 |
+| `base_url` | 배포 주소 (끝에 `/` 없이) |
+| `contact_email` | 문의 페이지에 공개할 이메일. 비우면 "준비 중" 안내와 공개 채널만 표시 |
+| `contact_channels` | 문의 페이지에 노출할 공개 채널 목록 |
+| `adsense_client` | 애드센스 게시자 ID(`ca-pub-...`). 값을 넣으면 빌드할 때 사이트 전체 광고 스크립트가 자동으로 들어갑니다 |
+
+> 직장 메일 등 개인 연락처는 공개 사이트에 넣지 않습니다. 공개용 주소가 정해지면
+> `contact_email` 에 넣고 `python3 build.py` 만 다시 실행하면 됩니다.
+
+## 애드센스 신청 순서
+
+1. 사이트를 배포하고 `https://yeongjonginfo.com` 이 열리는지 확인합니다.
+2. `docs/ads.txt` 의 마지막 줄 주석을 풀고 `pub-...` 를 실제 게시자 ID로 바꾼 뒤 다시 배포합니다.
+3. 애드센스에서 사이트를 추가하고 소유 확인을 합니다. 메타 태그가 필요하면
+   `templates/base.html` 의 `{{HEAD_EXTRA}}` 자리에 넣거나, `ads.txt` 방식으로 확인합니다.
+4. 승인 후 `site.json` 의 `adsense_client` 에 게시자 ID를 넣고, 각 글의
+   `애드센스 광고 슬롯` 주석 안에 광고 단위 코드를 넣은 뒤 다시 빌드합니다.
+5. `sitemap.xml` 을 Search Console·네이버 서치어드바이저에 제출합니다.
+
+## 글 작성 원칙
+
+- 확인일과 출처를 글 끝에 남깁니다.
+- 확인되지 않은 내용, 추측, 과장은 쓰지 않습니다.
+- 일정·금액은 "기관 사정으로 바뀔 수 있다"는 안내를 함께 둡니다.
