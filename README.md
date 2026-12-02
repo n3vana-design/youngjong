@@ -128,6 +128,7 @@ canonical, OpenGraph URL, `sitemap.xml`, `robots.txt`, `feed.xml` 이 모두 이
 | `contact_channels` | 문의 페이지에 노출할 공개 채널 목록 |
 | `adsense_client` | 애드센스 게시자 ID(`ca-pub-...`). 값을 넣으면 빌드할 때 사이트 전체 광고 스크립트가 자동으로 들어갑니다 |
 | `ga_measurement_id` | 구글 애널리틱스 4 측정 ID(`G-...`). 값을 넣으면 한국어·영문 모든 페이지 `<head>`에 `gtag.js` 스니펫이 자동으로 들어갑니다 |
+| `cname` | GitHub Pages 커스텀 도메인용 `docs/CNAME` 내용. 비우면 CNAME 파일을 만들지 않습니다(도메인 연결 전 기본값). `yeongjonginfo.com` 연결 후 `yeongjonginfo.com`을 넣고 다시 빌드하세요 |
 
 > 직장 메일 등 개인 연락처는 공개 사이트에 넣지 않습니다. 공개용 주소가 정해지면
 > `contact_email` 에 넣고 `python3 build.py` 만 다시 실행하면 됩니다.

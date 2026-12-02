@@ -1563,9 +1563,9 @@ def build() -> tuple[int, int, int, int]:
     (OUT / "feed.xml").write_text(build_feed(posts, "ko"), encoding="utf-8")
     (OUT / "en" / "feed.xml").write_text(build_feed(en_posts, "en"), encoding="utf-8")
     (OUT / ".nojekyll").write_text("", encoding="utf-8")
-    host = urlparse(BASE_URL).netloc
-    if host:
-        (OUT / "CNAME").write_text(host + "\n", encoding="utf-8")
+    cname = str(CONFIG.get("cname", "")).strip()
+    if cname:
+        (OUT / "CNAME").write_text(cname + "\n", encoding="utf-8")
     return len(posts), len(pages), len(CATEGORIES), len(en_posts)
 
 
