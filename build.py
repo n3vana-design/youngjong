@@ -452,6 +452,15 @@ def parse_front_matter(text: str) -> tuple[dict, str]:
     return meta, body
 
 
+def rebase_asset_urls(html: str, depth: int) -> str:
+    """본문의 사이트 루트 절대 경로(/static/...)를 페이지 깊이에 맞는 상대 경로로 바꾼다.
+
+    GitHub Pages 처럼 하위 경로(/youngjong/)에 배포해도 이미지가 깨지지 않게 한다.
+    """
+    prefix = "../" * depth
+    return re.sub(r'src="/', f'src="{prefix}', html)
+
+
 def load_posts(lang: str = "ko") -> list[dict]:
     directory = POSTS_DIR if lang == "ko" else POSTS_EN_DIR
     posts = []
@@ -471,6 +480,7 @@ def load_posts(lang: str = "ko") -> list[dict]:
             # 내부적으로는 한국어 카테고리 이름을 공통 키로 쓴다.
             categories.append(CAT_BY_ANY[value]["name"])
         body_html, toc = render_markdown(body)
+        body_html = rebase_asset_urls(body_html, 2 if lang == "en" else 1)
         posts.append(
             {
                 "slug": slug,
@@ -499,6 +509,7 @@ def load_pages(lang: str = "ko") -> dict[str, dict]:
     for path in sorted(directory.glob("*.md")):
         meta, body = parse_front_matter(path.read_text(encoding="utf-8"))
         html_body, toc = render_markdown(body)
+        html_body = rebase_asset_urls(html_body, 1 if lang == "en" else 0)
         default_desc = CONFIG["description"] if lang == "ko" else CONFIG["description_en"]
         pages[path.stem] = {
             "slug": path.stem,
