@@ -26,7 +26,7 @@ At a Korean sashimi house the table fills up before the fish arrives, and this o
 
 The restaurant occupies the ground floor of a building on a side street off the café street, so there are no stairs to find. The road address is 14 Haetnaero-an-gil; by lot number it is Unseo-dong 3043-7.
 
-| | |
+| Item | Detail |
 | --- | --- |
 | Road address | 14 Haetnaero-an-gil, 1st floor, Yeongjong-gu, Incheon |
 | Lot address | 3043-7 Unseo-dong, Yeongjong-gu, Incheon |
