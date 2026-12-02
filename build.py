@@ -343,6 +343,22 @@ def render_markdown(md: str) -> tuple[str, list[tuple[int, str, str]]]:
             )
             continue
 
+        image = re.fullmatch(r"!\[([^\]]*)\]\(([^)\s]+)\)", line)
+        if image:
+            flush_para()
+            alt = image.group(1)
+            src = image.group(2)
+            caption = (
+                f"<figcaption>{md_inline(alt)}</figcaption>" if alt else ""
+            )
+            out.append(
+                f'<figure class="post-figure">\n'
+                f'<img src="{esc(src)}" alt="{esc(alt)}" loading="lazy" decoding="async">\n'
+                f"{caption}\n</figure>"
+            )
+            i += 1
+            continue
+
         if line.startswith(">"):
             flush_para()
             quote: list[str] = []
@@ -388,6 +404,7 @@ def plain_text(md: str) -> str:
     text = re.sub(r"```.*?```", "", md, flags=re.S)
     text = re.sub(r"^:::.*$", "", text, flags=re.M)
     text = re.sub(r"[#>*`|\-]", "", text)
+    text = re.sub(r"!\[([^\]]*)\]\([^)]+\)", r"\1", text)
     text = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", text)
     return text
 
@@ -993,7 +1010,7 @@ def build_post(post: dict, posts: list[dict], en_slugs: frozenset[str] = frozens
 {body_html}
       </div>
       <div class="post-foot">
-        <p class="post-foot-note">이 글은 2026년 12월 2일 기준으로 공개된 공지와 보도를 확인해 정리했습니다. 행사·접수 일정은 기관 사정으로 바뀔 수 있으니 방문 전에 해당 기관에 확인하세요.</p>
+        <p class="post-foot-note">이 글은 2026년 12월 2일 기준으로 공개된 자료를 확인해 정리했습니다. 일정·영업시간은 사정으로 바뀔 수 있으니 방문 전에 확인하세요.</p>
         <div class="post-tags">{''.join(f'<span class="tag">#{esc(t)}</span>' for t in post['tags'])}</div>
       </div>
       <aside class="related">
@@ -1472,7 +1489,11 @@ def verify_output() -> tuple[int, list[str]]:
             clean = target.split("#", 1)[0].split("?", 1)[0]
             if not clean:
                 continue
-            resolved = (path.parent / clean).resolve()
+            if clean.startswith("/"):
+                # 사이트 루트 기준 절대 경로 (예: /static/assets/...)
+                resolved = (OUT / clean.lstrip("/")).resolve()
+            else:
+                resolved = (path.parent / clean).resolve()
             checked += 1
             if not resolved.exists():
                 problems.append(f"{path.relative_to(OUT)} → 없는 링크: {target}")
