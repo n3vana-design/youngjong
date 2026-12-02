@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Yeongjong Info</title>
+  <subtitle>Yeongjong Island and Incheon, in plain English</subtitle>
+  <link href="https://yeongjonginfo.com/en/"/>
+  <link rel="self" href="https://yeongjonginfo.com/en/feed.xml"/>
+  <id>https://yeongjonginfo.com/en/</id>
+  <updated>2026-12-02T09:00:00+09:00</updated>
+  <author><name>Yeongjong Info editorial desk</name></author>
+  <entry>
+    <title>Night and Weekend Care in Yeongjongdo: the 24-Hour Clinic, the Children&#x27;s Night Clinic and Late-Night Pharmacies</title>
+    <link href="https://yeongjonginfo.com/en/posts/2026-12-02-yeongjong-night-weekend-clinic-pharmacy.html"/>
+    <id>https://yeongjonginfo.com/en/posts/2026-12-02-yeongjong-night-weekend-clinic-pharmacy.html</id>
+    <updated>2026-12-02T09:00:00+09:00</updated>
+    <summary>Yeongjongdo has no general hospital. After hours, care runs through Yeongjong International Hospital, open around the clock as an emergency medical facility, and Yeongjong EM365 Clinic, a government-designated children&#x27;s night clinic. Here are the hours, phone numbers, the district&#x27;s two public late-night pharmacies and the hotlines that answer in English.</summary>
+  </entry>
+  <entry>
+    <title>Haerugil and Shore Fishing on Yeongjongdo and Somuido: Tides, Closed Seasons, Parking and Safety</title>
+    <link href="https://yeongjonginfo.com/en/posts/2026-12-02-yeongjong-haerugil-fishing-guide.html"/>
+    <id>https://yeongjonginfo.com/en/posts/2026-12-02-yeongjong-haerugil-fishing-guide.html</id>
+    <updated>2026-12-02T09:00:00+09:00</updated>
+    <summary>On the west coast the wrong tide cuts you off and the wrong season makes what you catch illegal. How to read the Somuido tide table, the closed seasons and minimum sizes that apply in Incheon, the gear non-commercial gatherers may use, parking and toilets at the main spots, and the safety record that makes the mudflats here worth taking seriously.</summary>
+  </entry>
+  <entry>
+    <title>Incheon Airport Parking: Rates, Reserved Parking and the Free Shuttles at Terminals 1 and 2</title>
+    <link href="https://yeongjonginfo.com/en/posts/2026-12-02-incheon-airport-parking-guide.html"/>
+    <id>https://yeongjonginfo.com/en/posts/2026-12-02-incheon-airport-parking-guide.html</id>
+    <updated>2026-12-02T09:00:00+09:00</updated>
+    <summary>Short-term parking costs up to 24,000 won a day; long-term and reserved parking cost 9,000. The reserved car park changed its rules on 1 December 2026 — a minimum three-day stay and a booking two days ahead — so for a short trip the long-term car park is now cheaper. Rates, discounts, shuttle routes and the numbers to call.</summary>
+  </entry>
+</feed>

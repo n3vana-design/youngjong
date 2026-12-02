@@ -11,7 +11,9 @@ yeongjong-site/
 ├── build.py             정적 사이트 생성기 (파이썬 표준 라이브러리만 사용)
 ├── posts/               글 원본 (마크다운 + 머리말)
 ├── pages/               소개·개인정보처리방침·문의 (마크다운)
-├── templates/base.html  공통 뼈대 (머리말·바닥글·메타 태그)
+├── en/posts/            영문 글 원본
+├── en/pages/            영문 소개·개인정보처리방침·문의
+├── templates/base.html  공통 뼈대 (머리말·바닥글·메타 태그·KR/EN 전환)
 ├── static/              CSS·파비콘 (docs/ 로 복사됨)
 ├── docs/                생성된 사이트 — 이 폴더를 배포합니다
 │   ├── index.html
@@ -19,7 +21,12 @@ yeongjong-site/
 │   ├── category/{life,benefits,culture,traffic}.html
 │   ├── about.html privacy.html contact.html 404.html
 │   ├── robots.txt sitemap.xml ads.txt feed.xml .nojekyll
-│   └── static/
+│   ├── static/
+│   └── en/              영문판 (같은 구조 + feed.xml)
+│       ├── index.html
+│       ├── posts/*.html
+│       ├── category/*.html
+│       └── about.html privacy.html contact.html
 └── README.md
 ```
 
@@ -70,6 +77,25 @@ featured: false
 | `::: note 한눈에 보기` … `:::` | 강조 상자 (`note`, `warn`) |
 
 글 상단·중간·하단 애드센스 슬롯은 빌드할 때 자동으로 주석과 함께 들어갑니다.
+
+## 영문판 (`/en/`)
+
+영문 글은 `en/posts/`, 영문 페이지는 `en/pages/` 에 둡니다. 빌드하면 `docs/en/` 에 영문 사이트가
+함께 나오고, 모든 페이지 머리말에 `KR / EN` 전환 버튼이 붙습니다.
+
+- **짝 맞추기**: 영문 글의 파일 이름(슬러그)을 한국어 글과 같게 지으면 번역 짝으로 보고,
+  `KR / EN` 버튼과 `<link rel="alternate" hreflang>` 이 서로의 글을 가리킵니다.
+  짝이 없는 글은 반대 언어의 홈(`/` 또는 `/en/`)으로 갑니다.
+- **카테고리**: 영문 글의 머리말에는 카테고리를 슬러그로 적습니다(`life`, `benefits`, `culture`,
+  `traffic`). 한국어 이름(`생활소식` 등)으로 적어도 됩니다.
+- **머리말**: 한국어 글과 같은 형식(`title`, `date`, `updated`, `summary`, `categories`, `tags`)을 쓰고,
+  제목·요약은 영문으로 적습니다. 요약은 그대로 `<meta name="description">` 과 목록 카드에 나갑니다.
+- **사이트 문구**: `site.json` 의 `name_en`, `tagline_en`, `description_en`, `author_en`,
+  `build_notice_en`, `contact_channels[].label_en` 을 씁니다.
+- **색인**: 영문 페이지는 `sitemap.xml` 에 함께 들어가고(hreflang 대체 링크 포함),
+  `docs/en/feed.xml` 이 따로 생성됩니다.
+
+영문판도 `en/about.md`, `en/contact.md`, `en/privacy.md` 세 페이지가 모두 있어야 빌드가 됩니다.
 
 ## 배포
 

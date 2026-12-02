@@ -2,22 +2,28 @@
   "name": "영종인포",
   "name_en": "Yeongjong Info",
   "tagline": "영종구·인천 생활소식과 지원금을 한곳에",
+  "tagline_en": "Yeongjong Island and Incheon, in plain English",
   "description": "영종구청 공지와 인천시 지원금, 문화행사, 교통 소식을 직접 확인해 정리하는 지역 생활 매거진입니다.",
+  "description_en": "A local guide for English-speaking residents and visitors on Yeongjong Island, Incheon: airport parking, night and weekend medical care, and safe shore fishing on the west coast.",
   "base_url": "https://yeongjonginfo.com",
   "language": "ko",
   "locale": "ko_KR",
   "author": "영종인포 편집부",
+  "author_en": "Yeongjong Info editorial desk",
   "contact_email": "n3vana@gmail.com",
   "contact_channels": [
     {
       "label": "네이버 블로그 '낙지의 추억' 댓글·쪽지",
+      "label_en": "Comment or note on the NAVER blog '낙지의 추억' (Nakji's Memory)",
       "url": "https://blog.naver.com/2vana"
     },
     {
       "label": "스레드 @brokn914987 다이렉트 메시지",
+      "label_en": "Direct message on Threads @brokn914987",
       "url": "https://www.threads.net/@brokn914987"
     }
   ],
   "adsense_client": "",
-  "build_notice": "2026년 12월 2일 기준으로 확인한 내용입니다."
+  "build_notice": "2026년 12월 2일 기준으로 확인한 내용입니다.",
+  "build_notice_en": "Information checked as of 2 December 2026."
 }
