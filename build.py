@@ -761,12 +761,27 @@ def page_shell(
 ) -> str:
     rel = lang_rel(path, lang)
     root_rel = rel_prefix(path)
+    head_extras: list[str] = []
+    ga_id = str(CONFIG.get("ga_measurement_id", "")).strip()
+    if ga_id:
+        head_extras.append(
+            f'  <script async src="https://www.googletagmanager.com/gtag/js?id={esc(ga_id)}"></script>\n'
+            "  <script>\n"
+            "    window.dataLayer = window.dataLayer || [];\n"
+            "    function gtag(){dataLayer.push(arguments);}\n"
+            "    gtag('js', new Date());\n"
+            f"    gtag('config', '{esc(ga_id)}');\n"
+            "  </script>"
+        )
     client = str(CONFIG.get("adsense_client", "")).strip()
-    if client and not head_extra:
-        head_extra = (
+    if client:
+        head_extras.append(
             '  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js'
             f'?client={esc(client)}" crossorigin="anonymous"></script>'
         )
+    if head_extra:
+        head_extras.append(head_extra)
+    head_extra = "\n".join(head_extras)
     if lang == "ko":
         site_name, site_alt = CONFIG["name"], CONFIG["name_en"]
         tagline, site_desc = CONFIG["tagline"], CONFIG["description"]
