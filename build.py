@@ -769,6 +769,14 @@ def post_card(post: dict, rel: str, lang: str = "ko", root: str | None = None) -
         </article>"""
 
 
+EN_NAV_SHORT = {
+    "life": "Life",
+    "benefits": "Benefits",
+    "culture": "Culture",
+    "traffic": "Transport",
+}
+
+
 def nav_html(rel: str, active: str, lang: str = "ko") -> str:
     if lang == "ko":
         links = [("index.html", "홈", "home")] + [
@@ -780,7 +788,7 @@ def nav_html(rel: str, active: str, lang: str = "ko") -> str:
         ]
     else:
         links = [("index.html", "Home", "home")] + [
-            (f'category/{c["slug"]}.html', c["name_en"], c["slug"]) for c in CATEGORIES
+            (f'category/{c["slug"]}.html', EN_NAV_SHORT[c["slug"]], c["slug"]) for c in CATEGORIES
         ] + [
             ("deadline.html", "Deadlines", "deadline"),
             ("search.html", "Search", "search"),
