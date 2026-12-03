@@ -6,6 +6,15 @@ summary: "Bada Hoejip sits in a side street of Unseo-dong, a 10-minute walk from
 categories: [life]
 tags: [Unseo-dong restaurant, Bada Hoejip, Yeongjong sashimi, Incheon Airport food, Korean seafood]
 featured: false
+image: "/static/assets/images/2026-12-02-badahoejip/04-assorted-sashimi.jpg"
+keyfacts:
+  - "14 Haetnaero-an-gil, Yeongjong-gu, first floor; 032-461-9922; 576 m from Unseo Station Exit 2, about ten minutes on foot"
+  - "Opening hours differ by source: Kakao Map 11:30–22:30 with a 14:00–16:00 break, Google 11:00–21:30, Daangn 15:30–24:00"
+  - "A sashimi order starts with six side dishes, then a spicy raw-fish salad, egg porridge, assorted sashimi and a whole grilled mackerel"
+faq:
+  - "Is it open on Sundays? | Kakao Map and Daangn list Sunday as closed; Google Maps shows no closing day. Call 032-461-9922 before you go."
+  - "Can I go for lunch? | Kakao Map says 11:30, while Daangn and Siksin say 15:30. Confirm lunch service by phone."
+  - "How much does it cost? | Google shows 10,000–20,000 won per person; Daangn lists sets from 24,000 won. Both are indicative, so check at the shop."
 ---
 
 Unseo-dong's café street runs out from Unseo Station, and one block in along Haetnaero-an-gil there is a sashimi house called **Bada Hoejip** (바다회집). It is 576 m from Exit 2 of Unseo Station — about ten minutes on foot — and a 10–15 minute drive from Incheon Airport's Terminal 1 and Terminal 2. That distance is why it turns up in conversations among airport staff looking for lunch or a meal after a shift.

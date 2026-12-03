@@ -6,6 +6,16 @@ summary: "A practical local guide to spending a day on Yeongjong Island without 
 categories: [culture]
 tags: [Yeongjong Island, things to do in Incheon, Seaside Park, Silmido, Hanagae Beach, Masian mudflat, Inspire Resort Aurora, Yonggungsa]
 featured: false
+image: "/static/assets/images/2026-12-02-badahoejip/04-assorted-sashimi.jpg"
+keyfacts:
+  - "Seaside Park's barefoot trail is 800 m round trip; the sea observation tower is open daily 09:00–18:00 and the seawater foot bath closed for 2026 on 15 November"
+  - "Silmido can only be reached on the sandbar at low tide; the Masian mudflat opens from three hours after high tide to three hours before the next"
+  - "Inspire's Aurora is free (08:00–24:00); the Incheon Student Science Museum is free too but closes on Mondays"
+faq:
+  - "Is the Seaside Park foot bath open in winter? | No. Its 2026 season ran from 1 April to 15 November, so it is closed in December."
+  - "When can I walk to Silmido? | Only at low tide, on the sandbar. Check the KHOA sea-parting forecast for the day and turn back 40 minutes to an hour before the listed closing time."
+  - "What free indoor places suit children? | The Incheon Student Science Museum is free, including parking, and closes on Mondays. Yeongjong History Museum costs 1,000 won for adults and is free on Wednesdays."
+  - "What can I do with a few hours between flights? | A three to four hour loop: Inspire's Aurora (free, 08:00–24:00), a meal in Unseo-dong, then back to the terminal."
 ---
 
 Most people who land at Incheon Airport see Yeongjong Island as a corridor: a terminal, a hotel, a convenience store, a train into Seoul. Residents see something else. A 3 km beach with a mudflat at the end of it, a 255 m mountain with a temple halfway up, a free science museum, and a seawater park where people walk barefoot along the Incheon Bridge at sunset.

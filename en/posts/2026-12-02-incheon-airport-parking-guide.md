@@ -5,6 +5,15 @@ updated: 2026-12-02
 summary: "Short-term parking costs up to 24,000 won a day; long-term and reserved parking cost 9,000. The reserved car park changed its rules on 1 December 2026 — a minimum three-day stay and a booking two days ahead — so for a short trip the long-term car park is now cheaper. Rates, discounts, shuttle routes and the numbers to call."
 categories: [traffic, life]
 tags: [airport parking, reserved parking, long-term parking, airport shuttle, discounts]
+keyfacts:
+  - "Short-term parking costs up to 24,000 won a day; long-term and reserved parking 9,000 won (three nights: 96,000 vs 36,000 won)"
+  - "Since 1 December 2026 the reserved car park requires a 72-hour minimum stay and a booking 48 hours ahead"
+  - "Five free shuttle routes. The Terminal 1 long-term car park runs 04:30–24:00; Terminal 2 runs around the clock"
+faq:
+  - "Can I book the reserved car park for one night? | No. Under the terms in force from 1 December 2026 the minimum stay is 72 hours, so a shorter stay is charged the three-day rate of 27,000 won. For one night the long-term car park at 18,000 won is cheaper."
+  - "Do the discounts stack? | No. If you qualify for more than one, the single highest rate applies."
+  - "Is the multi-child discount applied at the barrier? | Only if you registered in advance. Otherwise register before you travel or claim a refund afterwards."
+  - "Can I pay with a card issued outside Korea? | No. Credit cards issued outside Korea are not accepted, and the reserved car park has no manned booth, so payment there is by the exit machine or the app only."
 ---
 
 Leaving a car at Incheon Airport comes down to three choices: the short-term car park at the terminal, the long-term car park a little further out, and the reserved car park where you book a space in advance. Short-term is the expensive one; long-term and reserved cost the same per hour. But the reserved car park changed its conditions on 1 December 2026, and for a short trip it can now cost you more than leaving the car in long-term parking.

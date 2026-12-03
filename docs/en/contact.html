@@ -17,9 +17,15 @@
   <meta property="og:description" content="How to send a correction, a news tip or a partnership enquiry to Yeongjong Info, in English.">
   <meta property="og:url" content="https://yeongjonginfo.com/en/contact.html">
   <meta property="og:locale" content="en_US">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://n3vana-design.github.io/youngjong/static/og/en/default.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Contact — Yeongjong Info">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Contact — Yeongjong Info">
   <meta name="twitter:description" content="How to send a correction, a news tip or a partnership enquiry to Yeongjong Info, in English.">
+  <meta name="twitter:image" content="https://n3vana-design.github.io/youngjong/static/og/en/default.png">
   <meta name="theme-color" content="#0f5b4e">
 
   <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
@@ -61,6 +67,8 @@
         <a href="category/benefits.html">Grants & Benefits</a>
         <a href="category/culture.html">Culture & Events</a>
         <a href="category/traffic.html">Transport & Notices</a>
+        <a href="deadline.html">Deadlines</a>
+        <a href="search.html">Search</a>
         <a href="about.html">About</a>
         </nav>
         <div class="lang-switch" role="group" aria-label="Language"><a href="../contact.html" lang="ko" hreflang="ko">KR</a><a href="contact.html" lang="en" hreflang="en" aria-current="true">EN</a></div>
@@ -98,13 +106,99 @@
         <p class="footer-desc">A local guide for English-speaking residents and visitors on Yeongjong Island, Incheon: airport parking, night and weekend medical care, and safe shore fishing on the west coast.</p>
       </div>
       <nav class="footer-nav" aria-label="Footer menu">
-        <a href="index.html">Home</a><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="contact.html">Contact</a><a href="feed.xml">RSS</a>
+        <a href="index.html">Home</a><a href="deadline.html">Deadlines</a><a href="search.html">Search</a><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="contact.html">Contact</a><a href="feed.xml">RSS</a>
       </nav>
     </div>
     <div class="wrap footer-legal">
       <p>We check public notices and press releases and record the date checked and the sources in every article. Schedules, prices and opening hours can change; confirm with the organisation before you travel.</p>
-      <p>Information checked as of 2 December 2026. · © 2026 Yeongjong Info. All rights reserved.</p>
+      <p>Each article shows the date its sources were checked. · © 2026 Yeongjong Info. All rights reserved.</p>
     </div>
   </footer>
+  <script>
+  (function () {
+    var lang = (document.documentElement.lang || 'ko').indexOf('en') === 0 ? 'en' : 'ko';
+    function todayKST() {
+      var iso = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Seoul' });
+      return new Date(iso + 'T00:00:00+09:00');
+    }
+    var today = todayKST();
+    function daysUntil(value) {
+      return Math.round((new Date(value + 'T00:00:00+09:00') - today) / 86400000);
+    }
+
+    // 마감 D-day — 정적 빌드에서 날짜가 굳지 않게 브라우저에서 계산한다.
+    document.querySelectorAll('[data-until]').forEach(function (el) {
+      var n = daysUntil(el.dataset.until);
+      var badge = document.createElement('b');
+      badge.className = 'dday-num';
+      badge.textContent = n < 0 ? (lang === 'en' ? 'Closed' : '마감')
+        : n === 0 ? (lang === 'en' ? 'Today' : '오늘 마감') : 'D-' + n;
+      el.prepend(badge);
+      el.classList.add(n < 0 ? 'is-closed' : n <= 3 ? 'is-urgent' : 'is-open');
+      el.dataset.days = String(n);
+    });
+
+    document.querySelectorAll('[data-today]').forEach(function (el) {
+      el.textContent = new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'ko-KR', {
+        timeZone: 'Asia/Seoul', month: 'long', day: 'numeric', weekday: 'short'
+      }).format(new Date());
+    });
+
+    var dataEl = document.getElementById('deadline-data');
+    var deadlineDates = [];
+    if (dataEl) {
+      try { deadlineDates = JSON.parse(dataEl.textContent) || []; } catch (e) { deadlineDates = []; }
+    }
+    document.querySelectorAll('[data-deadline-count]').forEach(function (el) {
+      var soon = 0, open = 0;
+      deadlineDates.forEach(function (d) {
+        var n = daysUntil(d);
+        if (n >= 0) { open += 1; if (n <= 7) { soon += 1; } }
+      });
+      el.textContent = lang === 'en'
+        ? (soon ? soon + ' closing this week' : open + ' open deadlines')
+        : (soon ? '이번 주 마감 ' + soon + '건' : '진행 중 ' + open + '건');
+      el.setAttribute('data-open', String(open));
+    });
+
+    // 오늘의 영종 스트립: 날짜·마감 건수는 늘 보이고, 날씨·물때는 today.json 이 오늘 것이면 보여 준다.
+    var strip = document.querySelector('[data-today-strip]');
+    if (strip && strip.dataset.src) {
+      fetch(strip.dataset.src, { cache: 'no-store' }).then(function (r) {
+        return r.ok ? r.json() : null;
+      }).then(function (data) {
+        if (!data) { return; }
+        var iso = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Seoul' });
+        if (data.date !== iso) { return; }
+        ['weather', 'air', 'tide'].forEach(function (key) {
+          var el = strip.querySelector('[data-today-' + key + ']');
+          if (el && data[key]) {
+            el.textContent = data[key];
+            el.hidden = false;
+          }
+        });
+      }).catch(function () {});
+    }
+
+    // 3줄 요약 복사
+    document.querySelectorAll('[data-copy]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var box = btn.closest('section');
+        if (!box) { return; }
+        var text = Array.prototype.map.call(box.querySelectorAll('li'), function (li) {
+          return '· ' + li.textContent.trim();
+        }).join('\n');
+        var done = function () {
+          var old = btn.textContent;
+          btn.textContent = lang === 'en' ? 'Copied' : '복사됨';
+          setTimeout(function () { btn.textContent = old; }, 1600);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () {});
+        }
+      });
+    });
+  })();
+  </script>
 </body>
 </html>

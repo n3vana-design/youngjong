@@ -17,9 +17,15 @@
   <meta property="og:description" content="A local guide for English-speaking residents and visitors on Yeongjong Island, Incheon: airport parking, night and weekend medical care, and safe shore fishing on the west coast.">
   <meta property="og:url" content="https://yeongjonginfo.com/en/">
   <meta property="og:locale" content="en_US">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://n3vana-design.github.io/youngjong/static/og/en/default.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Yeongjong Info — Yeongjong Island and Incheon, in plain English">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Yeongjong Info — Yeongjong Island and Incheon, in plain English">
   <meta name="twitter:description" content="A local guide for English-speaking residents and visitors on Yeongjong Island, Incheon: airport parking, night and weekend medical care, and safe shore fishing on the west coast.">
+  <meta name="twitter:image" content="https://n3vana-design.github.io/youngjong/static/og/en/default.png">
   <meta name="theme-color" content="#0f5b4e">
 
   <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
@@ -40,7 +46,7 @@
     gtag('js', new Date());
     gtag('config', 'G-YRDVPSJYTT');
   </script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Yeongjong Info", "alternateName": "영종인포", "url": "https://yeongjonginfo.com/en/", "description": "A local guide for English-speaking residents and visitors on Yeongjong Island, Incheon: airport parking, night and weekend medical care, and safe shore fishing on the west coast.", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Yeongjong Info editorial desk"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Yeongjong Info", "alternateName": "영종인포", "url": "https://yeongjonginfo.com/en/", "description": "A local guide for English-speaking residents and visitors on Yeongjong Island, Incheon: airport parking, night and weekend medical care, and safe shore fishing on the west coast.", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Yeongjong Info editorial desk", "url": "https://yeongjonginfo.com/", "logo": {"@type": "ImageObject", "url": "https://n3vana-design.github.io/youngjong/static/og/logo.png", "width": 512, "height": 512}}, "potentialAction": {"@type": "SearchAction", "target": "https://yeongjonginfo.com/en/search.html?q={search_term_string}", "query-input": "required name=search_term_string"}}</script>
 </head>
 <body class="lang-en">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -61,6 +67,8 @@
         <a href="category/benefits.html">Grants & Benefits</a>
         <a href="category/culture.html">Culture & Events</a>
         <a href="category/traffic.html">Transport & Notices</a>
+        <a href="deadline.html">Deadlines</a>
+        <a href="search.html">Search</a>
         <a href="about.html">About</a>
         </nav>
         <div class="lang-switch" role="group" aria-label="Language"><a href="../index.html" lang="ko" hreflang="ko">KR</a><a href="index.html" lang="en" hreflang="en" aria-current="true">EN</a></div>
@@ -70,6 +78,17 @@
 
   <main id="main">
   <div class="wrap">
+    <section class="today-strip" data-today-strip data-src="../static/data/today.json">
+      <p class="today-date"><span class="today-eyebrow">Yeongjong today</span><strong data-today>—</strong></p>
+      <div class="today-chips">
+        <span class="today-chip is-count" data-deadline-count>Deadlines</span>
+        <span class="today-chip" data-today-weather hidden></span>
+        <span class="today-chip" data-today-air hidden></span>
+        <span class="today-chip" data-today-tide hidden></span>
+      </div>
+      <a class="today-link" href="deadline.html">All deadlines →</a>
+      <script type="application/json" id="deadline-data">["2027-01-31"]</script>
+    </section>
           <section class="hero">
         <div class="hero-copy">
           <p class="eyebrow">Yeongjong Island · Incheon</p>
@@ -79,6 +98,11 @@
             <a class="button" href="posts/2026-12-03-yeongjong-local-things-to-do.html">Read the latest guide</a>
             <a class="button button-ghost" href="about.html">About this site</a>
           </div>
+          <form class="search-box search-box-lg" action="search.html" method="get" role="search">
+            <label class="sr-only" for="q-top">Search this site</label>
+            <input type="search" id="q-top" name="q" placeholder="Parking fees, night pharmacy, bridge tolls…" autocomplete="off">
+            <button type="submit">Search</button>
+          </form>
         </div>
         <a class="hero-feature" href="posts/2026-12-03-yeongjong-local-things-to-do.html">
           <span class="hero-feature-label">Latest</span>
@@ -96,48 +120,78 @@
         <nav class="filters" aria-label="Categories"><a class="filter is-active" href="index.html">All</a><a class="filter" href="category/life.html">Life in Yeongjong<span>4</span></a><a class="filter" href="category/benefits.html">Grants &amp; Benefits<span>0</span></a><a class="filter" href="category/culture.html">Culture &amp; Events<span>1</span></a><a class="filter" href="category/traffic.html">Transport &amp; Notices<span>1</span></a></nav>
         <div class="card-list">
         <article class="card">
-          <div class="card-cats"><a class="chip chip-culture" href="category/culture.html">Culture &amp; Events</a></div>
-          <h3 class="card-title"><a href="posts/2026-12-03-yeongjong-local-things-to-do.html">What Locals Actually Do on Yeongjong Island: Beyond the Airport &amp; Convenience Stores</a></h3>
-          <p class="card-summary">A practical local guide to spending a day on Yeongjong Island without going into Seoul: the Seaside Park barefoot trail and Incheon Bridge views, the Hanagae boardwalk rules, walking to Silmido at low tide, the Masian mudflat experience, and free indoor options including Inspire&#x27;s Aurora and Incheon Student Science Museum — checked on 3 December 2026.</p>
-          <div class="card-meta">
-            <time datetime="2026-12-03">3 December 2026</time>
-            <span>13 min read</span>
+          <a class="card-thumb" href="posts/2026-12-03-yeongjong-local-things-to-do.html" tabindex="-1" aria-hidden="true">
+            <img src="../static/assets/images/2026-12-02-badahoejip/04-assorted-sashimi.jpg" alt="" width="640" height="360" loading="lazy" decoding="async">
+          </a>
+          <div class="card-text">
+            <div class="card-cats"><a class="chip chip-culture" href="category/culture.html">Culture &amp; Events</a></div>
+            <h3 class="card-title"><a href="posts/2026-12-03-yeongjong-local-things-to-do.html">What Locals Actually Do on Yeongjong Island: Beyond the Airport &amp; Convenience Stores</a></h3>
+            <p class="card-summary">A practical local guide to spending a day on Yeongjong Island without going into Seoul: the Seaside Park barefoot trail and Incheon Bridge views, the Hanagae boardwalk rules, walking to Silmido at low tide, the Masian mudflat experience, and free indoor options including Inspire&#x27;s Aurora and Incheon Student Science Museum — checked on 3 December 2026.</p>
+            
+            <div class="card-meta">
+              <time datetime="2026-12-03">3 December 2026</time>
+              <span>13 min read</span>
+            </div>
           </div>
         </article>
         <article class="card">
-          <div class="card-cats"><a class="chip chip-life" href="category/life.html">Life in Yeongjong</a></div>
-          <h3 class="card-title"><a href="posts/2026-12-02-yeongjong-night-weekend-clinic-pharmacy.html">Night and Weekend Care in Yeongjongdo: the 24-Hour Clinic, the Children&#x27;s Night Clinic and Late-Night Pharmacies</a></h3>
-          <p class="card-summary">Yeongjongdo has no general hospital. After hours, care runs through Yeongjong International Hospital, open around the clock as an emergency medical facility, and Yeongjong EM365 Clinic, a government-designated children&#x27;s night clinic. Here are the hours, phone numbers, the district&#x27;s two public late-night pharmacies and the hotlines that answer in English.</p>
-          <div class="card-meta">
-            <time datetime="2026-12-02">2 December 2026</time>
-            <span>8 min read</span>
+          <a class="card-thumb" href="posts/2026-12-02-yeongjong-night-weekend-clinic-pharmacy.html" tabindex="-1" aria-hidden="true">
+            <img src="../static/og/en/life.png" alt="" width="640" height="360" loading="lazy" decoding="async">
+          </a>
+          <div class="card-text">
+            <div class="card-cats"><a class="chip chip-life" href="category/life.html">Life in Yeongjong</a></div>
+            <h3 class="card-title"><a href="posts/2026-12-02-yeongjong-night-weekend-clinic-pharmacy.html">Night and Weekend Care in Yeongjongdo: the 24-Hour Clinic, the Children&#x27;s Night Clinic and Late-Night Pharmacies</a></h3>
+            <p class="card-summary">Yeongjongdo has no general hospital. After hours, care runs through Yeongjong International Hospital, open around the clock as an emergency medical facility, and Yeongjong EM365 Clinic, a government-designated children&#x27;s night clinic. Here are the hours, phone numbers, the district&#x27;s two public late-night pharmacies and the hotlines that answer in English.</p>
+            
+            <div class="card-meta">
+              <time datetime="2026-12-02">2 December 2026</time>
+              <span>8 min read</span>
+            </div>
           </div>
         </article>
         <article class="card">
-          <div class="card-cats"><a class="chip chip-life" href="category/life.html">Life in Yeongjong</a></div>
-          <h3 class="card-title"><a href="posts/2026-12-02-yeongjong-haerugil-fishing-guide.html">Haerugil and Shore Fishing on Yeongjongdo and Somuido: Tides, Closed Seasons, Parking and Safety</a></h3>
-          <p class="card-summary">On the west coast the wrong tide cuts you off and the wrong season makes what you catch illegal. How to read the Somuido tide table, the closed seasons and minimum sizes that apply in Incheon, the gear non-commercial gatherers may use, parking and toilets at the main spots, and the safety record that makes the mudflats here worth taking seriously.</p>
-          <div class="card-meta">
-            <time datetime="2026-12-02">2 December 2026</time>
-            <span>9 min read</span>
+          <a class="card-thumb" href="posts/2026-12-02-yeongjong-haerugil-fishing-guide.html" tabindex="-1" aria-hidden="true">
+            <img src="../static/og/en/life.png" alt="" width="640" height="360" loading="lazy" decoding="async">
+          </a>
+          <div class="card-text">
+            <div class="card-cats"><a class="chip chip-life" href="category/life.html">Life in Yeongjong</a></div>
+            <h3 class="card-title"><a href="posts/2026-12-02-yeongjong-haerugil-fishing-guide.html">Haerugil and Shore Fishing on Yeongjongdo and Somuido: Tides, Closed Seasons, Parking and Safety</a></h3>
+            <p class="card-summary">On the west coast the wrong tide cuts you off and the wrong season makes what you catch illegal. How to read the Somuido tide table, the closed seasons and minimum sizes that apply in Incheon, the gear non-commercial gatherers may use, parking and toilets at the main spots, and the safety record that makes the mudflats here worth taking seriously.</p>
+            <div class="card-dday"><span class="dday" data-until="2027-01-31"><time datetime="2027-01-31">31 Jan 2027</time><span class="dday-label">Flounder closed season ends</span></span></div>
+            <div class="card-meta">
+              <time datetime="2026-12-02">2 December 2026</time>
+              <span>9 min read</span>
+            </div>
           </div>
         </article>
         <article class="card">
-          <div class="card-cats"><a class="chip chip-life" href="category/life.html">Life in Yeongjong</a></div>
-          <h3 class="card-title"><a href="posts/2026-12-02-unseo-badahoejip-sashimi.html">Bada Hoejip in Unseo-dong: a sashimi house 10 minutes on foot from Unseo Station</a></h3>
-          <p class="card-summary">Bada Hoejip sits in a side street of Unseo-dong, a 10-minute walk from Unseo Station Exit 2 and a 10-15 minute drive from Incheon Airport. Here is what arrives on the table — six side dishes, a spicy raw-fish salad, egg porridge, assorted sashimi and a whole grilled mackerel — plus the conflicting opening hours and parking notes to check before you go.</p>
-          <div class="card-meta">
-            <time datetime="2026-12-02">2 December 2026</time>
-            <span>5 min read</span>
+          <a class="card-thumb" href="posts/2026-12-02-unseo-badahoejip-sashimi.html" tabindex="-1" aria-hidden="true">
+            <img src="../static/assets/images/2026-12-02-badahoejip/04-assorted-sashimi.jpg" alt="" width="640" height="360" loading="lazy" decoding="async">
+          </a>
+          <div class="card-text">
+            <div class="card-cats"><a class="chip chip-life" href="category/life.html">Life in Yeongjong</a></div>
+            <h3 class="card-title"><a href="posts/2026-12-02-unseo-badahoejip-sashimi.html">Bada Hoejip in Unseo-dong: a sashimi house 10 minutes on foot from Unseo Station</a></h3>
+            <p class="card-summary">Bada Hoejip sits in a side street of Unseo-dong, a 10-minute walk from Unseo Station Exit 2 and a 10-15 minute drive from Incheon Airport. Here is what arrives on the table — six side dishes, a spicy raw-fish salad, egg porridge, assorted sashimi and a whole grilled mackerel — plus the conflicting opening hours and parking notes to check before you go.</p>
+            
+            <div class="card-meta">
+              <time datetime="2026-12-02">2 December 2026</time>
+              <span>5 min read</span>
+            </div>
           </div>
         </article>
         <article class="card">
-          <div class="card-cats"><a class="chip chip-traffic" href="category/traffic.html">Transport &amp; Notices</a><a class="chip chip-life" href="category/life.html">Life in Yeongjong</a></div>
-          <h3 class="card-title"><a href="posts/2026-12-02-incheon-airport-parking-guide.html">Incheon Airport Parking: Rates, Reserved Parking and the Free Shuttles at Terminals 1 and 2</a></h3>
-          <p class="card-summary">Short-term parking costs up to 24,000 won a day; long-term and reserved parking cost 9,000. The reserved car park changed its rules on 1 December 2026 — a minimum three-day stay and a booking two days ahead — so for a short trip the long-term car park is now cheaper. Rates, discounts, shuttle routes and the numbers to call.</p>
-          <div class="card-meta">
-            <time datetime="2026-12-02">2 December 2026</time>
-            <span>7 min read</span>
+          <a class="card-thumb" href="posts/2026-12-02-incheon-airport-parking-guide.html" tabindex="-1" aria-hidden="true">
+            <img src="../static/og/en/traffic.png" alt="" width="640" height="360" loading="lazy" decoding="async">
+          </a>
+          <div class="card-text">
+            <div class="card-cats"><a class="chip chip-traffic" href="category/traffic.html">Transport &amp; Notices</a><a class="chip chip-life" href="category/life.html">Life in Yeongjong</a></div>
+            <h3 class="card-title"><a href="posts/2026-12-02-incheon-airport-parking-guide.html">Incheon Airport Parking: Rates, Reserved Parking and the Free Shuttles at Terminals 1 and 2</a></h3>
+            <p class="card-summary">Short-term parking costs up to 24,000 won a day; long-term and reserved parking cost 9,000. The reserved car park changed its rules on 1 December 2026 — a minimum three-day stay and a booking two days ahead — so for a short trip the long-term car park is now cheaper. Rates, discounts, shuttle routes and the numbers to call.</p>
+            
+            <div class="card-meta">
+              <time datetime="2026-12-02">2 December 2026</time>
+              <span>7 min read</span>
+            </div>
           </div>
         </article>
         </div>
@@ -169,13 +223,99 @@
         <p class="footer-desc">A local guide for English-speaking residents and visitors on Yeongjong Island, Incheon: airport parking, night and weekend medical care, and safe shore fishing on the west coast.</p>
       </div>
       <nav class="footer-nav" aria-label="Footer menu">
-        <a href="index.html">Home</a><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="contact.html">Contact</a><a href="feed.xml">RSS</a>
+        <a href="index.html">Home</a><a href="deadline.html">Deadlines</a><a href="search.html">Search</a><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="contact.html">Contact</a><a href="feed.xml">RSS</a>
       </nav>
     </div>
     <div class="wrap footer-legal">
       <p>We check public notices and press releases and record the date checked and the sources in every article. Schedules, prices and opening hours can change; confirm with the organisation before you travel.</p>
-      <p>Information checked as of 2 December 2026. · © 2026 Yeongjong Info. All rights reserved.</p>
+      <p>Each article shows the date its sources were checked. · © 2026 Yeongjong Info. All rights reserved.</p>
     </div>
   </footer>
+  <script>
+  (function () {
+    var lang = (document.documentElement.lang || 'ko').indexOf('en') === 0 ? 'en' : 'ko';
+    function todayKST() {
+      var iso = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Seoul' });
+      return new Date(iso + 'T00:00:00+09:00');
+    }
+    var today = todayKST();
+    function daysUntil(value) {
+      return Math.round((new Date(value + 'T00:00:00+09:00') - today) / 86400000);
+    }
+
+    // 마감 D-day — 정적 빌드에서 날짜가 굳지 않게 브라우저에서 계산한다.
+    document.querySelectorAll('[data-until]').forEach(function (el) {
+      var n = daysUntil(el.dataset.until);
+      var badge = document.createElement('b');
+      badge.className = 'dday-num';
+      badge.textContent = n < 0 ? (lang === 'en' ? 'Closed' : '마감')
+        : n === 0 ? (lang === 'en' ? 'Today' : '오늘 마감') : 'D-' + n;
+      el.prepend(badge);
+      el.classList.add(n < 0 ? 'is-closed' : n <= 3 ? 'is-urgent' : 'is-open');
+      el.dataset.days = String(n);
+    });
+
+    document.querySelectorAll('[data-today]').forEach(function (el) {
+      el.textContent = new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'ko-KR', {
+        timeZone: 'Asia/Seoul', month: 'long', day: 'numeric', weekday: 'short'
+      }).format(new Date());
+    });
+
+    var dataEl = document.getElementById('deadline-data');
+    var deadlineDates = [];
+    if (dataEl) {
+      try { deadlineDates = JSON.parse(dataEl.textContent) || []; } catch (e) { deadlineDates = []; }
+    }
+    document.querySelectorAll('[data-deadline-count]').forEach(function (el) {
+      var soon = 0, open = 0;
+      deadlineDates.forEach(function (d) {
+        var n = daysUntil(d);
+        if (n >= 0) { open += 1; if (n <= 7) { soon += 1; } }
+      });
+      el.textContent = lang === 'en'
+        ? (soon ? soon + ' closing this week' : open + ' open deadlines')
+        : (soon ? '이번 주 마감 ' + soon + '건' : '진행 중 ' + open + '건');
+      el.setAttribute('data-open', String(open));
+    });
+
+    // 오늘의 영종 스트립: 날짜·마감 건수는 늘 보이고, 날씨·물때는 today.json 이 오늘 것이면 보여 준다.
+    var strip = document.querySelector('[data-today-strip]');
+    if (strip && strip.dataset.src) {
+      fetch(strip.dataset.src, { cache: 'no-store' }).then(function (r) {
+        return r.ok ? r.json() : null;
+      }).then(function (data) {
+        if (!data) { return; }
+        var iso = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Seoul' });
+        if (data.date !== iso) { return; }
+        ['weather', 'air', 'tide'].forEach(function (key) {
+          var el = strip.querySelector('[data-today-' + key + ']');
+          if (el && data[key]) {
+            el.textContent = data[key];
+            el.hidden = false;
+          }
+        });
+      }).catch(function () {});
+    }
+
+    // 3줄 요약 복사
+    document.querySelectorAll('[data-copy]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var box = btn.closest('section');
+        if (!box) { return; }
+        var text = Array.prototype.map.call(box.querySelectorAll('li'), function (li) {
+          return '· ' + li.textContent.trim();
+        }).join('\n');
+        var done = function () {
+          var old = btn.textContent;
+          btn.textContent = lang === 'en' ? 'Copied' : '복사됨';
+          setTimeout(function () { btn.textContent = old; }, 1600);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () {});
+        }
+      });
+    });
+  })();
+  </script>
 </body>
 </html>

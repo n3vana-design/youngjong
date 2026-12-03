@@ -47,21 +47,33 @@ python3 build.py --serve  # 빌드 후 http://localhost:8000 미리보기
 
 ```markdown
 ---
-title: "[생활소식] 글 제목"
+title: "인천공항 주차요금·예약주차·무료 셔틀 총정리 (2026년, T1·T2)"
 date: 2026-12-05
 updated: 2026-12-05
 summary: "목록과 검색 결과에 나갈 한두 문장 요약"
 categories: [생활소식, 문화·행사]
 tags: [영종구, 무료행사]
 featured: false
+keyfacts:
+  - "핵심 사실 1 — 글 본문에 있는 내용만"
+  - "핵심 사실 2"
+  - "핵심 사실 3"
+faq:
+  - "질문? | 답변. 본문에 있는 사실만."
+apply_start: 2026-12-01   # 신청·행사 기간이 있으면
+apply_end: 2026-12-31     # 마감·종료일. /deadline.html 과 D-day 배지에 쓰임
+deadline_label: "신청 마감"   # 생략하면 '신청 마감'
+image: "/static/assets/images/.../photo.jpg"   # 대표 사진(og:image·목록 썸네일)
 ---
-
-본문...
 ```
 
 - `categories` 는 `생활소식`, `지원금·혜택`, `문화·행사`, `교통·공고` 중에서 고릅니다. 두 개 이상도 됩니다.
 - `featured: true` 를 붙인 가장 최근 글이 첫 화면 큰 카드(이번 호)로 올라갑니다.
 - 파일 이름의 날짜와 `date` 가 다르면 `date` 를 기준으로 정렬합니다.
+- **`keyfacts`**(3줄 권장)는 제목 아래 '3줄 핵심 요약' 상자가 되고, **`faq`** 는 본문 끝 '자주 묻는 질문' 접이식 블록과 `FAQPage` 구조화 데이터가 됩니다. 둘 다 본문에 없는 사실을 새로 쓰지 마세요.
+- **`apply_end`** 가 있으면 목록 카드에 D-day 배지가 붙고 `/deadline.html`(영문 `/en/deadline.html`)에 자동으로 모입니다. 배지 숫자는 빌드 시점이 아니라 **브라우저에서 오늘 날짜로 계산**합니다.
+- **`image`** 를 넣지 않으면 카테고리 기본 공유 이미지(`static/og/<카테고리>.png`)를 씁니다. 사진이 있는 글은 대표 사진을 지정하는 편이 좋습니다.
+- **제목 규칙**: `[영종 생활]` 같은 대괄호 접두어를 붙이지 않고, `{핵심 키워드} + {연도·숫자} + 총정리·방법·기준` 순서로 45자 안쪽에서 끝냅니다. 카테고리는 이미 칩과 브레드크럼에 보입니다.
 
 ### 본문에서 쓸 수 있는 문법
 
@@ -99,6 +111,33 @@ featured: false
 
 ## 배포
 
+빌드 결과(`docs/`)에는 다음이 함께 생성됩니다.
+
+| 파일 | 내용 |
+| --- | --- |
+| `search-index.json` | 통합검색용 색인(국문+영문). `/search.html`, `/en/search.html` 이 읽습니다 |
+| `deadline.html`, `en/deadline.html` | `apply_end` 가 있는 글을 날짜순으로 모은 마감·일정 페이지 |
+| `static/og/*.png` | 공유 카드(1200×630)와 로고(512×512). `tools/make_og_images.py` 로 생성 |
+| `static/data/today.json` | 홈 '오늘의 영종' 스트립의 날씨·미세먼지·물때 값(매일 갱신되면 표시) |
+
+### 공유 이미지 다시 만들기
+
+```bash
+python3 tools/make_og_images.py --font /path/to/NotoSansCJKkr-Bold.otf
+```
+
+한글 폰트(Noto Sans CJK KR Bold, OFL)는 저장소에 넣지 않습니다. 스크립트는 `--font`, 환경변수
+`YEONGJONG_FONT`, `../downloads/yeongjong-og-font/`, 시스템 폰트 순서로 찾습니다.
+
+### '오늘의 영종' 스트립
+
+`static/data/today.json` 형식입니다. `date` 가 오늘(한국 시간)과 같을 때만 `weather`·`air`·`tide` 를
+보여 주고, 다르면 날짜와 마감 건수만 남깁니다(어제 날씨가 남는 일을 막습니다).
+
+```json
+{"date": "2026-12-04", "weather": "맑음 3°C", "air": "보통", "tide": "간조 09:12 · 만조 21:40", "updated": "2026-12-04T10:30:00+09:00"}
+```
+
 ### Cloudflare Pages
 
 1. 이 폴더를 GitHub 저장소에 올립니다.
@@ -123,7 +162,8 @@ canonical, OpenGraph URL, `sitemap.xml`, `robots.txt`, `feed.xml` 이 모두 이
 | --- | --- |
 | `name`, `name_en` | 사이트 이름 |
 | `tagline`, `description` | 머리말·검색 설명·구조화 데이터 |
-| `base_url` | 배포 주소 (끝에 `/` 없이) |
+| `base_url` | 배포 주소 (끝에 `/` 없이). canonical·sitemap·feed 가 이 값을 씁니다 |
+| `asset_base_url` | og:image·로고처럼 절대 주소가 필요한 정적 파일의 기준 주소. 커스텀 도메인 연결 전에는 GitHub Pages 주소를 넣어 두면 공유 카드가 바로 뜹니다. 비우면 `base_url` 을 씁니다 |
 | `contact_email` | 문의 페이지에 공개할 이메일. 비우면 "준비 중" 안내와 공개 채널만 표시 |
 | `contact_channels` | 문의 페이지에 노출할 공개 채널 목록 |
 | `adsense_client` | 애드센스 게시자 ID(`ca-pub-...`). 값을 넣으면 빌드할 때 사이트 전체 광고 스크립트가 자동으로 들어갑니다 |

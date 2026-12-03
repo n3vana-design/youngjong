@@ -14,6 +14,14 @@
        summary: "목록과 검색 결과에 나갈 한두 문장 요약"
        categories: [생활소식, 문화·행사]   # 생활소식 / 지원금·혜택 / 문화·행사 / 교통·공고
        tags: [영종구, 무료행사]
+       keyfacts:
+         - "3줄 핵심 요약(선택)"
+       faq:
+         - "질문? | 답변"   (선택)
+       apply_start: 2026-12-01   (선택)
+       apply_end: 2026-12-31     (선택 — /deadline.html 과 D-day 배지)
+       deadline_label: "신청 마감"  (선택)
+       image: "/static/assets/images/....jpg"   (선택 — og:image·목록 썸네일)
        ---
     2) python3 build.py 를 실행하면 docs/ 에 목록·글·카테고리·사이트맵이 함께 갱신됩니다.
 
@@ -33,6 +41,7 @@ import json
 import posixpath
 import re
 import shutil
+import subprocess
 import sys
 import xml.etree.ElementTree
 from pathlib import Path
@@ -114,6 +123,9 @@ def load_config() -> dict:
 
 CONFIG = load_config()
 BASE_URL = CONFIG["base_url"].rstrip("/")
+# og:image·로고처럼 절대 주소가 필요한 정적 파일의 기준 주소.
+# 커스텀 도메인 연결 전에는 GitHub Pages 주소를 넣어 두면 공유 카드가 바로 뜬다.
+ASSET_BASE = str(CONFIG.get("asset_base_url", "")).strip().rstrip("/") or BASE_URL
 
 
 def esc(text: str) -> str:
@@ -137,6 +149,43 @@ def fmt_date_en_short(value: str) -> str:
 
 def iso_date(value: str) -> str:
     return dt.date.fromisoformat(value).isoformat()
+
+
+_COMMIT_TIMES: dict[str, str] = {}
+
+
+def file_commit_time(path: Path) -> str:
+    """파일이 실제로 커밋된 시각(ISO 8601). 저장소 밖이거나 git 이 없으면 빈 문자열."""
+    key = str(path)
+    if key in _COMMIT_TIMES:
+        return _COMMIT_TIMES[key]
+    stamp = ""
+    try:
+        rel = path.relative_to(ROOT).as_posix()
+        result = subprocess.run(
+            ["git", "-C", str(ROOT), "log", "-1", "--format=%cI", "--", rel],
+            capture_output=True, text=True, timeout=15,
+        )
+        value = result.stdout.strip()
+        if re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}[+-]\d{2}:\d{2}", value):
+            stamp = value
+    except (OSError, subprocess.SubprocessError):
+        stamp = ""
+    _COMMIT_TIMES[key] = stamp
+    return stamp
+
+
+def post_times(post: dict) -> tuple[str, str]:
+    """(datePublished, dateModified). 커밋 시각이 있으면 그걸, 없으면 09:00 으로 둔다."""
+    fallback = f"{iso_date(post['date'])}T09:00:00+09:00"
+    published = file_commit_time(post["source"]) if post.get("source") else ""
+    if not published or published[:10] != iso_date(post["date"]):
+        published = fallback
+    modified = f"{iso_date(post['updated'])}T09:00:00+09:00"
+    committed = file_commit_time(post["source"]) if post.get("source") else ""
+    if committed and committed[:10] >= iso_date(post["updated"]):
+        modified = committed
+    return published, modified
 
 
 def url_for(path: str) -> str:
@@ -431,25 +480,46 @@ def parse_front_matter(text: str) -> tuple[dict, str]:
     if end is None:
         return {}, text
     meta: dict[str, object] = {}
-    for line in lines[1:end]:
-        if not line.strip() or line.strip().startswith("#"):
+    current = ""
+    for raw in lines[1:end]:
+        if not raw.strip() or raw.strip().startswith("#"):
             continue
-        key, _, value = line.partition(":")
-        key = key.strip()
+        stripped = raw.strip()
+        # 들여쓴 목록 항목: keyfacts / faq 같은 여러 줄 값을 받는다.
+        if stripped.startswith("- ") or stripped == "-":
+            if not current:
+                continue
+            item = stripped[2:].strip() if stripped.startswith("- ") else ""
+            if not isinstance(meta.get(current), list):
+                meta[current] = [] if not meta.get(current) else [str(meta[current])]
+            meta[current].append(unquote_value(item))  # type: ignore[union-attr]
+            continue
+        # 앞이 공백인 이어쓰기 줄: 바로 앞 키의 문자열에 붙인다.
+        if raw[:1] in (" ", "\t"):
+            if current and isinstance(meta.get(current), str):
+                meta[current] = str(meta[current]) + " " + stripped
+            continue
+        key, _, value = raw.partition(":")
+        current = key.strip()
         value = value.strip()
         if value.startswith("[") and value.endswith("]"):
-            value = [
-                item.strip().strip("\"'")
+            meta[current] = [
+                unquote_value(item.strip())
                 for item in value[1:-1].split(",")
                 if item.strip()
             ]
-        elif (value.startswith('"') and value.endswith('"')) or (
-            value.startswith("'") and value.endswith("'")
-        ):
-            value = value[1:-1]
-        meta[key] = value
+        elif not value:
+            meta[current] = []
+        else:
+            meta[current] = unquote_value(value)
     body = "\n".join(lines[end + 1 :]).lstrip("\n")
     return meta, body
+
+
+def unquote_value(value: str) -> str:
+    if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
+        return value[1:-1]
+    return value
 
 
 def rebase_asset_urls(html: str, depth: int) -> str:
@@ -481,18 +551,39 @@ def load_posts(lang: str = "ko") -> list[dict]:
             categories.append(CAT_BY_ANY[value]["name"])
         body_html, toc = render_markdown(body)
         body_html = rebase_asset_urls(body_html, 2 if lang == "en" else 1)
+        keyfacts = meta.get("keyfacts", [])
+        if isinstance(keyfacts, str):
+            keyfacts = [keyfacts]
+        faqs = []
+        raw_faq = meta.get("faq", [])
+        if isinstance(raw_faq, str):
+            raw_faq = [raw_faq]
+        for row in raw_faq:
+            question, sep, answer = str(row).partition("|")
+            if sep and question.strip() and answer.strip():
+                faqs.append((question.strip(), answer.strip()))
+        apply_end = str(meta.get("apply_end", "")).strip()
+        if apply_end and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", apply_end):
+            raise SystemExit(f"{path.name}: apply_end 는 YYYY-MM-DD 형식이어야 합니다 ({apply_end!r})")
         posts.append(
             {
                 "slug": slug,
                 "lang": lang,
                 "path": ("en/" if lang == "en" else "") + f"posts/{slug}.html",
+                "source": path,
                 "title": meta["title"],
                 "date": meta["date"],
                 "updated": meta.get("updated", meta["date"]),
                 "summary": meta["summary"],
                 "categories": categories,
-                "tags": meta.get("tags", []),
+                "tags": meta["tags"] if isinstance(meta.get("tags"), list) else [],
                 "featured": str(meta.get("featured", "")).lower() in ("true", "1", "yes"),
+                "keyfacts": [str(x).strip() for x in keyfacts if str(x).strip()],
+                "faqs": faqs,
+                "apply_start": str(meta.get("apply_start", "")).strip(),
+                "apply_end": apply_end,
+                "deadline_label": str(meta.get("deadline_label", "")).strip(),
+                "image": str(meta.get("image", "")).strip(),
                 "body": body,
                 "html": body_html,
                 "toc": toc,
@@ -544,16 +635,133 @@ def fmt_date_short(value: str) -> str:
     return f"{d.year}.{d.month:02d}.{d.day:02d}"
 
 
-def post_card(post: dict, rel: str, lang: str = "ko") -> str:
+def category_og_path(cat: dict, lang: str = "ko") -> str:
+    folder = "static/og/en/" if lang == "en" else "static/og/"
+    return f"/{folder}{cat['slug']}.png"
+
+
+def default_og_path(lang: str = "ko") -> str:
+    return "/static/og/en/default.png" if lang == "en" else "/static/og/default.png"
+
+
+def post_thumb_path(post: dict, lang: str = "ko") -> str:
+    """목록 썸네일·og:image 에 쓸 사진의 사이트 루트 기준 경로."""
+    image = str(post.get("image", "")).strip()
+    if image:
+        return "/" + image.lstrip("/")
+    return category_og_path(CAT_BY_NAME[post["categories"][0]], lang)
+
+
+def absolute_asset(path: str) -> str:
+    return ASSET_BASE + "/" + path.lstrip("/")
+
+
+def post_og_image(post: dict, lang: str = "ko") -> str:
+    return absolute_asset(post_thumb_path(post, lang))
+
+
+def dday_badge(value: str, label: str = "", lang: str = "ko") -> str:
+    """D-day 배지. 숫자는 브라우저에서 오늘 날짜 기준으로 계산한다."""
+    text = fmt_date(value) if lang == "ko" else fmt_date_en_short(value)
+    suffix = f"<span class=\"dday-label\">{esc(label)}</span>" if label else ""
+    return (
+        f'<span class="dday" data-until="{esc(value)}">'
+        f'<time datetime="{esc(value)}">{esc(text)}</time>{suffix}</span>'
+    )
+
+
+def deadline_label(post: dict, lang: str = "ko") -> str:
+    custom = str(post.get("deadline_label", "")).strip()
+    if custom:
+        return custom
+    return "신청 마감" if lang == "ko" else "Deadline"
+
+
+def keyfacts_html(post: dict, lang: str = "ko") -> str:
+    facts = post.get("keyfacts") or []
+    if not facts:
+        return ""
+    items = "".join(f"<li>{md_inline(str(x))}</li>" for x in facts)
+    title = "3줄 핵심 요약" if lang == "ko" else "In short"
+    copy_label = "요약 복사" if lang == "ko" else "Copy"
+    return f"""        <section class="key-summary" aria-label="{esc(title)}">
+          <div class="key-summary-head">
+            <p class="key-summary-title">{title}</p>
+            <button type="button" class="copy-btn" data-copy="key-summary">{copy_label}</button>
+          </div>
+          <ul>{items}</ul>
+        </section>"""
+
+
+def fact_card_html(post: dict, lang: str = "ko") -> str:
+    cat = CAT_BY_NAME[post["categories"][0]]
+    rows = []
+    if lang == "ko":
+        head = ("분야", "최초 발행", "최종 확인", "분량")
+        read_value = f"약 {post['minutes']}분"
+    else:
+        head = ("Section", "Published", "Checked", "Length")
+        read_value = f"{post['minutes']} min read"
+    date_value = fmt_date_short(post["date"])
+    updated_value = fmt_date_short(post["updated"])
+    rows.append(f"<div><dt>{head[0]}</dt><dd>{esc(category_name(cat, lang))}</dd></div>")
+    rows.append(f"<div><dt>{head[1]}</dt><dd><time datetime=\"{iso_date(post['date'])}\">{date_value}</time></dd></div>")
+    rows.append(f"<div><dt>{head[2]}</dt><dd><time datetime=\"{iso_date(post['updated'])}\">{updated_value}</time></dd></div>")
+    rows.append(f"<div><dt>{head[3]}</dt><dd>{esc(read_value)}</dd></div>")
+    period = ""
+    if post.get("apply_end"):
+        start = str(post.get("apply_start", "")).strip()
+        if lang == "ko":
+            span = f"{fmt_date_short(start)} ~ {fmt_date(post['apply_end'])}" if start else fmt_date(post["apply_end"])
+            caption = deadline_label(post, lang)
+        else:
+            span = f"{fmt_date_en_short(start)} – {fmt_date_en(post['apply_end'])}" if start else fmt_date_en(post["apply_end"])
+            caption = deadline_label(post, lang)
+        period = (
+            f'<div class="fact-period"><dt>{caption}</dt><dd>{dday_badge(post["apply_end"], "", lang)}'
+            f'<span class="fact-dates">{esc(span)}</span></dd></div>'
+        )
+    return f"""        <dl class="fact-card">
+          {''.join(rows)}
+          {period}
+        </dl>"""
+
+
+def faq_html(post: dict, lang: str = "ko") -> str:
+    faqs = post.get("faqs") or []
+    if not faqs:
+        return ""
+    title = "자주 묻는 질문" if lang == "ko" else "Frequently asked questions"
+    items = "".join(
+        f'<details class="faq-item"><summary>{md_inline(q)}</summary><p>{md_inline(a)}</p></details>'
+        for q, a in faqs
+    )
+    return f"""      <section class="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">{title}</h2>
+        {items}
+      </section>"""
+
+
+def post_card(post: dict, rel: str, lang: str = "ko", root: str | None = None) -> str:
     date_text = fmt_date(post["date"]) if lang == "ko" else fmt_date_en(post["date"])
     read_text = f"읽기 {post['minutes']}분" if lang == "ko" else f"{post['minutes']} min read"
+    thumb = (root if root is not None else rel) + post_thumb_path(post, lang).lstrip("/")
+    badge = ""
+    if post.get("apply_end"):
+        badge = f'<div class="card-dday">{dday_badge(post["apply_end"], deadline_label(post, lang), lang)}</div>'
     return f"""        <article class="card">
-          <div class="card-cats">{post_categories(post, rel, True, lang)}</div>
-          <h3 class="card-title"><a href="{rel}posts/{post['slug']}.html">{esc(post['title'])}</a></h3>
-          <p class="card-summary">{esc(post['summary'])}</p>
-          <div class="card-meta">
-            <time datetime="{iso_date(post['date'])}">{date_text}</time>
-            <span>{read_text}</span>
+          <a class="card-thumb" href="{rel}posts/{post['slug']}.html" tabindex="-1" aria-hidden="true">
+            <img src="{esc(thumb)}" alt="" width="640" height="360" loading="lazy" decoding="async">
+          </a>
+          <div class="card-text">
+            <div class="card-cats">{post_categories(post, rel, True, lang)}</div>
+            <h3 class="card-title"><a href="{rel}posts/{post['slug']}.html">{esc(post['title'])}</a></h3>
+            <p class="card-summary">{esc(post['summary'])}</p>
+            {badge}
+            <div class="card-meta">
+              <time datetime="{iso_date(post['date'])}">{date_text}</time>
+              <span>{read_text}</span>
+            </div>
           </div>
         </article>"""
 
@@ -562,11 +770,19 @@ def nav_html(rel: str, active: str, lang: str = "ko") -> str:
     if lang == "ko":
         links = [("index.html", "홈", "home")] + [
             (f'category/{c["slug"]}.html', c["name"], c["slug"]) for c in CATEGORIES
-        ] + [("about.html", "소개", "about")]
+        ] + [
+            ("deadline.html", "마감", "deadline"),
+            ("search.html", "검색", "search"),
+            ("about.html", "소개", "about"),
+        ]
     else:
         links = [("index.html", "Home", "home")] + [
             (f'category/{c["slug"]}.html', c["name_en"], c["slug"]) for c in CATEGORIES
-        ] + [("about.html", "About", "about")]
+        ] + [
+            ("deadline.html", "Deadlines", "deadline"),
+            ("search.html", "Search", "search"),
+            ("about.html", "About", "about"),
+        ]
     items = []
     for href, label, key in links:
         current = ' aria-current="page"' if key == active else ""
@@ -578,6 +794,8 @@ def footer_nav(rel: str, lang: str = "ko") -> str:
     if lang == "ko":
         links = [
             ("index.html", "홈"),
+            ("deadline.html", "마감·일정"),
+            ("search.html", "검색"),
             ("about.html", "소개"),
             ("privacy.html", "개인정보처리방침"),
             ("contact.html", "문의"),
@@ -586,6 +804,8 @@ def footer_nav(rel: str, lang: str = "ko") -> str:
     else:
         links = [
             ("index.html", "Home"),
+            ("deadline.html", "Deadlines"),
+            ("search.html", "Search"),
             ("about.html", "About"),
             ("privacy.html", "Privacy"),
             ("contact.html", "Contact"),
@@ -686,6 +906,7 @@ def article_jsonld(post: dict) -> str:
         home_name, home_url = "Home", BASE_URL + "/en/"
         in_language = "en"
     cat = CAT_BY_NAME[post["categories"][0]]
+    published, modified = post_times(post)
     data = {
         "@context": "https://schema.org",
         "@graph": [
@@ -693,10 +914,20 @@ def article_jsonld(post: dict) -> str:
                 "@type": "Article",
                 "headline": post["title"],
                 "description": post["summary"],
-                "datePublished": f"{iso_date(post['date'])}T09:00:00+09:00",
-                "dateModified": f"{iso_date(post['updated'])}T09:00:00+09:00",
+                "image": [post_og_image(post, lang)],
+                "datePublished": published,
+                "dateModified": modified,
                 "author": {"@type": "Organization", "name": author},
-                "publisher": {"@type": "Organization", "name": publisher_name},
+                "publisher": {
+                    "@type": "Organization",
+                    "name": publisher_name,
+                    "logo": {
+                        "@type": "ImageObject",
+                        "url": absolute_asset("/static/og/logo.png"),
+                        "width": 512,
+                        "height": 512,
+                    },
+                },
                 "mainEntityOfPage": {"@type": "WebPage", "@id": canonical},
                 "articleSection": sections,
                 "keywords": post["tags"],
@@ -720,6 +951,20 @@ def article_jsonld(post: dict) -> str:
             },
         ],
     }
+    if post.get("faqs"):
+        data["@graph"].append(
+            {
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": question,
+                        "acceptedAnswer": {"@type": "Answer", "text": answer},
+                    }
+                    for question, answer in post["faqs"]
+                ],
+            }
+        )
     return json.dumps(data, ensure_ascii=False)
 
 
@@ -742,7 +987,51 @@ def site_jsonld(lang: str = "ko") -> str:
         "url": url,
         "description": desc,
         "inLanguage": in_language,
-        "publisher": {"@type": "Organization", "name": author},
+        "publisher": {
+            "@type": "Organization",
+            "name": author,
+            "url": BASE_URL + "/",
+            "logo": {
+                "@type": "ImageObject",
+                "url": absolute_asset("/static/og/logo.png"),
+                "width": 512,
+                "height": 512,
+            },
+        },
+        "potentialAction": {
+            "@type": "SearchAction",
+            "target": f"{BASE_URL}/{'en/' if lang == 'en' else ''}search.html?q={{search_term_string}}",
+            "query-input": "required name=search_term_string",
+        },
+    }
+    return json.dumps(data, ensure_ascii=False)
+
+
+def collection_jsonld(cat: dict, posts: list[dict], lang: str = "ko") -> str:
+    selected = [p for p in posts if cat["name"] in p["categories"]][:10]
+    data = {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "name": category_name(cat, lang),
+        "description": category_desc(cat, lang),
+        "url": url_for(("en/" if lang == "en" else "") + f"category/{cat['slug']}.html"),
+        "inLanguage": "en" if lang == "en" else "ko-KR",
+        "isPartOf": {
+            "@type": "WebSite",
+            "url": BASE_URL + ("/en/" if lang == "en" else "/"),
+        },
+        "mainEntity": {
+            "@type": "ItemList",
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": index + 1,
+                    "name": post["title"],
+                    "url": url_for(post["path"]),
+                }
+                for index, post in enumerate(selected)
+            ],
+        },
     }
     return json.dumps(data, ensure_ascii=False)
 
@@ -782,6 +1071,8 @@ def page_shell(
     jsonld: str,
     active: str = "",
     og_type: str = "website",
+    og_image: str = "",
+    article_times: tuple[str, str] | None = None,
     head_extra: str = "",
     lang: str = "ko",
     ko_path: str | None = None,
@@ -789,7 +1080,14 @@ def page_shell(
 ) -> str:
     rel = lang_rel(path, lang)
     root_rel = rel_prefix(path)
+    og_image = og_image or absolute_asset(default_og_path(lang))
     head_extras: list[str] = []
+    if og_type == "article" and article_times:
+        published, modified = article_times
+        head_extras.append(
+            f'  <meta property="article:published_time" content="{esc(published)}">\n'
+            f'  <meta property="article:modified_time" content="{esc(modified)}">'
+        )
     ga_id = str(CONFIG.get("ga_measurement_id", "")).strip()
     if ga_id:
         head_extras.append(
@@ -845,6 +1143,8 @@ def page_shell(
         OG_TYPE=og_type,
         OG_LOCALE=og_locale,
         OG_TITLE=esc(title),
+        OG_IMAGE=esc(og_image),
+        OG_IMAGE_ALT=esc(title),
         SITE_NAME=esc(site_name),
         SITE_NAME_EN=esc(site_alt),
         SITE_DESC=esc(site_desc),
@@ -872,6 +1172,46 @@ def page_shell(
 # ---------------------------------------------------------------------------
 # 페이지 생성
 # ---------------------------------------------------------------------------
+def deadline_data(posts: list[dict]) -> list[str]:
+    return sorted({p["apply_end"] for p in posts if p.get("apply_end")})
+
+
+def today_strip_html(rel: str, posts: list[dict], lang: str = "ko", root: str | None = None) -> str:
+    dates = deadline_data(posts)
+    payload = json.dumps(dates, ensure_ascii=False).replace("</", "<\\/")
+    asset_root = root if root is not None else rel
+    if lang == "ko":
+        eyebrow, count_default, link = "오늘의 영종", "마감 일정", "마감·일정 전체 보기"
+    else:
+        eyebrow, count_default, link = "Yeongjong today", "Deadlines", "All deadlines"
+    return f"""    <section class="today-strip" data-today-strip data-src="{asset_root}static/data/today.json">
+      <p class="today-date"><span class="today-eyebrow">{eyebrow}</span><strong data-today>—</strong></p>
+      <div class="today-chips">
+        <span class="today-chip is-count" data-deadline-count>{count_default}</span>
+        <span class="today-chip" data-today-weather hidden></span>
+        <span class="today-chip" data-today-air hidden></span>
+        <span class="today-chip" data-today-tide hidden></span>
+      </div>
+      <a class="today-link" href="{rel}deadline.html">{link} →</a>
+      <script type="application/json" id="deadline-data">{payload}</script>
+    </section>"""
+
+
+def search_box_html(rel: str, lang: str = "ko", big: bool = False) -> str:
+    if lang == "ko":
+        placeholder = "주차요금, 심야약국, 통행료 감면…"
+        label, button = "사이트에서 찾기", "검색"
+    else:
+        placeholder = "Parking fees, night pharmacy, bridge tolls…"
+        label, button = "Search this site", "Search"
+    cls = "search-box search-box-lg" if big else "search-box"
+    return f"""<form class="{cls}" action="{rel}search.html" method="get" role="search">
+            <label class="sr-only" for="q-{ 'top' if big else 'side' }">{label}</label>
+            <input type="search" id="q-{ 'top' if big else 'side' }" name="q" placeholder="{esc(placeholder)}" autocomplete="off">
+            <button type="submit">{button}</button>
+          </form>"""
+
+
 def build_index(posts: list[dict]) -> str:
     featured = next((p for p in posts if p["featured"]), posts[0])
     rel = ""
@@ -884,6 +1224,7 @@ def build_index(posts: list[dict]) -> str:
             <a class="button" href="posts/{featured['slug']}.html">이번 주 소식 보기</a>
             <a class="button button-ghost" href="category/benefits.html">지원금 모아보기</a>
           </div>
+          {search_box_html(rel, "ko", big=True)}
         </div>
         <a class="hero-feature" href="posts/{featured['slug']}.html">
           <span class="hero-feature-label">이번 호</span>
@@ -899,6 +1240,7 @@ def build_index(posts: list[dict]) -> str:
     )
     cards = "\n".join(post_card(p, rel) for p in posts)
     body = f"""  <div class="wrap">
+{today_strip_html(rel, posts, "ko")}
     {hero}
     <div class="layout">
       <section class="content">
@@ -926,19 +1268,38 @@ def build_index(posts: list[dict]) -> str:
     )
 
 
+def category_hub_html(selected: list[dict], rel: str, cat: dict, lang: str = "ko") -> str:
+    if len(selected) < 2:
+        return ""
+    picks = selected[:3]
+    title = "먼저 읽을 3편" if lang == "ko" else "Start with these"
+    items = "".join(
+        f'<li><a href="{rel}posts/{p["slug"]}.html">{esc(p["title"])}</a>'
+        f'<span>{esc(p["summary"])}</span></li>'
+        for p in picks
+    )
+    return f"""      <section class="hub-picks">
+        <h2 class="side-title">{title}</h2>
+        <ol>{items}</ol>
+      </section>"""
+
+
 def build_category(cat: dict, posts: list[dict]) -> str:
     rel = "../"
     selected = [p for p in posts if cat["name"] in p["categories"]]
     cards = "\n".join(post_card(p, rel) for p in selected)
     if not cards:
         cards = '<p class="empty">아직 이 카테고리에 글이 없습니다.</p>'
+    dated = [p for p in selected if p.get("apply_end")]
+    meta_extra = f" · 마감·일정이 있는 글 {len(dated)}편" if dated else ""
     body = f"""  <div class="wrap">
     <header class="page-head">
       <p class="eyebrow">카테고리</p>
       <h1>{esc(cat['name'])}</h1>
       <p>{esc(cat['desc'])}</p>
-      <p class="page-head-meta">글 {len(selected)}편</p>
+      <p class="page-head-meta">글 {len(selected)}편{meta_extra}</p>
     </header>
+{category_hub_html(selected, rel, cat)}
     <div class="layout">
       <section class="content">
         <div class="card-list">
@@ -953,27 +1314,47 @@ def build_category(cat: dict, posts: list[dict]) -> str:
         title=f"{cat['name']} — {CONFIG['name']}",
         description=cat["desc"],
         body=body,
-        jsonld=web_page_jsonld(cat["name"], cat["desc"], f"category/{cat['slug']}.html", "CollectionPage"),
+        jsonld=collection_jsonld(cat, posts, "ko"),
         active=cat["slug"],
+        og_image=absolute_asset(category_og_path(cat, "ko")),
         ko_path=f"category/{cat['slug']}.html",
         en_path=f"en/category/{cat['slug']}.html",
     )
 
 
-def related_posts(post: dict, posts: list[dict]) -> list[dict]:
-    others = [p for p in posts if p["slug"] != post["slug"]]
-    shared = [p for p in others if set(p["categories"]) & set(post["categories"])]
-    rest = [p for p in others if p not in shared]
-    return (shared + rest)[:2]
+def related_posts(post: dict, posts: list[dict], limit: int = 5) -> list[dict]:
+    """태그 3점·카테고리 2점 가중 점수로 관련 글을 고른다. 점수가 같으면 최신 글."""
+    scored: list[tuple[int, str, dict]] = []
+    for other in posts:
+        if other["slug"] == post["slug"]:
+            continue
+        tag_hits = len(set(other["tags"]) & set(post["tags"]))
+        cat_hits = len(set(other["categories"]) & set(post["categories"]))
+        score = 3 * tag_hits + 2 * cat_hits
+        scored.append((score, other["date"], other))
+    scored.sort(key=lambda row: (row[0], row[1]), reverse=True)
+    picked = [row[2] for row in scored if row[0] > 0][:limit]
+    if len(picked) < limit:
+        rest = [row[2] for row in scored if row[2] not in picked]
+        picked += rest[: limit - len(picked)]
+    return picked
+
+
+def insert_before_sources(body_html: str, block: str) -> str:
+    """FAQ 처럼 본문 내용 뒤·출처 앞에 끼워 넣을 때 쓴다."""
+    match = re.search(r'<h2 id="sec-\d+">(?=[^<]*(?:출처|Sources))', body_html)
+    if match:
+        return body_html[: match.start()] + block + "\n" + body_html[match.start() :]
+    return body_html + "\n" + block
 
 
 def build_post(post: dict, posts: list[dict], en_slugs: frozenset[str] = frozenset()) -> str:
     rel = "../"
     toc = toc_html(post["toc"])
-    related = related_posts(post, posts)
+    related = related_posts(post, posts, 5)
     related_html = "".join(
         f'<li><a href="{rel}posts/{p["slug"]}.html">{esc(p["title"])}</a>'
-        f'<span>{fmt_date(p["date"])}</span></li>'
+        f'<span>{fmt_date(p["date"])} · {esc(category_name(CAT_BY_NAME[p["categories"][0]], "ko"))}</span></li>'
         for p in related
     )
     index = posts.index(post)
@@ -989,6 +1370,8 @@ def build_post(post: dict, posts: list[dict], en_slugs: frozenset[str] = frozens
             f'<a class="pn-next" href="{rel}posts/{older["slug"]}.html"><span>이전 글</span>{esc(older["title"])}</a>'
         )
     body_html = post["html"]
+    if post.get("faqs"):
+        body_html = insert_before_sources(body_html, faq_html(post, "ko"))
     if re.search(r'<h2 id="sec-\d+">(?=[^<]*(?:출처|Sources))', body_html):
         body_html = re.sub(
             r'<h2 id="sec-\d+">(?=[^<]*(?:출처|Sources))',
@@ -998,6 +1381,7 @@ def build_post(post: dict, posts: list[dict], en_slugs: frozenset[str] = frozens
         )
     else:
         body_html += "\n" + AD_BOTTOM
+    published, modified = post_times(post)
     body = f"""  <div class="wrap">
     <nav class="breadcrumb" aria-label="위치">
       <a href="{rel}index.html">홈</a>
@@ -1014,6 +1398,8 @@ def build_post(post: dict, posts: list[dict], en_slugs: frozenset[str] = frozens
           <span>읽기 약 {post['minutes']}분</span>
           <span>확인일 {iso_date(post['updated'])}</span>
         </div>
+{fact_card_html(post, "ko")}
+{keyfacts_html(post, "ko")}
       </header>
 {AD_TOP}
 {toc}
@@ -1021,7 +1407,7 @@ def build_post(post: dict, posts: list[dict], en_slugs: frozenset[str] = frozens
 {body_html}
       </div>
       <div class="post-foot">
-        <p class="post-foot-note">이 글은 2026년 12월 2일 기준으로 공개된 자료를 확인해 정리했습니다. 일정·영업시간은 사정으로 바뀔 수 있으니 방문 전에 확인하세요.</p>
+        <p class="post-foot-note">이 글은 {fmt_date(post['updated'])} 기준으로 공개된 자료를 확인해 정리했습니다. 일정·영업시간은 사정으로 바뀔 수 있으니 방문 전에 확인하세요.</p>
         <div class="post-tags">{''.join(f'<span class="tag">#{esc(t)}</span>' for t in post['tags'])}</div>
       </div>
       <aside class="related">
@@ -1039,6 +1425,8 @@ def build_post(post: dict, posts: list[dict], en_slugs: frozenset[str] = frozens
         jsonld=article_jsonld(post),
         active="",
         og_type="article",
+        og_image=post_og_image(post, "ko"),
+        article_times=(published, modified),
         ko_path=f"posts/{post['slug']}.html",
         en_path=f"en/posts/{post['slug']}.html" if post["slug"] in en_slugs else None,
     )
@@ -1149,6 +1537,7 @@ def build_index_en(posts: list[dict]) -> str:
             <a class="button" href="posts/{featured['slug']}.html">Read the latest guide</a>
             <a class="button button-ghost" href="about.html">About this site</a>
           </div>
+          {search_box_html(rel, "en", big=True)}
         </div>
         <a class="hero-feature" href="posts/{featured['slug']}.html">
           <span class="hero-feature-label">Latest</span>
@@ -1162,8 +1551,9 @@ def build_index_en(posts: list[dict]) -> str:
         f'<span>{sum(1 for p in posts if c["name"] in p["categories"])}</span></a>'
         for c in CATEGORIES
     )
-    cards = "\n".join(post_card(p, rel, "en") for p in posts)
+    cards = "\n".join(post_card(p, rel, "en", root="../") for p in posts)
     body = f"""  <div class="wrap">
+{today_strip_html(rel, posts, "en", root="../")}
     {hero}
     <div class="layout">
       <section class="content">
@@ -1196,16 +1586,19 @@ def build_category_en(cat: dict, posts: list[dict]) -> str:
     path = f"en/category/{cat['slug']}.html"
     rel = "../"
     selected = [p for p in posts if cat["name"] in p["categories"]]
-    cards = "\n".join(post_card(p, rel, "en") for p in selected)
+    cards = "\n".join(post_card(p, rel, "en", root="../../") for p in selected)
     if not cards:
         cards = '<p class="empty">No articles in this category yet. The Korean edition has more.</p>'
+    dated = [p for p in selected if p.get("apply_end")]
+    meta_extra = f" · {len(dated)} with a deadline" if dated else ""
     body = f"""  <div class="wrap">
     <header class="page-head">
       <p class="eyebrow">Category</p>
       <h1>{esc(cat['name_en'])}</h1>
       <p>{esc(cat['desc_en'])}</p>
-      <p class="page-head-meta">{len(selected)} article{'s' if len(selected) != 1 else ''}</p>
+      <p class="page-head-meta">{len(selected)} article{'s' if len(selected) != 1 else ''}{meta_extra}</p>
     </header>
+{category_hub_html(selected, rel, cat, "en")}
     <div class="layout">
       <section class="content">
         <div class="card-list">
@@ -1220,8 +1613,9 @@ def build_category_en(cat: dict, posts: list[dict]) -> str:
         title=f"{cat['name_en']} — {CONFIG['name_en']}",
         description=cat["desc_en"],
         body=body,
-        jsonld=web_page_jsonld(cat["name_en"], cat["desc_en"], path, "CollectionPage", "en"),
+        jsonld=collection_jsonld(cat, posts, "en"),
         active=cat["slug"],
+        og_image=absolute_asset(category_og_path(cat, "en")),
         lang="en",
         ko_path=f"category/{cat['slug']}.html",
         en_path=path,
@@ -1232,10 +1626,10 @@ def build_post_en(post: dict, posts: list[dict], ko_slugs: frozenset[str]) -> st
     path = post["path"]
     rel = lang_rel(path, "en")
     toc = toc_html(post["toc"], "en")
-    related = related_posts(post, posts)
+    related = related_posts(post, posts, 5)
     related_html = "".join(
         f'<li><a href="{rel}posts/{p["slug"]}.html">{esc(p["title"])}</a>'
-        f'<span>{fmt_date_en(p["date"])}</span></li>'
+        f'<span>{fmt_date_en(p["date"])} · {esc(category_name(CAT_BY_NAME[p["categories"][0]], "en"))}</span></li>'
         for p in related
     )
     index = posts.index(post)
@@ -1251,6 +1645,8 @@ def build_post_en(post: dict, posts: list[dict], ko_slugs: frozenset[str]) -> st
             f'<a class="pn-next" href="{rel}posts/{older["slug"]}.html"><span>Older guide</span>{esc(older["title"])}</a>'
         )
     body_html = post["html"]
+    if post.get("faqs"):
+        body_html = insert_before_sources(body_html, faq_html(post, "en"))
     if re.search(r'<h2 id="sec-\d+">(?=[^<]*(?:출처|Sources))', body_html):
         body_html = re.sub(
             r'<h2 id="sec-\d+">(?=[^<]*(?:출처|Sources))',
@@ -1261,6 +1657,7 @@ def build_post_en(post: dict, posts: list[dict], ko_slugs: frozenset[str]) -> st
     else:
         body_html += "\n" + AD_BOTTOM
     cat = CAT_BY_NAME[post["categories"][0]]
+    published, modified = post_times(post)
     body = f"""  <div class="wrap">
     <nav class="breadcrumb" aria-label="Breadcrumb">
       <a href="{rel}index.html">Home</a>
@@ -1277,6 +1674,8 @@ def build_post_en(post: dict, posts: list[dict], ko_slugs: frozenset[str]) -> st
           <span>{post['minutes']} min read</span>
           <span>Sources checked {iso_date(post['updated'])}</span>
         </div>
+{fact_card_html(post, "en")}
+{keyfacts_html(post, "en")}
       </header>
 {AD_TOP}
 {toc}
@@ -1284,7 +1683,7 @@ def build_post_en(post: dict, posts: list[dict], ko_slugs: frozenset[str]) -> st
 {body_html}
       </div>
       <div class="post-foot">
-        <p class="post-foot-note">This guide reflects public notices and reports available on 2 December 2026. Schedules, prices and opening hours are set by the organisations named here and can change, so confirm before you travel or set out.</p>
+        <p class="post-foot-note">This guide reflects public notices and reports available on {fmt_date_en(post['updated'])}. Schedules, prices and opening hours are set by the organisations named here and can change, so confirm before you travel or set out.</p>
         <div class="post-tags">{''.join(f'<span class="tag">#{esc(t)}</span>' for t in post['tags'])}</div>
       </div>
       <aside class="related">
@@ -1302,6 +1701,8 @@ def build_post_en(post: dict, posts: list[dict], ko_slugs: frozenset[str]) -> st
         jsonld=article_jsonld(post),
         active="",
         og_type="article",
+        og_image=post_og_image(post, "en"),
+        article_times=(published, modified),
         lang="en",
         ko_path=f"posts/{post['slug']}.html" if post["slug"] in ko_slugs else None,
         en_path=path,
@@ -1343,6 +1744,224 @@ def build_page_en(page: dict, path: str, ko_slugs: frozenset[str]) -> str:
 # ---------------------------------------------------------------------------
 # SEO 파일
 # ---------------------------------------------------------------------------
+def deadline_item(post: dict, rel: str, lang: str = "ko") -> str:
+    cat = CAT_BY_NAME[post["categories"][0]]
+    date_text = ""
+    if post.get("apply_start"):
+        if lang == "ko":
+            date_text = f"{fmt_date_short(post['apply_start'])} ~ {fmt_date_short(post['apply_end'])}"
+        else:
+            date_text = f"{fmt_date_en_short(post['apply_start'])} – {fmt_date_en_short(post['apply_end'])}"
+    elif lang == "ko":
+        date_text = f"~ {fmt_date_short(post['apply_end'])}"
+    else:
+        date_text = f"until {fmt_date_en_short(post['apply_end'])}"
+    return f"""        <li class="deadline-item" data-days>
+          <div class="deadline-when">{dday_badge(post['apply_end'], deadline_label(post, lang), lang)}<span class="deadline-dates">{esc(date_text)}</span></div>
+          <div class="deadline-body">
+            <h3><a href="{rel}posts/{post['slug']}.html">{esc(post['title'])}</a></h3>
+            <p>{esc(post['summary'])}</p>
+            <span class="deadline-meta">{esc(category_name(cat, lang))} · {esc(deadline_label(post, lang))}</span>
+          </div>
+        </li>"""
+
+
+def build_deadline(posts: list[dict], lang: str = "ko") -> str:
+    rel = "" if lang == "ko" else "../"
+    dated = sorted(
+        [p for p in posts if p.get("apply_end")],
+        key=lambda p: (p["apply_end"], p["date"]),
+    )
+    items = "\n".join(deadline_item(p, rel, lang) for p in dated)
+    if not items:
+        items = '<li class="empty">마감일이 있는 글이 아직 없습니다.</li>' if lang == "ko" else '<li class="empty">No deadlines listed yet.</li>'
+    if lang == "ko":
+        title = "영종·인천 신청 마감과 행사 일정 모아보기"
+        desc = "영종구·인천의 신청 마감, 행사 종료일을 날짜 순으로 모았습니다. D-day는 오늘 날짜를 기준으로 브라우저에서 계산합니다."
+        eyebrow, count_label, note = "마감·일정", "건", (
+            "지난 일정은 '마감'으로 표시됩니다. 마감일과 운영 기간은 기관 사정으로 달라질 수 있으니 "
+            "신청·방문 전에 해당 기관 안내를 다시 확인하세요."
+        )
+        empty_hint = "신청 기간이나 행사 기간이 있는 글에 마감일을 붙이면 이 페이지에 자동으로 모입니다."
+    else:
+        title = "Deadlines and event dates in Yeongjong and Incheon"
+        desc = "Application deadlines and event closing dates, in date order. The D-day badge is calculated in your browser from today's date."
+        eyebrow, count_label, note = "Deadlines", "entries", (
+            "Past dates are marked Closed. Deadlines and opening periods are set by the organisations "
+            "named in each article and can change, so confirm before you apply or set out."
+        )
+        empty_hint = "Articles with an application or event period appear here automatically."
+    body = f"""  <div class="wrap">
+{today_strip_html(rel, posts, lang)}
+    <header class="page-head">
+      <p class="eyebrow">{eyebrow}</p>
+      <h1>{esc(title)}</h1>
+      <p>{esc(desc)}</p>
+      <p class="page-head-meta">{len(dated)}{count_label}</p>
+    </header>
+    <ul class="deadline-list">
+{items}
+    </ul>
+    <p class="deadline-note">{esc(note)}</p>
+    <p class="deadline-note">{esc(empty_hint)}</p>
+  </div>"""
+    return page_shell(
+        path="deadline.html" if lang == "ko" else "en/deadline.html",
+        title=f"{title} — {CONFIG['name'] if lang == 'ko' else CONFIG['name_en']}",
+        description=desc,
+        body=body,
+        jsonld=web_page_jsonld(title, desc, "deadline.html" if lang == "ko" else "en/deadline.html", "CollectionPage", lang),
+        active="deadline",
+        og_image=absolute_asset(default_og_path(lang)),
+        lang=lang,
+        ko_path="deadline.html",
+        en_path="en/deadline.html",
+    )
+
+
+def build_search(lang: str = "ko") -> str:
+    rel = "" if lang == "ko" else "../"
+    if lang == "ko":
+        title = "영종인포 통합검색"
+        desc = "영종구·인천 생활정보 글을 제목·요약·태그로 한 번에 찾습니다."
+        placeholder = "주차요금, 심야약국, 통행료 감면, 해루질…"
+        button, hint = "검색", "검색어를 입력하면 제목·요약·태그에서 찾습니다."
+        empty, none = "검색어를 입력해 주세요.", "찾는 글이 없습니다. 다른 낱말로 찾아보세요."
+        count_label = "건"
+    else:
+        title = "Search Yeongjong Info"
+        desc = "Search every guide by title, summary and tag."
+        placeholder = "Parking fees, night pharmacy, bridge tolls…"
+        button, hint = "Search", "Type a word; we look in titles, summaries and tags."
+        empty, none = "Type something to search.", "Nothing matched. Try another word."
+        count_label = "results"
+    body = f"""  <div class="wrap page-wrap">
+    <header class="page-head">
+      <p class="eyebrow">{'검색' if lang == 'ko' else 'Search'}</p>
+      <h1>{esc(title)}</h1>
+      <p>{esc(desc)}</p>
+    </header>
+    <form class="search-box search-box-lg" id="search-form" action="search.html" method="get" role="search" data-root="{rel}" data-lang="{lang}">
+      <label class="sr-only" for="q">{esc(title)}</label>
+      <input type="search" id="q" name="q" placeholder="{esc(placeholder)}" autocomplete="off">
+      <button type="submit">{button}</button>
+    </form>
+    <p class="search-hint" id="search-status" data-empty="{esc(empty)}" data-none="{esc(none)}" data-count="{count_label}">{esc(hint)}</p>
+    <ol class="search-results" id="search-results"></ol>
+    <p class="search-hint">
+      <a href="{rel}deadline.html">{'마감·일정 모아보기' if lang == 'ko' else 'All deadlines'}</a>
+      · <a href="{rel}index.html">{'홈' if lang == 'ko' else 'Home'}</a>
+    </p>
+    <script>
+    (function () {{
+      var form = document.getElementById('search-form');
+      var input = document.getElementById('q');
+      var list = document.getElementById('search-results');
+      var status = document.getElementById('search-status');
+      var root = form.dataset.root || '';
+      var lang = form.dataset.lang || 'ko';
+      var index = null;
+      var pending = null;
+
+      function load() {{
+        if (!index) {{
+          index = fetch(root + 'search-index.json').then(function (r) {{ return r.json(); }});
+        }}
+        return index;
+      }}
+
+      function render(items, query) {{
+        list.innerHTML = '';
+        if (!query) {{
+          status.textContent = status.dataset.empty;
+          return;
+        }}
+        status.textContent = items.length
+          ? query + ' · ' + items.length + ' ' + status.dataset.count
+          : status.dataset.none;
+        items.slice(0, 40).forEach(function (item) {{
+          var li = document.createElement('li');
+          var a = document.createElement('a');
+          a.href = root + item.p;
+          a.textContent = item.t;
+          var meta = document.createElement('span');
+          meta.className = 'search-meta';
+          meta.textContent = (item.c || []).join(' · ') + ' · ' + item.d;
+          var p = document.createElement('p');
+          p.textContent = item.s;
+          li.appendChild(a);
+          li.appendChild(meta);
+          li.appendChild(p);
+          list.appendChild(li);
+        }});
+      }}
+
+      function search() {{
+        var query = (input.value || '').trim();
+        history.replaceState(null, '', '?q=' + encodeURIComponent(query));
+        if (!query) {{ render([], ''); return; }}
+        load().then(function (rows) {{
+          var terms = query.toLowerCase().split(' ').filter(Boolean);
+          var hits = rows.filter(function (row) {{ return row.l === lang; }}).map(function (row) {{
+            var hay = (row.t + ' ' + row.s + ' ' + (row.g || []).join(' ') + ' ' + (row.c || []).join(' ')).toLowerCase();
+            var score = 0, matched = true;
+            terms.forEach(function (term) {{
+              if (hay.indexOf(term) === -1) {{ matched = false; return; }}
+              if (row.t.toLowerCase().indexOf(term) !== -1) {{ score += 5; }}
+              if ((row.g || []).join(' ').toLowerCase().indexOf(term) !== -1) {{ score += 2; }}
+              score += 1;
+            }});
+            return {{ row: row, score: matched ? score : -1 }};
+          }}).filter(function (hit) {{ return hit.score >= 0; }});
+          hits.sort(function (a, b) {{ return b.score - a.score || (a.row.d < b.row.d ? 1 : -1); }});
+          render(hits.map(function (hit) {{ return hit.row; }}), query);
+        }});
+      }}
+
+      form.addEventListener('submit', function (event) {{
+        event.preventDefault();
+        search();
+      }});
+      input.addEventListener('input', function () {{
+        clearTimeout(pending);
+        pending = setTimeout(search, 180);
+      }});
+      var initial = new URLSearchParams(location.search).get('q');
+      if (initial) {{ input.value = initial; search(); }}
+    }})();
+    </script>
+  </div>"""
+    return page_shell(
+        path="search.html" if lang == "ko" else "en/search.html",
+        title=f"{title} — {CONFIG['name'] if lang == 'ko' else CONFIG['name_en']}",
+        description=desc,
+        body=body,
+        jsonld=web_page_jsonld(title, desc, "search.html" if lang == "ko" else "en/search.html", "WebPage", lang),
+        active="search",
+        og_image=absolute_asset(default_og_path(lang)),
+        lang=lang,
+        ko_path="search.html",
+        en_path="en/search.html",
+    )
+
+
+def build_search_index(posts: list[dict]) -> str:
+    rows = []
+    for post in posts:
+        rows.append(
+            {
+                "t": post["title"],
+                "s": post["summary"],
+                "p": post["path"],
+                "g": post["tags"],
+                "c": [category_name(CAT_BY_NAME[c], post["lang"]) for c in post["categories"]],
+                "d": post["date"],
+                "l": post["lang"],
+            }
+        )
+    return json.dumps(rows, ensure_ascii=False)
+
+
 def build_robots() -> str:
     return f"""User-agent: *
 Allow: /
@@ -1378,9 +1997,11 @@ def build_sitemap(
     ko_post_slugs = {p["slug"] for p in posts}
     en_post_by_slug = {p["slug"]: p for p in en_posts}
     entries: list[tuple[str, str, str, str, list[tuple[str, str]]]] = []
+    latest_ko = max((iso_date(p["updated"]) for p in posts), default=today)
+    latest_en = max((iso_date(p["updated"]) for p in en_posts), default=today)
     root_alts = sitemap_alternates("index.html", "en/index.html")
-    entries.append(("index.html", today, "daily", "1.0", root_alts))
-    entries.append(("en/index.html", today, "daily", "1.0", root_alts))
+    entries.append(("index.html", latest_ko, "daily", "1.0", root_alts))
+    entries.append(("en/index.html", latest_en, "daily", "1.0", root_alts))
     for post in posts:
         ko_path = f"posts/{post['slug']}.html"
         en_path = f"en/posts/{post['slug']}.html"
@@ -1397,8 +2018,22 @@ def build_sitemap(
         ko_path = f"category/{cat['slug']}.html"
         en_path = f"en/category/{cat['slug']}.html"
         alts = sitemap_alternates(ko_path, en_path)
-        entries.append((ko_path, today, "weekly", "0.6", alts))
-        entries.append((en_path, today, "weekly", "0.6", alts))
+        ko_mod = max(
+            (iso_date(p["updated"]) for p in posts if cat["name"] in p["categories"]),
+            default=latest_ko,
+        )
+        en_mod = max(
+            (iso_date(p["updated"]) for p in en_posts if cat["name"] in p["categories"]),
+            default=latest_en,
+        )
+        entries.append((ko_path, ko_mod, "weekly", "0.6", alts))
+        entries.append((en_path, en_mod, "weekly", "0.6", alts))
+    deadline_alts = sitemap_alternates("deadline.html", "en/deadline.html")
+    entries.append(("deadline.html", latest_ko, "daily", "0.7", deadline_alts))
+    entries.append(("en/deadline.html", latest_en, "daily", "0.7", deadline_alts))
+    search_alts = sitemap_alternates("search.html", "en/search.html")
+    entries.append(("search.html", latest_ko, "monthly", "0.4", search_alts))
+    entries.append(("en/search.html", latest_en, "monthly", "0.4", search_alts))
     for slug, page in pages.items():
         ko_path = f"{slug}.html"
         en_path = f"en/{slug}.html"
@@ -1511,8 +2146,10 @@ def verify_output() -> tuple[int, list[str]]:
     for required in (
         "index.html", "about.html", "privacy.html", "contact.html",
         "robots.txt", "sitemap.xml", "ads.txt", "feed.xml",
+        "deadline.html", "search.html", "search-index.json",
+        "static/og/default.png", "static/og/logo.png",
         "en/index.html", "en/about.html", "en/privacy.html", "en/contact.html",
-        "en/feed.xml", "en/category/life.html",
+        "en/feed.xml", "en/category/life.html", "en/deadline.html", "en/search.html",
     ):
         if not (OUT / required).exists():
             problems.append(f"필수 파일 누락: {required}")
@@ -1572,6 +2209,11 @@ def build() -> tuple[int, int, int, int]:
             build_page(page, f"{slug}.html", en_slugs=en_page_slugs), encoding="utf-8"
         )
     (OUT / "404.html").write_text(build_404(), encoding="utf-8")
+    (OUT / "deadline.html").write_text(build_deadline(posts, "ko"), encoding="utf-8")
+    (OUT / "search.html").write_text(build_search("ko"), encoding="utf-8")
+    (OUT / "search-index.json").write_text(
+        build_search_index(posts + en_posts), encoding="utf-8"
+    )
 
     (OUT / "en" / "index.html").write_text(build_index_en(en_posts), encoding="utf-8")
     for cat in CATEGORIES:
@@ -1586,6 +2228,8 @@ def build() -> tuple[int, int, int, int]:
         (OUT / "en" / f"{slug}.html").write_text(
             build_page_en(page, f"en/{slug}.html", ko_slugs=ko_page_slugs), encoding="utf-8"
         )
+    (OUT / "en" / "deadline.html").write_text(build_deadline(en_posts, "en"), encoding="utf-8")
+    (OUT / "en" / "search.html").write_text(build_search("en"), encoding="utf-8")
 
     (OUT / "robots.txt").write_text(build_robots(), encoding="utf-8")
     (OUT / "ads.txt").write_text(build_ads_txt(), encoding="utf-8")

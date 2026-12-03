@@ -5,6 +5,18 @@ updated: 2026-12-02
 summary: "On the west coast the wrong tide cuts you off and the wrong season makes what you catch illegal. How to read the Somuido tide table, the closed seasons and minimum sizes that apply in Incheon, the gear non-commercial gatherers may use, parking and toilets at the main spots, and the safety record that makes the mudflats here worth taking seriously."
 categories: [life]
 tags: [haerugil, Somuido, Hanaegae beach, closed season, tide table, tidal flat safety]
+apply_start: 2026-12-01
+apply_end: 2027-01-31
+deadline_label: "Flounder closed season ends"
+keyfacts:
+  - "Read the tide at the Somuido point in the KHOA smart tide forecast; low tide shifts about 50 minutes later each day"
+  - "December closed seasons: marbled flounder 1 December–31 January and fat greenling 1 November–31 December, at any size"
+  - "Hanaegae, Eurwangni, Wangsan and Seonnyeobawi public car parks are unmanned 24 hours: 400 won for 30 minutes, 4,000 won a day"
+faq:
+  - "Should I go out at low tide? | No. Low tide is when the water starts coming back. Go in one to two hours before low tide and leave as it turns."
+  - "Can I drive to Somuido? | No. Park at Gwangmyeong harbour and cross the footbridge on foot; the bridge is for pedestrians and bicycles."
+  - "Can I take octopus in December? | Incheon's long-arm octopus season is 21 June–20 July, so December is open, but village fishing grounds may restrict entry and gathering."
+  - "Which tools am I allowed to use? | Cast nets up to 25 m, hand and scoop nets, a single handline, traps up to 80 cm each way, tongs, hooks, hoes and shovels, your hands and tools under 1 m. One of each type per person."
 ---
 
 In December the low tides on this coast shift about fifty minutes later each day, swinging between the evening and the small hours. That suits anyone who finishes work and drives out after dark — but a flat that is dark is a flat where you cannot see how fast the water comes back. The first thing to check before a night on the mud is not your gear. It is the tide and the closed season. Get the tide wrong and you are cut off; get the season wrong and what you carry home is evidence.

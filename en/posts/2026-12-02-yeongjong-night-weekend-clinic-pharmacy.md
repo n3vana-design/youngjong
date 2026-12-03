@@ -5,6 +5,14 @@ updated: 2026-12-02
 summary: "Yeongjongdo has no general hospital. After hours, care runs through Yeongjong International Hospital, open around the clock as an emergency medical facility, and Yeongjong EM365 Clinic, a government-designated children's night clinic. Here are the hours, phone numbers, the district's two public late-night pharmacies and the hotlines that answer in English."
 categories: [life]
 tags: [night care, children's clinic, late-night pharmacy, Yeongjong International Hospital, emergency, 119, 1345]
+keyfacts:
+  - "24 hours: Yeongjong International Hospital (Jungsan-dong), 032-721-3003, every day — an emergency medical facility, not an emergency room"
+  - "Children at night: Yeongjong EM365 Clinic, weekdays 09:00–24:00, weekends and holidays 09:00–22:00, 032-752-1190"
+  - "Late-night pharmacies: Teunteun Pharmacy (365 days) and Haneul Green Pharmacy (Tue and Fri), 22:00–01:00"
+faq:
+  - "My child has a fever at night. Where should I go? | To Yeongjong EM365 Clinic, the designated children's night clinic: weekdays 09:00–24:00, weekends and holidays 09:00–22:00. Its partner pharmacy is in the same building."
+  - "Is Yeongjong International Hospital an emergency room? | No. It is an emergency medical facility for mild cases. For chest pain, difficulty breathing, loss of consciousness or a seizure, call 119."
+  - "Are the late-night pharmacies open every night? | Teunteun Pharmacy opens 365 days; Haneul Green Pharmacy keeps late hours on Tuesdays and Fridays only."
 ---
 
 Yeongjongdo has no general hospital. Instead the island has three separate after-hours arrangements: an emergency medical facility that never closes, a children's clinic designated by the Ministry of Health and Welfare for nights and holidays, and two pharmacies that stay open until 1 a.m. Knowing which one to use — before a child has a fever at eleven at night, or before you need medicine on a Sunday — saves the worst part of an already bad evening.
