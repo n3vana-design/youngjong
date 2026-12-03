@@ -6,7 +6,6 @@ summary: "A practical local guide to spending a day on Yeongjong Island without 
 categories: [culture]
 tags: [Yeongjong Island, things to do in Incheon, Seaside Park, Silmido, Hanagae Beach, Masian mudflat, Inspire Resort Aurora, Yonggungsa]
 featured: false
-image: "/static/assets/images/2026-12-02-badahoejip/04-assorted-sashimi.jpg"
 keyfacts:
   - "Seaside Park's barefoot trail is 800 m round trip; the sea observation tower is open daily 09:00–18:00 and the seawater foot bath closed for 2026 on 15 November"
   - "Silmido can only be reached on the sandbar at low tide; the Masian mudflat opens from three hours after high tide to three hours before the next"

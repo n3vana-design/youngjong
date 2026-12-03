@@ -1499,6 +1499,14 @@ body.lang-en .post-meta span + span::before {
   gap: 4px 12px;
 }
 
+.fact-card .fact-period dd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px;
+  margin: 3px 0 0;
+}
+
 .fact-dates {
   color: var(--muted);
   font-size: 13px;

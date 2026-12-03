@@ -660,9 +660,12 @@ def post_og_image(post: dict, lang: str = "ko") -> str:
     return absolute_asset(post_thumb_path(post, lang))
 
 
-def dday_badge(value: str, label: str = "", lang: str = "ko") -> str:
+def dday_badge(value: str, label: str = "", lang: str = "ko", short: bool = False) -> str:
     """D-day 배지. 숫자는 브라우저에서 오늘 날짜 기준으로 계산한다."""
-    text = fmt_date(value) if lang == "ko" else fmt_date_en_short(value)
+    if short:
+        text = fmt_date_short(value)
+    else:
+        text = fmt_date(value) if lang == "ko" else fmt_date_en_short(value)
     suffix = f"<span class=\"dday-label\">{esc(label)}</span>" if label else ""
     return (
         f'<span class="dday" data-until="{esc(value)}">'
@@ -712,13 +715,13 @@ def fact_card_html(post: dict, lang: str = "ko") -> str:
     if post.get("apply_end"):
         start = str(post.get("apply_start", "")).strip()
         if lang == "ko":
-            span = f"{fmt_date_short(start)} ~ {fmt_date(post['apply_end'])}" if start else fmt_date(post["apply_end"])
+            span = f"{fmt_date_short(start)} ~ {fmt_date_short(post['apply_end'])}" if start else fmt_date_short(post["apply_end"])
             caption = deadline_label(post, lang)
         else:
-            span = f"{fmt_date_en_short(start)} – {fmt_date_en(post['apply_end'])}" if start else fmt_date_en(post["apply_end"])
+            span = f"{fmt_date_en_short(start)} – {fmt_date_en_short(post['apply_end'])}" if start else fmt_date_en_short(post["apply_end"])
             caption = deadline_label(post, lang)
         period = (
-            f'<div class="fact-period"><dt>{caption}</dt><dd>{dday_badge(post["apply_end"], "", lang)}'
+            f'<div class="fact-period"><dt>{caption}</dt><dd>{dday_badge(post["apply_end"], "", lang, short=True)}'
             f'<span class="fact-dates">{esc(span)}</span></dd></div>'
         )
     return f"""        <dl class="fact-card">

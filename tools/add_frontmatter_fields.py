@@ -181,7 +181,6 @@ PLAN = {
     },
     "posts/2026-12-03-yeongjong-local-things-to-do.md": {
         "title": "서울 안 가도 되는 영종도 로컬 즐길거리 총정리 (경유·당일·1박)",
-        "image": "/static/assets/images/2026-12-02-badahoejip/04-assorted-sashimi.jpg",
         "keyfacts": [
             "씨사이드파크 맨발로는 왕복 800m, 바다전망대는 매일 09~18시. 해수족욕장은 11월 15일 운영 종료",
             "실미도는 썰물에만 모랫길로 들어가고, 마시안 갯벌 체험은 고조 3시간 후~다음 고조 3시간 전",
@@ -267,7 +266,6 @@ PLAN = {
         ],
     },
     "en/posts/2026-12-03-yeongjong-local-things-to-do.md": {
-        "image": "/static/assets/images/2026-12-02-badahoejip/04-assorted-sashimi.jpg",
         "keyfacts": [
             "Seaside Park's barefoot trail is 800 m round trip; the sea observation tower is open daily 09:00–18:00 and the seawater foot bath closed for 2026 on 15 November",
             "Silmido can only be reached on the sandbar at low tide; the Masian mudflat opens from three hours after high tide to three hours before the next",
