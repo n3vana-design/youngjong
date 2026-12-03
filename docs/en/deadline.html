@@ -93,7 +93,7 @@
       <p class="eyebrow">Deadlines</p>
       <h1>Deadlines and event dates in Yeongjong and Incheon</h1>
       <p>Application deadlines and event closing dates, in date order. The D-day badge is calculated in your browser from today&#x27;s date.</p>
-      <p class="page-head-meta">1entries</p>
+      <p class="page-head-meta">1 entry</p>
     </header>
     <ul class="deadline-list">
         <li class="deadline-item" data-days>
@@ -167,7 +167,8 @@
         if (n >= 0) { open += 1; if (n <= 7) { soon += 1; } }
       });
       el.textContent = lang === 'en'
-        ? (soon ? soon + ' closing this week' : open + ' open deadlines')
+        ? (soon ? soon + ' closing this week'
+          : open + ' open deadline' + (open === 1 ? '' : 's'))
         : (soon ? '이번 주 마감 ' + soon + '건' : '진행 중 ' + open + '건');
       el.setAttribute('data-open', String(open));
     });

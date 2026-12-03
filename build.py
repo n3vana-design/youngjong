@@ -1789,7 +1789,7 @@ def build_deadline(posts: list[dict], lang: str = "ko") -> str:
     else:
         title = "Deadlines and event dates in Yeongjong and Incheon"
         desc = "Application deadlines and event closing dates, in date order. The D-day badge is calculated in your browser from today's date."
-        eyebrow, count_label, note = "Deadlines", "entries", (
+        eyebrow, count_label, note = "Deadlines", (" entry" if len(dated) == 1 else " entries"), (
             "Past dates are marked Closed. Deadlines and opening periods are set by the organisations "
             "named in each article and can change, so confirm before you apply or set out."
         )
