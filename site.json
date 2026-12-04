@@ -6,7 +6,6 @@
   "description": "영종구청 공지와 인천시 지원금, 문화행사, 교통 소식을 직접 확인해 정리하는 지역 생활 매거진입니다.",
   "description_en": "A local guide for English-speaking residents and visitors on Yeongjong Island, Incheon: airport parking, night and weekend medical care, and safe shore fishing on the west coast.",
   "base_url": "https://yeongjonginfo.com",
-  "asset_base_url": "https://n3vana-design.github.io/youngjong",
   "language": "ko",
   "locale": "ko_KR",
   "author": "영종인포 편집부",
@@ -26,7 +25,7 @@
   ],
   "adsense_client": "",
   "ga_measurement_id": "G-YRDVPSJYTT",
-  "cname": "",
+  "cname": "yeongjonginfo.com",
   "build_notice": "글마다 확인일과 출처를 표시합니다.",
   "build_notice_en": "Each article shows the date its sources were checked."
 }
