@@ -230,6 +230,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://yeongjonginfo.com/routine.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://yeongjonginfo.com/search.html</loc>
     <xhtml:link rel="alternate" hreflang="ko" href="https://yeongjonginfo.com/search.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://yeongjonginfo.com/en/search.html"/>

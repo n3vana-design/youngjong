@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>매일 돈 버는 루틴 · 영종인포</title>
+<meta name="description" content="네이버페이 클릭·스크롤 적립, 앱테크 퀴즈, 지마켓 출석체크까지 매일 5분 루틴과 오늘·내일 마감 이벤트, 온누리상품권·인천e음 혜택을 한 장에 정리했습니다.">
+<link rel="canonical" href="https://yeongjonginfo.com/routine.html">
+<link rel="icon" href="static/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0f5b4e">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="영종인포">
+<meta property="og:title" content="매일 돈 버는 루틴 · 영종인포">
+<meta property="og:description" content="네이버페이·앱테크 퀴즈·지마켓 출석체크 매일 루틴과 오늘·내일 마감 이벤트, 온누리상품권·인천e음 혜택 정리.">
+<meta property="og:url" content="https://yeongjonginfo.com/routine.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://n3vana-design.github.io/youngjong/static/og/logo.png">
+<meta property="og:image:alt" content="영종인포 로고">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="매일 돈 버는 루틴 · 영종인포">
+<meta name="twitter:description" content="네이버페이·앱테크 퀴즈·지마켓 출석체크 매일 루틴과 오늘·내일 마감 이벤트 정리.">
+<meta name="twitter:image" content="https://n3vana-design.github.io/youngjong/static/og/logo.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"매일 돈 버는 루틴","url":"https://yeongjonginfo.com/routine.html","description":"매일 출석·포인트 루틴과 마감 임박 이벤트, 생활 혜택을 한 장에 정리한 영종인포 페이지","inLanguage":"ko","isPartOf":{"@type":"WebSite","name":"영종인포","url":"https://yeongjonginfo.com/"},"dateModified":"2026-12-04"}</script>
+<style>
+  :root{
+    --bg:#eef1f4;
+    --card:#ffffff;
+    --card2:#f6f8f9;
+    --text:#13181b;
+    --sub:#5b6672;
+    --line:rgba(19,24,27,.09);
+    --accent:#0e9f6e;
+    --accent-ink:#ffffff;
+    --accent-soft:rgba(14,159,110,.12);
+    --warn:#dd3f2b;
+    --warn-soft:rgba(221,63,43,.11);
+    --gold:#9a6a05;
+    --gold-soft:rgba(190,135,15,.15);
+    --shadow:0 1px 2px rgba(16,24,32,.05),0 10px 26px -16px rgba(16,24,32,.28);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0c1012;
+      --card:#161c20;
+      --card2:#1b2328;
+      --text:#e9eef1;
+      --sub:#9aa7b1;
+      --line:rgba(233,238,241,.1);
+      --accent:#37d29c;
+      --accent-ink:#052018;
+      --accent-soft:rgba(55,210,156,.14);
+      --warn:#ff7a66;
+      --warn-soft:rgba(255,122,102,.14);
+      --gold:#f0b64b;
+      --gold-soft:rgba(240,182,75,.15);
+      --shadow:0 1px 2px rgba(0,0,0,.45),0 12px 30px -20px rgba(0,0,0,.9);
+    }
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    font-size:15px;
+    line-height:1.45;
+    letter-spacing:-.01em;
+    padding:14px 13px calc(28px + env(safe-area-inset-bottom));
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1060px;margin:0 auto;}
+  h1,h2,h3,p,ul,dl,dd,dt{margin:0;padding:0;}
+  ul{list-style:none;}
+  a{color:inherit;text-decoration:none;}
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:18px;
+    box-shadow:var(--shadow);
+  }
+  .grid{display:grid;gap:13px;}
+  .col{display:flex;flex-direction:column;gap:13px;min-width:0;}
+  @media (min-width:720px){
+    body{padding:22px 22px calc(34px + env(safe-area-inset-bottom));font-size:15.5px;}
+    .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start;}
+    .col{gap:18px;}
+    .card{border-radius:20px;}
+  }
+
+  /* ── 영종인포 상단 머리 · 위치 표시 ─────── */
+  .topbar{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    margin-bottom:9px;padding:2px 3px 0;
+  }
+  .brand{display:inline-flex;align-items:center;gap:9px;min-width:0;}
+  .brand-mark{
+    flex:0 0 auto;width:34px;height:34px;border-radius:10px;
+    background:#0f5b4e;color:#fffdf8;
+    display:flex;align-items:center;justify-content:center;
+    font-family:"Noto Serif KR","Apple SD Gothic Neo",serif;font-size:18px;font-weight:700;
+  }
+  .brand-text{display:flex;flex-direction:column;min-width:0;line-height:1.2;}
+  .brand-text strong{font-size:15px;font-weight:800;letter-spacing:-.02em;}
+  .brand-text small{font-size:10.5px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .topnav{display:flex;align-items:center;gap:6px;flex:0 0 auto;}
+  .topnav a{
+    font-size:12.5px;font-weight:700;color:var(--sub);
+    padding:7px 10px;border-radius:999px;border:1px solid var(--line);
+    min-height:34px;display:inline-flex;align-items:center;
+  }
+  .topnav a:active{transform:scale(.97);}
+  .crumb{
+    display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+    font-size:12px;color:var(--sub);margin:0 3px 11px;
+  }
+  .crumb a{color:#0f5b4e;font-weight:700;text-decoration:underline;text-underline-offset:2px;}
+  .crumb .sep{opacity:.55;}
+  .crumb [aria-current]{color:var(--text);font-weight:700;}
+  @media (prefers-color-scheme: dark){
+    .crumb a{color:var(--accent);}
+    .brand-mark{background:#1f7a68;color:#04120f;}
+  }
+
+  /* ── summary ─────────────────────────────── */
+  .summary{padding:17px 17px 15px;overflow:hidden;position:relative;}
+  .summary::after{
+    content:"";position:absolute;inset:auto -40px -70px auto;width:190px;height:190px;
+    border-radius:50%;background:var(--accent-soft);pointer-events:none;
+  }
+  .sum-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;position:relative;}
+  .kicker{font-size:12.5px;font-weight:700;color:var(--accent);letter-spacing:.01em;}
+  h1{font-size:21px;font-weight:800;letter-spacing:-.035em;margin-top:2px;line-height:1.25;}
+  .streak{
+    flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;
+    font-size:12.5px;font-weight:800;padding:7px 11px;border-radius:999px;
+    background:var(--gold-soft);color:var(--gold);white-space:nowrap;
+  }
+  .streak.hot{background:var(--warn-soft);color:var(--warn);}
+  .prog-line{display:flex;align-items:baseline;justify-content:space-between;margin-top:15px;font-size:13px;color:var(--sub);}
+  .prog-line strong{font-size:15px;font-weight:800;color:var(--text);letter-spacing:-.02em;}
+  .bar{height:9px;border-radius:999px;background:var(--card2);border:1px solid var(--line);margin-top:8px;overflow:hidden;}
+  .bar-fill{height:100%;width:0%;border-radius:999px;background:var(--accent);transition:width .35s cubic-bezier(.2,.8,.2,1);}
+  .sum-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;position:relative;}
+  .sum-foot span{font-size:12.5px;color:var(--sub);min-width:0;}
+  .ghost{
+    flex:0 0 auto;font:inherit;font-size:12.5px;font-weight:700;color:var(--sub);
+    background:transparent;border:1px solid var(--line);border-radius:999px;
+    padding:7px 12px;cursor:pointer;min-height:34px;
+  }
+  .ghost:active{transform:scale(.98);}
+  .ghost.arm{color:var(--warn);border-color:var(--warn);background:var(--warn-soft);}
+
+  /* ── section shell ───────────────────────── */
+  .sec{padding:15px 15px 16px;}
+  .sec-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:11px;}
+  h2{font-size:14.5px;font-weight:800;letter-spacing:-.025em;display:flex;align-items:center;gap:6px;}
+  h2 .em{font-size:15px;}
+  .sec-hint{font-size:11.5px;color:var(--sub);font-weight:600;white-space:nowrap;}
+  .sec-note{font-size:11.5px;color:var(--sub);margin-top:11px;line-height:1.5;}
+
+  /* ── routine rows ────────────────────────── */
+  .list{display:flex;flex-direction:column;gap:8px;}
+  .row{
+    display:flex;align-items:center;gap:11px;
+    padding:11px 12px;border-radius:14px;background:var(--card2);
+    border:1px solid transparent;transition:background .2s,border-color .2s;
+  }
+  .row.done{background:var(--accent-soft);}
+  .tick{
+    flex:0 0 auto;width:40px;height:40px;border-radius:50%;
+    border:2px solid var(--line);background:var(--card);color:transparent;
+    font-size:18px;font-weight:800;line-height:1;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    transition:background .18s,border-color .18s,color .18s,transform .12s;
+  }
+  .tick:active{transform:scale(.93);}
+  .tick[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);}
+  .row-main{flex:1 1 auto;min-width:0;}
+  .row-name{font-size:14px;font-weight:700;letter-spacing:-.02em;display:flex;align-items:center;gap:5px;}
+  .row.done .row-name{opacity:.72;}
+  .row-note{font-size:11.5px;color:var(--sub);margin-top:1px;}
+  .go{
+    flex:0 0 auto;font-size:12.5px;font-weight:800;color:var(--accent);
+    padding:8px 11px;border-radius:10px;background:var(--card);
+    border:1px solid var(--line);min-height:36px;display:inline-flex;align-items:center;
+  }
+  .go:active{transform:scale(.97);}
+
+  /* ── events ──────────────────────────────── */
+  .event{
+    position:relative;padding:14px;border-radius:16px;background:var(--card2);
+    border:1px solid var(--line);
+  }
+  .event + .event{margin-top:10px;}
+  .event.closed{opacity:.55;}
+  .ev-head{display:flex;align-items:center;gap:7px;flex-wrap:wrap;}
+  .dday{
+    font-size:11.5px;font-weight:800;padding:4px 8px;border-radius:7px;
+    background:var(--warn-soft);color:var(--warn);letter-spacing:-.01em;
+  }
+  .dday.soon{background:var(--gold-soft);color:var(--gold);}
+  .dday.done{background:var(--card);color:var(--sub);border:1px solid var(--line);}
+  .ev-org{font-size:11.5px;font-weight:700;color:var(--sub);}
+  .ev-title{font-size:14.5px;font-weight:800;letter-spacing:-.025em;margin-top:7px;line-height:1.35;}
+  .ev-prize{
+    display:flex;align-items:flex-start;gap:5px;margin-top:6px;
+    font-size:13px;font-weight:700;color:var(--accent);
+  }
+  .ev-facts{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px;}
+  .ev-facts li{
+    font-size:11px;font-weight:600;color:var(--sub);background:var(--card);
+    border:1px solid var(--line);border-radius:7px;padding:4px 7px;
+  }
+  .ev-note{font-size:11.5px;color:var(--sub);margin-top:8px;line-height:1.45;}
+  .ev-actions{display:flex;align-items:center;gap:8px;margin-top:11px;}
+  .cta{
+    flex:1 1 auto;text-align:center;font-size:13.5px;font-weight:800;
+    padding:11px 12px;border-radius:12px;background:var(--accent);color:var(--accent-ink);
+    min-height:44px;display:inline-flex;align-items:center;justify-content:center;
+  }
+  .cta:active{transform:scale(.99);}
+  .cta.off{background:var(--card);color:var(--sub);border:1px solid var(--line);}
+  .ev-tick{
+    flex:0 0 auto;font:inherit;font-size:12.5px;font-weight:800;color:var(--sub);
+    background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:10px 11px;min-height:44px;cursor:pointer;white-space:nowrap;
+  }
+  .ev-tick[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);}
+  .ev-tick:active{transform:scale(.97);}
+
+  /* ── benefits ────────────────────────────── */
+  .benefit{padding:13px 14px;border-radius:16px;background:var(--card2);border:1px solid var(--line);}
+  .benefit + .benefit{margin-top:10px;}
+  .benefit h3{font-size:13.5px;font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;gap:6px;}
+  .benefit h3 .tag{
+    font-size:10.5px;font-weight:800;color:var(--accent);background:var(--accent-soft);
+    padding:3px 6px;border-radius:6px;letter-spacing:0;
+  }
+  .benefit dl{margin-top:9px;display:flex;flex-direction:column;gap:6px;}
+  .benefit dl > div{display:flex;gap:8px;align-items:flex-start;}
+  dt{
+    flex:0 0 66px;font-size:11.5px;font-weight:800;color:var(--sub);
+    padding-top:1px;letter-spacing:-.01em;
+  }
+  dd{flex:1 1 auto;min-width:0;font-size:12.5px;line-height:1.45;letter-spacing:-.01em;}
+  dd b{font-weight:800;}
+  dd .fine{color:var(--sub);font-size:11.5px;}
+
+  /* ── footer ──────────────────────────────── */
+  .foot{margin-top:13px;}
+  .foot-links{display:grid;gap:9px;}
+  @media (min-width:560px){ .foot-links{grid-template-columns:1fr 1fr;} }
+  .update{
+    display:flex;align-items:center;justify-content:center;gap:7px;
+    width:100%;min-height:52px;border-radius:16px;padding:14px;
+    font-size:14.5px;font-weight:800;letter-spacing:-.02em;
+    background:var(--card);color:var(--text);border:1px solid var(--line);box-shadow:var(--shadow);
+    text-align:center;
+  }
+  .update.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);}
+  .update:active{transform:scale(.995);}
+  .stamp{
+    text-align:center;font-size:11px;color:var(--sub);line-height:1.6;
+    margin-top:12px;padding:0 6px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="영종인포 홈">
+      <span class="brand-mark" aria-hidden="true">영</span>
+      <span class="brand-text">
+        <strong>영종인포</strong>
+        <small>영종구·인천 생활소식과 지원금</small>
+      </span>
+    </a>
+    <nav class="topnav" aria-label="영종인포 메뉴">
+      <a href="deadline.html">마감·일정</a>
+      <a href="search.html">검색</a>
+    </nav>
+  </header>
+
+  <nav class="crumb" aria-label="위치">
+    <a href="index.html">홈</a>
+    <span class="sep" aria-hidden="true">›</span>
+    <span aria-current="page">매일 돈 버는 루틴</span>
+  </nav>
+
+  <div class="grid">
+
+    <!-- ── 왼쪽: 오늘 요약 + 매일 루틴 ───────── -->
+    <div class="col">
+
+      <header class="card summary">
+        <div class="sum-top">
+          <div>
+            <div class="kicker" id="todayLabel">오늘</div>
+            <h1>매일 돈 버는 루틴</h1>
+          </div>
+          <div class="streak" id="streakChip">🔥 0일</div>
+        </div>
+
+        <div class="prog-line">
+          <strong id="progText">0 / 5 완료</strong>
+          <span id="progPct">0%</span>
+        </div>
+        <div class="bar"><div class="bar-fill" id="barFill"></div></div>
+
+        <div class="sum-foot">
+          <span id="eventShort">오늘 마감 확인 중</span>
+          <button class="ghost" id="resetBtn" type="button">오늘 체크 초기화</button>
+        </div>
+      </header>
+
+      <section class="card sec" aria-labelledby="dailyTitle">
+        <div class="sec-head">
+          <h2 id="dailyTitle"><span class="em">💰</span>매일 출석 · 포인트 루틴</h2>
+          <span class="sec-hint" id="dailyHint">0 / 5</span>
+        </div>
+        <div class="list" id="dailyList"></div>
+        <p class="sec-note">오른쪽 <b>열기</b>를 눌러 적립하고, 끝나면 동그라미를 채워 두세요. 체크는 이 브라우저에 저장되어 다음에 열어도 그대로입니다.</p>
+      </section>
+
+    </div>
+
+    <!-- ── 오른쪽: 마감 이벤트 + 혜택 ───────── -->
+    <div class="col">
+
+      <section class="card sec" aria-labelledby="eventTitle">
+        <div class="sec-head">
+          <h2 id="eventTitle"><span class="em">⏰</span>오늘 · 내일 마감 이벤트</h2>
+          <span class="sec-hint" id="eventHint"></span>
+        </div>
+        <div id="eventList"></div>
+        <p class="sec-note">경품·마감은 기관 사정으로 바뀔 수 있어요. 응모 페이지 안내가 우선입니다.</p>
+      </section>
+
+      <section class="card sec" aria-labelledby="benefitTitle">
+        <div class="sec-head">
+          <h2 id="benefitTitle"><span class="em">🧾</span>온누리 · 인천e음 · 수산시장</h2>
+          <span class="sec-hint">2026년 12월 기준</span>
+        </div>
+
+        <article class="benefit">
+          <h3>디지털 온누리상품권 <span class="tag">7% 선할인</span></h3>
+          <dl>
+            <div><dt>할인</dt><dd><b>7%</b> 선할인 (2026.3.1~). 12월 특별할인 공지는 없음 → 평시 7%</dd></div>
+            <div><dt>한도</dt><dd>월 구매 <b>100만원</b> · 보유 <b>200만원</b> (100만원 충전 시 93만원 결제)</dd></div>
+            <div><dt>지류</dt><dd>종이 상품권은 <b>5%</b>, 월 10만원 (2026.10.8부터 축소)</dd></div>
+            <div><dt>연말정산</dt><dd>국세청 등록 <b>전통시장 점포</b>에서 쓴 금액 <b>40% 소득공제</b>. <span class="fine">12/31까지 쓴 금액이 2026년 귀속</span></dd></div>
+            <div><dt>준비</dt><dd>디지털온누리 앱 → 마이페이지 → 약관동의내역에서 <b>'연말정산' 동의</b>를 켜야 국세청으로 넘어감</dd></div>
+            <div><dt>주의</dt><dd class="fine">상품권 구매만으로는 공제 안 됨. 골목형상점가·일반 상점 사용분은 40% 아님(현금 30%)</dd></div>
+          </dl>
+        </article>
+
+        <article class="benefit">
+          <h3>인천e음 <span class="tag">10% 캐시백</span></h3>
+          <dl>
+            <div><dt>캐시백</dt><dd><b>10%</b> (2026.10.1~12.31) · 월 결제한도 <b>50만원</b> → 월 최대 <b>5만원</b></dd></div>
+            <div><dt>더 받기</dt><dd>강화·옹진 <b>15%</b>, 착한가격업소 이용 시 <b>+5%</b></dd></div>
+            <div><dt>조건</dt><dd>캐시백은 <b>연매출 30억 이하</b> 가맹점 결제분. 주유소도 해당되면 포함</dd></div>
+            <div><dt>결제</dt><dd>카카오페이·네이버페이 간편결제 지원 (삼성페이·KB페이 포함)</dd></div>
+            <div><dt>제외</dt><dd class="fine">백화점·대형마트·SSM·유흥·사행성 업종</dd></div>
+            <div><dt>주의</dt><dd class="fine">예산 소진 시 조기 종료될 수 있어 결제 전 앱에서 잔여 혜택 확인</dd></div>
+          </dl>
+        </article>
+
+        <article class="benefit">
+          <h3>수산시장 · 해루질 장보기</h3>
+          <dl>
+            <div><dt>수산대전</dt><dd>상품권 <b>20% 선할인</b>(10만원권 8만원). <b>2026년 발행은 10/1 종료</b> → 새 구매 불가, 남은 잔액은 <b>12/15 23:30</b>까지 사용</dd></div>
+            <div><dt>사용처</dt><dd>수산물 도·소매 <b>전용 가맹점만</b>. 음식점·주류 겸업점은 사용 불가, 가맹 여부는 앱에서 점포별 확인</dd></div>
+            <div><dt>온누리 환급</dt><dd>12월 전국 환급행사 <b>공고 아직 없음</b>. 지난 설·추석 기준 3.4만원↑ 1만원, 6.7만원↑ 2만원(1인 2만원)</dd></div>
+            <div><dt>인천</dt><dd>환급행사 때 <b>소래포구전통어시장·소래포구종합어시장·인천종합어시장·신흥시장</b> 등 참여. 인천시 새소식에서 일정 확인</dd></div>
+            <div><dt>겹침</dt><dd class="fine">수산대전상품권으로 산 수산물은 현장 환급 대상에서 제외 — 한쪽만 고르기</dd></div>
+          </dl>
+        </article>
+
+        <p class="sec-note">숫자는 2026년 12월 4일 확인 기준이에요. 정책·예산에 따라 바뀌니 결제 전 앱 공지를 한 번 더 보세요.</p>
+      </section>
+
+    </div>
+  </div>
+
+  <div class="foot">
+    <div class="foot-links">
+      <a class="update primary" href="index.html">🏠 영종인포 홈으로 가기</a>
+      <a class="update" href="deadline.html">⏰ 마감 임박 지원금·이벤트</a>
+    </div>
+    <p class="stamp">기준일 2026년 12월 4일(금) · 체크 표시는 이 브라우저에만 저장됩니다<br>영종인포 · 영종구·인천 생활소식과 지원금</p>
+  </div>
+
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ── 데이터 ─────────────────────────────── */
+  var DAILY = [
+    { id:'np_click', emoji:'👆', name:'네이버페이 클릭 적립',
+      note:'하루 한 번, 클릭만 하면 적립',
+      url:'https://point.pay.naver.com/main?category=quickreward' },
+    { id:'np_scroll', emoji:'📜', name:'네이버페이 15초 스크롤 적립',
+      note:'15초만 스크롤하면 포인트',
+      url:'https://new-m.pay.naver.com/historybenefit/home' },
+    { id:'np_draw', emoji:'🎁', name:'네이버페이 브랜드 뽑기',
+      note:'오후 2시(14:00) 오픈',
+      url:'https://campaign2.naver.com/npay/branddraw/?from=pointtab' },
+    { id:'quiz', emoji:'🧠', name:'실시간 앱테크 퀴즈 정답',
+      note:'오늘의 정답 확인하고 응모',
+      url:'https://quiz.jjyu.co.kr/' },
+    { id:'gmarket', emoji:'🛒', name:'지마켓 출석체크',
+      note:'출석만 해도 캐시·쿠폰',
+      url:'https://m.gmarket.co.kr/' }
+  ];
+
+  var EVENTS = [
+    {
+      id:'mfds', org:'식품의약품안전처',
+      title:'튼튼먹거리 매장 설문 참여 이벤트',
+      prize:'편의점 모바일쿠폰 5,000원 · 600명 추첨',
+      deadline:'2026-12-04',
+      facts:['3문항 · 약 1분','네이버 로그인 필요','발표 12/9(수)'],
+      note:'CU·GS25·세븐일레븐·이마트24 중 랜덤 발송. 인증샷 첨부하면 당첨 확률↑',
+      url:'https://form.naver.com/response/KcfvdpYpFID'
+    },
+    {
+      id:'gwangjin', org:'광진구시설관리공단',
+      title:'2026년 뉴미디어 만족도 조사',
+      prize:'스타벅스 모바일 커피 상품권 · 50명 추첨',
+      deadline:'2026-12-04',
+      facts:['설문 8단계 · 약 6분','네이버 로그인 없이 참여','입력: 이름·휴대전화'],
+      note:'공단 공지에는 100명으로 적힌 곳도 있어요. 응모 페이지 기준 50명',
+      url:'https://form.naver.com/response/LdacHg2nAVq'
+    },
+    {
+      id:'css', org:'중앙사회서비스원',
+      title:'2026년 대표 홈페이지 이용자 만족도 조사',
+      prize:'메가커피 아이스 아메리카노 · 100명 추첨',
+      deadline:'2026-12-04',
+      facts:['23문항 · 약 4~5분','주관식 3개 있음','입력: 이름·휴대전화'],
+      note:'불편사항·추가 희망 기능·기타 의견을 각각 한 줄씩 써야 제출됩니다',
+      url:'https://form.naver.com/response/437vkgwWY3G'
+    },
+    {
+      id:'jemulpo', org:'인천 제물포구',
+      title:'구정소식지 퀴즈 응모 (12월)',
+      prize:'소정의 상품권 · 30명 추첨',
+      deadline:'2026-12-05',
+      facts:['카카오톡 채널 필요','퀴즈 1문제','성명·생년월일·주소·연락처'],
+      note:'카카오톡에서 "제물포구" 채널 추가 → 채팅창 하단 "구정소식지" → 퀴즈 참여. 매월 25일~다음달 5일, 당첨 문자는 20일경',
+      url:'https://www.jemulpo.go.kr/main/community/enter/hwadojin.jsp'
+    }
+  ];
+
+  /* ── 저장소 ─────────────────────────────── */
+  var store = {
+    get:function(k){ try{ return window.localStorage.getItem(k); }catch(e){ return null; } },
+    set:function(k,v){ try{ window.localStorage.setItem(k,v); }catch(e){} },
+    del:function(k){ try{ window.localStorage.removeItem(k); }catch(e){} }
+  };
+
+  /* ── 날짜 도우미 ─────────────────────────── */
+  var WEEK = ['일','월','화','수','목','금','토'];
+  function pad(n){ return n < 10 ? '0' + n : '' + n; }
+  function dateKey(d){ return d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate()); }
+  function todayKey(){ return dateKey(new Date()); }
+  function yesterdayKey(){
+    var d = new Date();
+    d.setDate(d.getDate() - 1);
+    return dateKey(d);
+  }
+  function dayDiff(fromKey, toKey){
+    var a = fromKey.split('-'), b = toKey.split('-');
+    var ua = Date.UTC(+a[0], +a[1]-1, +a[2]);
+    var ub = Date.UTC(+b[0], +b[1]-1, +b[2]);
+    return Math.round((ub - ua) / 86400000);
+  }
+
+  var TODAY = todayKey();
+
+  /* ── 오늘 날짜 표시 ──────────────────────── */
+  (function paintToday(){
+    var now = new Date();
+    var label = (now.getMonth()+1) + '월 ' + now.getDate() + '일 ' + WEEK[now.getDay()] + '요일';
+    document.getElementById('todayLabel').textContent = label;
+  })();
+
+  /* 페이지를 열 때는 저장값을 덮어쓰지 않는다: routine_date가 없을 때만 새로 적는다 */
+  var savedRoutineDate = store.get('yj_routine_date');
+  if (savedRoutineDate === null) { store.set('yj_routine_date', TODAY); }
+
+  function keyOf(prefix, id){ return prefix + ':' + id; }
+
+  /* ── 매일 루틴 그리기 ────────────────────── */
+  var dailyList = document.getElementById('dailyList');
+  var dailyNodes = {};
+
+  DAILY.forEach(function(item){
+    var row = document.createElement('div');
+    row.className = 'row';
+    row.setAttribute('data-id', item.id);
+
+    var tick = document.createElement('button');
+    tick.type = 'button';
+    tick.className = 'tick';
+    tick.setAttribute('aria-pressed', 'false');
+    tick.setAttribute('aria-label', item.name + ' 완료 표시');
+    tick.textContent = '✓';
+
+    var main = document.createElement('div');
+    main.className = 'row-main';
+    var nm = document.createElement('div');
+    nm.className = 'row-name';
+    nm.textContent = item.emoji + ' ' + item.name;
+    var nt = document.createElement('div');
+    nt.className = 'row-note';
+    nt.textContent = item.note;
+    main.appendChild(nm);
+    main.appendChild(nt);
+
+    var go = document.createElement('a');
+    go.className = 'go';
+    go.href = item.url;
+    go.target = '_blank';
+    go.rel = 'noopener noreferrer';
+    go.textContent = '열기';
+
+    row.appendChild(tick);
+    row.appendChild(main);
+    row.appendChild(go);
+    dailyList.appendChild(row);
+
+    dailyNodes[item.id] = { row:row, tick:tick };
+
+    tick.addEventListener('click', function(){
+      var k = keyOf('yj_routine_chk_daily', item.id);
+      var on = store.get(k) === TODAY;
+      if (on) { store.del(k); } else { store.set(k, TODAY); }
+      store.set('yj_routine_date', TODAY);
+      paintDaily();
+    });
+  });
+
+  function isDailyDone(id){ return store.get(keyOf('yj_routine_chk_daily', id)) === TODAY; }
+
+  /* ── 이벤트 그리기 ──────────────────────── */
+  var eventList = document.getElementById('eventList');
+  var eventNodes = {};
+
+  EVENTS.forEach(function(ev){
+    var diff = dayDiff(TODAY, ev.deadline);
+    var closed = diff < 0;
+
+    var card = document.createElement('article');
+    card.className = 'event' + (closed ? ' closed' : '');
+
+    var head = document.createElement('div');
+    head.className = 'ev-head';
+    var badge = document.createElement('span');
+    badge.className = 'dday';
+    if (closed) {
+      badge.className = 'dday done';
+      badge.textContent = '마감';
+    } else if (diff === 0) {
+      badge.className = 'dday';
+      badge.textContent = '오늘 마감';
+    } else if (diff === 1) {
+      badge.className = 'dday soon';
+      badge.textContent = '내일 마감';
+    } else {
+      badge.className = 'dday soon';
+      badge.textContent = 'D-' + diff;
+    }
+    var org = document.createElement('span');
+    org.className = 'ev-org';
+    org.textContent = ev.org;
+    head.appendChild(badge);
+    head.appendChild(org);
+
+    var title = document.createElement('h3');
+    title.className = 'ev-title';
+    title.textContent = ev.title;
+
+    var prize = document.createElement('div');
+    prize.className = 'ev-prize';
+    prize.textContent = '🎁 ' + ev.prize;
+
+    var facts = document.createElement('ul');
+    facts.className = 'ev-facts';
+    ev.facts.forEach(function(f){
+      var li = document.createElement('li');
+      li.textContent = f;
+      facts.appendChild(li);
+    });
+
+    card.appendChild(head);
+    card.appendChild(title);
+    card.appendChild(prize);
+    card.appendChild(facts);
+
+    if (ev.note) {
+      var note = document.createElement('p');
+      note.className = 'ev-note';
+      note.textContent = ev.note;
+      card.appendChild(note);
+    }
+
+    var actions = document.createElement('div');
+    actions.className = 'ev-actions';
+
+    if (closed) {
+      var off = document.createElement('span');
+      off.className = 'cta off';
+      off.textContent = '응모 마감';
+      actions.appendChild(off);
+    } else {
+      var cta = document.createElement('a');
+      cta.className = 'cta';
+      cta.href = ev.url;
+      cta.target = '_blank';
+      cta.rel = 'noopener noreferrer';
+      cta.textContent = '응모하러 가기';
+      actions.appendChild(cta);
+    }
+
+    var evTick = document.createElement('button');
+    evTick.type = 'button';
+    evTick.className = 'ev-tick';
+    evTick.setAttribute('aria-pressed', 'false');
+    evTick.textContent = '응모 완료';
+    actions.appendChild(evTick);
+
+    card.appendChild(actions);
+    eventList.appendChild(card);
+
+    eventNodes[ev.id] = { card:card, tick:evTick };
+
+    evTick.addEventListener('click', function(){
+      var k = keyOf('yj_routine_chk_event', ev.id);
+      if (store.get(k) === '1') { store.del(k); } else { store.set(k, '1'); }
+      paintEvents();
+      paintHeadline();
+    });
+  });
+
+  function isEventDone(id){ return store.get(keyOf('yj_routine_chk_event', id)) === '1'; }
+
+  /* ── 진행률·연속일 갱신 ─────────────────── */
+  function paintDaily(){
+    var done = 0;
+    DAILY.forEach(function(item){
+      var on = isDailyDone(item.id);
+      var n = dailyNodes[item.id];
+      n.row.classList.toggle('done', on);
+      n.tick.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (on) { done++; }
+    });
+
+    var total = DAILY.length;
+    var pct = Math.round((done / total) * 100);
+    document.getElementById('progText').textContent = done + ' / ' + total + ' 완료';
+    document.getElementById('progPct').textContent = pct + '%';
+    document.getElementById('barFill').style.width = pct + '%';
+    document.getElementById('dailyHint').textContent = done + ' / ' + total;
+
+    if (done === total) { markComplete(); }
+    paintStreak();
+    paintHeadline();
+  }
+
+  function markComplete(){
+    var last = store.get('yj_routine_streak_date');
+    if (last === TODAY) { return; }
+    var streak = parseInt(store.get('yj_routine_streak') || '0', 10) || 0;
+    streak = (last === yesterdayKey()) ? streak + 1 : 1;
+    store.set('yj_routine_streak', String(streak));
+    store.set('yj_routine_streak_date', TODAY);
+  }
+
+  function effectiveStreak(){
+    var streak = parseInt(store.get('yj_routine_streak') || '0', 10) || 0;
+    var last = store.get('yj_routine_streak_date');
+    if (last === TODAY || last === yesterdayKey()) { return streak; }
+    return 0;
+  }
+
+  function paintStreak(){
+    var s = effectiveStreak();
+    var chip = document.getElementById('streakChip');
+    chip.textContent = '🔥 연속 ' + s + '일';
+    chip.classList.toggle('hot', s >= 3);
+  }
+
+  function paintEvents(){
+    EVENTS.forEach(function(ev){
+      var on = isEventDone(ev.id);
+      eventNodes[ev.id].tick.setAttribute('aria-pressed', on ? 'true' : 'false');
+      eventNodes[ev.id].tick.textContent = on ? '✓ 완료' : '응모 완료';
+    });
+    document.getElementById('eventHint').textContent = closedSoonCount();
+  }
+
+  function closedSoonCount(){
+    var today = 0, tomorrow = 0;
+    EVENTS.forEach(function(ev){
+      var d = dayDiff(TODAY, ev.deadline);
+      if (d === 0) { today++; }
+      if (d === 1) { tomorrow++; }
+    });
+    var parts = [];
+    if (today) { parts.push('오늘 마감 ' + today + '건'); }
+    if (tomorrow) { parts.push('내일 마감 ' + tomorrow + '건'); }
+    return parts.join(' · ');
+  }
+
+  function paintHeadline(){
+    var remaining = EVENTS.filter(function(ev){
+      return dayDiff(TODAY, ev.deadline) >= 0;
+    }).length;
+    var doneEvents = EVENTS.filter(function(ev){ return isEventDone(ev.id); }).length;
+    document.getElementById('eventShort').textContent =
+      '이벤트 ' + EVENTS.length + '건 중 ' + doneEvents + '건 완료 · 응모 가능 ' + remaining + '건';
+  }
+
+  /* ── 오늘 체크 초기화 (페이지 안 2단계 확인) ── */
+  var resetBtn = document.getElementById('resetBtn');
+  var armed = false;
+  var armTimer = null;
+
+  function disarm(){
+    armed = false;
+    resetBtn.classList.remove('arm');
+    resetBtn.textContent = '오늘 체크 초기화';
+    if (armTimer) { window.clearTimeout(armTimer); armTimer = null; }
+  }
+
+  resetBtn.addEventListener('click', function(){
+    if (!armed) {
+      armed = true;
+      resetBtn.classList.add('arm');
+      resetBtn.textContent = '한 번 더 누르면 초기화';
+      armTimer = window.setTimeout(disarm, 4000);
+      return;
+    }
+
+    /* 오늘의 루틴 체크만 지운다. 이벤트 응모 기록은 남겨 둔다. */
+    DAILY.forEach(function(item){
+      var k = keyOf('yj_routine_chk_daily', item.id);
+      if (store.get(k) === TODAY) { store.del(k); }
+    });
+    store.set('yj_routine_date', TODAY);
+    disarm();
+    paintDaily();
+  });
+
+  /* ── 첫 그리기 ──────────────────────────── */
+  paintDaily();
+  paintEvents();
+  paintStreak();
+  paintHeadline();
+})();
+</script>
+</body>
+</html>

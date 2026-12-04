@@ -27,6 +27,10 @@
 
 영문판
     en/posts/*.md, en/pages/*.md 를 두면 docs/en/ 에 영문 사이트가 함께 만들어집니다.
+
+특수 페이지
+    special/routine.html 은 빌드 때 docs/routine.html 로 그대로 복사됩니다.
+    손으로 고치는 정적 페이지라 docs/ 를 지우는 빌드에 지워지지 않게 여기에 둡니다.
     한국어 글과 파일 이름(슬러그)이 같으면 서로 번역 짝으로 보고 KR/EN 버튼과
     hreflang 을 연결합니다. 영문 글의 categories 는 슬러그(life, benefits, culture,
     traffic)로 적습니다.
@@ -54,6 +58,7 @@ POSTS_DIR = ROOT / "posts"
 PAGES_DIR = ROOT / "pages"
 POSTS_EN_DIR = ROOT / "en" / "posts"
 PAGES_EN_DIR = ROOT / "en" / "pages"
+SPECIAL = ROOT / "special"
 OUT = ROOT / "docs"
 
 WEEKDAYS = ["월", "화", "수", "목", "금", "토", "일"]
@@ -783,6 +788,7 @@ def nav_html(rel: str, active: str, lang: str = "ko") -> str:
             (f'category/{c["slug"]}.html', c["name"], c["slug"]) for c in CATEGORIES
         ] + [
             ("deadline.html", "마감", "deadline"),
+            ("routine.html", "루틴", "routine"),
             ("search.html", "검색", "search"),
             ("about.html", "소개", "about"),
         ]
@@ -806,6 +812,7 @@ def footer_nav(rel: str, lang: str = "ko") -> str:
         links = [
             ("index.html", "홈"),
             ("deadline.html", "마감·일정"),
+            ("routine.html", "매일 루틴"),
             ("search.html", "검색"),
             ("about.html", "소개"),
             ("privacy.html", "개인정보처리방침"),
@@ -2042,6 +2049,7 @@ def build_sitemap(
     deadline_alts = sitemap_alternates("deadline.html", "en/deadline.html")
     entries.append(("deadline.html", latest_ko, "daily", "0.7", deadline_alts))
     entries.append(("en/deadline.html", latest_en, "daily", "0.7", deadline_alts))
+    entries.append(("routine.html", latest_ko, "daily", "0.6", []))
     search_alts = sitemap_alternates("search.html", "en/search.html")
     entries.append(("search.html", latest_ko, "monthly", "0.4", search_alts))
     entries.append(("en/search.html", latest_en, "monthly", "0.4", search_alts))
@@ -2157,7 +2165,7 @@ def verify_output() -> tuple[int, list[str]]:
     for required in (
         "index.html", "about.html", "privacy.html", "contact.html",
         "robots.txt", "sitemap.xml", "ads.txt", "feed.xml",
-        "deadline.html", "search.html", "search-index.json",
+        "deadline.html", "search.html", "search-index.json", "routine.html",
         "static/og/default.png", "static/og/logo.png",
         "en/index.html", "en/about.html", "en/privacy.html", "en/contact.html",
         "en/feed.xml", "en/category/life.html", "en/deadline.html", "en/search.html",
@@ -2221,6 +2229,9 @@ def build() -> tuple[int, int, int, int]:
         )
     (OUT / "404.html").write_text(build_404(), encoding="utf-8")
     (OUT / "deadline.html").write_text(build_deadline(posts, "ko"), encoding="utf-8")
+    (OUT / "routine.html").write_text(
+        (SPECIAL / "routine.html").read_text(encoding="utf-8"), encoding="utf-8"
+    )
     (OUT / "search.html").write_text(build_search("ko"), encoding="utf-8")
     (OUT / "search-index.json").write_text(
         build_search_index(posts + en_posts), encoding="utf-8"
