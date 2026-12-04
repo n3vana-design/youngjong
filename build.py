@@ -789,6 +789,7 @@ def nav_html(rel: str, active: str, lang: str = "ko") -> str:
         ] + [
             ("deadline.html", "마감", "deadline"),
             ("routine.html", "루틴", "routine"),
+            ("parking-calculator.html", "주차 계산기", "parking"),
             ("search.html", "검색", "search"),
             ("about.html", "소개", "about"),
         ]
@@ -813,6 +814,7 @@ def footer_nav(rel: str, lang: str = "ko") -> str:
             ("index.html", "홈"),
             ("deadline.html", "마감·일정"),
             ("routine.html", "매일 루틴"),
+            ("parking-calculator.html", "주차요금 계산기"),
             ("search.html", "검색"),
             ("about.html", "소개"),
             ("privacy.html", "개인정보처리방침"),
@@ -2050,6 +2052,7 @@ def build_sitemap(
     entries.append(("deadline.html", latest_ko, "daily", "0.7", deadline_alts))
     entries.append(("en/deadline.html", latest_en, "daily", "0.7", deadline_alts))
     entries.append(("routine.html", latest_ko, "daily", "0.6", []))
+    entries.append(("parking-calculator.html", latest_ko, "monthly", "0.8", []))
     search_alts = sitemap_alternates("search.html", "en/search.html")
     entries.append(("search.html", latest_ko, "monthly", "0.4", search_alts))
     entries.append(("en/search.html", latest_en, "monthly", "0.4", search_alts))
@@ -2242,6 +2245,7 @@ def verify_output() -> tuple[int, list[str]]:
         "index.html", "about.html", "privacy.html", "contact.html",
         "robots.txt", "sitemap.xml", "ads.txt", "feed.xml", "rss.xml",
         "deadline.html", "search.html", "search-index.json", "routine.html",
+        "parking-calculator.html",
         "static/og/default.png", "static/og/logo.png",
         "en/index.html", "en/about.html", "en/privacy.html", "en/contact.html",
         "en/feed.xml", "en/category/life.html", "en/deadline.html", "en/search.html",
@@ -2307,6 +2311,9 @@ def build() -> tuple[int, int, int, int]:
     (OUT / "deadline.html").write_text(build_deadline(posts, "ko"), encoding="utf-8")
     (OUT / "routine.html").write_text(
         (SPECIAL / "routine.html").read_text(encoding="utf-8"), encoding="utf-8"
+    )
+    (OUT / "parking-calculator.html").write_text(
+        (SPECIAL / "parking-calculator.html").read_text(encoding="utf-8"), encoding="utf-8"
     )
     (OUT / "search.html").write_text(build_search("ko"), encoding="utf-8")
     (OUT / "search-index.json").write_text(

@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>인천공항·운서역 주차요금 계산기 — 감면·환승할인까지 · 영종인포</title>
+<meta name="description" content="출국일과 귀국일만 넣으면 인천공항 단기·장기·예약주차와 운서역 공영주차장 요금을 한 번에 비교합니다. 경차·다자녀·저공해·당일 지하철 환승 감면까지 계산합니다.">
+<link rel="canonical" href="https://yeongjonginfo.com/parking-calculator.html">
+<link rel="icon" href="static/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0f5b4e">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="naver-site-verification" content="af2b5a1df4f8321b1610701a13f3517334f77b49" />
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="영종인포">
+<meta property="og:title" content="인천공항·운서역 주차요금 계산기 · 영종인포">
+<meta property="og:description" content="단기·장기·예약주차와 운서역 공영주차장을 같은 시간으로 비교하고, 경차·다자녀·저공해·환승 감면까지 계산합니다.">
+<meta property="og:url" content="https://yeongjonginfo.com/parking-calculator.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://yeongjonginfo.com/static/og/traffic.png">
+<meta property="og:image:alt" content="영종인포 주차요금 계산기">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="인천공항·운서역 주차요금 계산기 · 영종인포">
+<meta name="twitter:description" content="출국·귀국 시각만 넣으면 주차비가 바로 나옵니다. 감면과 환승할인까지.">
+<meta name="twitter:image" content="https://yeongjonginfo.com/static/og/traffic.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"인천공항·운서역 주차요금 계산기","url":"https://yeongjonginfo.com/parking-calculator.html","description":"인천공항 단기·장기·예약주차와 운서역 공영주차장 요금을 비교하고 감면까지 계산하는 무료 계산기","applicationCategory":"UtilityApplication","operatingSystem":"모든 웹 브라우저","inLanguage":"ko","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isPartOf":{"@type":"WebSite","name":"영종인포","url":"https://yeongjonginfo.com/"},"dateModified":"2026-12-04"}</script>
+<style>
+  :root{
+    --bg:#eef1f4;
+    --card:#ffffff;
+    --card2:#f6f8f9;
+    --text:#13181b;
+    --sub:#5b6672;
+    --line:rgba(19,24,27,.09);
+    --accent:#0e9f6e;
+    --accent-ink:#ffffff;
+    --accent-soft:rgba(14,159,110,.12);
+    --warn:#dd3f2b;
+    --warn-soft:rgba(221,63,43,.11);
+    --gold:#9a6a05;
+    --gold-soft:rgba(190,135,15,.15);
+    --shadow:0 1px 2px rgba(16,24,32,.05),0 10px 26px -16px rgba(16,24,32,.28);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0c1012;
+      --card:#161c20;
+      --card2:#1b2328;
+      --text:#e9eef1;
+      --sub:#9aa7b1;
+      --line:rgba(233,238,241,.1);
+      --accent:#37d29c;
+      --accent-ink:#052018;
+      --accent-soft:rgba(55,210,156,.14);
+      --warn:#ff7a66;
+      --warn-soft:rgba(255,122,102,.14);
+      --gold:#f0b64b;
+      --gold-soft:rgba(240,182,75,.15);
+      --shadow:0 1px 2px rgba(0,0,0,.45),0 12px 30px -20px rgba(0,0,0,.9);
+    }
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    font-size:15px;
+    line-height:1.5;
+    letter-spacing:-.01em;
+    padding:14px 13px calc(30px + env(safe-area-inset-bottom));
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:980px;margin:0 auto;}
+  h1,h2,h3,p,ul,dl,dd,dt,figure{margin:0;padding:0;}
+  ul{list-style:none;}
+  a{color:inherit;text-decoration:none;}
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:18px;
+    box-shadow:var(--shadow);
+  }
+  .cols{display:grid;gap:13px;}
+  @media (min-width:820px){
+    body{padding:22px 22px calc(36px + env(safe-area-inset-bottom));font-size:15.5px;}
+    .cols{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:16px;align-items:start;}
+    .card{border-radius:20px;}
+  }
+
+  /* ── 상단 머리 ─────────────────────────────── */
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:9px;padding:2px 3px 0;}
+  .brand{display:inline-flex;align-items:center;gap:9px;min-width:0;}
+  .brand-mark{
+    flex:0 0 auto;width:34px;height:34px;border-radius:10px;
+    background:#0f5b4e;color:#fffdf8;
+    display:flex;align-items:center;justify-content:center;
+    font-family:"Noto Serif KR","Apple SD Gothic Neo",serif;font-size:18px;font-weight:700;
+  }
+  .brand-text{display:flex;flex-direction:column;min-width:0;line-height:1.2;}
+  .brand-text strong{font-size:15px;font-weight:800;letter-spacing:-.02em;}
+  .brand-text small{font-size:10.5px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .topnav{display:flex;align-items:center;gap:6px;flex:0 0 auto;}
+  .topnav a{
+    font-size:12.5px;font-weight:700;color:var(--sub);
+    padding:7px 10px;border-radius:999px;border:1px solid var(--line);
+    min-height:34px;display:inline-flex;align-items:center;
+  }
+  .topnav a:active{transform:scale(.97);}
+  .crumb{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;color:var(--sub);margin:0 3px 11px;}
+  .crumb a{color:#0f5b4e;font-weight:700;text-decoration:underline;text-underline-offset:2px;}
+  .crumb .sep{opacity:.55;}
+  .crumb [aria-current]{color:var(--text);font-weight:700;}
+  @media (prefers-color-scheme: dark){
+    .crumb a{color:var(--accent);}
+    .brand-mark{background:#1f7a68;color:#04120f;}
+  }
+
+  /* ── 머리말 카드 ───────────────────────────── */
+  .summary{padding:17px 17px 15px;position:relative;overflow:hidden;margin-bottom:13px;}
+  .summary::after{
+    content:"";position:absolute;inset:auto -40px -70px auto;width:190px;height:190px;
+    border-radius:50%;background:var(--accent-soft);pointer-events:none;
+  }
+  .kicker{font-size:12.5px;font-weight:700;color:var(--accent);}
+  h1{font-size:22px;font-weight:800;letter-spacing:-.035em;margin-top:3px;line-height:1.26;position:relative;}
+  .lead{font-size:13.5px;color:var(--sub);margin-top:8px;line-height:1.55;position:relative;max-width:56ch;}
+  .head-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;position:relative;}
+  .head-chips span{
+    font-size:11.5px;font-weight:700;color:var(--sub);background:var(--card2);
+    border:1px solid var(--line);border-radius:999px;padding:5px 9px;
+  }
+
+  /* ── 섹션 ─────────────────────────────────── */
+  .sec{padding:15px 15px 16px;}
+  .sec + .sec{margin-top:13px;}
+  h2{font-size:14.5px;font-weight:800;letter-spacing:-.025em;display:flex;align-items:center;gap:7px;}
+  h2 .num{
+    flex:0 0 auto;width:20px;height:20px;border-radius:50%;
+    background:var(--accent-soft);color:var(--accent);font-size:11.5px;font-weight:800;
+    display:inline-flex;align-items:center;justify-content:center;
+  }
+  .sec-note{font-size:11.5px;color:var(--sub);margin-top:10px;line-height:1.55;}
+  .field-label{display:block;font-size:12px;font-weight:800;color:var(--sub);margin:14px 0 6px;}
+
+  /* ── 주차장 선택 ───────────────────────────── */
+  .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;}
+  .seg-btn{
+    display:flex;flex-direction:column;align-items:flex-start;gap:1px;
+    font:inherit;text-align:left;cursor:pointer;
+    background:var(--card2);border:1.5px solid var(--line);border-radius:14px;
+    padding:12px 12px;min-height:66px;color:var(--text);
+    transition:border-color .16s,background .16s;
+  }
+  .seg-btn .seg-name{font-size:14px;font-weight:800;letter-spacing:-.02em;}
+  .seg-btn .seg-sub{font-size:11px;color:var(--sub);font-weight:600;}
+  .seg-btn[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);}
+  .seg-btn[aria-pressed="true"] .seg-sub{color:var(--accent);}
+  .seg-btn:active{transform:scale(.99);}
+
+  /* ── 칩 ─────────────────────────────────────── */
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px;}
+  .chip{
+    font:inherit;cursor:pointer;color:var(--text);
+    background:var(--card2);border:1.5px solid var(--line);border-radius:12px;
+    padding:9px 12px;min-height:44px;
+    display:inline-flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:0;
+    font-size:13px;font-weight:800;letter-spacing:-.02em;
+  }
+  .chip small{font-size:10.5px;font-weight:600;color:var(--sub);letter-spacing:0;}
+  .chip[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);}
+  .chip[aria-pressed="true"] small{color:var(--accent);}
+  .chip:active{transform:scale(.98);}
+  .rate-line{
+    display:flex;align-items:flex-start;gap:6px;margin-top:10px;
+    font-size:11.5px;line-height:1.5;color:var(--sub);
+    background:var(--card2);border-radius:10px;padding:9px 10px;
+  }
+  .rate-line b{color:var(--text);font-weight:800;}
+
+  /* ── 일시 입력 ─────────────────────────────── */
+  .dt-grid{display:grid;gap:9px;}
+  @media (min-width:560px){ .dt-grid{grid-template-columns:1fr 1fr;} }
+  .dt-box{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:9px 11px;}
+  .dt-box label{display:block;font-size:11px;font-weight:800;color:var(--sub);}
+  .dt-box input{
+    width:100%;border:0;background:transparent;color:var(--text);
+    font:inherit;font-size:14.5px;font-weight:700;letter-spacing:-.01em;
+    padding:4px 0 2px;min-height:32px;
+  }
+  .dt-box input:focus{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px;}
+  .quick{margin-top:9px;}
+  .quick .chip{flex:1 1 auto;align-items:center;font-size:12.5px;padding:8px 6px;min-height:40px;}
+  .dur{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    margin-top:11px;padding:10px 12px;border-radius:12px;
+    background:var(--accent-soft);font-size:13px;
+  }
+  .dur span{color:var(--sub);font-weight:700;font-size:11.5px;}
+  .dur strong{font-size:14.5px;font-weight:800;letter-spacing:-.02em;color:var(--text);}
+  .err{
+    margin-top:11px;padding:10px 12px;border-radius:12px;
+    background:var(--warn-soft);color:var(--warn);font-size:12.5px;font-weight:700;line-height:1.5;
+  }
+
+  /* ── 감면 선택 ─────────────────────────────── */
+  .select-wrap{position:relative;margin-top:2px;}
+  select{
+    width:100%;appearance:none;font:inherit;font-size:14px;font-weight:700;color:var(--text);
+    background:var(--card2);border:1.5px solid var(--line);border-radius:12px;
+    padding:12px 36px 12px 12px;min-height:48px;cursor:pointer;
+  }
+  select:focus{outline:2px solid var(--accent);outline-offset:2px;}
+  .select-wrap::after{
+    content:"";position:absolute;right:15px;top:50%;width:8px;height:8px;
+    border-right:2px solid var(--sub);border-bottom:2px solid var(--sub);
+    transform:translateY(-70%) rotate(45deg);pointer-events:none;
+  }
+
+  /* ── 결과 ───────────────────────────────────── */
+  .result{padding:16px 16px 15px;position:relative;overflow:hidden;}
+  .result-head{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+  .result-head h2{font-size:13.5px;color:var(--sub);}
+  .badge{
+    flex:0 0 auto;font-size:11px;font-weight:800;padding:5px 9px;border-radius:999px;
+    background:var(--accent-soft);color:var(--accent);
+  }
+  .amount{
+    display:flex;align-items:baseline;gap:3px;margin-top:6px;
+    font-size:40px;font-weight:800;letter-spacing:-.045em;line-height:1.1;
+  }
+  .amount .unit{font-size:19px;font-weight:800;letter-spacing:-.02em;}
+  .amount.is-free{color:var(--accent);}
+  .res-sub{font-size:12px;color:var(--sub);margin-top:5px;line-height:1.5;}
+  .res-rows{margin-top:12px;border-top:1px solid var(--line);padding-top:10px;display:flex;flex-direction:column;gap:6px;}
+  .res-rows > div{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:12.5px;}
+  .res-rows dt{color:var(--sub);font-weight:700;}
+  .res-rows dd{font-weight:800;letter-spacing:-.01em;}
+  .res-rows dd.minus{color:var(--accent);}
+  .res-flags{display:flex;flex-direction:column;gap:6px;margin-top:11px;}
+  .flag{
+    font-size:11.5px;line-height:1.5;font-weight:700;
+    background:var(--gold-soft);color:var(--gold);
+    border-radius:10px;padding:8px 10px;
+  }
+  .flag.bad{background:var(--warn-soft);color:var(--warn);}
+
+  /* ── 비교 표 ───────────────────────────────── */
+  .cmp{width:100%;border-collapse:collapse;margin-top:11px;font-size:12.5px;}
+  .cmp th{
+    text-align:left;font-size:11px;font-weight:800;color:var(--sub);
+    padding:0 0 6px;border-bottom:1px solid var(--line);
+  }
+  .cmp th:last-child,.cmp td:last-child{text-align:right;}
+  .cmp td{padding:9px 0;border-bottom:1px solid var(--line);vertical-align:middle;}
+  .cmp tr:last-child td{border-bottom:0;}
+  .cmp .nm{font-weight:700;}
+  .cmp .nm small{display:block;font-size:10.5px;font-weight:600;color:var(--sub);}
+  .cmp .pr{font-weight:800;letter-spacing:-.01em;white-space:nowrap;}
+  .cmp tr.best .pr{color:var(--accent);}
+  .cmp tr.best .nm::after{
+    content:"최저";margin-left:6px;font-size:9.5px;font-weight:800;color:var(--accent-ink);
+    background:var(--accent);border-radius:5px;padding:2px 4px;vertical-align:1px;
+  }
+  .cmp tr.now{background:var(--accent-soft);}
+  .cmp tr.now .nm::before{content:"▶ ";font-size:9px;color:var(--accent);}
+
+  /* ── 참고 표 ───────────────────────────────── */
+  .tbl-wrap{overflow-x:auto;margin-top:10px;-webkit-overflow-scrolling:touch;}
+  table.ref{width:100%;border-collapse:collapse;font-size:12px;min-width:100%;}
+  table.ref th{
+    text-align:left;font-size:10.5px;font-weight:800;color:var(--sub);
+    padding:7px 8px;background:var(--card2);white-space:nowrap;
+  }
+  table.ref th:first-child{border-radius:8px 0 0 0;}
+  table.ref th:last-child{border-radius:0 8px 0 0;}
+  table.ref td{padding:8px;border-bottom:1px solid var(--line);line-height:1.45;vertical-align:top;}
+  table.ref tr:last-child td{border-bottom:0;}
+  table.ref td b{font-weight:800;}
+  table.ref .nowrap{white-space:nowrap;}
+
+  /* ── 주의사항 목록 ─────────────────────────── */
+  .notes{display:flex;flex-direction:column;gap:11px;margin-top:11px;}
+  .note-item{border-left:3px solid var(--accent);padding:1px 0 1px 11px;}
+  .note-item h3{font-size:13px;font-weight:800;letter-spacing:-.02em;}
+  .note-item p{font-size:12.5px;color:var(--sub);margin-top:3px;line-height:1.6;}
+  .note-item p b{color:var(--text);font-weight:800;}
+  .note-item.warn{border-left-color:var(--warn);}
+  .note-item.warn h3{color:var(--warn);}
+
+  /* ── 사진 ──────────────────────────────────── */
+  figure{margin-top:11px;}
+  figure img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);}
+  figcaption{font-size:11px;color:var(--sub);margin-top:7px;line-height:1.5;}
+
+  /* ── 링크 · 바닥 ───────────────────────────── */
+  .rel-list{display:flex;flex-direction:column;gap:8px;margin-top:10px;}
+  .rel-list a{
+    display:flex;flex-direction:column;gap:2px;
+    padding:12px 13px;border-radius:13px;background:var(--card2);border:1px solid var(--line);
+  }
+  .rel-list a strong{font-size:13.5px;font-weight:800;letter-spacing:-.02em;}
+  .rel-list a span{font-size:11.5px;color:var(--sub);}
+  .rel-list a:active{transform:scale(.995);}
+  .src{font-size:11.5px;color:var(--sub);line-height:1.7;margin-top:8px;word-break:break-all;}
+  .src a{text-decoration:underline;text-underline-offset:2px;color:var(--accent);}
+  .foot{margin-top:13px;}
+  .foot-links{display:grid;gap:9px;}
+  @media (min-width:560px){ .foot-links{grid-template-columns:1fr 1fr;} }
+  .foot-btn{
+    display:flex;align-items:center;justify-content:center;gap:7px;
+    min-height:52px;border-radius:16px;padding:14px;
+    font-size:14.5px;font-weight:800;letter-spacing:-.02em;
+    background:var(--card);color:var(--text);border:1px solid var(--line);box-shadow:var(--shadow);
+    text-align:center;
+  }
+  .foot-btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);}
+  .stamp{text-align:center;font-size:11px;color:var(--sub);line-height:1.6;margin-top:12px;padding:0 6px;}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="영종인포 홈">
+      <span class="brand-mark" aria-hidden="true">영</span>
+      <span class="brand-text">
+        <strong>영종인포</strong>
+        <small>영종구·인천 생활소식과 지원금</small>
+      </span>
+    </a>
+    <nav class="topnav" aria-label="영종인포 메뉴">
+      <a href="deadline.html">마감·일정</a>
+      <a href="search.html">검색</a>
+    </nav>
+  </header>
+
+  <nav class="crumb" aria-label="위치">
+    <a href="index.html">홈</a>
+    <span class="sep" aria-hidden="true">›</span>
+    <span aria-current="page">주차요금 계산기</span>
+  </nav>
+
+  <header class="card summary">
+    <p class="kicker">🧮 주차요금 계산기</p>
+    <h1>인천공항·운서역<br>주차비, 미리 계산하세요</h1>
+    <p class="lead">출국·귀국 시각만 넣으면 단기·장기·예약주차와 운서역 공영주차장을 같은 조건으로 비교합니다. 경차·다자녀·저공해·당일 환승 감면까지 한 번에 계산합니다.</p>
+    <div class="head-chips">
+      <span>2026년 12월 요금표 기준</span>
+      <span>회원가입 없음</span>
+      <span>감면은 높은 1개만</span>
+    </div>
+  </header>
+
+  <div class="cols">
+
+    <!-- ── 왼쪽: 입력 ───────────────────────── -->
+    <div>
+      <section class="card sec" aria-labelledby="step1">
+        <h2 id="step1"><span class="num" aria-hidden="true">1</span>어디에 세울까요</h2>
+
+        <div class="seg" role="group" aria-label="주차장 선택">
+          <button type="button" class="seg-btn" data-place="airport" aria-pressed="true">
+            <span class="seg-name">✈️ 인천공항</span>
+            <span class="seg-sub">제1·2터미널 요금 같음</span>
+          </button>
+          <button type="button" class="seg-btn" data-place="unseo" aria-pressed="false">
+            <span class="seg-name">🚉 운서역 공영</span>
+            <span class="seg-sub">1,024면 · 24시간</span>
+          </button>
+        </div>
+
+        <div class="chips" id="typeChips" role="group" aria-label="주차장 종류"></div>
+        <p class="rate-line" id="rateLine"></p>
+
+        <h2 id="step2" style="margin-top:18px;"><span class="num" aria-hidden="true">2</span>언제부터 언제까지</h2>
+        <div class="dt-grid" style="margin-top:10px;">
+          <div class="dt-box">
+            <label for="dtIn">들어간 때</label>
+            <input type="datetime-local" id="dtIn" step="600">
+          </div>
+          <div class="dt-box">
+            <label for="dtOut">나오는 때</label>
+            <input type="datetime-local" id="dtOut" step="600">
+          </div>
+        </div>
+
+        <div class="chips quick" role="group" aria-label="이용 시간 빠른 선택">
+          <button type="button" class="chip" data-quick="60">1시간</button>
+          <button type="button" class="chip" data-quick="180">3시간</button>
+          <button type="button" class="chip" data-quick="1440">하루</button>
+          <button type="button" class="chip" data-quick="4320">3일</button>
+          <button type="button" class="chip" data-quick="10080">7일</button>
+        </div>
+
+        <div class="dur" id="durBox">
+          <span>총 주차 시간</span>
+          <strong id="durText">—</strong>
+        </div>
+        <p class="err" id="errBox" hidden></p>
+
+        <h2 id="step3" style="margin-top:18px;"><span class="num" aria-hidden="true">3</span>감면 대상 (하나만)</h2>
+        <div class="select-wrap" style="margin-top:10px;">
+          <select id="discount" aria-describedby="discountNote"></select>
+        </div>
+        <p class="sec-note" id="discountNote"></p>
+      </section>
+    </div>
+
+    <!-- ── 오른쪽: 결과 + 비교 ──────────────── -->
+    <div>
+      <section class="card result" aria-labelledby="resTitle">
+        <div class="result-head">
+          <h2 id="resTitle">예상 주차요금</h2>
+          <span class="badge" id="resBadge">인천공항 단기</span>
+        </div>
+        <p class="amount" id="resAmount" aria-live="polite"><span id="resNum">0</span><span class="unit">원</span></p>
+        <p class="res-sub" id="resSub"></p>
+        <dl class="res-rows" id="resRows"></dl>
+        <div class="res-flags" id="resFlags"></div>
+      </section>
+
+      <section class="card sec" aria-labelledby="cmpTitle">
+        <h2 id="cmpTitle"><span class="num" aria-hidden="true">↔</span>같은 시간, 어디가 쌀까</h2>
+        <table class="cmp">
+          <thead>
+            <tr><th scope="col">주차장</th><th scope="col">정가</th></tr>
+          </thead>
+          <tbody id="cmpBody"></tbody>
+        </table>
+        <p class="sec-note">감면 전 정가입니다. 실제로는 주차장마다 감면율이 달라(경차 50%·60%) 위에서 감면을 고르면 결과가 달라집니다.</p>
+      </section>
+    </div>
+  </div>
+
+  <!-- ── 요금표 ─────────────────────────────── -->
+  <section class="card sec" aria-labelledby="feeTitle">
+    <h2 id="feeTitle"><span class="num" aria-hidden="true">₩</span>2026년 12월 요금표</h2>
+
+    <h3 class="field-label" style="margin-top:12px;">인천공항 (제1·2여객터미널 같음)</h3>
+    <div class="tbl-wrap">
+      <table class="ref">
+        <thead>
+          <tr><th>주차장</th><th>최초 무료</th><th>기본·추가</th><th>1일 최대</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="nowrap"><b>단기</b></td><td>10분</td><td>30분 1,200원 → 이후 15분당 600원</td><td class="nowrap"><b>24,000원</b></td></tr>
+          <tr><td class="nowrap"><b>장기</b></td><td>10분</td><td>1시간당 1,000원</td><td class="nowrap"><b>9,000원</b></td></tr>
+          <tr><td class="nowrap"><b>예약</b></td><td>10분</td><td>1시간당 1,000원 · 72시간 미만은 3일분</td><td class="nowrap"><b>9,000원</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="sec-note">24시간마다 1일 최대요금이 적용되고, 남은 시간도 하루 한도를 넘지 않습니다. 단기주차장은 차 높이 2.1m 이하 승용차만 들어갈 수 있습니다.</p>
+
+    <h3 class="field-label" style="margin-top:16px;">운서역 공영주차장 (인천시설공단)</h3>
+    <div class="tbl-wrap">
+      <table class="ref">
+        <thead>
+          <tr><th>구분</th><th>최초 30분</th><th>30분 이후 15분당</th><th>전일 (5시간 이상)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="nowrap"><b>24시간 이내</b><br>3급지</td><td class="nowrap">400원</td><td class="nowrap">200원</td><td class="nowrap"><b>4,000원</b></td></tr>
+          <tr><td class="nowrap"><b>24시간 초과</b><br>1급지</td><td class="nowrap">1,000원</td><td class="nowrap">500원</td><td class="nowrap"><b>10,000원</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="sec-note">운서역은 24시간을 넘기면 <b>첫날부터 1급지 요금으로 다시 계산</b>합니다. 이틀이면 4,000원+10,000원이 아니라 10,000원×2일 = 20,000원입니다.</p>
+
+    <h3 class="field-label" style="margin-top:16px;">감면 (중복 불가 · 높은 1개만)</h3>
+    <div class="tbl-wrap">
+      <table class="ref">
+        <thead>
+          <tr><th>대상</th><th>인천공항</th><th>운서역</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>경차(경형자동차)</td><td class="nowrap">50%</td><td class="nowrap">60% (이륜 포함)</td></tr>
+          <tr><td>장애인 · 국가유공자 · 보훈 · 5·18 · 고엽제 · 병역명문가</td><td class="nowrap">50%</td><td class="nowrap">80% (최초 1시간 면제)</td></tr>
+          <tr><td>다자녀 (2자녀 이상, 막내 만 18세 이하)</td><td class="nowrap">50%</td><td class="nowrap">50%</td></tr>
+          <tr><td>저공해 1·2종 · 전기·수소차</td><td class="nowrap">50%</td><td class="nowrap">50%</td></tr>
+          <tr><td>저공해 3종</td><td class="nowrap">20%</td><td class="nowrap">—</td></tr>
+          <tr><td>당일 지하철 환승 (운서역 환승주차장)</td><td class="nowrap">—</td><td class="nowrap">50%</td></tr>
+          <tr><td>65세 이상 인천시 거주자</td><td class="nowrap">—</td><td class="nowrap">50% (최초 1시간 면제)</td></tr>
+          <tr><td>승용차부제 참여 차량</td><td class="nowrap">—</td><td class="nowrap">50%</td></tr>
+          <tr><td>임산부 탑승 · 모범납세자 · 자원봉사자</td><td class="nowrap">—</td><td class="nowrap">100%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="sec-note">인천공항 감면은 공항공사 기준, 운서역은 「인천광역시 주차장 설치 및 관리 조례」 제4조의2와 인천시설공단 안내 기준입니다. 임산부·65세 감면은 인천시 주민등록 거주자에게만 적용됩니다.</p>
+  </section>
+
+  <!-- ── 주의사항 ───────────────────────────── -->
+  <section class="card sec" aria-labelledby="warnTitle">
+    <h2 id="warnTitle"><span class="num" aria-hidden="true">!</span>정산 전에 꼭 확인하세요</h2>
+
+    <div class="notes">
+      <div class="note-item warn">
+        <h3>운서역 환승할인은 ‘당일’ 이용에 한정</h3>
+        <p>현장 요금표에 <b>환승할인(당일 이용한정)</b>으로 적혀 있습니다. 그날 수도권전철(공항철도 포함)을 타고 내린 기록이 확인돼야 50%가 적용되고, <b>며칠씩 세워두는 장기주차에는 적용되지 않을 수 있습니다.</b> 주차장↔역 환승이 확인돼야 하니 교통카드 이용내역을 준비하고, 무인정산기에서 감면이 안 잡히면 관제실(032-751-7847)에 문의하세요.</p>
+      </div>
+
+      <div class="note-item">
+        <h3>24시간을 넘기면 첫날부터 1급지 요금</h3>
+        <p>운서역은 인천경제자유구역청이 2023년 9월 15일부터 이렇게 바꿨습니다. 공항 장기주차(9,000원/일)보다 비싸지는 구간이 생기니, 이틀 이상이면 공항 장기주차와 꼭 비교해 보세요.</p>
+      </div>
+
+      <div class="note-item">
+        <h3>공항 다자녀 감면은 사전 등록 필수</h3>
+        <p>자동감면 등록이 안 되어 있으면 현장에서 깎이지 않습니다. 출국 전에 공항공사 자동감면 홈페이지에서 승인을 받아 두세요. 영업용(택시·콜밴) 차량은 원칙적으로 감면 대상이 아닙니다.</p>
+      </div>
+
+      <div class="note-item">
+        <h3>예약주차는 72시간부터, 2일 전 신청</h3>
+        <p>2026년 12월 1일 개정 약관부터 최소 3일(72시간)입니다. 3일이 안 되면 3일분 27,000원이 붙어 1박 2일이면 장기주차(18,000원)보다 비쌉니다. 입차는 예약 시각 앞뒤 4시간 안에 해야 하고, 보증금 10,000원은 정상 출차하면 취소됩니다.</p>
+      </div>
+
+      <div class="note-item">
+        <h3>결제는 카드로, 정산 후 20분 안에 출차</h3>
+        <p>운서역 무인정산기는 <b>카드전용</b>입니다. 정산하고 20분이 지나면 추가 요금이 붙을 수 있습니다. 감면 차량은 증빙자료를 챙겨 출차로에서 확인받으세요.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 사진 ───────────────────────────────── -->
+  <section class="card sec" aria-labelledby="photoTitle">
+    <h2 id="photoTitle"><span class="num" aria-hidden="true">📷</span>현장 요금표</h2>
+    <figure>
+      <img src="static/assets/images/2026-12-04-unseo-station-parking-kiosk.jpg" alt="운서역 공영주차장 무인정산기와 옆에 붙은 주차요금 안내판" width="900" height="1200" loading="lazy" decoding="async">
+      <figcaption>운서역 공영주차장 무인정산기(카드전용)와 옆에 붙은 요금표. 2026년 12월 4일 직접 촬영했습니다.</figcaption>
+    </figure>
+  </section>
+
+  <!-- ── 관련 글 · 출처 ─────────────────────── -->
+  <section class="card sec" aria-labelledby="relTitle">
+    <h2 id="relTitle"><span class="num" aria-hidden="true">↗</span>함께 보면 좋은 글</h2>
+    <div class="rel-list">
+      <a href="posts/2026-12-02-incheon-airport-parking-guide.html">
+        <strong>인천공항 주차요금 2026 — 장기주차 9,000원·예약주차·무료 셔틀</strong>
+        <span>주차장별 요금과 감면, 예약주차 개정 약관, 무료 셔틀 5개 노선까지 정리했습니다.</span>
+      </a>
+      <a href="posts/2026-12-02-yeongjong-bridge-toll-relief.html">
+        <strong>영종대교·인천대교·청라하늘대교 통행료 감면 총정리</strong>
+        <span>공항까지 오는 길의 통행료를 아끼는 방법입니다.</span>
+      </a>
+    </div>
+
+    <h3 class="field-label" style="margin-top:16px;">출처</h3>
+    <p class="src">
+      인천국제공항 주차요금 <a href="https://www.airport.kr/ap_ko/969/subview.do" rel="noopener">airport.kr</a> ·
+      인천시설공단 운서역 노외주차장 <a href="https://www.insiseol.or.kr/life/parking/facility/outside_yeongjong07.jsp" rel="noopener">insiseol.or.kr</a> ·
+      인천시설공단 주차요금안내 <a href="https://www.insiseol.or.kr/life/parking/guide/fee.jsp" rel="noopener">급지별 요금</a> ·
+      주차요금감면안내 <a href="https://www.insiseol.or.kr/life/parking/guide/exempt.jsp" rel="noopener">감면 기준</a> ·
+      인천광역시 주차장 설치 및 관리 조례 제4조의2 ·
+      인천경제자유구역청 2023.8.21 보도자료(운서역 24시간 초과 1급지 적용)<br>
+      <b>확인일 2026년 12월 4일.</b> 요금과 감면 기준은 기관 사정으로 바뀔 수 있습니다. 이 계산기는 예상 금액이며, 실제 청구액은 정산기의 입·출차 기록과 감면 확인 결과로 정해집니다.
+    </p>
+  </section>
+
+  <div class="foot">
+    <div class="foot-links">
+      <a class="foot-btn primary" href="posts/2026-12-02-incheon-airport-parking-guide.html">📖 인천공항 주차 총정리 읽기</a>
+      <a class="foot-btn" href="index.html">🏠 영종인포 홈으로</a>
+    </div>
+    <p class="stamp">기준일 2026년 12월 4일(금) · 인천공항·운서역 공영주차장<br>영종인포 · 영종구·인천 생활소식과 지원금</p>
+  </div>
+
+</div>
+
+<noscript>
+  <p style="text-align:center;font-size:12.5px;color:#dd3f2b;margin-top:12px;">계산기는 자바스크립트가 필요합니다. 아래 요금표를 참고하세요.</p>
+</noscript>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ── 요금 계산 ───────────────────────────── */
+  function capDays(min, cap, fn){
+    var days = Math.floor(min / 1440);
+    var rem = min - days * 1440;
+    return days * cap + Math.min(fn(rem), cap);
+  }
+  function airportShort(min){
+    if (min <= 0) return 0;
+    return capDays(min, 24000, function(m){
+      if (m <= 10) return 0;
+      if (m <= 30) return 1200;
+      return 1200 + Math.ceil((m - 30) / 15) * 600;
+    });
+  }
+  function airportLong(min){
+    if (min <= 0) return 0;
+    return capDays(min, 9000, function(m){
+      if (m <= 10) return 0;
+      return Math.ceil((m - 10) / 60) * 1000;
+    });
+  }
+  function airportReserve(min){
+    /* 2026-12-01 개정: 72시간 미만이면 3일분 */
+    var charged = Math.max(min, 72 * 60);
+    return airportLong(charged);
+  }
+  function unseo(min){
+    if (min <= 0) return 0;
+    if (min <= 1440){
+      var raw = (min <= 30) ? 400 : 400 + Math.ceil((min - 30) / 15) * 200;
+      return Math.min(raw, 4000);
+    }
+    return Math.ceil(min / 1440) * 10000;
+  }
+
+  var PLACES = {
+    airport: {
+      name: '인천공항',
+      types: [
+        { id:'short',   name:'단기',      sub:'1일 최대 24,000원',
+          rate:'최초 <b>10분 무료</b> · 기본 30분 1,200원 · 이후 15분당 600원 · <b>1일 최대 24,000원</b>',
+          fee: airportShort },
+        { id:'long',    name:'장기',      sub:'1일 최대 9,000원',
+          rate:'최초 <b>10분 무료</b> · 1시간당 1,000원 · <b>1일 최대 9,000원</b>',
+          fee: airportLong },
+        { id:'reserve', name:'예약주차',  sub:'72시간부터',
+          rate:'최초 <b>10분 무료</b> · 1시간당 1,000원 · <b>1일 최대 9,000원</b> · 72시간(3일) 미만은 3일분',
+          fee: airportReserve }
+      ]
+    },
+    unseo: {
+      name: '운서역',
+      types: [
+        { id:'day',  name:'24시간 이내', sub:'3급지 · 4,000원',
+          rate:'최초 <b>30분 400원</b> · 이후 15분당 200원 · 5시간 이상 <b>전일 4,000원</b>',
+          fee: unseo },
+        { id:'long', name:'24시간 초과', sub:'1급지 · 10,000원',
+          rate:'24시간을 넘기면 첫날부터 1급지 · <b>전일 10,000원</b>',
+          fee: unseo }
+      ]
+    }
+  };
+
+  var DISCOUNTS = {
+    airport: [
+      {id:'none',    label:'감면 없음', rate:0, note:'일반 승용차 요금입니다.'},
+      {id:'compact', label:'경차 (경형자동차) 50%', rate:50, note:'경차는 50% 감면입니다. 행정정보로 확인됩니다.'},
+      {id:'welfare', label:'장애인 · 국가유공자 등 50%', rate:50, note:'본인 탑승(또는 대리운전) 확인이 필요합니다.'},
+      {id:'multi',   label:'다자녀 (2자녀 이상) 50%', rate:50, note:'출국 전 자동감면 등록을 승인받아야 현장에서 깎입니다.'},
+      {id:'eco12',   label:'저공해 1·2종 · 전기·수소차 50%', rate:50, note:'친환경차 확인이 필요합니다.'},
+      {id:'eco3',    label:'저공해 3종 20%', rate:20, note:'3종은 감면율이 20%입니다.'}
+    ],
+    unseo: [
+      {id:'none',     label:'감면 없음', rate:0, note:'일반 승용차 요금입니다.'},
+      {id:'merit',    label:'국가유공자 · 장애인 · 보훈 · 5·18 · 병역명문가 80%', rate:80, firstHourFree:true, note:'80% 감면에 1회 주차 최초 1시간 면제가 함께 적용됩니다(증명서 필요).'},
+      {id:'compact',  label:'경차 · 이륜자동차 60%', rate:60, note:'경형자동차·이륜차는 60% 감면입니다(자동차등록증).'},
+      {id:'multi',    label:'다자녀 (2자녀 이상) 50%', rate:50, note:'막내 만 18세 이하 2자녀 이상. 주민등록등본 등 증빙이 필요합니다.'},
+      {id:'eco',      label:'저공해 · 친환경차 50%', rate:50, note:'저공해 표지 부착 차량. 전기차가 충전하러 주차하면 최초 1시간 면제입니다.'},
+      {id:'transfer', label:'당일 지하철 환승 50%', rate:50, note:'그날 수도권전철을 타고 내린 기록이 확인돼야 합니다. 장기주차에는 적용되지 않을 수 있습니다.'},
+      {id:'senior',   label:'65세 이상 인천 거주 50%', rate:50, firstHourFree:true, note:'인천시 주민등록 거주자가 직접 운전하고 운전면허증을 제시할 때. 최초 1시간은 면제됩니다.'},
+      {id:'noplate',  label:'승용차부제 참여 50%', rate:50, note:'인천시 승용차부제 참여 차량(월 정기 30%).'},
+      {id:'free',     label:'임산부 · 모범납세자 · 자원봉사자 100%', rate:100, note:'임산부는 인천시 거주자여야 하고 산모수첩 등 증빙이 필요합니다.'}
+    ]
+  };
+
+  var state = { place:'airport', type:'short', discount:'none' };
+
+  var el = {
+    typeChips: document.getElementById('typeChips'),
+    rateLine: document.getElementById('rateLine'),
+    dtIn: document.getElementById('dtIn'),
+    dtOut: document.getElementById('dtOut'),
+    durText: document.getElementById('durText'),
+    errBox: document.getElementById('errBox'),
+    discount: document.getElementById('discount'),
+    discountNote: document.getElementById('discountNote'),
+    resBadge: document.getElementById('resBadge'),
+    resNum: document.getElementById('resNum'),
+    resSub: document.getElementById('resSub'),
+    resRows: document.getElementById('resRows'),
+    resFlags: document.getElementById('resFlags'),
+    resAmount: document.getElementById('resAmount'),
+    cmpBody: document.getElementById('cmpBody')
+  };
+
+  function won(n){ return n.toLocaleString('ko-KR'); }
+  function pad(n){ return n < 10 ? '0' + n : '' + n; }
+  function toInput(d){
+    return d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate())
+      + 'T' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
+  function typeOf(){
+    return PLACES[state.place].types.filter(function(t){ return t.id === state.type; })[0]
+      || PLACES[state.place].types[0];
+  }
+  function discountOf(){
+    var list = DISCOUNTS[state.place];
+    return list.filter(function(d){ return d.id === state.discount; })[0] || list[0];
+  }
+
+  /* ── 입력값 ─────────────────────────────── */
+  function readMinutes(){
+    if (!el.dtIn.value || !el.dtOut.value) return null;
+    var a = new Date(el.dtIn.value);
+    var b = new Date(el.dtOut.value);
+    if (isNaN(a.getTime()) || isNaN(b.getTime())) return null;
+    return Math.round((b.getTime() - a.getTime()) / 60000);
+  }
+
+  function durationText(min){
+    if (min <= 0) return '0분';
+    var d = Math.floor(min / 1440);
+    var h = Math.floor((min % 1440) / 60);
+    var m = min % 60;
+    var parts = [];
+    if (d) parts.push(d + '일');
+    if (h) parts.push(h + '시간');
+    if (m) parts.push(m + '분');
+    return parts.join(' ') + ' (' + won(min) + '분)';
+  }
+
+  /* ── 할인 적용 ──────────────────────────── */
+  function applyDiscount(base, minutes){
+    var d = discountOf();
+    if (!d.rate) return { fee: base, saved: 0, d: d };
+    var target;
+    if (d.rate >= 100){
+      target = 0;
+    } else if (d.firstHourFree){
+      var firstHour = typeOf().fee(Math.min(60, minutes));
+      target = Math.max(0, base - firstHour) * (1 - d.rate / 100);
+    } else {
+      target = base * (1 - d.rate / 100);
+    }
+    target = Math.floor(target / 100) * 100;   /* 100원 미만 절사 */
+    return { fee: target, saved: base - target, d: d };
+  }
+
+  /* ── 그리기 ─────────────────────────────── */
+  function paintTypes(){
+    var types = PLACES[state.place].types;
+    el.typeChips.innerHTML = '';
+    types.forEach(function(t){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip';
+      b.dataset.type = t.id;
+      b.setAttribute('aria-pressed', t.id === state.type ? 'true' : 'false');
+      b.innerHTML = t.name + '<small>' + t.sub + '</small>';
+      b.addEventListener('click', function(){
+        state.type = t.id;
+        paintAll();
+      });
+      el.typeChips.appendChild(b);
+    });
+    document.querySelectorAll('.seg-btn').forEach(function(btn){
+      btn.setAttribute('aria-pressed', btn.dataset.place === state.place ? 'true' : 'false');
+    });
+    el.rateLine.innerHTML = typeOf().rate;
+  }
+
+  function paintDiscountOptions(){
+    var list = DISCOUNTS[state.place];
+    var keep = list.some(function(d){ return d.id === state.discount; }) ? state.discount : 'none';
+    state.discount = keep;
+    el.discount.innerHTML = '';
+    list.forEach(function(d){
+      var o = document.createElement('option');
+      o.value = d.id;
+      o.textContent = d.label;
+      if (d.id === keep) o.selected = true;
+      el.discount.appendChild(o);
+    });
+    el.discountNote.textContent = discountOf().note;
+  }
+
+  function paintResult(minutes){
+    var t = typeOf();
+    var base = t.fee(minutes);
+    var res = applyDiscount(base, minutes);
+    var flags = [];
+
+    /* 운서역은 시간에 따라 급지가 자동으로 바뀐다 */
+    if (state.place === 'unseo'){
+      var wantLong = minutes > 1440;
+      if ((wantLong && state.type !== 'long') || (!wantLong && state.type !== 'day')){
+        state.type = wantLong ? 'long' : 'day';
+        paintTypes();
+        t = typeOf();
+        el.rateLine.innerHTML = t.rate;
+      }
+    }
+    if (state.place === 'unseo' && minutes > 1440){
+      flags.push({ text:'24시간을 넘겨 첫날부터 1급지(10,000원/일)로 다시 계산했습니다.', bad:false });
+    }
+    if (state.place === 'airport' && state.type === 'reserve' && minutes < 72 * 60){
+      flags.push({ text:'예약주차는 72시간(3일) 미만이어도 3일분 27,000원이 부과되어, 이 기간에는 장기주차가 더 쌉니다.' });
+    }
+    if (state.place === 'airport' && state.type === 'reserve'){
+      var start = new Date(el.dtIn.value);
+      if (!isNaN(start.getTime()) && (start.getTime() - Date.now()) < 48 * 3600 * 1000){
+        flags.push({ text:'2026년 12월 1일 개정 약관부터 예약은 입차 48시간 전까지 신청해야 합니다.', bad:true });
+      }
+    }
+    if (state.place === 'unseo' && state.discount === 'transfer' && minutes > 1440){
+      flags.push({ text:'현장 요금표의 환승할인은 ‘당일 이용한정’이라, 24시간을 넘기는 주차에는 적용되지 않을 수 있습니다.', bad:true });
+    }
+
+    el.resBadge.textContent = PLACES[state.place].name + ' ' + t.name;
+    el.resNum.textContent = won(res.fee);
+    el.resAmount.classList.toggle('is-free', res.fee === 0);
+
+    var sub = PLACES[state.place].name + ' ' + t.name + '주차장 · ' + durationText(minutes);
+    if (res.d.rate) sub += ' · ' + res.d.label.replace(/\s*\d+%$/, '');
+    el.resSub.textContent = sub;
+
+    var rows = '';
+    rows += '<div><dt>정가</dt><dd>' + won(base) + '원</dd></div>';
+    if (res.d.rate){
+      rows += '<div><dt>감면 (' + res.d.rate + '%)</dt><dd class="minus">- ' + won(res.saved) + '원</dd></div>';
+    }
+    rows += '<div><dt>낼 돈</dt><dd>' + won(res.fee) + '원</dd></div>';
+    el.resRows.innerHTML = rows;
+
+    el.resFlags.innerHTML = '';
+    flags.forEach(function(f){
+      var p = document.createElement('p');
+      p.className = 'flag' + (f.bad ? ' bad' : '');
+      p.textContent = f.text;
+      el.resFlags.appendChild(p);
+    });
+  }
+
+  function paintCompare(minutes){
+    var rows = [
+      { key:'short',   place:'airport', nm:'인천공항 단기', sub:'1일 최대 24,000원', fee:airportShort(minutes) },
+      { key:'long',    place:'airport', nm:'인천공항 장기', sub:'1일 최대 9,000원',  fee:airportLong(minutes) },
+      { key:'reserve', place:'airport', nm:'인천공항 예약', sub:'72시간부터',        fee:airportReserve(minutes) },
+      { key:'unseo',   place:'unseo',   nm:'운서역 공영',   sub: minutes > 1440 ? '1급지 적용' : '3급지',  fee:unseo(minutes) }
+    ];
+    var best = Math.min.apply(null, rows.map(function(r){ return r.fee; }));
+    el.cmpBody.innerHTML = '';
+    rows.forEach(function(r){
+      var tr = document.createElement('tr');
+      var isNow = (r.place === state.place)
+        && (r.place === 'unseo' || r.key === state.type);
+      if (r.fee === best) tr.className = 'best';
+      if (isNow) tr.className += ' now';
+      var td1 = document.createElement('td');
+      td1.className = 'nm';
+      td1.innerHTML = r.nm + '<small>' + r.sub + '</small>';
+      var td2 = document.createElement('td');
+      td2.className = 'pr';
+      td2.textContent = won(r.fee) + '원';
+      tr.appendChild(td1);
+      tr.appendChild(td2);
+      el.cmpBody.appendChild(tr);
+    });
+  }
+
+  function paintAll(){
+    paintTypes();
+    var minutes = readMinutes();
+
+    if (minutes === null){
+      el.durText.textContent = '일시를 입력하세요';
+      el.errBox.hidden = true;
+      return;
+    }
+    if (minutes < 0){
+      el.durText.textContent = '—';
+      el.errBox.hidden = false;
+      el.errBox.textContent = '출차 시각이 입차 시각보다 빠릅니다. 두 시각을 다시 확인하세요.';
+      el.resNum.textContent = '0';
+      el.resSub.textContent = '입차·출차 시각을 확인하세요.';
+      el.resRows.innerHTML = '';
+      el.resFlags.innerHTML = '';
+      el.cmpBody.innerHTML = '';
+      return;
+    }
+    el.errBox.hidden = true;
+    el.durText.textContent = durationText(minutes);
+    paintResult(minutes);
+    paintDurationSync();
+    paintCompare(minutes);
+  }
+
+  /* 운서역 급지 칩을 실제 적용값과 맞춘다 */
+  function paintDurationSync(){
+    var minutes = readMinutes();
+    if (minutes === null) return;
+    if (state.place !== 'unseo') return;
+    var want = minutes > 1440 ? 'long' : 'day';
+    if (state.type !== want){
+      state.type = want;
+      paintTypes();
+    }
+  }
+
+  /* ── 이벤트 ─────────────────────────────── */
+  document.querySelectorAll('.seg-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      if (state.place === btn.dataset.place) return;
+      state.place = btn.dataset.place;
+      state.type = PLACES[state.place].types[0].id;
+      state.discount = 'none';
+      paintDiscountOptions();
+      paintAll();
+    });
+  });
+
+  el.discount.addEventListener('change', function(){
+    state.discount = el.discount.value;
+    el.discountNote.textContent = discountOf().note;
+    paintAll();
+  });
+
+  el.dtIn.addEventListener('input', function(){
+    /* 입차를 바꾸면 기존 이용 시간을 유지한다 */
+    paintAll();
+  });
+  el.dtOut.addEventListener('input', paintAll);
+  el.dtIn.addEventListener('change', paintAll);
+  el.dtOut.addEventListener('change', paintAll);
+
+  document.querySelectorAll('[data-quick]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var minutes = parseInt(btn.dataset.quick, 10);
+      var start = el.dtIn.value ? new Date(el.dtIn.value) : new Date();
+      if (isNaN(start.getTime())) start = new Date();
+      var end = new Date(start.getTime() + minutes * 60000);
+      el.dtOut.value = toInput(end);
+      paintAll();
+    });
+  });
+
+  /* ── 처음 상태 ───────────────────────────── */
+  (function init(){
+    var start = new Date();
+    start.setMinutes(Math.ceil(start.getMinutes() / 10) * 10, 0, 0);
+    el.dtIn.value = toInput(start);
+    el.dtOut.value = toInput(new Date(start.getTime() + 3 * 3600 * 1000));
+    paintDiscountOptions();
+    paintAll();
+  })();
+
+})();
+</script>
+</body>
+</html>
