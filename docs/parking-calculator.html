@@ -276,6 +276,9 @@
   table.ref tr:last-child td{border-bottom:0;}
   table.ref td b{font-weight:800;}
   table.ref .nowrap{white-space:nowrap;}
+  table.ref.rates th:nth-child(1),table.ref.rates td:nth-child(1){width:58%;}
+  table.ref.rates th:nth-child(2),table.ref.rates td:nth-child(2){width:20%;}
+  table.ref.rates th:nth-child(3),table.ref.rates td:nth-child(3){width:22%;}
 
   /* ── 주의사항 목록 ─────────────────────────── */
   .notes{display:flex;flex-direction:column;gap:11px;margin-top:11px;}
@@ -403,6 +406,7 @@
           <select id="discount" aria-describedby="discountNote"></select>
         </div>
         <p class="sec-note" id="discountNote"></p>
+        <p class="sec-note">두 가지에 해당해도 감면율이 높은 <b>하나만</b> 적용됩니다. 100원 미만은 버립니다.</p>
       </section>
     </div>
 
@@ -467,7 +471,7 @@
 
     <h3 class="field-label" style="margin-top:16px;">감면 (중복 불가 · 높은 1개만)</h3>
     <div class="tbl-wrap">
-      <table class="ref">
+      <table class="ref rates">
         <thead>
           <tr><th>대상</th><th>인천공항</th><th>운서역</th></tr>
         </thead>
@@ -494,7 +498,7 @@
     <div class="notes">
       <div class="note-item warn">
         <h3>운서역 환승할인은 ‘당일’ 이용에 한정</h3>
-        <p>현장 요금표에 <b>환승할인(당일 이용한정)</b>으로 적혀 있습니다. 그날 수도권전철(공항철도 포함)을 타고 내린 기록이 확인돼야 50%가 적용되고, <b>며칠씩 세워두는 장기주차에는 적용되지 않을 수 있습니다.</b> 주차장↔역 환승이 확인돼야 하니 교통카드 이용내역을 준비하고, 무인정산기에서 감면이 안 잡히면 관제실(032-751-7847)에 문의하세요.</p>
+        <p>현장 요금표에 <b>환승할인(당일 이용한정)</b>으로 적혀 있습니다. 그날 수도권전철(공항철도 포함)에서 <b>내린 기록(하차 태그)</b>이 확인돼야 50%가 적용되고, <b>며칠씩 세워두는 장기주차에는 적용되지 않을 수 있습니다.</b> 주차장↔역 환승이 확인돼야 하니 교통카드 이용내역을 준비하고, 무인정산기에서 감면이 안 잡히면 관제실(032-751-7847)에 문의하세요.</p>
       </div>
 
       <div class="note-item">
