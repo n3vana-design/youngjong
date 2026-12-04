@@ -1,0 +1,272 @@
+# 영종인포 — Pages CMS 설정 파일
+# https://pagescms.org/docs/configuration/
+#
+# app.pagescms.org 에서 n3vana-design/youngjong 저장소를 열면 이 파일대로 편집 화면이 만들어집니다.
+# 여기서 글을 저장하면 GitHub 에 커밋되고, .github/workflows/build.yml 이 build.py 를 돌려
+# docs/ 를 다시 만들어 배포합니다. (이 파일 자체는 사이트 빌드에 쓰이지 않습니다.)
+#
+# 이미지: static/assets 폴더에 올라가고, 본문에는 /static/assets/... 주소로 들어갑니다.
+#         build.py 가 static/ 을 docs/static/ 으로 복사하므로 그대로 나옵니다.
+
+media:
+  input: static/assets
+  output: /static/assets
+  categories: [image]
+  rename: safe
+
+content:
+  - name: ko
+    label: 한국어
+    type: group
+    items:
+      - name: posts
+        label: 블로그 글 (한국어)
+        type: collection
+        path: posts
+        icon: News01
+        subfolders: false
+        filename: '{year}-{month}-{day}-{fields.slug}.md'
+        view:
+          fields: [title, date, categories]
+          default: { sort: date, order: desc }
+        fields:
+          - name: title
+            label: 제목
+            type: string
+            required: true
+          - name: slug
+            label: 주소 이름 (영문)
+            type: string
+            pattern:
+              regex: '^[a-z0-9]+(-[a-z0-9]+)*$'
+              message: '영문 소문자·숫자·하이픈만 씁니다. 예: drt-naming-christmas-lights'
+            description: '새 글을 쓸 때 채웁니다. 파일 이름과 글 주소가 됩니다. 예: drt-naming-christmas-lights → posts/2026-12-05-drt-naming-christmas-lights.md. 이미 있는 글은 비워 두어도 됩니다.'
+          - name: date
+            label: 작성일
+            type: date
+            required: true
+            options:
+              format: yyyy-MM-dd
+          - name: updated
+            label: 고친 날
+            type: date
+            options:
+              format: yyyy-MM-dd
+            description: '내용을 고쳤을 때 바꿉니다. 비우면 작성일로 표시됩니다.'
+          - name: summary
+            label: 요약
+            type: text
+            required: true
+            pattern:
+              regex: '^.+$'
+              message: '줄바꿈 없이 한 줄로 적어 주세요.'
+            description: '목록과 검색 결과에 나갈 한두 문장.'
+          - name: categories
+            label: 카테고리
+            type: select
+            required: true
+            options:
+              multiple: true
+              values:
+                - 생활소식
+                - 지원금·혜택
+                - 문화·행사
+                - 교통·공고
+          - name: tags
+            label: 태그
+            type: string
+            list: true
+            description: '한 칸에 하나씩. 쉼표는 넣지 않습니다.'
+          - name: keyfacts
+            label: 핵심 요약 (3줄)
+            type: string
+            list: true
+            description: '본문 위 상자에 들어갑니다. 한 칸에 한 줄씩, 세 줄이 보기 좋습니다.'
+          - name: faq
+            label: 자주 묻는 질문
+            type: string
+            list: true
+            description: '한 칸에 "질문? | 답변" 형식으로 씁니다. 세로줄(|) 앞뒤에 띄어쓰기를 넣습니다.'
+          - name: apply_start
+            label: 신청 시작일
+            type: date
+            options:
+              format: yyyy-MM-dd
+          - name: apply_end
+            label: 신청 마감일
+            type: date
+            options:
+              format: yyyy-MM-dd
+            description: '마감 페이지(/deadline.html)와 D-day 배지에 씁니다.'
+          - name: deadline_label
+            label: 마감 문구
+            type: string
+            description: '예: 신청 마감, 접수 마감'
+          - name: featured
+            label: 첫 화면 추천
+            type: boolean
+            default: false
+          - name: image
+            label: 대표 이미지
+            type: image
+            description: '목록 썸네일과 공유 카드에 씁니다. static/assets/images 에 올라갑니다.'
+            options:
+              path: images
+          - name: body
+            label: 본문
+            type: rich-text
+            description: '마크다운으로 저장됩니다. "::: note 제목"으로 시작하는 안내 상자처럼 특별한 블록은 Source 보기에서 그대로 두고 고칩니다.'
+
+      - name: pages
+        label: 고정 페이지 (한국어)
+        type: collection
+        path: pages
+        icon: File01
+        subfolders: false
+        operations:
+          create: false
+          rename: false
+          delete: false
+        fields:
+          - name: title
+            label: 제목
+            type: string
+            required: true
+          - name: description
+            label: 설명
+            type: text
+            description: '검색 결과와 공유 카드에 나갈 한두 문장.'
+          - name: updated
+            label: 고친 날
+            type: date
+            options:
+              format: yyyy-MM-dd
+          - name: body
+            label: 본문
+            type: rich-text
+            description: '문의 페이지의 [[CONTACT_CHANNELS]]·[[CONTACT_EMAIL]] 은 build.py 가 실제 연락처로 바꾸는 자리표시자입니다. 지우지 마세요.'
+
+  - name: en
+    label: English
+    type: group
+    items:
+      - name: posts-en
+        label: Blog posts (English)
+        type: collection
+        path: en/posts
+        icon: News01
+        subfolders: false
+        filename: '{year}-{month}-{day}-{fields.slug}.md'
+        view:
+          fields: [title, date, categories]
+          default: { sort: date, order: desc }
+        fields:
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: slug
+            label: Slug (file name)
+            type: string
+            pattern:
+              regex: '^[a-z0-9]+(-[a-z0-9]+)*$'
+              message: 'Lowercase letters, numbers and hyphens only. Example: year-end-tax-checklist'
+            description: 'Used for the file name and URL. Keep it identical to the Korean post file name to link the two as translations. Existing posts can leave it empty.'
+          - name: date
+            label: Date
+            type: date
+            required: true
+            options:
+              format: yyyy-MM-dd
+          - name: updated
+            label: Updated
+            type: date
+            options:
+              format: yyyy-MM-dd
+          - name: summary
+            label: Summary
+            type: text
+            required: true
+            pattern:
+              regex: '^.+$'
+              message: 'Keep it on one line.'
+            description: 'One or two sentences for listings and search results.'
+          - name: categories
+            label: Categories
+            type: select
+            required: true
+            options:
+              multiple: true
+              values:
+                - { value: life, label: Life in Yeongjong }
+                - { value: benefits, label: Grants & Benefits }
+                - { value: culture, label: Culture & Events }
+                - { value: traffic, label: Transport & Notices }
+          - name: tags
+            label: Tags
+            type: string
+            list: true
+          - name: keyfacts
+            label: Key facts
+            type: string
+            list: true
+            description: 'Shown in the box above the article, one line each.'
+          - name: faq
+            label: FAQ
+            type: string
+            list: true
+            description: 'One per line in the form "Question? | Answer". Keep the space around the pipe.'
+          - name: apply_start
+            label: Application opens
+            type: date
+            options:
+              format: yyyy-MM-dd
+          - name: apply_end
+            label: Application closes
+            type: date
+            options:
+              format: yyyy-MM-dd
+          - name: deadline_label
+            label: Deadline label
+            type: string
+          - name: featured
+            label: Featured on the home page
+            type: boolean
+            default: false
+          - name: image
+            label: Cover image
+            type: image
+            options:
+              path: images
+          - name: body
+            label: Body
+            type: rich-text
+            description: 'Saved as Markdown. Edit special blocks such as "::: note Title" in Source view.'
+
+      - name: pages-en
+        label: Fixed pages (English)
+        type: collection
+        path: en/pages
+        icon: File01
+        subfolders: false
+        operations:
+          create: false
+          rename: false
+          delete: false
+        fields:
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: description
+            label: Description
+            type: text
+          - name: updated
+            label: Updated
+            type: date
+            options:
+              format: yyyy-MM-dd
+          - name: body
+            label: Body
+            type: rich-text
+            description: 'The [[CONTACT_CHANNELS]] and [[CONTACT_EMAIL]] placeholders on the contact page are replaced by build.py. Do not delete them.'
