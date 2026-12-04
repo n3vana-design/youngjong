@@ -20,6 +20,12 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://yeongjonginfo.com/posts/2026-12-04-yen-820-incheon-airport-exchange-guide.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://yeongjonginfo.com/posts/2026-12-04-year-end-tax-checklist.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
@@ -150,7 +156,7 @@
     <xhtml:link rel="alternate" hreflang="ko" href="https://yeongjonginfo.com/category/life.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://yeongjonginfo.com/en/category/life.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://yeongjonginfo.com/category/life.html"/>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
