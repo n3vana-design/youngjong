@@ -259,10 +259,7 @@
   .cmp .nm small{display:block;font-size:10.5px;font-weight:600;color:var(--sub);}
   .cmp .pr{font-weight:800;letter-spacing:-.01em;white-space:nowrap;}
   .cmp tr.best .pr{color:var(--accent);}
-  .cmp tr.best .nm::after{
-    content:"최저";margin-left:6px;font-size:9.5px;font-weight:800;color:var(--accent-ink);
-    background:var(--accent);border-radius:5px;padding:2px 4px;vertical-align:1px;
-  }
+  .cmp tr.best .nm small::after{content:" · 최저";color:var(--accent);font-weight:800;}
   .cmp tr.now{background:var(--accent-soft);}
   .cmp tr.now .nm::before{content:"▶ ";font-size:9px;color:var(--accent);}
 
