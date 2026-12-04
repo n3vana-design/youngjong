@@ -615,12 +615,15 @@
       name: '인천공항',
       types: [
         { id:'short',   name:'단기',      sub:'1일 최대 24,000원',
+          badge:'인천공항 단기', full:'인천공항 단기주차장',
           rate:'최초 <b>10분 무료</b> · 기본 30분 1,200원 · 이후 15분당 600원 · <b>1일 최대 24,000원</b>',
           fee: airportShort },
         { id:'long',    name:'장기',      sub:'1일 최대 9,000원',
+          badge:'인천공항 장기', full:'인천공항 장기주차장',
           rate:'최초 <b>10분 무료</b> · 1시간당 1,000원 · <b>1일 최대 9,000원</b>',
           fee: airportLong },
         { id:'reserve', name:'예약주차',  sub:'72시간부터',
+          badge:'인천공항 예약', full:'인천공항 예약주차장',
           rate:'최초 <b>10분 무료</b> · 1시간당 1,000원 · <b>1일 최대 9,000원</b> · 72시간(3일) 미만은 3일분',
           fee: airportReserve }
       ]
@@ -629,9 +632,11 @@
       name: '운서역',
       types: [
         { id:'day',  name:'24시간 이내', sub:'3급지 · 4,000원',
+          badge:'운서역 3급지', full:'운서역 공영주차장 3급지(24시간 이내)',
           rate:'최초 <b>30분 400원</b> · 이후 15분당 200원 · 5시간 이상 <b>전일 4,000원</b>',
           fee: unseo },
         { id:'long', name:'24시간 초과', sub:'1급지 · 10,000원',
+          badge:'운서역 1급지', full:'운서역 공영주차장 1급지(24시간 초과)',
           rate:'24시간을 넘기면 첫날부터 1급지 · <b>전일 10,000원</b>',
           fee: unseo }
       ]
@@ -803,13 +808,11 @@
       flags.push({ text:'현장 요금표의 환승할인은 ‘당일 이용한정’이라, 24시간을 넘기는 주차에는 적용되지 않을 수 있습니다.', bad:true });
     }
 
-    el.resBadge.textContent = PLACES[state.place].name + ' ' + t.name;
+    el.resBadge.textContent = t.badge;
     el.resNum.textContent = won(res.fee);
     el.resAmount.classList.toggle('is-free', res.fee === 0);
 
-    var sub = PLACES[state.place].name + ' ' + t.name + '주차장 · ' + durationText(minutes);
-    if (res.d.rate) sub += ' · ' + res.d.label.replace(/\s*\d+%$/, '');
-    el.resSub.textContent = sub;
+    el.resSub.textContent = t.full + ' · ' + durationText(minutes);
 
     var rows = '';
     rows += '<div><dt>정가</dt><dd>' + won(base) + '원</dd></div>';
@@ -836,12 +839,16 @@
       { key:'unseo',   place:'unseo',   nm:'운서역 공영',   sub: minutes > 1440 ? '1급지 적용' : '3급지',  fee:unseo(minutes) }
     ];
     var best = Math.min.apply(null, rows.map(function(r){ return r.fee; }));
+    var bestMarked = false;
     el.cmpBody.innerHTML = '';
     rows.forEach(function(r){
       var tr = document.createElement('tr');
       var isNow = (r.place === state.place)
         && (r.place === 'unseo' || r.key === state.type);
-      if (r.fee === best) tr.className = 'best';
+      if (r.fee === best && !bestMarked){
+        tr.className = 'best';
+        bestMarked = true;
+      }
       if (isNow) tr.className += ' now';
       var td1 = document.createElement('td');
       td1.className = 'nm';
