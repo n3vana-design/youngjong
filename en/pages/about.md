@@ -50,7 +50,7 @@ Yeongjongdo is known mainly as the island with the airport, but living here tell
 
 ### Written by someone who reads the tide table
 
-That goes double for the sea. I fish more than I probably should — octopus when the season opens, and eging for swordtip squid when the water cools — and I go out on the flats at night for *haerujil*, gathering shellfish and octopus by lamplight at low tide. I know how much the tide changes the same patch of water. So the fishing and tidal-flat guides here carry the tide table alongside the experience, rather than repeating where someone caught what. Closed seasons and minimum size limits come from the official notice, never from memory, and a night on the flats is described together with what to bring and how to get back.
+That goes double for the sea. I fish more than I probably should — octopus when the season opens, and eging for swordtip squid when the water cools, both of which I would call decent by now — and I go out on the flats at night for *haerujil*, gathering shellfish and octopus by lamplight at low tide. I know how much the tide changes the same patch of water. So the fishing and tidal-flat guides here carry the tide table alongside the experience, rather than repeating where someone caught what. Closed seasons and minimum size limits come from the official notice, never from memory, and a night on the flats is described together with what to bring and how to get back.
 
 ::: note What this site tries to keep
 The most useful guide to a place is written by someone who has walked it. That is why every article keeps its dates and sources, why nothing is written from a guess, and why anything about the sea comes with the tide and the safety notes attached.
