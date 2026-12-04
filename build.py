@@ -49,7 +49,7 @@ import subprocess
 import sys
 import xml.etree.ElementTree
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import urljoin, urlparse
 
 ROOT = Path(__file__).resolve().parent
 TEMPLATES = ROOT / "templates"
@@ -2135,6 +2135,82 @@ def build_feed(posts: list[dict], lang: str = "ko") -> str:
 
 
 # ---------------------------------------------------------------------------
+# RSS 2.0 (네이버 서치어드바이저 RSS 제출용)
+# ---------------------------------------------------------------------------
+_RSS_WEEKDAYS = ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
+_RSS_MONTHS = (
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+    "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+)
+
+
+def rss_pubdate(value: str) -> str:
+    """RFC 822 형식 날짜 (네이버 RSS 제출 기준)."""
+    day = dt.date.fromisoformat(iso_date(value))
+    return (
+        f"{_RSS_WEEKDAYS[day.weekday()]}, {day.day:02d} {_RSS_MONTHS[day.month - 1]} "
+        f"{day.year:04d} 09:00:00 +0900"
+    )
+
+
+def absolutize_html(body: str, base: str) -> str:
+    """피드 안의 상대 링크를 절대 주소로 바꿉니다."""
+
+    def repl(match: re.Match[str]) -> str:
+        attr, target = match.group(1), match.group(2)
+        if target.startswith(("http://", "https://", "//", "#", "mailto:", "data:")):
+            return match.group(0)
+        return f'{attr}="{urljoin(base, target)}"'
+
+    return re.sub(r'(href|src)="([^"]+)"', repl, body)
+
+
+def build_rss(posts: list[dict], lang: str = "ko") -> str:
+    if lang == "ko":
+        name, tagline = CONFIG["name"], CONFIG["tagline"]
+        self_url, site_url = f"{BASE_URL}/rss.xml", f"{BASE_URL}/"
+    else:
+        name, tagline = CONFIG["name_en"], CONFIG["tagline_en"]
+        self_url, site_url = f"{BASE_URL}/en/rss.xml", f"{BASE_URL}/en/"
+    items: list[str] = []
+    for post in posts:
+        path = post.get("path") or f"posts/{post['slug']}.html"
+        link = url_for(path)
+        body = ""
+        page = OUT / path
+        if page.exists():
+            match = re.search(
+                r'<article class="post">(.*?)</article>',
+                page.read_text(encoding="utf-8"),
+                re.S,
+            )
+            if match:
+                body = absolutize_html(match.group(1).strip(), link)
+        description = f"{post['summary']}\n{body}" if body else post["summary"]
+        items.append(
+            "    <item>\n"
+            f"      <title>{esc(post['title'])}</title>\n"
+            f"      <link>{link}</link>\n"
+            f"      <description>{esc(description)}</description>\n"
+            f"      <pubDate>{rss_pubdate(post['updated'])}</pubDate>\n"
+            f'      <guid isPermaLink="true">{link}</guid>\n'
+            "    </item>"
+        )
+    return (
+        '<?xml version="1.0" encoding="utf-8"?>\n'
+        '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n'
+        "  <channel>\n"
+        f"    <title>{esc(name)}</title>\n"
+        f"    <link>{site_url}</link>\n"
+        f"    <description>{esc(tagline)}</description>\n"
+        f"    <language>{'ko' if lang == 'ko' else 'en'}</language>\n"
+        f'    <atom:link href="{self_url}" rel="self" type="application/rss+xml"/>\n'
+        + "\n".join(items)
+        + "\n  </channel>\n</rss>\n"
+    )
+
+
+# ---------------------------------------------------------------------------
 # 검사
 # ---------------------------------------------------------------------------
 def verify_output() -> tuple[int, list[str]]:
@@ -2164,7 +2240,7 @@ def verify_output() -> tuple[int, list[str]]:
                 problems.append(f"{path.relative_to(OUT)} → 없는 링크: {target}")
     for required in (
         "index.html", "about.html", "privacy.html", "contact.html",
-        "robots.txt", "sitemap.xml", "ads.txt", "feed.xml",
+        "robots.txt", "sitemap.xml", "ads.txt", "feed.xml", "rss.xml",
         "deadline.html", "search.html", "search-index.json", "routine.html",
         "static/og/default.png", "static/og/logo.png",
         "en/index.html", "en/about.html", "en/privacy.html", "en/contact.html",
@@ -2172,7 +2248,7 @@ def verify_output() -> tuple[int, list[str]]:
     ):
         if not (OUT / required).exists():
             problems.append(f"필수 파일 누락: {required}")
-    for xml_name in ("sitemap.xml", "feed.xml", "en/feed.xml"):
+    for xml_name in ("sitemap.xml", "feed.xml", "rss.xml", "en/feed.xml", "en/rss.xml"):
         target = OUT / xml_name
         if not target.exists():
             continue
@@ -2260,6 +2336,8 @@ def build() -> tuple[int, int, int, int]:
     )
     (OUT / "feed.xml").write_text(build_feed(posts, "ko"), encoding="utf-8")
     (OUT / "en" / "feed.xml").write_text(build_feed(en_posts, "en"), encoding="utf-8")
+    (OUT / "rss.xml").write_text(build_rss(posts, "ko"), encoding="utf-8")
+    (OUT / "en" / "rss.xml").write_text(build_rss(en_posts, "en"), encoding="utf-8")
     (OUT / ".nojekyll").write_text("", encoding="utf-8")
     cname = str(CONFIG.get("cname", "")).strip()
     if cname:
