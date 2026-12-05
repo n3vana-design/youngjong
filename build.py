@@ -1992,6 +1992,13 @@ Sitemap: {BASE_URL}/sitemap.xml
 
 
 def build_ads_txt() -> str:
+    client = str(CONFIG.get("adsense_client", "")).strip()
+    pub = client.replace("ca-", "", 1) if client else ""
+    if pub.startswith("pub-"):
+        return (
+            "# ads.txt — Google AdSense 게시자 인증\n"
+            f"google.com, {pub}, DIRECT, f08c47fec0942fa0\n"
+        )
     return """# ads.txt — Google AdSense 승인 후 사용하세요.
 # 1) 아래 마지막 줄의 주석(#)을 풀고
 # 2) pub-0000000000000000 을 애드센스 사이트의 게시자 ID로 바꿉니다.
