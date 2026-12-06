@@ -27,19 +27,16 @@
   <meta name="twitter:title" content="영종인포 — 영종구·인천 생활소식과 지원금을 한곳에">
   <meta name="twitter:description" content="영종구청 공지와 인천시 지원금, 문화행사, 교통 소식을 직접 확인해 정리하는 지역 생활 매거진입니다.">
   <meta name="twitter:image" content="https://yeongjonginfo.com/static/og/default.png">
-  <meta name="theme-color" content="#0f5b4e">
+  <meta name="theme-color" content="#0a1b2b">
 
   <link rel="icon" href="static/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="static/style.css">
   <link rel="alternate" type="application/atom+xml" title="영종인포 새 글 피드" href="feed.xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Serif+KR:wght@600;700;900&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&family=Noto+Sans+KR:wght@400;500;700;800;900&family=Noto+Serif+KR:wght@600;700;900&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet">
 
   <!-- 애드센스 사이트 소유 확인용 메타 태그가 필요하면 이 아래에 넣으세요. -->
-  <!-- 애드센스 승인 후 사이트 전체 광고 스크립트를 아래 주석 안에 넣으세요.
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
-  -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-YRDVPSJYTT"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -53,6 +50,17 @@
 <body class="lang-ko">
   <a class="skip-link" href="#main">본문 바로가기</a>
 
+  <div class="topbar">
+    <div class="wrap topbar-inner">
+      <span class="tb-date" data-today>—</span>
+      <div class="tb-ticker"><b>마감 임박</b><span class="tb-item" data-until="2026-12-06"><a href="posts/2026-12-05-yeongjong-jobs-alba-tide-events-guide.html">영종도 채용·주부알바 6곳·12월6일…</a></span><i>·</i><span class="tb-item" data-until="2026-12-15"><a href="posts/2026-12-02-drt-naming-christmas-lights.html">영종구 DRT 이름 공모 12월 15일까지…</a></span><i>·</i><span class="tb-item" data-until="2026-12-16"><a href="posts/2026-12-02-yeongjong-legal-tax-counseling-culture.html">영종구 무료 법률·세무상담 12월 16일…</a></span></div>
+      <div class="tb-right">
+        <span class="tb-weather" data-today-weather hidden></span>
+        <a class="tb-tide" href="posts/2026-12-02-yeongjong-haerugil-fishing-guide.html"><span>오늘</span><strong data-today-tide>물때 보기</strong></a>
+      </div>
+    </div>
+  </div>
+
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="index.html" aria-label="영종인포 홈">
@@ -62,342 +70,216 @@
           <small>영종구·인천 생활소식과 지원금을 한곳에</small>
         </span>
       </a>
-      <div class="header-tools">
-        <nav class="nav" aria-label="주요 메뉴">
+      <nav class="nav" id="site-nav" aria-label="주요 메뉴">
           <a href="index.html" aria-current="page">홈</a>
-        <a href="category/life.html">생활소식</a>
-        <a href="category/benefits.html">지원금·혜택</a>
-        <a href="category/culture.html">문화·행사</a>
-        <a href="category/traffic.html">교통·공고</a>
-        <a href="deadline.html">마감</a>
-        <a href="routine.html">루틴</a>
-        <a href="parking-calculator.html">주차 계산기</a>
-        <a href="search.html">검색</a>
-        <a href="about.html">소개</a>
-        </nav>
+          <a href="category/life.html">생활소식</a>
+          <a href="category/benefits.html">지원금·혜택</a>
+          <a href="category/culture.html">문화·행사</a>
+          <a href="category/traffic.html">교통·공고</a>
+          <a href="deadline.html">마감</a>
+      </nav>
+      <div class="header-tools">
+        <a class="btn-search" href="search.html"><span aria-hidden="true">🔍</span>검색</a><a class="btn-calc" href="parking-calculator.html"><span aria-hidden="true">🧮</span>주차 계산기</a>
         <div class="lang-switch" role="group" aria-label="언어 선택"><a href="index.html" lang="ko" hreflang="ko" aria-current="true">KR</a><a href="en/index.html" lang="en" hreflang="en">EN</a></div>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="메뉴 열기">
+          <i aria-hidden="true"></i>
+        </button>
       </div>
     </div>
   </header>
 
   <main id="main">
   <div class="wrap">
-    <section class="today-strip" data-today-strip data-src="static/data/today.json">
-      <p class="today-date"><span class="today-eyebrow">오늘의 영종</span><strong data-today>—</strong></p>
-      <div class="today-chips">
-        <span class="today-chip is-count" data-deadline-count>마감 일정</span>
-        <span class="today-chip" data-today-weather hidden></span>
-        <span class="today-chip" data-today-air hidden></span>
-        <span class="today-chip" data-today-tide hidden></span>
+    <section class="lead">
+      <div class="lead-grid">
+        <article class="p-hero">
+          <div class="p-hero-main">
+            <a class="p-hero-photo" href="posts/2026-12-05-yeongjong-jobs-alba-tide-events-guide.html" tabindex="-1" aria-hidden="true"><img src="static/assets/images/2026-12-05-hanagae-mudflat.jpg" alt="" width="1280" height="720" fetchpriority="high" decoding="async"></a>
+            <div class="p-hero-body">
+              <p class="kicker">주요 기사 · <a href="category/life.html">생활소식</a></p>
+              <h1><a href="posts/2026-12-05-yeongjong-jobs-alba-tide-events-guide.html">영종도 채용·주부알바 6곳·12월6일 소무의도 물때·무료 기프티콘</a></h1>
+              <p class="deck">12월 9~10일 마감하는 인천공항에너지 정규직·영종구청 기간제·제설 단기알바부터 GS더프레시·우지커피·더벤티 주부알바까지 6건, 12월 6일 소무의도 간조 08:49와 사리 진입 일정, 12월 6일 밤 끝나는 무료 기프티콘 4건을 영종인포가 한 번에 정리했습니다.</p>
+              <div class="meta">
+                <span class="who">영종인포 편집부</span><i></i><span>2026.12.05 확인</span><i></i><span>15분 읽기</span>
+              </div>
+            </div>
+          </div>
+          <dl class="hero-facts" style="--n:3"><div><dt>소무의도 간조</dt><dd>08:49<small>· 조위 135cm</small></dd></div><div><dt>채용·알바</dt><dd>6곳<small>· 12월 9~10일 마감</small></dd></div><div><dt>무료 기프티콘</dt><dd>4건<small>· 12월 6일 밤 마감</small></dd></div></dl>
+        </article>
+        <aside class="rail">
+          <section class="panel">
+            <div class="panel-head"><span class="dot"></span><h2>주요 안내</h2>
+              <a class="more" href="category/life.html">카테고리별 보기</a></div>
+            <ol class="rank"><li><a href="posts/2026-12-02-incheon-airport-parking-guide.html"><span class="no">01</span><span class="txt"><strong>인천공항 주차요금 2026 — 장기주차…</strong><span>인천공항 단기주차장은 하루 최대 24,000원, 장기·예약주차장은 9,000원입니다. 경차·다자녀·저공해 감면 조건과 2026년 12월 1일 바뀐 예약주차 약관, 무료 셔틀 5개 노선의 배차 간격을 영종인포가 표로 정리했습니다.</span></span></a></li><li><a href="posts/2026-12-02-yeongjong-haerugil-fishing-guide.html"><span class="no">02</span><span class="txt"><strong>영종도 해루질 물때 보는 법 — 소무의도·금어기·주차·안전…</strong><span>해루질은 물때를 잘못 보면 고립되고, 금어기를 모르면 벌금 대상이 됩니다. 소무의도 물때 읽는 법과 인천 지역 금어기·금지체장, 하나개·소무의도·을왕리 주차와 화장실, 최근 고립 사고 통계까지 영종인포가 한 번에 정리했습니다.</span></span></a></li><li><a href="posts/2026-12-04-year-end-tax-checklist.html"><span class="no">03</span><span class="txt"><strong>2026 연말정산 12월 체크리스트…</strong><span>2026 연말정산은 12월 31일까지가 승부입니다. 총급여 5,000만 원 김 대리 예로 카드 25% 문턱, 온누리상품권·연금저축·IRP 900만 원, 고향사랑기부 10만 원, 월세·청약까지 12월에 바꿔야 할 다섯 가지를 영종인포가 정리했습니다.</span></span></a></li><li><a href="posts/2026-12-02-yeongjong-night-weekend-clinic-pharmacy.html"><span class="no">04</span><span class="txt"><strong>영종도 야간·주말 진료 병원, 심야약국 2곳 (2026년…</strong><span>영종도에서 밤이나 주말에 아플 때 갈 곳은 24시간 응급의료시설 영종국제병원과 달빛어린이병원 영종이엠365의원입니다. 공공심야약국 두 곳의 운영 요일과 전화번호, 상황별로 어디로 가야 하는지 영종인포가 정리했습니다.</span></span></a></li></ol>
+          </section>
+          <section class="panel">
+            <div class="panel-head"><span class="dot is-gold"></span><h2>최신 글</h2>
+              <a class="more" href="deadline.html">마감 캘린더 →</a></div>
+            <ul class="latest"><li><a href="posts/2026-12-05-yeongjong-jobs-alba-tide-events-guide.html"><span class="t">영종도 채용·주부알바 6곳·12월6일 소무의도…</span><time datetime="2026-12-05">12.05 · 생활소식</time></a></li><li><a href="posts/2026-12-05-incheon-airport-to-gangneung-sokcho-ktx-bus.html"><span class="t">인천공항 강릉 속초 가는 법 KTX 버스…</span><time datetime="2026-12-05">12.05 · 교통·공고</time></a></li><li><a href="posts/2026-12-05-incheon-airport-to-busan-transport-klook.html"><span class="t">인천공항 부산 가는 법 KTX 고속버스 비교·클룩…</span><time datetime="2026-12-05">12.05 · 교통·공고</time></a></li><li><a href="posts/2026-12-05-incheon-airport-t2-arex-timetable-guide.html"><span class="t">인천공항 T2 공항철도 시간표·직통열차 예매 할인…</span><time datetime="2026-12-05">12.05 · 교통·공고</time></a></li></ul>
+          </section>
+        </aside>
       </div>
-      <a class="today-link" href="deadline.html">마감·일정 전체 보기 →</a>
-      <script type="application/json" id="deadline-data">["2026-12-06", "2026-12-15", "2026-12-16", "2026-12-31", "2027-01-31", "2027-03-31"]</script>
+    <div class="quickband"><a href="parking-calculator.html"><span class="ico" aria-hidden="true">🧮</span><span class="lbl"><b>주차 계산기</b><span>출차 시각을 넣으면 요금이 나옵니다</span></span><span class="val">계산</span></a><a href="posts/2026-12-02-yeongjong-haerugil-fishing-guide.html"><span class="ico" aria-hidden="true">🌊</span><span class="lbl"><b>소무의도 물때</b><span>간조·조위·금어기 한눈에</span></span><span class="val">확인</span></a><a href="routine.html"><span class="ico" aria-hidden="true">💸</span><span class="lbl"><b>돈 버는 루틴</b><span>네이버페이·출석체크 하루 5분</span></span><span class="val">5분</span></a></div>
     </section>
-          <section class="hero">
-        <div class="hero-copy">
-          <p class="eyebrow">영종구 · 인천 생활 매거진</p>
-          <h1>영종에서<br>챙길 것만<br><em>짧게</em> 정리합니다</h1>
-          <p class="hero-lead">영종구청 공지와 인천시 지원금, 문화행사, 교통 소식을 직접 확인해 정리하는 지역 생활 매거진입니다.</p>
-          <div class="hero-actions">
-            <a class="button" href="posts/2026-12-02-yeongjong-legal-tax-counseling-culture.html">이번 주 소식 보기</a>
-            <a class="button button-ghost" href="category/benefits.html">지원금 모아보기</a>
+    <div class="portal-head">
+      <h2>네 갈래로 보는 영종</h2>
+      <p>교통·공고부터 지원금, 생활, 문화까지</p>
+    </div>
+    <section class="catband" id="cat-traffic" style="--c:#1f6fb2;--c2:#4a8fc7">
+      <div class="cat-head"><span class="bar"></span><h3>교통·공고</h3>
+        <span class="count">6편</span>
+        <a class="more" href="category/traffic.html">더보기 →</a></div>
+      <div class="cards">
+        <a class="acard" href="posts/2026-12-05-incheon-airport-to-gangneung-sokcho-ktx-bus.html">
+          <div class="ph"><img src="static/assets/images/2026-12-05-icn-gangneung/01-t2-b1-arex-direction-sign.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"></div>
+          <div class="body">
+            <h4>인천공항 강릉 속초 가는 법 KTX 버스 비교·설악산 투어</h4>
+            <p>인천공항에서 강릉·속초로 가는 길을 공식 자료로 비교했습니다. T2에서 강릉행 시외버스가 하루 9회(07:20~21:10), 우등 41,000원·약 3시간 50분입니다. 공항철도 51분+서울역 KTX 27,600원은 합계 40,600원·약 3시간으로 더 빠릅니다. 속초는 하루 4회·39,600원이고 막차가 15:10이라, 저녁 도착이면 강릉 KTX와 강릉발 버스를 이어 타야 합니다. 설악산 케이블카는 온라인 예매가 없어 당일 현장 발권(왕복 16,000원)입니다.</p>
+            <div class="meta"><b>교통·공고</b><i></i><span>12.05 확인</span><i></i><span>읽기 15분</span></div>
           </div>
-          <form class="search-box search-box-lg" action="search.html" method="get" role="search">
-            <label class="sr-only" for="q-top">사이트에서 찾기</label>
-            <input type="search" id="q-top" name="q" placeholder="주차요금, 심야약국, 통행료 감면…" autocomplete="off">
-            <button type="submit">검색</button>
-          </form>
-        </div>
-        <a class="hero-feature" href="posts/2026-12-02-yeongjong-legal-tax-counseling-culture.html">
-          <span class="hero-feature-label">이번 호</span>
-          <span class="hero-feature-cats"><span class="chip chip-life">생활소식</span><span class="chip chip-culture">문화·행사</span></span>
-          <strong>영종구 무료 법률·세무상담 12월 16일, 도서관·청년내일기지 행사</strong>
-          <span class="hero-feature-meta">2026년 12월 2일 (수) · 읽기 7분</span>
+        </a>        <a class="acard" href="posts/2026-12-05-incheon-airport-to-busan-transport-klook.html">
+          <div class="ph"><img src="static/assets/images/2026-12-05-icn-busan/01-t2-b1-bus-ticket-office.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"></div>
+          <div class="body">
+            <h4>인천공항 부산 가는 법 KTX 고속버스 비교·클룩 할인 티켓</h4>
+            <p>인천공항에서 부산까지 가는 세 가지 길을 공식 자료로 비교했습니다. 직통 고속·시외버스는 T2에서 하루 18회(05:30~23:30), 노포 53,900원·약 4시간 40분입니다. 공항철도+KTX는 67,400원·약 4시간으로 1시간 빠릅니다. 인천공항발 KTX 직통은 없고, 환승전용 내항기는 국제선 연결 승객만 탈 수 있습니다. 클룩 AREX 11,500원과 부산 인기 티켓 3종 가격도 함께 정리했습니다.</p>
+            <div class="meta"><b>교통·공고</b><i></i><span>12.05 확인</span><i></i><span>읽기 16분</span></div>
+          </div>
+        </a>        <a class="acard" href="posts/2026-12-05-incheon-airport-t2-arex-timetable-guide.html">
+          <div class="ph"><img src="static/assets/images/2026-12-05-icn-t2-arex/01-t2-station-timetable-2026-10-23.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"></div>
+          <div class="body">
+            <h4>인천공항 T2 공항철도 시간표·직통열차 예매 할인 총정리</h4>
+            <p>2026년 10월 23일 개정된 인천공항2터미널역 공항철도 시간표를 직통열차 28편과 일반열차 첫차·막차까지 정리했습니다. T2→서울역 직통열차 51분·13,000원, 클룩 온라인 11,500원, 서울역 도심공항터미널 무료 이용 조건까지 영종인포가 공식 자료로 확인했습니다.</p>
+            <div class="meta"><b>교통·공고</b><i></i><span>12.05 확인</span><i></i><span>읽기 16분</span></div>
+          </div>
         </a>
-      </section>
-    <div class="layout">
-      <section class="content">
-        <div class="section-head">
-          <h2 class="section-title">최신 글</h2>
-          <span class="section-count">전체 16편</span>
-        </div>
-        <nav class="filters" aria-label="카테고리 필터"><a class="filter is-active" href="index.html">전체</a><a class="filter" href="category/life.html">생활소식<span>8</span></a><a class="filter" href="category/benefits.html">지원금·혜택<span>5</span></a><a class="filter" href="category/culture.html">문화·행사<span>3</span></a><a class="filter" href="category/traffic.html">교통·공고<span>6</span></a></nav>
-        <div class="card-list">
-        <article class="card">
-          <a class="card-thumb" href="posts/2026-12-05-yeongjong-jobs-alba-tide-events-guide.html" tabindex="-1" aria-hidden="true">
-            <img src="static/assets/images/2026-12-05-hanagae-mudflat.jpg" alt="" width="640" height="360" loading="lazy" decoding="async">
-          </a>
-          <div class="card-text">
-            <div class="card-cats"><a class="chip chip-life" href="category/life.html">생활소식</a><a class="chip chip-benefits" href="category/benefits.html">지원금·혜택</a></div>
-            <h3 class="card-title"><a href="posts/2026-12-05-yeongjong-jobs-alba-tide-events-guide.html">영종도 채용·주부알바 6곳·12월6일 소무의도 물때·무료 기프티콘</a></h3>
-            <p class="card-summary">12월 9~10일 마감하는 인천공항에너지 정규직·영종구청 기간제·제설 단기알바부터 GS더프레시·우지커피·더벤티 주부알바까지 6건, 12월 6일 소무의도 간조 08:49와 사리 진입 일정, 12월 6일 밤 끝나는 무료 기프티콘 4건을 영종인포가 한 번에 정리했습니다.</p>
-            <div class="card-dday"><span class="dday" data-until="2026-12-06"><time datetime="2026-12-06">2026년 12월 6일 (일)</time><span class="dday-label">설문 이벤트 마감</span></span></div>
-            <div class="card-meta">
-              <time datetime="2026-12-05">2026년 12월 5일 (토)</time>
-              <span>읽기 15분</span>
-            </div>
+      </div>
+    </section>
+    <section class="catband" id="cat-benefits" style="--c:#b06a1f;--c2:#d99a55">
+      <div class="cat-head"><span class="bar"></span><h3>지원금·혜택</h3>
+        <span class="count">4편</span>
+        <a class="more" href="category/benefits.html">더보기 →</a></div>
+      <div class="cards">
+        <a class="acard" href="posts/2026-12-04-yen-820-incheon-airport-exchange-guide.html">
+          <div class="ghost"><b>1만 4,360원</b><span>10만 엔 환전 차이</span></div>
+          <div class="body">
+            <h4>엔화 820원대 최저, 인천공항 환전 10만 엔 1만 4,360원 차이</h4>
+            <p>원·엔 환율이 100엔당 820원대로 19년 만에 최저입니다. 인천공항 창구에서 그냥 바꾸면 10만 엔에 1만 2,924원을 더 냅니다. 앱 90% 우대·트래블카드와 비교하고 제2터미널 24시간 환전소까지 영종인포가 정리했습니다.</p>
+            <div class="meta"><b>지원금·혜택</b><i></i><span>12.04 확인</span><i></i><span>읽기 13분</span></div>
           </div>
-        </article>
-        <article class="card">
-          <a class="card-thumb" href="posts/2026-12-05-incheon-airport-to-gangneung-sokcho-ktx-bus.html" tabindex="-1" aria-hidden="true">
-            <img src="static/assets/images/2026-12-05-icn-gangneung/01-t2-b1-arex-direction-sign.jpg" alt="" width="640" height="360" loading="lazy" decoding="async">
-          </a>
-          <div class="card-text">
-            <div class="card-cats"><a class="chip chip-traffic" href="category/traffic.html">교통·공고</a></div>
-            <h3 class="card-title"><a href="posts/2026-12-05-incheon-airport-to-gangneung-sokcho-ktx-bus.html">인천공항 강릉 속초 가는 법 KTX 버스 비교·설악산 투어</a></h3>
-            <p class="card-summary">인천공항에서 강릉·속초로 가는 길을 공식 자료로 비교했습니다. T2에서 강릉행 시외버스가 하루 9회(07:20~21:10), 우등 41,000원·약 3시간 50분입니다. 공항철도 51분+서울역 KTX 27,600원은 합계 40,600원·약 3시간으로 더 빠릅니다. 속초는 하루 4회·39,600원이고 막차가 15:10이라, 저녁 도착이면 강릉 KTX와 강릉발 버스를 이어 타야 합니다. 설악산 케이블카는 온라인 예매가 없어 당일 현장 발권(왕복 16,000원)입니다.</p>
-            
-            <div class="card-meta">
-              <time datetime="2026-12-05">2026년 12월 5일 (토)</time>
-              <span>읽기 15분</span>
-            </div>
+        </a>        <a class="acard" href="posts/2026-12-04-year-end-tax-checklist.html">
+          <div class="ghost"><b data-until-num="2026-12-31">D-25</b><span>12월 31일까지</span></div>
+          <div class="body">
+            <h4>2026 연말정산 12월 체크리스트 — 카드·연금저축·고향사랑기부</h4>
+            <p>2026 연말정산은 12월 31일까지가 승부입니다. 총급여 5,000만 원 김 대리 예로 카드 25% 문턱, 온누리상품권·연금저축·IRP 900만 원, 고향사랑기부 10만 원, 월세·청약까지 12월에 바꿔야 할 다섯 가지를 영종인포가 정리했습니다.</p>
+            <div class="meta"><b>지원금·혜택</b><i></i><span>12.04 확인</span><i></i><span>읽기 17분</span></div>
           </div>
-        </article>
-        <article class="card">
-          <a class="card-thumb" href="posts/2026-12-05-incheon-airport-to-busan-transport-klook.html" tabindex="-1" aria-hidden="true">
-            <img src="static/assets/images/2026-12-05-icn-busan/01-t2-b1-bus-ticket-office.jpg" alt="" width="640" height="360" loading="lazy" decoding="async">
-          </a>
-          <div class="card-text">
-            <div class="card-cats"><a class="chip chip-traffic" href="category/traffic.html">교통·공고</a></div>
-            <h3 class="card-title"><a href="posts/2026-12-05-incheon-airport-to-busan-transport-klook.html">인천공항 부산 가는 법 KTX 고속버스 비교·클룩 할인 티켓</a></h3>
-            <p class="card-summary">인천공항에서 부산까지 가는 세 가지 길을 공식 자료로 비교했습니다. 직통 고속·시외버스는 T2에서 하루 18회(05:30~23:30), 노포 53,900원·약 4시간 40분입니다. 공항철도+KTX는 67,400원·약 4시간으로 1시간 빠릅니다. 인천공항발 KTX 직통은 없고, 환승전용 내항기는 국제선 연결 승객만 탈 수 있습니다. 클룩 AREX 11,500원과 부산 인기 티켓 3종 가격도 함께 정리했습니다.</p>
-            
-            <div class="card-meta">
-              <time datetime="2026-12-05">2026년 12월 5일 (토)</time>
-              <span>읽기 16분</span>
-            </div>
+        </a>        <a class="acard" href="posts/2026-12-02-yeongjong-bridge-toll-relief.html">
+          <div class="ghost"><b>0원</b><span>1가구 1대·하루 왕복 1회</span></div>
+          <div class="body">
+            <h4>영종대교·인천대교·청라하늘대교 통행료 감면 총정리 (2026년 12월)</h4>
+            <p>영종·용유·북도면 주민은 1가구 1대, 하루 왕복 1회까지 영종대교와 인천대교 통행료를 내지 않습니다. 하이패스카드 등록 방법과 2026년에 달라진 장기임차·구 감면카드 종료, 청라하늘대교의 인천시민 무료 통행 조건까지 영종인포가 정리했습니다.</p>
+            <div class="meta"><b>지원금·혜택</b><i></i><span>12.02 확인</span><i></i><span>읽기 11분</span></div>
           </div>
-        </article>
-        <article class="card">
-          <a class="card-thumb" href="posts/2026-12-05-incheon-airport-t2-arex-timetable-guide.html" tabindex="-1" aria-hidden="true">
-            <img src="static/assets/images/2026-12-05-icn-t2-arex/01-t2-station-timetable-2026-10-23.jpg" alt="" width="640" height="360" loading="lazy" decoding="async">
-          </a>
-          <div class="card-text">
-            <div class="card-cats"><a class="chip chip-traffic" href="category/traffic.html">교통·공고</a></div>
-            <h3 class="card-title"><a href="posts/2026-12-05-incheon-airport-t2-arex-timetable-guide.html">인천공항 T2 공항철도 시간표·직통열차 예매 할인 총정리</a></h3>
-            <p class="card-summary">2026년 10월 23일 개정된 인천공항2터미널역 공항철도 시간표를 직통열차 28편과 일반열차 첫차·막차까지 정리했습니다. T2→서울역 직통열차 51분·13,000원, 클룩 온라인 11,500원, 서울역 도심공항터미널 무료 이용 조건까지 영종인포가 공식 자료로 확인했습니다.</p>
-            
-            <div class="card-meta">
-              <time datetime="2026-12-05">2026년 12월 5일 (토)</time>
-              <span>읽기 16분</span>
-            </div>
+        </a>
+      </div>
+    </section>
+    <section class="catband" id="cat-life" style="--c:#0e5c55;--c2:#2f8b80">
+      <div class="cat-head"><span class="bar"></span><h3>생활소식</h3>
+        <span class="count">7편</span>
+        <a class="more" href="category/life.html">더보기 →</a></div>
+      <div class="cards">
+        <a class="acard" href="posts/2026-12-04-yen-820-incheon-airport-exchange-guide.html">
+          <div class="ghost"><b>1만 4,360원</b><span>10만 엔 환전 차이</span></div>
+          <div class="body">
+            <h4>엔화 820원대 최저, 인천공항 환전 10만 엔 1만 4,360원 차이</h4>
+            <p>원·엔 환율이 100엔당 820원대로 19년 만에 최저입니다. 인천공항 창구에서 그냥 바꾸면 10만 엔에 1만 2,924원을 더 냅니다. 앱 90% 우대·트래블카드와 비교하고 제2터미널 24시간 환전소까지 영종인포가 정리했습니다.</p>
+            <div class="meta"><b>생활소식</b><i></i><span>12.04 확인</span><i></i><span>읽기 13분</span></div>
           </div>
-        </article>
-        <article class="card">
-          <a class="card-thumb" href="posts/2026-12-04-yen-820-incheon-airport-exchange-guide.html" tabindex="-1" aria-hidden="true">
-            <img src="static/og/life.png" alt="" width="640" height="360" loading="lazy" decoding="async">
-          </a>
-          <div class="card-text">
-            <div class="card-cats"><a class="chip chip-life" href="category/life.html">생활소식</a><a class="chip chip-benefits" href="category/benefits.html">지원금·혜택</a></div>
-            <h3 class="card-title"><a href="posts/2026-12-04-yen-820-incheon-airport-exchange-guide.html">엔화 820원대 최저, 인천공항 환전 10만 엔 1만 4,360원 차이</a></h3>
-            <p class="card-summary">원·엔 환율이 100엔당 820원대로 19년 만에 최저입니다. 인천공항 창구에서 그냥 바꾸면 10만 엔에 1만 2,924원을 더 냅니다. 앱 90% 우대·트래블카드와 비교하고 제2터미널 24시간 환전소까지 영종인포가 정리했습니다.</p>
-            
-            <div class="card-meta">
-              <time datetime="2026-12-04">2026년 12월 4일 (금)</time>
-              <span>읽기 13분</span>
-            </div>
+        </a>        <a class="acard" href="posts/2026-12-02-yeongjong-winter-sea-fishing-guide.html">
+          <div class="ghost"><b data-until-num="2026-12-31">D-25</b><span>12월 31일까지</span></div>
+          <div class="body">
+            <h4>영종도 겨울 바다낚시 12월 가이드 — 무의도·연안부두 물때·금어기·주차</h4>
+            <p>12월 인천 바다는 도다리와 쥐노래미가 금어기입니다. 국립해양조사원 조석예보로 본 12월 첫 주 사리·조금, 인천시 금어기·금지체장 표, 영종구 공영주차장 요금, 연안부두 선상낚시 승선 규칙과 안전 수칙을 영종인포가 한 번에 정리했습니다.</p>
+            <div class="meta"><b>생활소식</b><i></i><span>12.02 확인</span><i></i><span>읽기 22분</span></div>
           </div>
-        </article>
-        <article class="card">
-          <a class="card-thumb" href="posts/2026-12-04-year-end-tax-checklist.html" tabindex="-1" aria-hidden="true">
-            <img src="static/og/benefits.png" alt="" width="640" height="360" loading="lazy" decoding="async">
-          </a>
-          <div class="card-text">
-            <div class="card-cats"><a class="chip chip-benefits" href="category/benefits.html">지원금·혜택</a></div>
-            <h3 class="card-title"><a href="posts/2026-12-04-year-end-tax-checklist.html">2026 연말정산 12월 체크리스트 — 카드·연금저축·고향사랑기부</a></h3>
-            <p class="card-summary">2026 연말정산은 12월 31일까지가 승부입니다. 총급여 5,000만 원 김 대리 예로 카드 25% 문턱, 온누리상품권·연금저축·IRP 900만 원, 고향사랑기부 10만 원, 월세·청약까지 12월에 바꿔야 할 다섯 가지를 영종인포가 정리했습니다.</p>
-            <div class="card-dday"><span class="dday" data-until="2026-12-31"><time datetime="2026-12-31">2026년 12월 31일 (목)</time><span class="dday-label">12월 31일 마감</span></span></div>
-            <div class="card-meta">
-              <time datetime="2026-12-04">2026년 12월 4일 (금)</time>
-              <span>읽기 17분</span>
-            </div>
+        </a>        <a class="acard" href="posts/2026-12-02-yeongjong-night-weekend-clinic-pharmacy.html">
+          <div class="ghost"><b>2곳</b><span>공공심야약국</span></div>
+          <div class="body">
+            <h4>영종도 야간·주말 진료 병원, 심야약국 2곳 (2026년 12월 기준)</h4>
+            <p>영종도에서 밤이나 주말에 아플 때 갈 곳은 24시간 응급의료시설 영종국제병원과 달빛어린이병원 영종이엠365의원입니다. 공공심야약국 두 곳의 운영 요일과 전화번호, 상황별로 어디로 가야 하는지 영종인포가 정리했습니다.</p>
+            <div class="meta"><b>생활소식</b><i></i><span>12.02 확인</span><i></i><span>읽기 8분</span></div>
           </div>
-        </article>
-        <article class="card">
-          <a class="card-thumb" href="posts/2026-12-03-yeongjong-local-things-to-do.html" tabindex="-1" aria-hidden="true">
-            <img src="static/og/culture.png" alt="" width="640" height="360" loading="lazy" decoding="async">
-          </a>
-          <div class="card-text">
-            <div class="card-cats"><a class="chip chip-culture" href="category/culture.html">문화·행사</a></div>
-            <h3 class="card-title"><a href="posts/2026-12-03-yeongjong-local-things-to-do.html">영종도 가볼만한곳 로컬 즐길거리 총정리 — 경유·당일·1박 (2026년 12월)</a></h3>
-            <p class="card-summary">영종도 가볼만한곳을 씨사이드파크 맨발로, 실미도 물때, 마시안 갯벌 체험, 인스파이어 오로라(무료)로 묶었습니다. 하나개 해상탐방로 통제 시간과 실미유원지 요금, 인천학생과학관·영종역사관 휴관일까지 2026년 12월 3일 확인한 정보로 영종인포가 담았습니다.</p>
-            
-            <div class="card-meta">
-              <time datetime="2026-12-03">2026년 12월 3일 (목)</time>
-              <span>읽기 19분</span>
-            </div>
+        </a>
+      </div>
+    </section>
+    <section class="catband" id="cat-culture" style="--c:#8a4f8f;--c2:#a86aad">
+      <div class="cat-head"><span class="bar"></span><h3>문화·행사</h3>
+        <span class="count">3편</span>
+        <a class="more" href="category/culture.html">더보기 →</a></div>
+      <div class="cards">
+        <a class="acard" href="posts/2026-12-03-yeongjong-local-things-to-do.html">
+          <div class="ghost"><b>무료</b><span>인스파이어 오로라</span></div>
+          <div class="body">
+            <h4>영종도 가볼만한곳 로컬 즐길거리 총정리 — 경유·당일·1박 (2026년 12월)</h4>
+            <p>영종도 가볼만한곳을 씨사이드파크 맨발로, 실미도 물때, 마시안 갯벌 체험, 인스파이어 오로라(무료)로 묶었습니다. 하나개 해상탐방로 통제 시간과 실미유원지 요금, 인천학생과학관·영종역사관 휴관일까지 2026년 12월 3일 확인한 정보로 영종인포가 담았습니다.</p>
+            <div class="meta"><b>문화·행사</b><i></i><span>12.03 확인</span><i></i><span>읽기 19분</span></div>
           </div>
-        </article>
-        <article class="card">
-          <a class="card-thumb" href="posts/2026-12-02-yeongjong-winter-sea-fishing-guide.html" tabindex="-1" aria-hidden="true">
-            <img src="static/og/life.png" alt="" width="640" height="360" loading="lazy" decoding="async">
-          </a>
-          <div class="card-text">
-            <div class="card-cats"><a class="chip chip-life" href="category/life.html">생활소식</a></div>
-            <h3 class="card-title"><a href="posts/2026-12-02-yeongjong-winter-sea-fishing-guide.html">영종도 겨울 바다낚시 12월 가이드 — 무의도·연안부두 물때·금어기·주차</a></h3>
-            <p class="card-summary">12월 인천 바다는 도다리와 쥐노래미가 금어기입니다. 국립해양조사원 조석예보로 본 12월 첫 주 사리·조금, 인천시 금어기·금지체장 표, 영종구 공영주차장 요금, 연안부두 선상낚시 승선 규칙과 안전 수칙을 영종인포가 한 번에 정리했습니다.</p>
-            <div class="card-dday"><span class="dday" data-until="2026-12-31"><time datetime="2026-12-31">2026년 12월 31일 (목)</time><span class="dday-label">쥐노래미 금어기 종료</span></span></div>
-            <div class="card-meta">
-              <time datetime="2026-12-02">2026년 12월 2일 (수)</time>
-              <span>읽기 22분</span>
-            </div>
+        </a>        <a class="acard" href="posts/2026-12-02-yeongjong-legal-tax-counseling-culture.html">
+          <div class="ghost"><b data-until-num="2026-12-16">D-10</b><span>12월 16일까지</span></div>
+          <div class="body">
+            <h4>영종구 무료 법률·세무상담 12월 16일, 도서관·청년내일기지 행사</h4>
+            <p>12월 영종구청 무료 법률상담은 2일과 16일, 세무상담은 16일 오후 2~4시에 열립니다. 3일 청년내일기지 LED 향초 만들기와 5일 영종국제도서관 송년 프로그램까지 신청 기간과 장소를 영종인포가 정리했습니다.</p>
+            <div class="meta"><b>문화·행사</b><i></i><span>12.02 확인</span><i></i><span>읽기 7분</span></div>
           </div>
-        </article>
-        <article class="card">
-          <a class="card-thumb" href="posts/2026-12-02-yeongjong-night-weekend-clinic-pharmacy.html" tabindex="-1" aria-hidden="true">
-            <img src="static/og/life.png" alt="" width="640" height="360" loading="lazy" decoding="async">
-          </a>
-          <div class="card-text">
-            <div class="card-cats"><a class="chip chip-life" href="category/life.html">생활소식</a></div>
-            <h3 class="card-title"><a href="posts/2026-12-02-yeongjong-night-weekend-clinic-pharmacy.html">영종도 야간·주말 진료 병원, 심야약국 2곳 (2026년 12월 기준)</a></h3>
-            <p class="card-summary">영종도에서 밤이나 주말에 아플 때 갈 곳은 24시간 응급의료시설 영종국제병원과 달빛어린이병원 영종이엠365의원입니다. 공공심야약국 두 곳의 운영 요일과 전화번호, 상황별로 어디로 가야 하는지 영종인포가 정리했습니다.</p>
-            
-            <div class="card-meta">
-              <time datetime="2026-12-02">2026년 12월 2일 (수)</time>
-              <span>읽기 8분</span>
-            </div>
+        </a>        <a class="acard" href="posts/2026-12-02-drt-naming-christmas-lights.html">
+          <div class="ghost"><b data-until-num="2026-12-15">D-9</b><span>12월 15일까지</span></div>
+          <div class="body">
+            <h4>영종구 DRT 이름 공모 12월 15일까지, 크리스마스 조명 9곳</h4>
+            <p>영종구 DRT 이름 공모가 2026년 12월 15일까지입니다. 최우수 30만 원 등 6명을 뽑고, 크리스마스 경관조명은 2027년 1월 31일까지 9곳에서 켜집니다. 응모 자격·접수처와 조명 9곳 위치를 영종인포가 정리했습니다.</p>
+            <div class="meta"><b>문화·행사</b><i></i><span>12.02 확인</span><i></i><span>읽기 6분</span></div>
           </div>
-        </article>
-        <article class="card">
-          <a class="card-thumb" href="posts/2026-12-02-yeongjong-legal-tax-counseling-culture.html" tabindex="-1" aria-hidden="true">
-            <img src="static/og/life.png" alt="" width="640" height="360" loading="lazy" decoding="async">
-          </a>
-          <div class="card-text">
-            <div class="card-cats"><a class="chip chip-life" href="category/life.html">생활소식</a><a class="chip chip-culture" href="category/culture.html">문화·행사</a></div>
-            <h3 class="card-title"><a href="posts/2026-12-02-yeongjong-legal-tax-counseling-culture.html">영종구 무료 법률·세무상담 12월 16일, 도서관·청년내일기지 행사</a></h3>
-            <p class="card-summary">12월 영종구청 무료 법률상담은 2일과 16일, 세무상담은 16일 오후 2~4시에 열립니다. 3일 청년내일기지 LED 향초 만들기와 5일 영종국제도서관 송년 프로그램까지 신청 기간과 장소를 영종인포가 정리했습니다.</p>
-            <div class="card-dday"><span class="dday" data-until="2026-12-16"><time datetime="2026-12-16">2026년 12월 16일 (수)</time><span class="dday-label">12월 상담·행사</span></span></div>
-            <div class="card-meta">
-              <time datetime="2026-12-02">2026년 12월 2일 (수)</time>
-              <span>읽기 7분</span>
-            </div>
-          </div>
-        </article>
-        <article class="card">
-          <a class="card-thumb" href="posts/2026-12-02-yeongjong-haerugil-fishing-guide.html" tabindex="-1" aria-hidden="true">
-            <img src="static/og/life.png" alt="" width="640" height="360" loading="lazy" decoding="async">
-          </a>
-          <div class="card-text">
-            <div class="card-cats"><a class="chip chip-life" href="category/life.html">생활소식</a></div>
-            <h3 class="card-title"><a href="posts/2026-12-02-yeongjong-haerugil-fishing-guide.html">영종도 해루질 물때 보는 법 — 소무의도·금어기·주차·안전 (2026년 12월)</a></h3>
-            <p class="card-summary">해루질은 물때를 잘못 보면 고립되고, 금어기를 모르면 벌금 대상이 됩니다. 소무의도 물때 읽는 법과 인천 지역 금어기·금지체장, 하나개·소무의도·을왕리 주차와 화장실, 최근 고립 사고 통계까지 영종인포가 한 번에 정리했습니다.</p>
-            <div class="card-dday"><span class="dday" data-until="2027-01-31"><time datetime="2027-01-31">2027년 1월 31일 (일)</time><span class="dday-label">도다리 금어기 종료</span></span></div>
-            <div class="card-meta">
-              <time datetime="2026-12-02">2026년 12월 2일 (수)</time>
-              <span>읽기 12분</span>
-            </div>
-          </div>
-        </article>
-        <article class="card">
-          <a class="card-thumb" href="posts/2026-12-02-yeongjong-bridge-toll-relief.html" tabindex="-1" aria-hidden="true">
-            <img src="static/og/traffic.png" alt="" width="640" height="360" loading="lazy" decoding="async">
-          </a>
-          <div class="card-text">
-            <div class="card-cats"><a class="chip chip-traffic" href="category/traffic.html">교통·공고</a><a class="chip chip-benefits" href="category/benefits.html">지원금·혜택</a></div>
-            <h3 class="card-title"><a href="posts/2026-12-02-yeongjong-bridge-toll-relief.html">영종대교·인천대교·청라하늘대교 통행료 감면 총정리 (2026년 12월)</a></h3>
-            <p class="card-summary">영종·용유·북도면 주민은 1가구 1대, 하루 왕복 1회까지 영종대교와 인천대교 통행료를 내지 않습니다. 하이패스카드 등록 방법과 2026년에 달라진 장기임차·구 감면카드 종료, 청라하늘대교의 인천시민 무료 통행 조건까지 영종인포가 정리했습니다.</p>
-            
-            <div class="card-meta">
-              <time datetime="2026-12-02">2026년 12월 2일 (수)</time>
-              <span>읽기 11분</span>
-            </div>
-          </div>
-        </article>
-        <article class="card">
-          <a class="card-thumb" href="posts/2026-12-02-winter-gas-cashback-ipass.html" tabindex="-1" aria-hidden="true">
-            <img src="static/og/benefits.png" alt="" width="640" height="360" loading="lazy" decoding="async">
-          </a>
-          <div class="card-text">
-            <div class="card-cats"><a class="chip chip-benefits" href="category/benefits.html">지원금·혜택</a></div>
-            <h3 class="card-title"><a href="posts/2026-12-02-winter-gas-cashback-ipass.html">도시가스 캐시백 신청방법 2026 — 인천은 기온 보정으로 환급액이 달라집니다</a></h3>
-            <p class="card-summary">2026년 12월부터 도시가스 절약 캐시백이 시작됐고, 배려대상자 요금경감은 동절기 월 최대 14만 8천 원까지 적용됩니다. 인천은 기온 보정이 붙어 실제로는 더 많이 줄여야 환급됩니다. i-패스·모두의카드 청소년 확대까지 영종인포가 정리했습니다.</p>
-            <div class="card-dday"><span class="dday" data-until="2027-03-31"><time datetime="2027-03-31">2027년 3월 31일 (수)</time><span class="dday-label">캐시백 신청 마감</span></span></div>
-            <div class="card-meta">
-              <time datetime="2026-12-02">2026년 12월 2일 (수)</time>
-              <span>읽기 11분</span>
-            </div>
-          </div>
-        </article>
-        <article class="card">
-          <a class="card-thumb" href="posts/2026-12-02-unseo-badahoejip-sashimi.html" tabindex="-1" aria-hidden="true">
-            <img src="static/assets/images/2026-12-02-badahoejip/04-assorted-sashimi.jpg" alt="" width="640" height="360" loading="lazy" decoding="async">
-          </a>
-          <div class="card-text">
-            <div class="card-cats"><a class="chip chip-life" href="category/life.html">생활소식</a></div>
-            <h3 class="card-title"><a href="posts/2026-12-02-unseo-badahoejip-sashimi.html">운서동 바다회집 — 영종도 공항운서역 도보 10분, 스끼다시 나오는 횟집</a></h3>
-            <p class="card-summary">공항운서역 2번 출구에서 도보 10분, 운서동 골목 안 바다회집입니다. 석화·치즈홍합·새우초밥·계란말이 등 스끼다시 여섯 가지와 회무침, 계란죽, 모둠회, 통고등어구이까지 사진으로 담은 상차림과, 출처마다 다르게 적힌 영업시간·휴무·주차 정보를 영종인포가 정리했습니다.</p>
-            
-            <div class="card-meta">
-              <time datetime="2026-12-02">2026년 12월 2일 (수)</time>
-              <span>읽기 8분</span>
-            </div>
-          </div>
-        </article>
-        <article class="card">
-          <a class="card-thumb" href="posts/2026-12-02-incheon-airport-parking-guide.html" tabindex="-1" aria-hidden="true">
-            <img src="static/og/traffic.png" alt="" width="640" height="360" loading="lazy" decoding="async">
-          </a>
-          <div class="card-text">
-            <div class="card-cats"><a class="chip chip-traffic" href="category/traffic.html">교통·공고</a><a class="chip chip-life" href="category/life.html">생활소식</a></div>
-            <h3 class="card-title"><a href="posts/2026-12-02-incheon-airport-parking-guide.html">인천공항 주차요금 2026 — 장기주차 9,000원·예약주차·무료 셔틀</a></h3>
-            <p class="card-summary">인천공항 단기주차장은 하루 최대 24,000원, 장기·예약주차장은 9,000원입니다. 경차·다자녀·저공해 감면 조건과 2026년 12월 1일 바뀐 예약주차 약관, 무료 셔틀 5개 노선의 배차 간격을 영종인포가 표로 정리했습니다.</p>
-            
-            <div class="card-meta">
-              <time datetime="2026-12-02">2026년 12월 2일 (수)</time>
-              <span>읽기 10분</span>
-            </div>
-          </div>
-        </article>
-        <article class="card">
-          <a class="card-thumb" href="posts/2026-12-02-drt-naming-christmas-lights.html" tabindex="-1" aria-hidden="true">
-            <img src="static/og/traffic.png" alt="" width="640" height="360" loading="lazy" decoding="async">
-          </a>
-          <div class="card-text">
-            <div class="card-cats"><a class="chip chip-traffic" href="category/traffic.html">교통·공고</a><a class="chip chip-culture" href="category/culture.html">문화·행사</a></div>
-            <h3 class="card-title"><a href="posts/2026-12-02-drt-naming-christmas-lights.html">영종구 DRT 이름 공모 12월 15일까지, 크리스마스 조명 9곳</a></h3>
-            <p class="card-summary">영종구 DRT 이름 공모가 2026년 12월 15일까지입니다. 최우수 30만 원 등 6명을 뽑고, 크리스마스 경관조명은 2027년 1월 31일까지 9곳에서 켜집니다. 응모 자격·접수처와 조명 9곳 위치를 영종인포가 정리했습니다.</p>
-            <div class="card-dday"><span class="dday" data-until="2026-12-15"><time datetime="2026-12-15">2026년 12월 15일 (화)</time><span class="dday-label">DRT 명칭 공모 마감</span></span></div>
-            <div class="card-meta">
-              <time datetime="2026-12-02">2026년 12월 2일 (수)</time>
-              <span>읽기 6분</span>
-            </div>
-          </div>
-        </article>
-        </div>
-      </section>
-      <aside class="side">
-        <section class="side-card">
-          <h2 class="side-title">최근 글</h2>
-          <ul class="side-recent"><li><a href="posts/2026-12-05-yeongjong-jobs-alba-tide-events-guide.html">영종도 채용·주부알바 6곳·12월6일 소무의도 물때·무료 기프티콘</a><time datetime="2026-12-05">2026.12.05</time></li><li><a href="posts/2026-12-05-incheon-airport-to-gangneung-sokcho-ktx-bus.html">인천공항 강릉 속초 가는 법 KTX 버스 비교·설악산 투어</a><time datetime="2026-12-05">2026.12.05</time></li><li><a href="posts/2026-12-05-incheon-airport-to-busan-transport-klook.html">인천공항 부산 가는 법 KTX 고속버스 비교·클룩 할인 티켓</a><time datetime="2026-12-05">2026.12.05</time></li></ul>
-        </section>
-        <section class="side-card">
-          <h2 class="side-title">카테고리</h2>
-          <ul class="side-cats"><li><a href="category/life.html">생활소식<span>8</span></a></li><li><a href="category/benefits.html">지원금·혜택<span>5</span></a></li><li><a href="category/culture.html">문화·행사<span>3</span></a></li><li><a href="category/traffic.html">교통·공고<span>6</span></a></li></ul>
-        </section>
-        <section class="side-card side-about">
-          <h2 class="side-title">이 사이트는</h2>
-          <p>영종구에 사는 주민이 구청·공공기관 공지를 직접 확인해 정리합니다. 확인일과 출처를 글마다 남깁니다.</p>
-          <a class="text-link" href="about.html">소개 보기</a>
-        </section>
-        <!-- 애드센스 광고 슬롯: 사이드바 (승인 후 광고 단위 코드 삽입) -->
-      </aside>
+        </a>
+      </div>
+    </section>
+    <div class="banner">
+      <div class="txt">
+        <span class="eyebrow">마감 캘린더</span>
+        <h3>지금 챙겨야 할 마감 3건</h3>
+        <p>신청 기간이 지나면 다음 달로 넘어갑니다. D-day는 화면을 열 때마다 오늘 날짜로 다시 계산합니다.</p>
+        <a class="banner-link" href="deadline.html">마감 일정 전체 보기 →</a>
+      </div>
+      <div class="chips"><a class="b-chip" href="posts/2026-12-05-yeongjong-jobs-alba-tide-events-guide.html"><b is-urgent data-until-num="2026-12-06">D-DAY</b><span>영종도 채용·주부알바 6곳·12월6일…<br>12월 6일까지</span></a><a class="b-chip" href="posts/2026-12-02-drt-naming-christmas-lights.html"><b data-until-num="2026-12-15">D-9</b><span>영종구 DRT 이름 공모 12월…<br>12월 15일까지</span></a><a class="b-chip" href="posts/2026-12-02-yeongjong-legal-tax-counseling-culture.html"><b data-until-num="2026-12-16">D-10</b><span>영종구 무료 법률·세무상담 12월…<br>12월 16일까지</span></a></div>
     </div>
   </div>
   </main>
 
   <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <div class="footer-brand">
-        <p class="footer-name">영종인포 <span>Yeongjong Info</span></p>
-        <p class="footer-desc">영종구청 공지와 인천시 지원금, 문화행사, 교통 소식을 직접 확인해 정리하는 지역 생활 매거진입니다.</p>
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="brand-text">
+            <strong>영종인포</strong>
+            <small>Yeongjong Info</small>
+          </span>
+          <p class="footer-desc">영종구청 공지와 인천시 지원금, 문화행사, 교통 소식을 직접 확인해 정리하는 지역 생활 매거진입니다.</p>
+        </div>
+      <div class="footer-col">
+        <h4>카테고리</h4>
+        <ul><li><a href="category/life.html">생활소식</a></li><li><a href="category/benefits.html">지원금·혜택</a></li><li><a href="category/culture.html">문화·행사</a></li><li><a href="category/traffic.html">교통·공고</a></li></ul>
       </div>
-      <nav class="footer-nav" aria-label="바닥글 메뉴">
-        <a href="index.html">홈</a><a href="deadline.html">마감·일정</a><a href="routine.html">매일 루틴</a><a href="parking-calculator.html">주차요금 계산기</a><a href="search.html">검색</a><a href="about.html">소개</a><a href="privacy.html">개인정보처리방침</a><a href="contact.html">문의</a><a href="feed.xml">RSS</a>
-      </nav>
-    </div>
-    <div class="wrap footer-legal">
-      <p>공개된 공지와 보도를 확인해 정리하며, 글마다 확인일과 출처를 남깁니다. 게시된 일정·금액은 기관 사정으로 달라질 수 있습니다.</p>
-      <p>글마다 확인일과 출처를 표시합니다. · © 2026 영종인포. All rights reserved.</p>
+      <div class="footer-col">
+        <h4>바로가기</h4>
+        <ul><li><a href="parking-calculator.html">주차 계산기</a></li><li><a href="routine.html">매일 돈 버는 루틴</a></li><li><a href="deadline.html">마감 캘린더</a></li><li><a href="search.html">검색</a></li><li><a href="feed.xml">RSS</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h4>영종인포</h4>
+        <ul><li><a href="about.html">소개</a></li><li><a href="contact.html">문의</a></li><li><a href="privacy.html">개인정보처리방침</a></li><li><a href="en/index.html">English edition</a></li></ul>
+      </div>
+      </div>
+      <div class="footer-legal">
+        <p>공개된 공지와 보도를 확인해 정리하며, 글마다 확인일과 출처를 남깁니다. 게시된 일정·금액은 기관 사정으로 달라질 수 있습니다.</p>
+        <p>글마다 확인일과 출처를 표시합니다. · © 2026 영종인포. All rights reserved.</p>
+      </div>
     </div>
   </footer>
   <script>
@@ -424,9 +306,20 @@
       el.dataset.days = String(n);
     });
 
+    // 홈 고스트 카드·마감 배너의 큰 D-day 숫자
+    document.querySelectorAll('[data-until-num]').forEach(function (el) {
+      var n = daysUntil(el.dataset.untilNum);
+      el.textContent = n < 0 ? (lang === 'en' ? 'Closed' : '마감')
+        : n === 0 ? 'D-DAY' : 'D-' + n;
+      el.classList.add(n < 0 ? 'is-closed' : n <= 3 ? 'is-urgent' : 'is-open');
+      el.dataset.days = String(n);
+      var chip = el.closest('.b-chip');
+      if (chip && n < 0) { chip.hidden = true; }
+    });
+
     document.querySelectorAll('[data-today]').forEach(function (el) {
       el.textContent = new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'ko-KR', {
-        timeZone: 'Asia/Seoul', month: 'long', day: 'numeric', weekday: 'short'
+        timeZone: 'Asia/Seoul', year: 'numeric', month: 'long', day: 'numeric', weekday: 'long'
       }).format(new Date());
     });
 
@@ -448,24 +341,51 @@
       el.setAttribute('data-open', String(open));
     });
 
-    // 오늘의 영종 스트립: 날짜·마감 건수는 늘 보이고, 날씨·물때는 today.json 이 오늘 것이면 보여 준다.
-    var strip = document.querySelector('[data-today-strip]');
-    if (strip && strip.dataset.src) {
-      fetch(strip.dataset.src, { cache: 'no-store' }).then(function (r) {
-        return r.ok ? r.json() : null;
-      }).then(function (data) {
-        if (!data) { return; }
-        var iso = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Seoul' });
-        if (data.date !== iso) { return; }
-        ['weather', 'air', 'tide'].forEach(function (key) {
-          var el = strip.querySelector('[data-today-' + key + ']');
-          if (el && data[key]) {
-            el.textContent = data[key];
-            el.hidden = false;
-          }
-        });
-      }).catch(function () {});
+    // 모바일 메뉴
+    var navToggle = document.querySelector('.nav-toggle');
+    var siteNav = document.getElementById('site-nav');
+    if (navToggle && siteNav) {
+      navToggle.addEventListener('click', function () {
+        var open = siteNav.classList.toggle('is-open');
+        navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      siteNav.addEventListener('click', function (e) {
+        if (e.target.closest('a')) {
+          siteNav.classList.remove('is-open');
+          navToggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          siteNav.classList.remove('is-open');
+          navToggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+      document.addEventListener('click', function (e) {
+        if (!siteNav.classList.contains('is-open')) { return; }
+        if (e.target.closest('#site-nav') || e.target.closest('.nav-toggle')) { return; }
+        siteNav.classList.remove('is-open');
+        navToggle.setAttribute('aria-expanded', 'false');
+      });
     }
+
+    // 오늘의 영종: 날짜·마감 건수는 늘 보이고, 날씨·미세먼지·물때는 today.json 이 오늘 것이면 보여 준다.
+    var strip = document.querySelector('[data-today-strip]');
+    var src = (strip && strip.dataset.src) || 'static/data/today.json';
+    fetch(new URL(src, document.baseURI).href, { cache: 'no-store' }).then(function (r) {
+      return r.ok ? r.json() : null;
+    }).then(function (data) {
+      if (!data) { return; }
+      var iso = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Seoul' });
+      if (data.date !== iso) { return; }
+      ['weather', 'air', 'tide'].forEach(function (key) {
+        if (!data[key]) { return; }
+        document.querySelectorAll('[data-today-' + key + ']').forEach(function (el) {
+          el.textContent = data[key];
+          el.hidden = false;
+        });
+      });
+    }).catch(function () {});
 
     // 3줄 요약 복사
     document.querySelectorAll('[data-copy]').forEach(function (btn) {

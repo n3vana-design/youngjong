@@ -104,6 +104,16 @@ for _cat in CATEGORIES:
     for _key in (_cat["name"], _cat["slug"], _cat["name_en"]):
         CAT_BY_ANY[_key] = _cat
 
+# 카테고리별 포털 색 (시안 01). 홈 카드 그리드의 띠·고스트 카드에 쓴다.
+CAT_COLORS = {
+    "life": ("#0e5c55", "#2f8b80"),
+    "benefits": ("#b06a1f", "#d99a55"),
+    "culture": ("#8a4f8f", "#a86aad"),
+    "traffic": ("#1f6fb2", "#4a8fc7"),
+}
+# 홈에서 보여 주는 순서 (지면 우선순위: 교통 → 지원금 → 생활 → 문화)
+PORTAL_ORDER = ["traffic", "benefits", "life", "culture"]
+
 AD_TOP = """        <!-- ===== 애드센스 광고 슬롯: 본문 상단 =====
              애드센스 승인 후 아래 주석 안에 광고 단위 코드를 붙여넣으세요.
              <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
@@ -128,6 +138,8 @@ def load_config() -> dict:
 
 CONFIG = load_config()
 BASE_URL = CONFIG["base_url"].rstrip("/")
+# 모든 페이지 상단 유틸리티 바가 읽을 글 목록. build() 에서 채운다.
+POSTS_BY_LANG: dict[str, list[dict]] = {"ko": [], "en": []}
 # og:image·로고처럼 절대 주소가 필요한 정적 파일의 기준 주소.
 # 커스텀 도메인 연결 전에는 GitHub Pages 주소를 넣어 두면 공유 카드가 바로 뜬다.
 ASSET_BASE = str(CONFIG.get("asset_base_url", "")).strip().rstrip("/") or BASE_URL
@@ -570,6 +582,22 @@ def load_posts(lang: str = "ko") -> list[dict]:
         apply_end = str(meta.get("apply_end", "")).strip()
         if apply_end and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", apply_end):
             raise SystemExit(f"{path.name}: apply_end 는 YYYY-MM-DD 형식이어야 합니다 ({apply_end!r})")
+        # 홈 히어로 팩트 스트립: "라벨 | 값 | 덧붙임" (셋째는 선택)
+        raw_facts = meta.get("facts", [])
+        if isinstance(raw_facts, str):
+            raw_facts = [raw_facts]
+        facts = []
+        for row in raw_facts:
+            label, sep1, rest = str(row).partition("|")
+            value, sep2, note = rest.partition("|")
+            if sep1 and label.strip() and value.strip():
+                facts.append((label.strip(), value.strip(), note.strip() if sep2 else ""))
+        # 이미지가 없는 글의 카드 상단에 쓸 숫자 (선택). 없으면 D-day·확인일로 대신한다.
+        stat = str(meta.get("stat", "")).strip()
+        stat_label = str(meta.get("stat_label", "")).strip()
+        # 홈 '주요 안내' 패널에 올릴 편집 추천 글. 숫자가 작을수록 위에 온다.
+        pick_raw = str(meta.get("pick", "")).strip()
+        pick = int(pick_raw) if pick_raw.isdigit() else 0
         posts.append(
             {
                 "slug": slug,
@@ -589,6 +617,10 @@ def load_posts(lang: str = "ko") -> list[dict]:
                 "apply_end": apply_end,
                 "deadline_label": str(meta.get("deadline_label", "")).strip(),
                 "image": str(meta.get("image", "")).strip(),
+                "facts": facts,
+                "stat": stat,
+                "stat_label": stat_label,
+                "pick": pick,
                 "body": body,
                 "html": body_html,
                 "toc": toc,
@@ -753,17 +785,40 @@ def faq_html(post: dict, lang: str = "ko") -> str:
 def post_card(post: dict, rel: str, lang: str = "ko", root: str | None = None) -> str:
     date_text = fmt_date(post["date"]) if lang == "ko" else fmt_date_en(post["date"])
     read_text = f"읽기 {post['minutes']}분" if lang == "ko" else f"{post['minutes']} min read"
-    thumb = (root if root is not None else rel) + post_thumb_path(post, lang).lstrip("/")
+    href = f"{rel}posts/{post['slug']}.html"
     badge = ""
     if post.get("apply_end"):
-        badge = f'<div class="card-dday">{dday_badge(post["apply_end"], deadline_label(post, lang), lang)}</div>'
+        badge = (
+            f'<div class="card-dday">'
+            f'{dday_badge(post["apply_end"], deadline_label(post, lang), lang)}</div>'
+        )
+    image = str(post.get("image", "")).strip()
+    if image:
+        thumb = (root if root is not None else rel) + image.lstrip("/")
+        thumb_html = (
+            f'<a class="card-thumb" href="{href}" tabindex="-1" aria-hidden="true">'
+            f'<img src="{esc(thumb)}" alt="" width="640" height="360" '
+            f'loading="lazy" decoding="async"></a>'
+        )
+    else:
+        # 사진이 없는 글은 홈과 같은 색 카드로 대신한다 (카테고리 OG 이미지가 반복되는 것 방지).
+        if post.get("stat"):
+            value, label = post["stat"], post.get("stat_label", "")
+        else:
+            d = dt.date.fromisoformat(post["updated"])
+            value = f"{d.month:02d}.{d.day:02d}"
+            label = "최종 확인" if lang == "ko" else "Last checked"
+        thumb_html = (
+            f'<a class="card-thumb card-thumb-ghost" href="{href}" '
+            f'tabindex="-1" aria-hidden="true">'
+            f'<span class="ghost"><b>{esc(value)}</b>'
+            f'<span>{esc(label)}</span></span></a>'
+        )
     return f"""        <article class="card">
-          <a class="card-thumb" href="{rel}posts/{post['slug']}.html" tabindex="-1" aria-hidden="true">
-            <img src="{esc(thumb)}" alt="" width="640" height="360" loading="lazy" decoding="async">
-          </a>
+          {thumb_html}
           <div class="card-text">
             <div class="card-cats">{post_categories(post, rel, True, lang)}</div>
-            <h3 class="card-title"><a href="{rel}posts/{post['slug']}.html">{esc(post['title'])}</a></h3>
+            <h3 class="card-title"><a href="{href}">{esc(post['title'])}</a></h3>
             <p class="card-summary">{esc(post['summary'])}</p>
             {badge}
             <div class="card-meta">
@@ -788,50 +843,91 @@ def nav_html(rel: str, active: str, lang: str = "ko") -> str:
             (f'category/{c["slug"]}.html', c["name"], c["slug"]) for c in CATEGORIES
         ] + [
             ("deadline.html", "마감", "deadline"),
-            ("routine.html", "루틴", "routine"),
-            ("parking-calculator.html", "주차 계산기", "parking"),
-            ("search.html", "검색", "search"),
-            ("about.html", "소개", "about"),
         ]
     else:
         links = [("index.html", "Home", "home")] + [
             (f'category/{c["slug"]}.html', EN_NAV_SHORT[c["slug"]], c["slug"]) for c in CATEGORIES
         ] + [
             ("deadline.html", "Deadlines", "deadline"),
-            ("search.html", "Search", "search"),
-            ("about.html", "About", "about"),
         ]
     items = []
     for href, label, key in links:
         current = ' aria-current="page"' if key == active else ""
         items.append(f'<a href="{rel}{href}"{current}>{label}</a>')
-    return "\n        ".join(items)
+    return "\n          ".join(items)
 
 
-def footer_nav(rel: str, lang: str = "ko") -> str:
+def header_tools_html(rel: str, root: str = "", lang: str = "ko") -> str:
+    """헤더 오른쪽 버튼: 검색·주차 계산기 (시안 01).
+
+    주차 계산기는 한국어 루트에만 있으므로 영문판에서는 root 로 거슬러 올라간다.
+    """
     if lang == "ko":
-        links = [
-            ("index.html", "홈"),
-            ("deadline.html", "마감·일정"),
-            ("routine.html", "매일 루틴"),
-            ("parking-calculator.html", "주차요금 계산기"),
+        search, calc = "검색", "주차 계산기"
+    else:
+        search, calc = "Search", "Parking fee"
+    return (
+        f'<a class="btn-search" href="{rel}search.html">'
+        f'<span aria-hidden="true">🔍</span>{search}</a>'
+        f'<a class="btn-calc" href="{root}parking-calculator.html">'
+        f'<span aria-hidden="true">🧮</span>{calc}</a>'
+    )
+
+
+def footer_cols_html(rel: str, root: str = "", lang: str = "ko") -> str:
+    """바닥글 오른쪽 세 열 (카테고리·바로가기·영종인포)."""
+    cats = "".join(
+        f'<li><a href="{rel}category/{c["slug"]}.html">{esc(category_name(c, lang))}</a></li>'
+        for c in CATEGORIES
+    )
+    if lang == "ko":
+        heads = ("카테고리", "바로가기", "영종인포")
+        quick = [
+            ("parking-calculator.html", "주차 계산기"),
+            ("routine.html", "매일 돈 버는 루틴"),
+            ("deadline.html", "마감 캘린더"),
             ("search.html", "검색"),
-            ("about.html", "소개"),
-            ("privacy.html", "개인정보처리방침"),
-            ("contact.html", "문의"),
             ("feed.xml", "RSS"),
+        ]
+        site = [
+            ("about.html", "소개"),
+            ("contact.html", "문의"),
+            ("privacy.html", "개인정보처리방침"),
+            ("en/index.html", "English edition"),
         ]
     else:
-        links = [
-            ("index.html", "Home"),
+        heads = ("Categories", "Shortcuts", "About")
+        quick = [
             ("deadline.html", "Deadlines"),
             ("search.html", "Search"),
-            ("about.html", "About"),
-            ("privacy.html", "Privacy"),
-            ("contact.html", "Contact"),
             ("feed.xml", "RSS"),
         ]
-    return "".join(f'<a href="{rel}{href}">{label}</a>' for href, label in links)
+        site = [
+            ("about.html", "About"),
+            ("contact.html", "Contact"),
+            ("privacy.html", "Privacy"),
+            ("index.html", "한국어판"),
+        ]
+    def link(href: str, text: str) -> str:
+        # 한국어 루트에만 있는 특수 페이지와 한국어 홈은 root 로 찾아간다.
+        if href in ("parking-calculator.html", "routine.html", "index.html"):
+            return f'<li><a href="{root}{href}">{text}</a></li>'
+        return f'<li><a href="{rel}{href}">{text}</a></li>'
+
+    quick_items = "".join(link(h, text) for h, text in quick)
+    site_items = "".join(link(h, text) for h, text in site)
+    return f"""      <div class="footer-col">
+        <h4>{heads[0]}</h4>
+        <ul>{cats}</ul>
+      </div>
+      <div class="footer-col">
+        <h4>{heads[1]}</h4>
+        <ul>{quick_items}</ul>
+      </div>
+      <div class="footer-col">
+        <h4>{heads[2]}</h4>
+        <ul>{site_items}</ul>
+      </div>"""
 
 
 def sidebar(rel: str, posts: list[dict], active_cat: str = "", lang: str = "ko") -> str:
@@ -1133,6 +1229,7 @@ def page_shell(
         tagline, site_desc = CONFIG["tagline"], CONFIG["description"]
         og_locale = "ko_KR"
         skip, nav_label, footer_label = "본문 바로가기", "주요 메뉴", "바닥글 메뉴"
+        nav_toggle_label = "메뉴 열기"
         brand_home = f"{CONFIG['name']} 홈"
         rss_title = f"{CONFIG['name']} 새 글 피드"
         footer_note = (
@@ -1145,6 +1242,7 @@ def page_shell(
         tagline, site_desc = CONFIG["tagline_en"], CONFIG["description_en"]
         og_locale = "en_US"
         skip, nav_label, footer_label = "Skip to content", "Main menu", "Footer menu"
+        nav_toggle_label = "Open menu"
         brand_home = f"{CONFIG['name_en']} home"
         rss_title = f"{CONFIG['name_en']} feed"
         footer_note = (
@@ -1175,12 +1273,15 @@ def page_shell(
         RSS_TITLE=esc(rss_title),
         SKIP=skip,
         NAV_LABEL=nav_label,
+        NAV_TOGGLE_LABEL=nav_toggle_label,
         BRAND_HOME=esc(brand_home),
         FOOTER_LABEL=footer_label,
         FOOTER_NOTE=footer_note,
         LANG_SWITCH=lang_switch_html(lang, path, ko_path, en_path),
         NAV=nav_html(rel, active, lang),
-        FOOTER_NAV=footer_nav(rel, lang),
+        HEADER_TOOLS=header_tools_html(rel, root_rel, lang),
+        TOPBAR=topbar_html(POSTS_BY_LANG[lang], rel, lang) if POSTS_BY_LANG[lang] else "",
+        FOOTER_COLS=footer_cols_html(rel, root_rel, lang),
         BODY=body,
         JSONLD=jsonld,
         HEAD_EXTRA=head_extra,
@@ -1232,50 +1333,364 @@ def search_box_html(rel: str, lang: str = "ko", big: bool = False) -> str:
           </form>"""
 
 
-def build_index(posts: list[dict]) -> str:
-    featured = next((p for p in posts if p["featured"]), posts[0])
-    rel = ""
-    hero = f"""      <section class="hero">
-        <div class="hero-copy">
-          <p class="eyebrow">영종구 · 인천 생활 매거진</p>
-          <h1>영종에서<br>챙길 것만<br><em>짧게</em> 정리합니다</h1>
-          <p class="hero-lead">{esc(CONFIG['description'])}</p>
-          <div class="hero-actions">
-            <a class="button" href="posts/{featured['slug']}.html">이번 주 소식 보기</a>
-            <a class="button button-ghost" href="category/benefits.html">지원금 모아보기</a>
-          </div>
-          {search_box_html(rel, "ko", big=True)}
-        </div>
-        <a class="hero-feature" href="posts/{featured['slug']}.html">
-          <span class="hero-feature-label">이번 호</span>
-          <span class="hero-feature-cats">{post_categories(featured, rel, link=False)}</span>
-          <strong>{esc(featured['title'])}</strong>
-          <span class="hero-feature-meta">{fmt_date(featured['date'])} · 읽기 {featured['minutes']}분</span>
-        </a>
-      </section>"""
-    chips = '<a class="filter is-active" href="index.html">전체</a>' + "".join(
-        f'<a class="filter" href="category/{c["slug"]}.html">{esc(c["name"])}'
-        f'<span>{sum(1 for p in posts if c["name"] in p["categories"])}</span></a>'
-        for c in CATEGORIES
-    )
-    cards = "\n".join(post_card(p, rel) for p in posts)
-    body = f"""  <div class="wrap">
-{today_strip_html(rel, posts, "ko")}
-    {hero}
-    <div class="layout">
-      <section class="content">
-        <div class="section-head">
-          <h2 class="section-title">최신 글</h2>
-          <span class="section-count">전체 {len(posts)}편</span>
-        </div>
-        <nav class="filters" aria-label="카테고리 필터">{chips}</nav>
-        <div class="card-list">
-{cards}
-        </div>
-      </section>
-{sidebar(rel, posts)}
+# ---------------------------------------------------------------------------
+# 포털 홈 (디자인 시안 01 · 뉴스·매거진 포털형)
+#   히어로·주요 안내·최신 글·카테고리 카드·마감 배너는 모두 posts/*.md 에서
+#   자동으로 만들어집니다. 글 머리말에서 선택적으로 읽는 값:
+#     facts: ["라벨 | 값 | 덧붙임", ...]        히어로 아래 팩트 스트립 (최대 3)
+#     stat / stat_label: "14.8만 원" / "동절기 월 최대"   사진 없는 글 카드 상단 숫자
+#     pick: 1~5                               홈 '주요 안내' 패널 게재 순서
+# ---------------------------------------------------------------------------
+def today_kst() -> dt.date:
+    return (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=9)).date()
+
+
+def dday_of(value: str) -> int:
+    return (dt.date.fromisoformat(value) - today_kst()).days
+
+
+def short_title(title: str, limit: int = 28) -> str:
+    """탭·패널에 넣을 짧은 제목. 가운데 단어 경계에서 자른다."""
+    text = title.strip()
+    if len(text) <= limit:
+        return text
+    cut = text[: limit - 1]
+    half = limit // 2
+    if " " in cut[half:]:
+        cut = cut[: cut.rfind(" ")]
+    return cut.rstrip(" ·,-—") + "…"
+
+
+def upcoming_deadlines(posts: list[dict], limit: int = 3) -> list[dict]:
+    today = today_kst().isoformat()
+    rows = [p for p in posts if p.get("apply_end") and p["apply_end"] >= today]
+    rows.sort(key=lambda p: (p["apply_end"], p["date"]))
+    return rows[:limit]
+
+
+def topbar_html(posts: list[dict], rel: str, lang: str = "ko") -> str:
+    """상단 유틸리티 바: 오늘 날짜 · 마감 임박 타이커 · 날씨/물때."""
+    items = []
+    for post in [p for p in upcoming_deadlines(posts, 6) if dday_of(p["apply_end"]) <= 60][:3]:
+        items.append(
+            f'<span class="tb-item" data-until="{esc(post["apply_end"])}">'
+            f'<a href="{rel}posts/{post["slug"]}.html">{esc(short_title(post["title"], 26))}</a>'
+            f"</span>"
+        )
+    headline = "마감 임박" if lang == "ko" else "Deadlines"
+    if items:
+        ticker = f"<b>{headline}</b>" + "<i>·</i>".join(items)
+    else:
+        fallback = "마감 캘린더" if lang == "ko" else "All deadlines"
+        ticker = (
+            f'<b>{headline}</b><span class="tb-item">'
+            f'<a href="{rel}deadline.html">{fallback}</a></span>'
+        )
+    tide_post = next((p for p in posts if "haerugil" in p["slug"]), None)
+    tide_href = f"{rel}posts/{tide_post['slug']}.html" if tide_post else f"{rel}deadline.html"
+    tide_label = "오늘" if lang == "ko" else "Today"
+    tide_default = "물때 보기" if lang == "ko" else "Tide chart"
+    return f"""  <div class="topbar">
+    <div class="wrap topbar-inner">
+      <span class="tb-date" data-today>—</span>
+      <div class="tb-ticker">{ticker}</div>
+      <div class="tb-right">
+        <span class="tb-weather" data-today-weather hidden></span>
+        <a class="tb-tide" href="{tide_href}"><span>{tide_label}</span><strong data-today-tide>{tide_default}</strong></a>
+      </div>
     </div>
   </div>"""
+
+
+def hero_facts_html(post: dict, lang: str = "ko") -> str:
+    """히어로 아래 팩트 스트립. facts 가 없으면 분야·확인일·분량으로 대신한다."""
+    rows = []
+    for label, value, note in (post.get("facts") or [])[:3]:
+        small = f"<small>{md_inline(note)}</small>" if note else ""
+        rows.append(f"<div><dt>{esc(label)}</dt><dd>{md_inline(value)}{small}</dd></div>")
+    if not rows:
+        cat = CAT_BY_NAME[post["categories"][0]]
+        checked = fmt_date_short(post["updated"])
+        if lang == "ko":
+            rows = [
+                f"<div><dt>분야</dt><dd>{esc(category_name(cat, lang))}</dd></div>",
+                f"<div><dt>최종 확인</dt><dd>{checked}</dd></div>",
+                f'<div><dt>분량</dt><dd>{post["minutes"]}분<small>· 읽기</small></dd></div>',
+            ]
+        else:
+            rows = [
+                f"<div><dt>Section</dt><dd>{esc(category_name(cat, lang))}</dd></div>",
+                f"<div><dt>Last checked</dt><dd>{checked}</dd></div>",
+                f'<div><dt>Length</dt><dd>{post["minutes"]} min</dd></div>',
+            ]
+    cls = "hero-facts is-meta" if not post.get("facts") else "hero-facts"
+    return f'<dl class="{cls}" style="--n:{len(rows)}">' + "".join(rows) + "</dl>"
+
+
+def portal_hero_html(post: dict, rel: str, root: str, lang: str = "ko") -> str:
+    cat = CAT_BY_NAME[post["categories"][0]]
+    href = f"{rel}posts/{post['slug']}.html"
+    image = str(post.get("image", "")).strip()
+    if image:
+        photo = (
+            f'<a class="p-hero-photo" href="{href}" tabindex="-1" aria-hidden="true">'
+            f'<img src="{esc(root + image.lstrip("/"))}" alt="" width="1280" height="720" '
+            f'fetchpriority="high" decoding="async"></a>'
+        )
+        cls = "p-hero"
+    else:
+        photo = '<div class="p-hero-photo is-empty" aria-hidden="true"></div>'
+        cls = "p-hero is-nophoto"
+    checked = fmt_date_short(post["updated"])
+    who = CONFIG["author_en"] if lang == "en" else CONFIG["author"]
+    kicker = "주요 기사" if lang == "ko" else "Lead story"
+    checked_text = f"{checked} 확인" if lang == "ko" else f"{checked} checked"
+    read_text = f"{post['minutes']}분 읽기" if lang == "ko" else f"{post['minutes']} min read"
+    return f"""        <article class="{cls}">
+          <div class="p-hero-main">
+            {photo}
+            <div class="p-hero-body">
+              <p class="kicker">{kicker} · <a href="{rel}category/{cat['slug']}.html">{esc(category_name(cat, lang))}</a></p>
+              <h1><a href="{href}">{esc(post['title'])}</a></h1>
+              <p class="deck">{esc(post['summary'])}</p>
+              <div class="meta">
+                <span class="who">{esc(who)}</span><i></i><span>{checked_text}</span><i></i><span>{read_text}</span>
+              </div>
+            </div>
+          </div>
+          {hero_facts_html(post, lang)}
+        </article>"""
+
+
+def rail_html(posts: list[dict], rel: str, root: str, lang: str = "ko") -> str:
+    """오른쪽 레일: 주요 안내(편집 추천 pick) + 최신 글."""
+    picks = sorted([p for p in posts if p.get("pick")], key=lambda p: (p["pick"], p["date"]))
+    chosen = picks[:4]
+    if len(chosen) < 3:
+        for post in posts:
+            if len(chosen) >= 4:
+                break
+            if post not in chosen:
+                chosen.append(post)
+    rows = []
+    for index, post in enumerate(chosen, 1):
+        thumb = ""
+        if post.get("image"):
+            thumb = (
+                f'<img class="thumb" src="{esc(root + post["image"].lstrip("/"))}" alt="" '
+                f'width="56" height="56" loading="lazy" decoding="async">'
+            )
+        rows.append(
+            f'<li><a href="{rel}posts/{post["slug"]}.html">'
+            f'<span class="no">{index:02d}</span>'
+            f'<span class="txt"><strong>{esc(short_title(post["title"], 34))}</strong>'
+            f'<span>{esc(post["summary"])}</span></span>{thumb}</a></li>'
+        )
+    latest = []
+    for post in posts[:4]:
+        d = dt.date.fromisoformat(post["date"])
+        cat = CAT_BY_NAME[post["categories"][0]]
+        latest.append(
+            f'<li><a href="{rel}posts/{post["slug"]}.html">'
+            f'<span class="t">{esc(short_title(post["title"], 30))}</span>'
+            f'<time datetime="{iso_date(post["date"])}">{d.month}.{d.day:02d} · {esc(category_name(cat, lang))}</time>'
+            f"</a></li>"
+        )
+    if lang == "ko":
+        titles = ("주요 안내", "최신 글")
+        more_picks = "카테고리별 보기"
+        more_latest = "마감 캘린더"
+    else:
+        titles = ("Key guides", "Latest")
+        more_picks = "By category"
+        more_latest = "Deadlines"
+    return f"""        <aside class="rail">
+          <section class="panel">
+            <div class="panel-head"><span class="dot"></span><h2>{titles[0]}</h2>
+              <a class="more" href="{rel}category/{CATEGORIES[0]['slug']}.html">{more_picks}</a></div>
+            <ol class="rank">{"".join(rows)}</ol>
+          </section>
+          <section class="panel">
+            <div class="panel-head"><span class="dot is-gold"></span><h2>{titles[1]}</h2>
+              <a class="more" href="{rel}deadline.html">{more_latest} →</a></div>
+            <ul class="latest">{"".join(latest)}</ul>
+          </section>
+        </aside>"""
+
+
+def quickband_html(posts: list[dict], rel: str, root: str, lang: str = "ko") -> str:
+    """계산기·물때·루틴 퀵배너 (히어로 아래)."""
+    tide_post = next((p for p in posts if "haerugil" in p["slug"]), None)
+    tide_href = f"{rel}posts/{tide_post['slug']}.html" if tide_post else f"{rel}deadline.html"
+    if lang == "ko":
+        items = [
+            ("🧮", "주차 계산기", "출차 시각을 넣으면 요금이 나옵니다", "계산", f"{root}parking-calculator.html"),
+            ("🌊", "소무의도 물때", "간조·조위·금어기 한눈에", "확인", tide_href),
+            ("💸", "돈 버는 루틴", "네이버페이·출석체크 하루 5분", "5분", f"{root}routine.html"),
+        ]
+    else:
+        items = [
+            ("🧮", "Parking fee", "Enter your exit time", "Calc", f"{root}parking-calculator.html"),
+            ("🌊", "Tide at Somuido", "Low tide, size and closed season", "Check", tide_href),
+            ("💸", "Daily rewards", "NAVER Pay and check-ins in 5 min", "5 min", f"{root}routine.html"),
+        ]
+    links = "".join(
+        f'<a href="{href}"><span class="ico" aria-hidden="true">{ico}</span>'
+        f'<span class="lbl"><b>{title}</b><span>{sub}</span></span>'
+        f'<span class="val">{value}</span></a>'
+        for ico, title, sub, value, href in items
+    )
+    return f'    <div class="quickband">{links}</div>'
+
+
+def ghost_stat(post: dict, lang: str = "ko") -> tuple[str, str, str]:
+    """사진 없는 글 카드 상단의 큰 숫자. (값, 설명, data 속성) 순서."""
+    if post.get("apply_end") and dday_of(post["apply_end"]) <= 45:
+        d = dt.date.fromisoformat(post["apply_end"])
+        days = dday_of(post["apply_end"])
+        value = "마감" if days < 0 else ("D-DAY" if days == 0 else f"D-{days}")
+        label = (
+            f"{d.month}월 {d.day}일까지"
+            if lang == "ko"
+            else f"until {fmt_date_en_short(post['apply_end'])}"
+        )
+        return (value, label, f' data-until-num="{post["apply_end"]}"')
+    if post.get("stat"):
+        return (post["stat"], post.get("stat_label", ""), "")
+    d = dt.date.fromisoformat(post["updated"])
+    label = "최종 확인" if lang == "ko" else "Last checked"
+    return (f"{d.month:02d}.{d.day:02d}", label, "")
+
+
+def article_card_html(post: dict, cat: dict, rel: str, root: str, lang: str = "ko") -> str:
+    """카테고리 띠의 카드 한 장."""
+    href = f"{rel}posts/{post['slug']}.html"
+    image = str(post.get("image", "")).strip()
+    if image:
+        top = (
+            f'<div class="ph"><img src="{esc(root + image.lstrip("/"))}" alt="" '
+            f'width="640" height="360" loading="lazy" decoding="async"></div>'
+        )
+    else:
+        value, label, attr = ghost_stat(post, lang)
+        top = f'<div class="ghost"><b{attr}>{esc(value)}</b><span>{esc(label)}</span></div>'
+    d = dt.date.fromisoformat(post["updated"])
+    checked = f"{d.month}.{d.day:02d} " + ("확인" if lang == "ko" else "checked")
+    read_text = f"읽기 {post['minutes']}분" if lang == "ko" else f"{post['minutes']} min"
+    return f"""        <a class="acard" href="{href}">
+          {top}
+          <div class="body">
+            <h4>{esc(post['title'])}</h4>
+            <p>{esc(post['summary'])}</p>
+            <div class="meta"><b>{esc(category_name(cat, lang))}</b><i></i><span>{checked}</span><i></i><span>{read_text}</span></div>
+          </div>
+        </a>"""
+
+
+def catband_html(
+    cat: dict,
+    posts: list[dict],
+    rel: str,
+    root: str,
+    lang: str = "ko",
+    limit: int = 3,
+    skip: str = "",
+) -> str:
+    selected = [p for p in posts if cat["name"] in p["categories"]]
+    if skip and len(selected) > 1:
+        # 히어로에 이미 올라간 글은 띠에서 한 번만 빼서 같은 사진이 반복되지 않게 한다.
+        selected = [p for p in selected if p["slug"] != skip]
+    cards = "".join(article_card_html(p, cat, rel, root, lang) for p in selected[:limit])
+    if not cards:
+        empty_text = "아직 이 카테고리에 글이 없습니다." if lang == "ko" else "No articles in this section yet."
+        cards = f'<p class="empty">{empty_text}</p>'
+    more = "더보기 →" if lang == "ko" else "See all →"
+    c1, c2 = CAT_COLORS[cat["slug"]]
+    if lang == "ko":
+        count = f"{len(selected)}편"
+    else:
+        count = f"{len(selected)} article" + ("" if len(selected) == 1 else "s")
+    return f"""    <section class="catband" id="cat-{cat['slug']}" style="--c:{c1};--c2:{c2}">
+      <div class="cat-head"><span class="bar"></span><h3>{esc(category_name(cat, lang))}</h3>
+        <span class="count">{count}</span>
+        <a class="more" href="{rel}category/{cat['slug']}.html">{more}</a></div>
+      <div class="cards">
+{cards}
+      </div>
+    </section>"""
+
+
+def deadline_banner_html(posts: list[dict], rel: str, lang: str = "ko") -> str:
+    rows = [p for p in upcoming_deadlines(posts, 6) if dday_of(p["apply_end"]) <= 45][:3]
+    chips = []
+    for post in rows:
+        d = dt.date.fromisoformat(post["apply_end"])
+        days = dday_of(post["apply_end"])
+        value = "마감" if days < 0 else ("D-DAY" if days == 0 else f"D-{days}")
+        until = (
+            f"{d.month}월 {d.day}일까지"
+            if lang == "ko"
+            else f"until {fmt_date_en_short(post['apply_end'])}"
+        )
+        urgent = " is-urgent" if 0 <= days <= 3 else ""
+        chips.append(
+            f'<a class="b-chip" href="{rel}posts/{post["slug"]}.html">'
+            f'<b{urgent} data-until-num="{post["apply_end"]}">{value}</b>'
+            f'<span>{esc(short_title(post["title"], 22))}<br>{until}</span></a>'
+        )
+    if not chips:
+        return ""
+    if lang == "ko":
+        eyebrow = "마감 캘린더"
+        title = f"지금 챙겨야 할 마감 {len(chips)}건"
+        text = "신청 기간이 지나면 다음 달로 넘어갑니다. D-day는 화면을 열 때마다 오늘 날짜로 다시 계산합니다."
+        more = "마감 일정 전체 보기 →"
+    else:
+        eyebrow = "Deadline calendar"
+        plural = "deadline" if len(chips) == 1 else "deadlines"
+        title = f"{len(chips)} {plural} to clear now"
+        text = "Once the window closes it moves to next month. D-days are recalculated against today every time the page opens."
+        more = "All deadlines →"
+    return f"""    <div class="banner">
+      <div class="txt">
+        <span class="eyebrow">{eyebrow}</span>
+        <h3>{title}</h3>
+        <p>{text}</p>
+        <a class="banner-link" href="{rel}deadline.html">{more}</a>
+      </div>
+      <div class="chips">{"".join(chips)}</div>
+    </div>"""
+
+
+def portal_home_body(posts: list[dict], rel: str, root: str, lang: str = "ko") -> str:
+    hero_post = posts[0]
+    if lang == "ko":
+        bands_title, bands_sub = "네 갈래로 보는 영종", "교통·공고부터 지원금, 생활, 문화까지"
+    else:
+        bands_title, bands_sub = "Yeongjong in four sections", "Transport, benefits, life and culture"
+    order = [CAT_BY_SLUG[slug] for slug in PORTAL_ORDER]
+    bands = "\n".join(
+        catband_html(cat, posts, rel, root, lang, skip=hero_post["slug"]) for cat in order
+    )
+    return f"""  <div class="wrap">
+    <section class="lead">
+      <div class="lead-grid">
+{portal_hero_html(hero_post, rel, root, lang)}
+{rail_html(posts, rel, root, lang)}
+      </div>
+{quickband_html(posts, rel, root, lang)}
+    </section>
+    <div class="portal-head">
+      <h2>{bands_title}</h2>
+      <p>{bands_sub}</p>
+    </div>
+{bands}
+{deadline_banner_html(posts, rel, lang)}
+  </div>"""
+
+
+def build_index(posts: list[dict]) -> str:
+    body = portal_home_body(posts, "", "", "ko")
     return page_shell(
         path="index.html",
         title=f"{CONFIG['name']} — {CONFIG['tagline']}",
@@ -1443,7 +1858,7 @@ def build_post(post: dict, posts: list[dict], en_slugs: frozenset[str] = frozens
         description=post["summary"],
         body=body,
         jsonld=article_jsonld(post),
-        active="",
+        active=CAT_BY_NAME[post["categories"][0]]["slug"],
         og_type="article",
         og_image=post_og_image(post, "ko"),
         article_times=(published, modified),
@@ -1546,49 +1961,7 @@ def build_404() -> str:
 # ---------------------------------------------------------------------------
 def build_index_en(posts: list[dict]) -> str:
     path = "en/index.html"
-    rel = ""
-    featured = next((p for p in posts if p["featured"]), posts[0])
-    hero = f"""      <section class="hero">
-        <div class="hero-copy">
-          <p class="eyebrow">Yeongjong Island · Incheon</p>
-          <h1>Yeongjongdo,<br>explained in<br><em>plain English</em></h1>
-          <p class="hero-lead">{esc(CONFIG['description_en'])}</p>
-          <div class="hero-actions">
-            <a class="button" href="posts/{featured['slug']}.html">Read the latest guide</a>
-            <a class="button button-ghost" href="about.html">About this site</a>
-          </div>
-          {search_box_html(rel, "en", big=True)}
-        </div>
-        <a class="hero-feature" href="posts/{featured['slug']}.html">
-          <span class="hero-feature-label">Latest</span>
-          <span class="hero-feature-cats">{post_categories(featured, rel, False, "en")}</span>
-          <strong>{esc(featured['title'])}</strong>
-          <span class="hero-feature-meta">{fmt_date_en(featured['date'])} · {featured['minutes']} min read</span>
-        </a>
-      </section>"""
-    chips = '<a class="filter is-active" href="index.html">All</a>' + "".join(
-        f'<a class="filter" href="category/{c["slug"]}.html">{esc(c["name_en"])}'
-        f'<span>{sum(1 for p in posts if c["name"] in p["categories"])}</span></a>'
-        for c in CATEGORIES
-    )
-    cards = "\n".join(post_card(p, rel, "en", root="../") for p in posts)
-    body = f"""  <div class="wrap">
-{today_strip_html(rel, posts, "en", root="../")}
-    {hero}
-    <div class="layout">
-      <section class="content">
-        <div class="section-head">
-          <h2 class="section-title">Practical guides</h2>
-          <span class="section-count">{len(posts)} articles</span>
-        </div>
-        <nav class="filters" aria-label="Categories">{chips}</nav>
-        <div class="card-list">
-{cards}
-        </div>
-      </section>
-{sidebar(rel, posts, "", "en")}
-    </div>
-  </div>"""
+    body = portal_home_body(posts, "", "../", "en")
     return page_shell(
         path=path,
         title=f"{CONFIG['name_en']} — {CONFIG['tagline_en']}",
@@ -1719,7 +2092,7 @@ def build_post_en(post: dict, posts: list[dict], ko_slugs: frozenset[str]) -> st
         description=post["summary"],
         body=body,
         jsonld=article_jsonld(post),
-        active="",
+        active=CAT_BY_NAME[post["categories"][0]]["slug"],
         og_type="article",
         og_image=post_og_image(post, "en"),
         article_times=(published, modified),
@@ -2285,6 +2658,9 @@ def build() -> tuple[int, int, int, int]:
             raise SystemExit(f"en/pages/{name}.md 가 없습니다.")
     if not en_posts:
         raise SystemExit("en/posts 에 영문 글이 없습니다.")
+
+    POSTS_BY_LANG["ko"] = posts
+    POSTS_BY_LANG["en"] = en_posts
 
     en_slugs = frozenset(p["slug"] for p in en_posts)
     en_page_slugs = frozenset(en_pages)

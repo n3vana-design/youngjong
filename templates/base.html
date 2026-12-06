@@ -25,24 +25,23 @@
   <meta name="twitter:title" content="{{OG_TITLE}}">
   <meta name="twitter:description" content="{{DESCRIPTION}}">
   <meta name="twitter:image" content="{{OG_IMAGE}}">
-  <meta name="theme-color" content="#0f5b4e">
+  <meta name="theme-color" content="#0a1b2b">
 
   <link rel="icon" href="{{ROOT_REL}}static/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="{{ROOT_REL}}static/style.css">
   <link rel="alternate" type="application/atom+xml" title="{{RSS_TITLE}}" href="{{FEED_HREF}}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Serif+KR:wght@600;700;900&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&family=Noto+Sans+KR:wght@400;500;700;800;900&family=Noto+Serif+KR:wght@600;700;900&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet">
 
   <!-- 애드센스 사이트 소유 확인용 메타 태그가 필요하면 이 아래에 넣으세요. -->
-  <!-- 애드센스 승인 후 사이트 전체 광고 스크립트를 아래 주석 안에 넣으세요.
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
-  -->
   {{HEAD_EXTRA}}
   <script type="application/ld+json">{{JSONLD}}</script>
 </head>
 <body class="lang-{{LANG}}">
   <a class="skip-link" href="#main">{{SKIP}}</a>
+
+{{TOPBAR}}
 
   <header class="site-header">
     <div class="wrap header-inner">
@@ -53,11 +52,15 @@
           <small>{{TAGLINE}}</small>
         </span>
       </a>
-      <div class="header-tools">
-        <nav class="nav" aria-label="{{NAV_LABEL}}">
+      <nav class="nav" id="site-nav" aria-label="{{NAV_LABEL}}">
           {{NAV}}
-        </nav>
+      </nav>
+      <div class="header-tools">
+        {{HEADER_TOOLS}}
         {{LANG_SWITCH}}
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="{{NAV_TOGGLE_LABEL}}">
+          <i aria-hidden="true"></i>
+        </button>
       </div>
     </div>
   </header>
@@ -67,18 +70,21 @@
   </main>
 
   <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <div class="footer-brand">
-        <p class="footer-name">{{SITE_NAME}} <span>{{SITE_NAME_EN}}</span></p>
-        <p class="footer-desc">{{SITE_DESC}}</p>
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="brand-text">
+            <strong>{{SITE_NAME}}</strong>
+            <small>{{SITE_NAME_EN}}</small>
+          </span>
+          <p class="footer-desc">{{SITE_DESC}}</p>
+        </div>
+{{FOOTER_COLS}}
       </div>
-      <nav class="footer-nav" aria-label="{{FOOTER_LABEL}}">
-        {{FOOTER_NAV}}
-      </nav>
-    </div>
-    <div class="wrap footer-legal">
-      <p>{{FOOTER_NOTE}}</p>
-      <p>{{BUILD_NOTICE}} · © {{YEAR}} {{SITE_NAME}}. All rights reserved.</p>
+      <div class="footer-legal">
+        <p>{{FOOTER_NOTE}}</p>
+        <p>{{BUILD_NOTICE}} · © {{YEAR}} {{SITE_NAME}}. All rights reserved.</p>
+      </div>
     </div>
   </footer>
   <script>
@@ -105,9 +111,20 @@
       el.dataset.days = String(n);
     });
 
+    // 홈 고스트 카드·마감 배너의 큰 D-day 숫자
+    document.querySelectorAll('[data-until-num]').forEach(function (el) {
+      var n = daysUntil(el.dataset.untilNum);
+      el.textContent = n < 0 ? (lang === 'en' ? 'Closed' : '마감')
+        : n === 0 ? 'D-DAY' : 'D-' + n;
+      el.classList.add(n < 0 ? 'is-closed' : n <= 3 ? 'is-urgent' : 'is-open');
+      el.dataset.days = String(n);
+      var chip = el.closest('.b-chip');
+      if (chip && n < 0) { chip.hidden = true; }
+    });
+
     document.querySelectorAll('[data-today]').forEach(function (el) {
       el.textContent = new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'ko-KR', {
-        timeZone: 'Asia/Seoul', month: 'long', day: 'numeric', weekday: 'short'
+        timeZone: 'Asia/Seoul', year: 'numeric', month: 'long', day: 'numeric', weekday: 'long'
       }).format(new Date());
     });
 
@@ -129,24 +146,51 @@
       el.setAttribute('data-open', String(open));
     });
 
-    // 오늘의 영종 스트립: 날짜·마감 건수는 늘 보이고, 날씨·물때는 today.json 이 오늘 것이면 보여 준다.
-    var strip = document.querySelector('[data-today-strip]');
-    if (strip && strip.dataset.src) {
-      fetch(strip.dataset.src, { cache: 'no-store' }).then(function (r) {
-        return r.ok ? r.json() : null;
-      }).then(function (data) {
-        if (!data) { return; }
-        var iso = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Seoul' });
-        if (data.date !== iso) { return; }
-        ['weather', 'air', 'tide'].forEach(function (key) {
-          var el = strip.querySelector('[data-today-' + key + ']');
-          if (el && data[key]) {
-            el.textContent = data[key];
-            el.hidden = false;
-          }
-        });
-      }).catch(function () {});
+    // 모바일 메뉴
+    var navToggle = document.querySelector('.nav-toggle');
+    var siteNav = document.getElementById('site-nav');
+    if (navToggle && siteNav) {
+      navToggle.addEventListener('click', function () {
+        var open = siteNav.classList.toggle('is-open');
+        navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      siteNav.addEventListener('click', function (e) {
+        if (e.target.closest('a')) {
+          siteNav.classList.remove('is-open');
+          navToggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          siteNav.classList.remove('is-open');
+          navToggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+      document.addEventListener('click', function (e) {
+        if (!siteNav.classList.contains('is-open')) { return; }
+        if (e.target.closest('#site-nav') || e.target.closest('.nav-toggle')) { return; }
+        siteNav.classList.remove('is-open');
+        navToggle.setAttribute('aria-expanded', 'false');
+      });
     }
+
+    // 오늘의 영종: 날짜·마감 건수는 늘 보이고, 날씨·미세먼지·물때는 today.json 이 오늘 것이면 보여 준다.
+    var strip = document.querySelector('[data-today-strip]');
+    var src = (strip && strip.dataset.src) || '{{ROOT_REL}}static/data/today.json';
+    fetch(new URL(src, document.baseURI).href, { cache: 'no-store' }).then(function (r) {
+      return r.ok ? r.json() : null;
+    }).then(function (data) {
+      if (!data) { return; }
+      var iso = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Seoul' });
+      if (data.date !== iso) { return; }
+      ['weather', 'air', 'tide'].forEach(function (key) {
+        if (!data[key]) { return; }
+        document.querySelectorAll('[data-today-' + key + ']').forEach(function (el) {
+          el.textContent = data[key];
+          el.hidden = false;
+        });
+      });
+    }).catch(function () {});
 
     // 3줄 요약 복사
     document.querySelectorAll('[data-copy]').forEach(function (btn) {

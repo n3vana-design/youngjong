@@ -27,19 +27,16 @@
   <meta name="twitter:title" content="Deadlines and event dates in Yeongjong and Incheon — Yeongjong Info">
   <meta name="twitter:description" content="Application deadlines and event closing dates, in date order. The D-day badge is calculated in your browser from today&#x27;s date.">
   <meta name="twitter:image" content="https://yeongjonginfo.com/static/og/en/default.png">
-  <meta name="theme-color" content="#0f5b4e">
+  <meta name="theme-color" content="#0a1b2b">
 
   <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../static/style.css">
   <link rel="alternate" type="application/atom+xml" title="Yeongjong Info feed" href="feed.xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Serif+KR:wght@600;700;900&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&family=Noto+Sans+KR:wght@400;500;700;800;900&family=Noto+Serif+KR:wght@600;700;900&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet">
 
   <!-- 애드센스 사이트 소유 확인용 메타 태그가 필요하면 이 아래에 넣으세요. -->
-  <!-- 애드센스 승인 후 사이트 전체 광고 스크립트를 아래 주석 안에 넣으세요.
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
-  -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-YRDVPSJYTT"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -53,6 +50,17 @@
 <body class="lang-en">
   <a class="skip-link" href="#main">Skip to content</a>
 
+  <div class="topbar">
+    <div class="wrap topbar-inner">
+      <span class="tb-date" data-today>—</span>
+      <div class="tb-ticker"><b>Deadlines</b><span class="tb-item" data-until="2027-01-31"><a href="posts/2026-12-02-yeongjong-haerugil-fishing-guide.html">Haerugil and Shore…</a></span></div>
+      <div class="tb-right">
+        <span class="tb-weather" data-today-weather hidden></span>
+        <a class="tb-tide" href="posts/2026-12-02-yeongjong-haerugil-fishing-guide.html"><span>Today</span><strong data-today-tide>Tide chart</strong></a>
+      </div>
+    </div>
+  </div>
+
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="index.html" aria-label="Yeongjong Info home">
@@ -62,18 +70,20 @@
           <small>Yeongjong Island and Incheon, in plain English</small>
         </span>
       </a>
-      <div class="header-tools">
-        <nav class="nav" aria-label="Main menu">
+      <nav class="nav" id="site-nav" aria-label="Main menu">
           <a href="index.html">Home</a>
-        <a href="category/life.html">Life</a>
-        <a href="category/benefits.html">Benefits</a>
-        <a href="category/culture.html">Culture</a>
-        <a href="category/traffic.html">Transport</a>
-        <a href="deadline.html" aria-current="page">Deadlines</a>
-        <a href="search.html">Search</a>
-        <a href="about.html">About</a>
-        </nav>
+          <a href="category/life.html">Life</a>
+          <a href="category/benefits.html">Benefits</a>
+          <a href="category/culture.html">Culture</a>
+          <a href="category/traffic.html">Transport</a>
+          <a href="deadline.html" aria-current="page">Deadlines</a>
+      </nav>
+      <div class="header-tools">
+        <a class="btn-search" href="search.html"><span aria-hidden="true">🔍</span>Search</a><a class="btn-calc" href="../parking-calculator.html"><span aria-hidden="true">🧮</span>Parking fee</a>
         <div class="lang-switch" role="group" aria-label="Language"><a href="../deadline.html" lang="ko" hreflang="ko">KR</a><a href="deadline.html" lang="en" hreflang="en" aria-current="true">EN</a></div>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+          <i aria-hidden="true"></i>
+        </button>
       </div>
     </div>
   </header>
@@ -113,18 +123,32 @@
   </main>
 
   <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <div class="footer-brand">
-        <p class="footer-name">Yeongjong Info <span>영종인포</span></p>
-        <p class="footer-desc">A local guide for English-speaking residents and visitors on Yeongjong Island, Incheon: airport parking, night and weekend medical care, and safe shore fishing on the west coast.</p>
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="brand-text">
+            <strong>Yeongjong Info</strong>
+            <small>영종인포</small>
+          </span>
+          <p class="footer-desc">A local guide for English-speaking residents and visitors on Yeongjong Island, Incheon: airport parking, night and weekend medical care, and safe shore fishing on the west coast.</p>
+        </div>
+      <div class="footer-col">
+        <h4>Categories</h4>
+        <ul><li><a href="category/life.html">Life in Yeongjong</a></li><li><a href="category/benefits.html">Grants &amp; Benefits</a></li><li><a href="category/culture.html">Culture &amp; Events</a></li><li><a href="category/traffic.html">Transport &amp; Notices</a></li></ul>
       </div>
-      <nav class="footer-nav" aria-label="Footer menu">
-        <a href="index.html">Home</a><a href="deadline.html">Deadlines</a><a href="search.html">Search</a><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="contact.html">Contact</a><a href="feed.xml">RSS</a>
-      </nav>
-    </div>
-    <div class="wrap footer-legal">
-      <p>We check public notices and press releases and record the date checked and the sources in every article. Schedules, prices and opening hours can change; confirm with the organisation before you travel.</p>
-      <p>Each article shows the date its sources were checked. · © 2026 Yeongjong Info. All rights reserved.</p>
+      <div class="footer-col">
+        <h4>Shortcuts</h4>
+        <ul><li><a href="deadline.html">Deadlines</a></li><li><a href="search.html">Search</a></li><li><a href="feed.xml">RSS</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h4>About</h4>
+        <ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="../index.html">한국어판</a></li></ul>
+      </div>
+      </div>
+      <div class="footer-legal">
+        <p>We check public notices and press releases and record the date checked and the sources in every article. Schedules, prices and opening hours can change; confirm with the organisation before you travel.</p>
+        <p>Each article shows the date its sources were checked. · © 2026 Yeongjong Info. All rights reserved.</p>
+      </div>
     </div>
   </footer>
   <script>
@@ -151,9 +175,20 @@
       el.dataset.days = String(n);
     });
 
+    // 홈 고스트 카드·마감 배너의 큰 D-day 숫자
+    document.querySelectorAll('[data-until-num]').forEach(function (el) {
+      var n = daysUntil(el.dataset.untilNum);
+      el.textContent = n < 0 ? (lang === 'en' ? 'Closed' : '마감')
+        : n === 0 ? 'D-DAY' : 'D-' + n;
+      el.classList.add(n < 0 ? 'is-closed' : n <= 3 ? 'is-urgent' : 'is-open');
+      el.dataset.days = String(n);
+      var chip = el.closest('.b-chip');
+      if (chip && n < 0) { chip.hidden = true; }
+    });
+
     document.querySelectorAll('[data-today]').forEach(function (el) {
       el.textContent = new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'ko-KR', {
-        timeZone: 'Asia/Seoul', month: 'long', day: 'numeric', weekday: 'short'
+        timeZone: 'Asia/Seoul', year: 'numeric', month: 'long', day: 'numeric', weekday: 'long'
       }).format(new Date());
     });
 
@@ -175,24 +210,51 @@
       el.setAttribute('data-open', String(open));
     });
 
-    // 오늘의 영종 스트립: 날짜·마감 건수는 늘 보이고, 날씨·물때는 today.json 이 오늘 것이면 보여 준다.
-    var strip = document.querySelector('[data-today-strip]');
-    if (strip && strip.dataset.src) {
-      fetch(strip.dataset.src, { cache: 'no-store' }).then(function (r) {
-        return r.ok ? r.json() : null;
-      }).then(function (data) {
-        if (!data) { return; }
-        var iso = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Seoul' });
-        if (data.date !== iso) { return; }
-        ['weather', 'air', 'tide'].forEach(function (key) {
-          var el = strip.querySelector('[data-today-' + key + ']');
-          if (el && data[key]) {
-            el.textContent = data[key];
-            el.hidden = false;
-          }
-        });
-      }).catch(function () {});
+    // 모바일 메뉴
+    var navToggle = document.querySelector('.nav-toggle');
+    var siteNav = document.getElementById('site-nav');
+    if (navToggle && siteNav) {
+      navToggle.addEventListener('click', function () {
+        var open = siteNav.classList.toggle('is-open');
+        navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      siteNav.addEventListener('click', function (e) {
+        if (e.target.closest('a')) {
+          siteNav.classList.remove('is-open');
+          navToggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          siteNav.classList.remove('is-open');
+          navToggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+      document.addEventListener('click', function (e) {
+        if (!siteNav.classList.contains('is-open')) { return; }
+        if (e.target.closest('#site-nav') || e.target.closest('.nav-toggle')) { return; }
+        siteNav.classList.remove('is-open');
+        navToggle.setAttribute('aria-expanded', 'false');
+      });
     }
+
+    // 오늘의 영종: 날짜·마감 건수는 늘 보이고, 날씨·미세먼지·물때는 today.json 이 오늘 것이면 보여 준다.
+    var strip = document.querySelector('[data-today-strip]');
+    var src = (strip && strip.dataset.src) || '../static/data/today.json';
+    fetch(new URL(src, document.baseURI).href, { cache: 'no-store' }).then(function (r) {
+      return r.ok ? r.json() : null;
+    }).then(function (data) {
+      if (!data) { return; }
+      var iso = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Seoul' });
+      if (data.date !== iso) { return; }
+      ['weather', 'air', 'tide'].forEach(function (key) {
+        if (!data[key]) { return; }
+        document.querySelectorAll('[data-today-' + key + ']').forEach(function (el) {
+          el.textContent = data[key];
+          el.hidden = false;
+        });
+      });
+    }).catch(function () {});
 
     // 3줄 요약 복사
     document.querySelectorAll('[data-copy]').forEach(function (btn) {

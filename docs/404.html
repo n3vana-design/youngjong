@@ -25,19 +25,16 @@
   <meta name="twitter:title" content="찾는 쪽이 없습니다 — 영종인포">
   <meta name="twitter:description" content="요청한 페이지를 찾을 수 없습니다.">
   <meta name="twitter:image" content="https://yeongjonginfo.com/static/og/default.png">
-  <meta name="theme-color" content="#0f5b4e">
+  <meta name="theme-color" content="#0a1b2b">
 
   <link rel="icon" href="static/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="static/style.css">
   <link rel="alternate" type="application/atom+xml" title="영종인포 새 글 피드" href="feed.xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Serif+KR:wght@600;700;900&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&family=Noto+Sans+KR:wght@400;500;700;800;900&family=Noto+Serif+KR:wght@600;700;900&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet">
 
   <!-- 애드센스 사이트 소유 확인용 메타 태그가 필요하면 이 아래에 넣으세요. -->
-  <!-- 애드센스 승인 후 사이트 전체 광고 스크립트를 아래 주석 안에 넣으세요.
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
-  -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-YRDVPSJYTT"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -51,6 +48,17 @@
 <body class="lang-ko">
   <a class="skip-link" href="#main">본문 바로가기</a>
 
+  <div class="topbar">
+    <div class="wrap topbar-inner">
+      <span class="tb-date" data-today>—</span>
+      <div class="tb-ticker"><b>마감 임박</b><span class="tb-item" data-until="2026-12-06"><a href="posts/2026-12-05-yeongjong-jobs-alba-tide-events-guide.html">영종도 채용·주부알바 6곳·12월6일…</a></span><i>·</i><span class="tb-item" data-until="2026-12-15"><a href="posts/2026-12-02-drt-naming-christmas-lights.html">영종구 DRT 이름 공모 12월 15일까지…</a></span><i>·</i><span class="tb-item" data-until="2026-12-16"><a href="posts/2026-12-02-yeongjong-legal-tax-counseling-culture.html">영종구 무료 법률·세무상담 12월 16일…</a></span></div>
+      <div class="tb-right">
+        <span class="tb-weather" data-today-weather hidden></span>
+        <a class="tb-tide" href="posts/2026-12-02-yeongjong-haerugil-fishing-guide.html"><span>오늘</span><strong data-today-tide>물때 보기</strong></a>
+      </div>
+    </div>
+  </div>
+
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="index.html" aria-label="영종인포 홈">
@@ -60,20 +68,20 @@
           <small>영종구·인천 생활소식과 지원금을 한곳에</small>
         </span>
       </a>
-      <div class="header-tools">
-        <nav class="nav" aria-label="주요 메뉴">
+      <nav class="nav" id="site-nav" aria-label="주요 메뉴">
           <a href="index.html">홈</a>
-        <a href="category/life.html">생활소식</a>
-        <a href="category/benefits.html">지원금·혜택</a>
-        <a href="category/culture.html">문화·행사</a>
-        <a href="category/traffic.html">교통·공고</a>
-        <a href="deadline.html">마감</a>
-        <a href="routine.html">루틴</a>
-        <a href="parking-calculator.html">주차 계산기</a>
-        <a href="search.html">검색</a>
-        <a href="about.html">소개</a>
-        </nav>
+          <a href="category/life.html">생활소식</a>
+          <a href="category/benefits.html">지원금·혜택</a>
+          <a href="category/culture.html">문화·행사</a>
+          <a href="category/traffic.html">교통·공고</a>
+          <a href="deadline.html">마감</a>
+      </nav>
+      <div class="header-tools">
+        <a class="btn-search" href="search.html"><span aria-hidden="true">🔍</span>검색</a><a class="btn-calc" href="parking-calculator.html"><span aria-hidden="true">🧮</span>주차 계산기</a>
         <div class="lang-switch" role="group" aria-label="언어 선택"><a href="404.html" lang="ko" hreflang="ko" aria-current="true">KR</a><a href="en/index.html" lang="en" hreflang="en">EN</a></div>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="메뉴 열기">
+          <i aria-hidden="true"></i>
+        </button>
       </div>
     </div>
   </header>
@@ -98,18 +106,32 @@
   </main>
 
   <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <div class="footer-brand">
-        <p class="footer-name">영종인포 <span>Yeongjong Info</span></p>
-        <p class="footer-desc">영종구청 공지와 인천시 지원금, 문화행사, 교통 소식을 직접 확인해 정리하는 지역 생활 매거진입니다.</p>
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="brand-text">
+            <strong>영종인포</strong>
+            <small>Yeongjong Info</small>
+          </span>
+          <p class="footer-desc">영종구청 공지와 인천시 지원금, 문화행사, 교통 소식을 직접 확인해 정리하는 지역 생활 매거진입니다.</p>
+        </div>
+      <div class="footer-col">
+        <h4>카테고리</h4>
+        <ul><li><a href="category/life.html">생활소식</a></li><li><a href="category/benefits.html">지원금·혜택</a></li><li><a href="category/culture.html">문화·행사</a></li><li><a href="category/traffic.html">교통·공고</a></li></ul>
       </div>
-      <nav class="footer-nav" aria-label="바닥글 메뉴">
-        <a href="index.html">홈</a><a href="deadline.html">마감·일정</a><a href="routine.html">매일 루틴</a><a href="parking-calculator.html">주차요금 계산기</a><a href="search.html">검색</a><a href="about.html">소개</a><a href="privacy.html">개인정보처리방침</a><a href="contact.html">문의</a><a href="feed.xml">RSS</a>
-      </nav>
-    </div>
-    <div class="wrap footer-legal">
-      <p>공개된 공지와 보도를 확인해 정리하며, 글마다 확인일과 출처를 남깁니다. 게시된 일정·금액은 기관 사정으로 달라질 수 있습니다.</p>
-      <p>글마다 확인일과 출처를 표시합니다. · © 2026 영종인포. All rights reserved.</p>
+      <div class="footer-col">
+        <h4>바로가기</h4>
+        <ul><li><a href="parking-calculator.html">주차 계산기</a></li><li><a href="routine.html">매일 돈 버는 루틴</a></li><li><a href="deadline.html">마감 캘린더</a></li><li><a href="search.html">검색</a></li><li><a href="feed.xml">RSS</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h4>영종인포</h4>
+        <ul><li><a href="about.html">소개</a></li><li><a href="contact.html">문의</a></li><li><a href="privacy.html">개인정보처리방침</a></li><li><a href="en/index.html">English edition</a></li></ul>
+      </div>
+      </div>
+      <div class="footer-legal">
+        <p>공개된 공지와 보도를 확인해 정리하며, 글마다 확인일과 출처를 남깁니다. 게시된 일정·금액은 기관 사정으로 달라질 수 있습니다.</p>
+        <p>글마다 확인일과 출처를 표시합니다. · © 2026 영종인포. All rights reserved.</p>
+      </div>
     </div>
   </footer>
   <script>
@@ -136,9 +158,20 @@
       el.dataset.days = String(n);
     });
 
+    // 홈 고스트 카드·마감 배너의 큰 D-day 숫자
+    document.querySelectorAll('[data-until-num]').forEach(function (el) {
+      var n = daysUntil(el.dataset.untilNum);
+      el.textContent = n < 0 ? (lang === 'en' ? 'Closed' : '마감')
+        : n === 0 ? 'D-DAY' : 'D-' + n;
+      el.classList.add(n < 0 ? 'is-closed' : n <= 3 ? 'is-urgent' : 'is-open');
+      el.dataset.days = String(n);
+      var chip = el.closest('.b-chip');
+      if (chip && n < 0) { chip.hidden = true; }
+    });
+
     document.querySelectorAll('[data-today]').forEach(function (el) {
       el.textContent = new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'ko-KR', {
-        timeZone: 'Asia/Seoul', month: 'long', day: 'numeric', weekday: 'short'
+        timeZone: 'Asia/Seoul', year: 'numeric', month: 'long', day: 'numeric', weekday: 'long'
       }).format(new Date());
     });
 
@@ -160,24 +193,51 @@
       el.setAttribute('data-open', String(open));
     });
 
-    // 오늘의 영종 스트립: 날짜·마감 건수는 늘 보이고, 날씨·물때는 today.json 이 오늘 것이면 보여 준다.
-    var strip = document.querySelector('[data-today-strip]');
-    if (strip && strip.dataset.src) {
-      fetch(strip.dataset.src, { cache: 'no-store' }).then(function (r) {
-        return r.ok ? r.json() : null;
-      }).then(function (data) {
-        if (!data) { return; }
-        var iso = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Seoul' });
-        if (data.date !== iso) { return; }
-        ['weather', 'air', 'tide'].forEach(function (key) {
-          var el = strip.querySelector('[data-today-' + key + ']');
-          if (el && data[key]) {
-            el.textContent = data[key];
-            el.hidden = false;
-          }
-        });
-      }).catch(function () {});
+    // 모바일 메뉴
+    var navToggle = document.querySelector('.nav-toggle');
+    var siteNav = document.getElementById('site-nav');
+    if (navToggle && siteNav) {
+      navToggle.addEventListener('click', function () {
+        var open = siteNav.classList.toggle('is-open');
+        navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      siteNav.addEventListener('click', function (e) {
+        if (e.target.closest('a')) {
+          siteNav.classList.remove('is-open');
+          navToggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          siteNav.classList.remove('is-open');
+          navToggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+      document.addEventListener('click', function (e) {
+        if (!siteNav.classList.contains('is-open')) { return; }
+        if (e.target.closest('#site-nav') || e.target.closest('.nav-toggle')) { return; }
+        siteNav.classList.remove('is-open');
+        navToggle.setAttribute('aria-expanded', 'false');
+      });
     }
+
+    // 오늘의 영종: 날짜·마감 건수는 늘 보이고, 날씨·미세먼지·물때는 today.json 이 오늘 것이면 보여 준다.
+    var strip = document.querySelector('[data-today-strip]');
+    var src = (strip && strip.dataset.src) || 'static/data/today.json';
+    fetch(new URL(src, document.baseURI).href, { cache: 'no-store' }).then(function (r) {
+      return r.ok ? r.json() : null;
+    }).then(function (data) {
+      if (!data) { return; }
+      var iso = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Seoul' });
+      if (data.date !== iso) { return; }
+      ['weather', 'air', 'tide'].forEach(function (key) {
+        if (!data[key]) { return; }
+        document.querySelectorAll('[data-today-' + key + ']').forEach(function (el) {
+          el.textContent = data[key];
+          el.hidden = false;
+        });
+      });
+    }).catch(function () {});
 
     // 3줄 요약 복사
     document.querySelectorAll('[data-copy]').forEach(function (btn) {
