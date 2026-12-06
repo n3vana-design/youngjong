@@ -149,6 +149,42 @@ def esc(text: str) -> str:
     return html.escape(str(text), quote=True)
 
 
+def meta_description(text: str, limit: int = 155) -> str:
+    """검색 결과에 잘리지 않는 메타 설명(약 155자). 문장·절 경계에서 자른다."""
+    flat = re.sub(r"\s+", " ", str(text)).strip()
+    if len(flat) <= limit:
+        return flat
+    cut = flat[: limit + 1]
+    for mark in (". ", "。", "? ", "! "):
+        idx = cut.rfind(mark)
+        if idx >= 70:
+            return cut[: idx + 1].strip()
+    for mark in (", ", "· ", " — ", ": "):
+        idx = cut.rfind(mark)
+        if idx >= 100:
+            return cut[:idx].strip()
+    if " " in cut:
+        cut = cut[: cut.rfind(" ")]
+    return cut.rstrip(" ,·…") + "…"
+
+
+def serp_title(title: str, brand: str, limit: int = 68) -> str:
+    """검색 결과 제목이 잘리지 않게 줄인다. H1·OG 제목은 원래 제목을 그대로 쓴다."""
+    if len(f"{title} — {brand}") <= limit:
+        return title
+    room = limit - len(brand) - 3
+    for sep in (": ", " — ", " | ", " · "):
+        idx = title.find(sep)
+        if 20 <= idx <= room:
+            head = title[:idx].strip()
+            if head:
+                return head
+    cut = title[:room]
+    if " " in cut:
+        cut = cut[: cut.rfind(" ")]
+    return cut.rstrip(" ,:·—-—") + "…"
+
+
 def fmt_date(value: str) -> str:
     d = dt.date.fromisoformat(value)
     return f"{d.year}년 {d.month}월 {d.day}일 ({WEEKDAYS[d.weekday()]})"
@@ -605,6 +641,7 @@ def load_posts(lang: str = "ko") -> list[dict]:
                 "path": ("en/" if lang == "en" else "") + f"posts/{slug}.html",
                 "source": path,
                 "title": meta["title"],
+                "seo_title": str(meta.get("seo_title", "")).strip(),
                 "date": meta["date"],
                 "updated": meta.get("updated", meta["date"]),
                 "summary": meta["summary"],
@@ -1097,31 +1134,45 @@ def site_jsonld(lang: str = "ko") -> str:
             CONFIG["name_en"], CONFIG["name"], BASE_URL + "/en/",
             CONFIG["description_en"], "en", CONFIG["author_en"],
         )
-    data = {
-        "@context": "https://schema.org",
+    org_id = BASE_URL + "/#organization"
+    organization = {
+        "@type": "Organization",
+        "@id": org_id,
+        "name": author,
+        "alternateName": name if lang == "en" else alt,
+        "url": BASE_URL + "/",
+        "logo": {
+            "@type": "ImageObject",
+            "url": absolute_asset("/static/og/logo.png"),
+            "width": 512,
+            "height": 512,
+        },
+        "sameAs": [ch["url"] for ch in CONFIG.get("contact_channels", []) if ch.get("url")],
+    }
+    email = str(CONFIG.get("contact_email", "")).strip()
+    if email:
+        organization["contactPoint"] = {
+            "@type": "ContactPoint",
+            "contactType": "editorial",
+            "email": email,
+            "availableLanguage": ["ko", "en"],
+        }
+    website = {
         "@type": "WebSite",
+        "@id": url + "#website",
         "name": name,
         "alternateName": alt,
         "url": url,
         "description": desc,
         "inLanguage": in_language,
-        "publisher": {
-            "@type": "Organization",
-            "name": author,
-            "url": BASE_URL + "/",
-            "logo": {
-                "@type": "ImageObject",
-                "url": absolute_asset("/static/og/logo.png"),
-                "width": 512,
-                "height": 512,
-            },
-        },
+        "publisher": {"@id": org_id},
         "potentialAction": {
             "@type": "SearchAction",
             "target": f"{BASE_URL}/{'en/' if lang == 'en' else ''}search.html?q={{search_term_string}}",
             "query-input": "required name=search_term_string",
         },
     }
+    data = {"@context": "https://schema.org", "@graph": [organization, website]}
     return json.dumps(data, ensure_ascii=False)
 
 
@@ -1190,6 +1241,8 @@ def page_shell(
     active: str = "",
     og_type: str = "website",
     og_image: str = "",
+    og_title: str = "",
+    og_image_type: str = "",
     article_times: tuple[str, str] | None = None,
     head_extra: str = "",
     lang: str = "ko",
@@ -1199,6 +1252,14 @@ def page_shell(
     rel = lang_rel(path, lang)
     root_rel = rel_prefix(path)
     og_image = og_image or absolute_asset(default_og_path(lang))
+    if not og_image_type:
+        ext = posixpath.splitext(urlparse(og_image).path)[1].lower()
+        og_image_type = {
+            ".jpg": "image/jpeg",
+            ".jpeg": "image/jpeg",
+            ".webp": "image/webp",
+            ".gif": "image/gif",
+        }.get(ext, "image/png")
     head_extras: list[str] = []
     if og_type == "article" and article_times:
         published, modified = article_times
@@ -1258,13 +1319,16 @@ def page_shell(
         LANG=lang,
         TITLE=esc(title),
         DESCRIPTION=esc(description),
+        META_DESCRIPTION=esc(meta_description(description)),
+        OG_DESCRIPTION=esc(description),
         CANONICAL=url_for(path),
         ALTERNATES=alternate_links(ko_path, en_path),
         OG_TYPE=og_type,
         OG_LOCALE=og_locale,
-        OG_TITLE=esc(title),
+        OG_TITLE=esc(og_title or title),
         OG_IMAGE=esc(og_image),
-        OG_IMAGE_ALT=esc(title),
+        OG_IMAGE_TYPE=esc(og_image_type),
+        OG_IMAGE_ALT=esc(og_title or title),
         SITE_NAME=esc(site_name),
         SITE_NAME_EN=esc(site_alt),
         SITE_DESC=esc(site_desc),
@@ -1856,7 +1920,7 @@ def build_post(post: dict, posts: list[dict], en_slugs: frozenset[str] = frozens
   </div>"""
     return page_shell(
         path=f"posts/{post['slug']}.html",
-        title=f"{post['title']} — {CONFIG['name']}",
+        title=f"{post.get('seo_title') or serp_title(post['title'], CONFIG['name'])} — {CONFIG['name']}",
         description=post["summary"],
         body=body,
         jsonld=article_jsonld(post),
@@ -2090,7 +2154,7 @@ def build_post_en(post: dict, posts: list[dict], ko_slugs: frozenset[str]) -> st
   </div>"""
     return page_shell(
         path=path,
-        title=f"{post['title']} — {CONFIG['name_en']}",
+        title=f"{post.get('seo_title') or serp_title(post['title'], CONFIG['name_en'])} — {CONFIG['name_en']}",
         description=post["summary"],
         body=body,
         jsonld=article_jsonld(post),
@@ -2364,11 +2428,16 @@ AI_CRAWLERS = [
     ("OAI-SearchBot", "ChatGPT 검색 색인"),
     ("ChatGPT-User", "ChatGPT 사용자 요청 열람"),
     ("PerplexityBot", "Perplexity 검색"),
+    ("Perplexity-User", "Perplexity 사용자 요청 열람"),
     ("ClaudeBot", "Anthropic 수집"),
+    ("Claude-SearchBot", "Claude 검색 색인"),
     ("Claude-User", "Claude 사용자 요청 열람"),
     ("Google-Extended", "Gemini 학습·생성"),
     ("Applebot-Extended", "Apple Intelligence 생성"),
     ("CCBot", "Common Crawl 공개 코퍼스"),
+    ("meta-webindexer", "Meta AI 검색 색인"),
+    ("meta-externalfetcher", "Meta AI 사용자 요청 열람"),
+    ("meta-externalagent", "Meta AI 수집"),
     ("Yeti", "네이버 검색"),
     ("Bingbot", "빙 검색·Copilot"),
 ]
