@@ -165,8 +165,8 @@
   .weather .wx{display:inline-flex;align-items:baseline;gap:4px;color:var(--text);font-weight:700;}
   .weather .wx b{font-weight:800;}
   .weather .sep{opacity:.45;}
-  .weather .air{font-weight:800;color:var(--accent);}
-  .weather .fx{font-size:11.5px;}
+  .weather .air{font-weight:800;color:var(--accent);white-space:nowrap;}
+  .weather .fx{font-size:11.5px;font-weight:700;color:var(--sub);}
 
   /* ── section shell ───────────────────────── */
   .sec{padding:15px 15px 16px;}
@@ -372,10 +372,7 @@
           <span class="wx">🌧 영종도 <b>7°</b> / 11°</span>
           <span class="sep">·</span>
           <span>비·이슬비 종일 (강수 100%)</span>
-          <span class="sep">·</span>
-          <span>동풍 15~22km/h</span>
-          <span class="air">미세먼지 좋음</span>
-          <span class="fx">PM10 3.0 ㎍/㎥</span>
+          <span class="air">미세먼지 좋음 <span class="fx">PM10 3.0 ㎍/㎥</span></span>
         </div>
 
         <div class="sum-foot">
@@ -415,7 +412,7 @@
           </table>
         </div>
         <ul class="tide-note">
-          <li><b>오늘 12/7 밤 간조 22:15(174cm)</b> — 조위가 높아 갯벌이 넓게 드러나지 않습니다. 종일 비라 갯벌·방파제가 미끄럽습니다</li>
+          <li><b>오늘 12/7 밤 간조 22:15(174cm)</b> — 조위가 높아 갯벌이 넓게 드러나지 않습니다. 종일 비에 동풍 15~22km/h라 갯벌·방파제가 미끄럽습니다</li>
           <li><b>이번 주 가장 낮은 간조</b> 12/10 11:21(68cm)은 평일 낮. 퇴근 뒤라면 12/8 22:55(162) · 12/9 23:32(158)가 낫습니다</li>
           <li><b>주말 낮 간조</b> 12/12 토 12:28(76) · 12/13 일 13:01(90) — 이번 주 주말은 12/12가 가장 좋습니다</li>
           <li><b>사리 12/9~11</b> 조차 726~729cm — 한사리인 12/10에 갯벌이 가장 넓게 드러나고 물살도 셉니다</li>
