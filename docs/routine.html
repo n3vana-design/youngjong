@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>매일 돈 버는 루틴 · 영종인포</title>
-<meta name="description" content="네이버페이 클릭·스크롤 적립, 앱테크 퀴즈, 지마켓 출석체크까지 매일 5분 루틴과 12월 6~7일 마감 무료 기프티콘 6건, 영종구·공항 채용 5곳, 소무의도 물때, 온누리상품권·인천e음 혜택을 한 장에 정리했습니다.">
+<meta name="description" content="네이버페이 클릭·스크롤 적립, 앱테크 퀴즈, 지마켓 출석체크까지 매일 5분 루틴과 12월 7~13일 마감 무료 기프티콘 4건, 영종구·공항 채용 4곳, 소무의도 물때, 온누리상품권·인천e음 혜택을 한 장에 정리했습니다.">
 <link rel="canonical" href="https://yeongjonginfo.com/routine.html">
 <link rel="icon" href="static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="static/icon-512.png" sizes="512x512" type="image/png">
@@ -17,7 +17,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="영종인포">
 <meta property="og:title" content="매일 돈 버는 루틴 · 영종인포">
-<meta property="og:description" content="네이버페이·앱테크 퀴즈·지마켓 출석체크 매일 루틴과 12월 6~7일 마감 무료 기프티콘 6건, 채용 5곳, 소무의도 물때 정리.">
+<meta property="og:description" content="네이버페이·앱테크 퀴즈·지마켓 출석체크 매일 루틴과 12월 7~13일 마감 무료 기프티콘 4건, 채용 4곳, 소무의도 물때 정리.">
 <meta property="og:url" content="https://yeongjonginfo.com/routine.html">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:image" content="https://n3vana-design.github.io/youngjong/static/og/logo.png">
@@ -26,7 +26,7 @@
 <meta name="twitter:title" content="매일 돈 버는 루틴 · 영종인포">
 <meta name="twitter:description" content="네이버페이·앱테크 퀴즈·지마켓 출석체크 매일 루틴과 12월 6~7일 마감 무료 기프티콘 6건, 소무의도 물때 정리.">
 <meta name="twitter:image" content="https://n3vana-design.github.io/youngjong/static/og/logo.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"매일 돈 버는 루틴","url":"https://yeongjonginfo.com/routine.html","description":"매일 출석·포인트 루틴과 마감 임박 이벤트, 생활 혜택을 한 장에 정리한 영종인포 페이지","inLanguage":"ko","isPartOf":{"@type":"WebSite","name":"영종인포","url":"https://yeongjonginfo.com/"},"dateModified":"2026-12-06"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"매일 돈 버는 루틴","url":"https://yeongjonginfo.com/routine.html","description":"매일 출석·포인트 루틴과 마감 임박 이벤트, 생활 혜택을 한 장에 정리한 영종인포 페이지","inLanguage":"ko","isPartOf":{"@type":"WebSite","name":"영종인포","url":"https://yeongjonginfo.com/"},"dateModified":"2026-12-07"}</script>
 <style>
   :root{
     --bg:#eef1f4;
@@ -157,6 +157,16 @@
   }
   .ghost:active{transform:scale(.98);}
   .ghost.arm{color:var(--warn);border-color:var(--warn);background:var(--warn-soft);}
+  .weather{
+    display:flex;align-items:center;gap:6px 7px;flex-wrap:wrap;
+    margin-top:13px;padding-top:11px;border-top:1px solid var(--line);
+    font-size:12.5px;color:var(--sub);position:relative;
+  }
+  .weather .wx{display:inline-flex;align-items:baseline;gap:4px;color:var(--text);font-weight:700;}
+  .weather .wx b{font-weight:800;}
+  .weather .sep{opacity:.45;}
+  .weather .air{font-weight:800;color:var(--accent);}
+  .weather .fx{font-size:11.5px;}
 
   /* ── section shell ───────────────────────── */
   .sec{padding:15px 15px 16px;}
@@ -346,7 +356,7 @@
       <header class="card summary">
         <div class="sum-top">
           <div>
-            <div class="kicker" id="todayLabel">2026년 12월 6일 (일)</div>
+            <div class="kicker" id="todayLabel">2026년 12월 7일 (월)</div>
             <h1>매일 돈 버는 루틴</h1>
           </div>
           <div class="streak" id="streakChip">🔥 0일</div>
@@ -357,6 +367,16 @@
           <span id="progPct">0%</span>
         </div>
         <div class="bar"><div class="bar-fill" id="barFill"></div></div>
+
+        <div class="weather" aria-label="오늘 영종도 날씨와 공기질">
+          <span class="wx">🌧 영종도 <b>7°</b> / 11°</span>
+          <span class="sep">·</span>
+          <span>비·이슬비 종일 (강수 100%)</span>
+          <span class="sep">·</span>
+          <span>동풍 15~22km/h</span>
+          <span class="air">미세먼지 좋음</span>
+          <span class="fx">PM10 3.0 ㎍/㎥</span>
+        </div>
 
         <div class="sum-foot">
           <span id="eventShort">마감 이벤트 확인 중</span>
@@ -376,7 +396,7 @@
       <section class="card sec" aria-labelledby="tideTitle">
         <div class="sec-head">
           <h2 id="tideTitle"><span class="em">🌊</span>소무의도 물때</h2>
-          <span class="sec-hint">12/6 ~ 12/13</span>
+          <span class="sec-hint">12/7 ~ 12/13</span>
         </div>
         <div class="tide-wrap">
           <table class="tide">
@@ -384,21 +404,21 @@
               <tr><th>날짜</th><th>물때</th><th>간조</th><th>만조</th></tr>
             </thead>
             <tbody>
-              <tr class="now"><td class="d">12/6 일</td><td class="mul">4물</td><td class="low">08:49 <small>135</small><br><span class="night">21:30 <small>195</small></span></td><td>02:30 657<br>15:12 740</td></tr>
-              <tr><td class="d">12/7 월</td><td class="mul">5물</td><td class="low">09:32 <small>105</small><br><span class="night">22:15 <small>174</small></span></td><td>03:17 673<br>15:55 771</td></tr>
-              <tr><td class="d">12/8 화</td><td class="mul">6물</td><td class="low">10:10 <small>84</small><br><span class="night">22:55 <small>162</small></span></td><td>03:58 688<br>16:33 790</td></tr>
-              <tr><td class="d">12/9 수</td><td class="mul">7물<span class="sari">사리</span></td><td class="low">10:47 <small>72</small><br><span class="night">23:32 <small>158</small></span></td><td>04:37 698<br>17:09 798</td></tr>
-              <tr><td class="d">12/10 목</td><td class="mul">8물<span class="sari">사리</span></td><td class="low">11:21 <small>68</small><br><span class="night">-</span></td><td>05:13 703<br>17:43 797</td></tr>
-              <tr><td class="d">12/11 금</td><td class="mul">9물<span class="sari">사리</span></td><td class="low"><span class="night">00:07 <small>159</small></span><br>11:55 <small>69</small></td><td>05:48 704<br>18:15 792</td></tr>
-              <tr><td class="d">12/12 토</td><td class="mul">10물</td><td class="low"><span class="night">00:40 <small>165</small></span><br>12:28 <small>76</small></td><td>06:21 699<br>18:46 782</td></tr>
-              <tr><td class="d">12/13 일</td><td class="mul">11물</td><td class="low"><span class="night">01:12 <small>174</small></span><br>13:01 <small>90</small></td><td>06:54 689<br>19:17 769</td></tr>
+              <tr class="now"><td class="d">12/7 월</td><td class="mul">배꼽사리 <small>5물</small></td><td class="low">09:32 <small>105</small><br><span class="night">22:15 <small>174</small></span></td><td>03:17 673<br>15:55 771</td></tr>
+              <tr><td class="d">12/8 화</td><td class="mul">가슴사리 <small>6물</small></td><td class="low">10:10 <small>84</small><br><span class="night">22:55 <small>162</small></span></td><td>03:58 688<br>16:33 790</td></tr>
+              <tr><td class="d">12/9 수</td><td class="mul">턱사리 <small>7물</small></td><td class="low">10:47 <small>72</small><br><span class="night">23:32 <small>158</small></span></td><td>04:37 698<br>17:09 798</td></tr>
+              <tr><td class="d">12/10 목</td><td class="mul">한사리 <small>8물</small></td><td class="low">11:21 <small>68</small><br><span class="night">-</span></td><td>05:13 703<br>17:43 797</td></tr>
+              <tr><td class="d">12/11 금</td><td class="mul">목사리 <small>9물</small></td><td class="low"><span class="night">00:07 <small>159</small></span><br>11:55 <small>69</small></td><td>05:48 704<br>18:15 792</td></tr>
+              <tr><td class="d">12/12 토</td><td class="mul">어깨사리 <small>10물</small></td><td class="low"><span class="night">00:40 <small>165</small></span><br>12:28 <small>76</small></td><td>06:21 699<br>18:46 782</td></tr>
+              <tr><td class="d">12/13 일</td><td class="mul">허리사리 <small>11물</small></td><td class="low"><span class="night">01:12 <small>174</small></span><br>13:01 <small>90</small></td><td>06:54 689<br>19:17 769</td></tr>
             </tbody>
           </table>
         </div>
         <ul class="tide-note">
-          <li><b>사리 12/9~11</b> 조차 726~729cm — 갯벌이 가장 넓게 드러나고 물살도 셉니다</li>
-          <li><b>평일 밤 간조</b> 12/8 22:55(162) · 12/9 23:32(158) — 이번 주 평일 저녁 중 가장 나은 때</li>
-          <li><b>오늘 12/6</b> 낮 간조 08:49는 조위 135cm로 갯벌 폭이 좁은 편입니다</li>
+          <li><b>오늘 12/7 밤 간조 22:15(174cm)</b> — 조위가 높아 갯벌이 넓게 드러나지 않습니다. 종일 비라 갯벌·방파제가 미끄럽습니다</li>
+          <li><b>이번 주 가장 낮은 간조</b> 12/10 11:21(68cm)은 평일 낮. 퇴근 뒤라면 12/8 22:55(162) · 12/9 23:32(158)가 낫습니다</li>
+          <li><b>주말 낮 간조</b> 12/12 토 12:28(76) · 12/13 일 13:01(90) — 이번 주 주말은 12/12가 가장 좋습니다</li>
+          <li><b>사리 12/9~11</b> 조차 726~729cm — 한사리인 12/10에 갯벌이 가장 넓게 드러나고 물살도 셉니다</li>
           <li><b>금어기</b> 도다리 12/1~1/31 · 쥐노래미 11/1~12/31 · 금지체장 20cm 이하</li>
           <li><b>출처</b> 국립해양조사원 조석예보(소무의도) · 조위 단위 cm</li>
         </ul>
@@ -416,74 +436,50 @@
         </div>
         <div id="eventList"></div>
         <p class="sec-note">경품·마감은 기관 사정으로 바뀔 수 있어요. 응모 페이지 안내가 우선입니다.</p>
+        <p class="sec-note">12/6에 마감된 4건(재정경제부·국립농업박물관·행정안전부·경기관광공사)은 종료됐습니다.</p>
       </section>
 
       <section class="card sec" aria-labelledby="jobTitle">
         <div class="sec-head">
           <h2 id="jobTitle"><span class="em">🧑‍💼</span>영종구 · 공항 채용</h2>
-          <span class="sec-hint">12/6 접수 중</span>
+          <span class="sec-hint">12/7 접수 중</span>
         </div>
 
         <article class="job">
-          <div class="job-head"><span class="dday">12/7 18:00 마감</span><span class="job-org">영종구선거관리위원회</span></div>
-          <h3 class="job-title">전국동시조합장선거 공정선거지원단 2명</h3>
-          <div class="job-pay">1일 101,000원 <span class="fine">(세전)</span> · 2027.1.4~3.3</div>
-          <p class="job-meta">접수 11/30~12/7 18:00 · 이메일·방문·우편 · 문의 032-763-6646</p>
-          <a class="job-link" href="https://www.yeongjong.go.kr/main/pst/view.do?pst_id=mn_ntc&amp;pst_sn=338714" target="_blank" rel="noopener noreferrer">공고 보기 ↗</a>
+          <div class="job-head"><span class="dday">12/9 17:00 마감</span><span class="job-org">인천공항에너지㈜</span></div>
+          <h3 class="job-title">2026 하반기 신입 일반직 — 일반직 · 전기</h3>
+          <div class="job-pay">정규직 신입 <span class="fine">(직무별 자격은 공고 원문)</span></div>
+          <p class="job-meta">접수 마감 12/9 17:00 · 사옥 영종구 평화대로119번길 43(운서동)</p>
+          <a class="job-link" href="https://job.incruit.com/entry/jobpost.asp?job=2611240001108" target="_blank" rel="noopener noreferrer">공고 보기 ↗</a>
         </article>
 
         <article class="job">
-          <div class="job-head"><span class="dday soon">12/9 17:00 마감</span><span class="job-org">인천공항에너지㈜</span></div>
-          <h3 class="job-title">신입 일반직 — 기술직(기계) · 기술직(전기) · 행정직</h3>
-          <div class="job-pay">정규직 신입 · 기술직은 경력 무관</div>
-          <p class="job-meta">사옥 영종구 평화대로119번길 43(운서동) · 문의 032-450-0623</p>
-          <a class="job-link" href="https://iae.ninehire.site/recruit" target="_blank" rel="noopener noreferrer">채용 페이지 ↗</a>
+          <div class="job-head"><span class="dday soon">12/11 마감</span><span class="job-org">인천공항시설관리㈜</span></div>
+          <h3 class="job-title">비행장사업소 동절기 제설 기간제</h3>
+          <div class="job-pay">월 2,179,000원 ~ 3,516,000원</div>
+          <p class="job-meta">직무·교대 형태에 따라 보수가 달라집니다 · 동절기 한시 채용 · 접수 ~12/11</p>
+          <a class="job-link" href="https://www.airportfc.co.kr/?act=board&amp;bbs_code=sub5_5&amp;bbs_mode=view&amp;bbs_seq=1952" target="_blank" rel="noopener noreferrer">공고 보기 ↗</a>
         </article>
 
         <article class="job">
-          <div class="job-head"><span class="dday soon">12/9 18:00 마감</span><span class="job-org">영종구청</span></div>
-          <h3 class="job-title">2027년 교통분야 기간제근로자 5명</h3>
-          <div class="job-pay">월 2,149,000원 <span class="fine">+ 수당(월차·보전·가족·공정)</span></div>
-          <p class="job-meta">주5일 8시간 · 근무 2027.1.21~12.20 · 인천 거주(영종구 거주자 면접 가점) · 단속반 민원상담1·CCTV단속보조1·안전신문고1·과태료안내2</p>
-          <p class="job-meta">방문 접수 또는 rayeong@korea.kr · 032-760-6804</p>
+          <div class="job-head"><span class="dday soon">12/11 17:00 마감</span><span class="job-org">인천공항에너지㈜</span></div>
+          <h3 class="job-title">현장운영직 — 경비</h3>
+          <div class="job-pay">연봉 3,300만원 <span class="fine">· 정규직</span></div>
+          <p class="job-meta">접수 마감 12/11 17:00 · 근무지·교대는 공고 원문 확인</p>
+          <a class="job-link" href="https://job.incruit.com/entry/jobpost.asp?job=2611270002891" target="_blank" rel="noopener noreferrer">공고 보기 ↗</a>
         </article>
+
+        <div class="subhead">단기 · 오전 파트</div>
 
         <article class="job">
-          <div class="job-head"><span class="dday soon">12/10 마감</span><span class="job-org">인천공항시설관리㈜</span></div>
-          <h3 class="job-title">동절기 제설 기간제 7명 (운전원·보통인부)</h3>
-          <div class="job-pay">월 2,179,000원 <span class="fine">(직무·교대에 따라 변동)</span></div>
-          <p class="job-meta">월 평균 11일 내외 탄력근무 · 1~3개월 · 제2터미널대로 444 제2합동청사(T2역 도보 4분) · 이메일 지원</p>
+          <div class="job-head"><span class="dday soon">~12/25</span><span class="job-org">파라다이스시티 호텔</span></div>
+          <h3 class="job-title">연말정산 행정보조</h3>
+          <div class="job-pay">시급 13,000원</div>
+          <p class="job-meta">주5일 10:00~17:00 · 연말정산 시즌 단기 · 접수 ~12/25</p>
+          <a class="job-link" href="https://www.albamon.com/jobs/detail/120652130" target="_blank" rel="noopener noreferrer">알바몬 공고 ↗</a>
         </article>
 
-        <article class="job">
-          <div class="job-head"><span class="dday soon">12/14 18:00 마감</span><span class="job-org">영종구의회</span></div>
-          <h3 class="job-title">지방임기제공무원(사진·영상촬영) 1명</h3>
-          <div class="job-pay">연봉 38,759천원 <span class="fine">(8급 상당)</span></div>
-          <p class="job-meta">주35시간 09:00~17:00 · 채용 2년(최대 5년) · 접수 12/9~14 방문·등기 · 응시료 5,000원</p>
-          <p class="job-meta">고졸+실무 1년 또는 2년 경력 등 · 포토샵·영상편집 우대 · 서류발표 12/17 · 면접 12/21 · 최종 12/22 · 032-760-8835</p>
-        </article>
-
-        <div class="subhead">주부 · 오전 파트 알바</div>
-
-        <article class="job">
-          <div class="job-head"><span class="dday soon">~12/22</span><span class="job-org">더벤티 영종하늘도시점</span></div>
-          <h3 class="job-title">매장 알바 — 목·금 15:30~22:30</h3>
-          <div class="job-pay">시급 10,500원</div>
-        </article>
-
-        <article class="job">
-          <div class="job-head"><span class="dday soon">~12/23</span><span class="job-org">GS더프레시 영종하늘도시점</span></div>
-          <h3 class="job-title">오전 파트</h3>
-          <div class="job-pay">시급 10,320원 <span class="fine">(수습 -300원)</span></div>
-        </article>
-
-        <article class="job">
-          <div class="job-head"><span class="dday soon">상시</span><span class="job-org">우지커피 인천영종점</span></div>
-          <h3 class="job-title">오전 오픈 — 월~금 07:30~11:00</h3>
-          <div class="job-pay">시급 10,320원</div>
-        </article>
-
-        <p class="sec-note">마감·보수는 공고 원문 기준이에요. 지원 전에 근무조건을 한 번 더 확인하세요. 알바 3곳은 12/5 알바몬 공고 확인값입니다.</p>
+        <p class="sec-note">마감·보수는 공고 원문 기준이에요. 지원 전에 근무조건을 한 번 더 확인하세요. 12/7 확인값입니다.</p>
       </section>
 
       <section class="card sec" aria-labelledby="benefitTitle">
@@ -521,13 +517,55 @@
           <dl>
             <div><dt>수산대전</dt><dd>상품권 <b>20% 선할인</b>(10만원권 8만원). <b>2026년 발행은 10/1 종료</b> → 새 구매 불가, 남은 잔액은 <b>12/15 23:30</b>까지 사용</dd></div>
             <div><dt>사용처</dt><dd>수산물 도·소매 <b>전용 가맹점만</b>. 음식점·주류 겸업점은 사용 불가, 가맹 여부는 앱에서 점포별 확인</dd></div>
-            <div><dt>온누리 환급</dt><dd><b>12/6 기준 인천에서 진행 중인 환급행사 없음</b> (전국 공고도 아직). 지난 설·추석 기준 3.4만원↑ 1만원, 6.7만원↑ 2만원(1인 2만원)</dd></div>
+            <div><dt>온누리 환급</dt><dd><b>12/7 기준 인천에서 진행 중인 환급행사 없음</b> (12월 추가 할인·전통시장 환급 공지도 아직). 지난 설·추석 기준 3.4만원↑ 1만원, 6.7만원↑ 2만원(1인 2만원)</dd></div>
             <div><dt>인천</dt><dd>환급행사 때 <b>소래포구전통어시장·소래포구종합어시장·인천종합어시장·신흥시장</b> 등 참여. 인천시 새소식에서 일정 확인</dd></div>
             <div><dt>겹침</dt><dd class="fine">수산대전상품권으로 산 수산물은 현장 환급 대상에서 제외 — 한쪽만 고르기</dd></div>
           </dl>
         </article>
 
-        <p class="sec-note">숫자는 2026년 12월 6일 확인 기준이에요. 정책·예산에 따라 바뀌니 결제 전 앱 공지를 한 번 더 보세요.</p>
+        <p class="sec-note">숫자는 2026년 12월 7일 확인 기준이에요. 정책·예산에 따라 바뀌니 결제 전 앱 공지를 한 번 더 보세요.</p>
+      </section>
+
+      <section class="card sec" aria-labelledby="localTitle">
+        <div class="sec-head">
+          <h2 id="localTitle"><span class="em">🏙</span>영종구 생활 소식</h2>
+          <span class="sec-hint">12/7 기준</span>
+        </div>
+
+        <article class="benefit">
+          <h3>하늘문화센터 12월 추가접수 <span class="tag">12/7 20:00 마감</span></h3>
+          <dl>
+            <div><dt>마감</dt><dd><b>12/7(월) 20:00</b> — 오늘 저녁까지입니다</dd></div>
+            <div><dt>예약</dt><dd>인천시설공단 통합예약 <b>insiseol.or.kr</b></dd></div>
+            <div><dt>확인</dt><dd class="fine">잔여석은 예약 페이지에서 강좌별로 따로 확인해야 합니다</dd></div>
+          </dl>
+          <a class="job-link" href="https://www.insiseol.or.kr" target="_blank" rel="noopener noreferrer">통합예약 열기 ↗</a>
+        </article>
+
+        <article class="benefit">
+          <h3>하늘배움터 '하늘공감' 3차 특강 <span class="tag">12/8 10:30</span></h3>
+          <dl>
+            <div><dt>일시</dt><dd><b>12/8(화) 10:30</b></dd></div>
+            <div><dt>장소</dt><dd>영종하늘누리센터</dd></div>
+          </dl>
+        </article>
+
+        <article class="benefit">
+          <h3>영종구 겨울 경관조명 <span class="tag">~1/31</span></h3>
+          <dl>
+            <div><dt>기간</dt><dd><b>11/26 ~ 1/31</b> · 저녁 산책에 무료로 보기 좋습니다</dd></div>
+          </dl>
+        </article>
+
+        <article class="benefit">
+          <h3>영종역사관 기획전 <span class="tag">~2/28</span></h3>
+          <dl>
+            <div><dt>전시</dt><dd><b>김찬삼의 세계여행 기록</b></dd></div>
+            <div><dt>기간</dt><dd>~2/28 · 영종역사관</dd></div>
+          </dl>
+        </article>
+
+        <p class="sec-note">하늘문화센터 추가접수는 오늘 20:00에 닫힙니다. 들을 강좌가 있으면 저녁 전에 신청해 두세요.</p>
       </section>
 
     </div>
@@ -538,7 +576,7 @@
       <a class="update primary" href="index.html">🏠 영종인포 홈으로 가기</a>
       <a class="update" href="deadline.html">⏰ 마감 임박 지원금·이벤트</a>
     </div>
-    <p class="stamp">기준일 2026년 12월 6일 (일) · 체크 표시는 이 브라우저에만 저장됩니다<br>영종인포 · 영종구·인천 생활소식과 지원금</p>
+    <p class="stamp">기준일 2026년 12월 7일 (월) · 체크 표시는 이 브라우저에만 저장됩니다<br>영종인포 · 영종구·인천 생활소식과 지원금</p>
   </div>
 
 </div>
@@ -568,49 +606,13 @@
 
   var EVENTS = [
     {
-      id:'moef', org:'재정경제부',
-      title:'월급방위대 TF — 직장인 생계비 아이디어 의견수렴',
-      prize:'커피 1만원권 · 30명 추첨',
-      deadline:'2026-12-06', due:'12/6 24:00 마감',
-      facts:['로그인 불필요','이름+휴대폰만','3~5분이면 끝'],
-      note:'생계비·돌봄·자산형성·건강 중 하나를 골라 직장인 생계비 아이디어를 적으면 됩니다. 오늘 24:00까지만 응모할 수 있어요',
-      url:'https://form.naver.com/response/2mRgatOeG76'
-    },
-    {
-      id:'namm', org:'국립농업박물관',
-      title:'누리집 콘텐츠 만족도 조사',
-      prize:'네이버페이 1만원 · 15명 추첨',
-      deadline:'2026-12-06', due:'12/6 마감',
-      facts:['로그인 불필요','11/26~12/6','당첨 발표 12/11'],
-      note:'국립농업박물관 누리집 콘텐츠 만족도 조사입니다. 오늘 12/6이 마지막 날이라 그날 자정이 넘으면 응모할 수 없어요',
-      url:'https://form.naver.com/response/HTDnxyJHDKg'
-    },
-    {
-      id:'mois', org:'행정안전부',
-      title:'대표 홈페이지 이용자 만족도 조사',
-      prize:'커피 1만원권 · 200명 추첨',
-      deadline:'2026-12-06', due:'12/6 마감',
-      facts:['로그인 없이 참여','구글폼 설문','12/6까지(12/5 확인)'],
-      note:'행정안전부 홈페이지 개선을 위한 만족도 조사입니다. 12/5에 확인한 마감이 12/6이라 오늘을 넘기면 응모 대상에서 빠집니다',
-      url:'https://docs.google.com/forms/d/e/1FAIpQLSd4LMJm1UhaoGEOT1J1NcxtWZKHQwBj0FHIHZljujNxkJgoVQ/viewform'
-    },
-    {
-      id:'ggtour', org:'경기관광공사',
-      title:'경기관광 플랫폼 이용 만족도 조사',
-      prize:'여기어때 5만원 50명 · 컴포즈 돌체라떼 500명',
-      deadline:'2026-12-06', due:'12/6 마감',
-      facts:['이름·연락처 입력','경품 발송 12/10','12/6까지(12/5 확인)'],
-      note:'경기관광공사 위탁으로 (주)유니에스아이엔씨가 진행합니다. 12/5에 확인한 마감이 12/6이고, 이름·연락처는 경품 발송 뒤 파기된다고 안내돼 있습니다',
-      url:'https://forms.gle/1pSJVrAbJTwHSvbC9'
-    },
-    {
       id:'seoulon', org:'서울시 엠보팅',
       title:'서울온 만족도 조사',
       prize:'커피 쿠폰 · 1,500명 추첨',
       deadline:'2026-12-07', due:'12/7 18:00 마감',
       facts:['본인인증 필요','객관식 16+주관식 2','12/7 18:00까지'],
       note:'서울시 엠보팅에 로그인(본인인증)한 뒤 참여합니다. 문항이 많으니 시간을 두고 하세요 · 문의 02-2133-2949',
-      url:'https://mvoting.seoul.go.kr/mvoting/voting/hotissue/selectHotissue.do?vote_no=99506'
+      url:'https://mvoting.seoul.go.kr/99506'
     },
     {
       id:'nlkorea', org:'국립중앙도서관',
@@ -618,8 +620,26 @@
       prize:'커피 교환권 · 100명 추첨',
       deadline:'2026-12-07', due:'12/7 23:59 마감',
       facts:['로그인 불필요','이름+휴대전화','당첨 발표 12/14'],
-      note:'설문 기간은 11/17~12/7입니다. 참여 인원이 많으면 조기 마감될 수 있으니 오늘 해두는 편이 안전해요',
+      note:'설문 기간은 11/17~12/7입니다. 오늘 자정이 마지막이라 참여 인원이 많으면 조기 마감될 수 있어요',
       url:'https://www.nl.go.kr/NL/contents/N41000000000.do?schM=surveyreg&svIdx=840'
+    },
+    {
+      id:'modu', org:'기획예산처 · 소통24',
+      title:'적극행정 우수사례 국민심사',
+      prize:'커피 쿠폰 · 10명 추첨',
+      deadline:'2026-12-08', due:'12/8 24:00 마감',
+      facts:['소통24 로그인 필요','12/8 24:00까지'],
+      note:'정부의 적극행정 우수사례를 국민이 직접 심사하는 참여입니다. 소통24 계정으로 로그인한 뒤 응모할 수 있어요',
+      url:'https://modu.go.kr/fron/jdgmn/jdgmnView.do?qustnr_id=05d02d933cd1415d9b044eb3fb21caa8'
+    },
+    {
+      id:'icpa', org:'인천항만공사',
+      title:'2026 고객만족도 설문',
+      prize:'커피 기프티콘 추첨',
+      deadline:'2026-12-13', due:'~12/13 마감',
+      facts:['인천항만공사 누리집','경품 커피 기프티콘'],
+      note:'설문에 참여하면 커피 기프티콘 추첨 대상이 됩니다. 공지 기준 마감은 12/13까지예요',
+      url:'https://www.icpa.or.kr/article/view.do?articleKey=33119&boardKey=213&menuKey=3988'
     }
   ];
 
@@ -649,7 +669,7 @@
 
   var TODAY = todayKey();
 
-  /* ── 기준일: 2026년 12월 6일 (일) 고정 표기 ── */
+  /* ── 기준일: 2026년 12월 7일 (월) 고정 표기 ── */
 
   /* 페이지를 열 때는 저장값을 덮어쓰지 않는다: routine_date가 없을 때만 새로 적는다 */
   var savedRoutineDate = store.get('yj_routine_date');
