@@ -1028,6 +1028,8 @@ def article_jsonld(post: dict) -> str:
         "@graph": [
             {
                 "@type": "Article",
+                "@id": canonical,
+                "url": canonical,
                 "headline": post["title"],
                 "description": post["summary"],
                 "image": [post_og_image(post, lang)],
@@ -2355,13 +2357,143 @@ def build_search_index(posts: list[dict]) -> str:
     return json.dumps(rows, ensure_ascii=False)
 
 
-def build_robots() -> str:
-    return f"""User-agent: *
-Allow: /
+# 생성형 AI 검색·답변 크롤러. robots.txt 에 이름을 적어 두면
+# AI 검색이 우리 글을 인용할 수 있다는 뜻이 분명해진다 (GEO).
+AI_CRAWLERS = [
+    ("GPTBot", "OpenAI 학습·수집"),
+    ("OAI-SearchBot", "ChatGPT 검색 색인"),
+    ("ChatGPT-User", "ChatGPT 사용자 요청 열람"),
+    ("PerplexityBot", "Perplexity 검색"),
+    ("ClaudeBot", "Anthropic 수집"),
+    ("Claude-User", "Claude 사용자 요청 열람"),
+    ("Google-Extended", "Gemini 학습·생성"),
+    ("Applebot-Extended", "Apple Intelligence 생성"),
+    ("CCBot", "Common Crawl 공개 코퍼스"),
+    ("Yeti", "네이버 검색"),
+    ("Bingbot", "빙 검색·Copilot"),
+]
 
-# 검색엔진에 알려 줄 사이트맵
-Sitemap: {BASE_URL}/sitemap.xml
-"""
+
+def build_robots() -> str:
+    blocks = [f"User-agent: *\nAllow: /\n"]
+    blocks.append(
+        "# 생성형 AI 검색 크롤러 (GEO: AI 검색에서 인용되도록 허용)\n"
+        + "\n".join(
+            f"# {note}\nUser-agent: {agent}\nAllow: /\n" for agent, note in AI_CRAWLERS
+        )
+    )
+    blocks.append(f"# 검색엔진에 알려 줄 사이트맵\nSitemap: {BASE_URL}/sitemap.xml")
+    blocks.append(f"# AI 검색용 사이트 요약\n# llms.txt: {BASE_URL}/llms.txt")
+    return "\n".join(blocks) + "\n"
+
+
+def llms_note(text: str, limit: int = 140) -> str:
+    """llms.txt 목록에 붙일 한 줄 설명. 문장 경계에서 자른다."""
+    flat = re.sub(r"\s+", " ", str(text)).strip()
+    if len(flat) <= limit:
+        return flat
+    cut = flat[:limit]
+    for mark in (". ", "。"):
+        idx = cut.rfind(mark)
+        if idx > limit // 3:
+            return cut[: idx + 1].strip()
+    if " " in cut:
+        cut = cut[: cut.rfind(" ")]
+    return cut.rstrip(" ,·…") + "…"
+
+
+# llms.txt '대표 글' 에 앞세울 유틸리티·상시 정보 글 (머리표 슬러그).
+LLMS_FEATURED = [
+    "2026-12-02-incheon-airport-parking-guide",
+    "2026-12-05-incheon-airport-t2-arex-timetable-guide",
+    "2026-12-05-incheon-airport-to-busan-transport-klook",
+    "2026-12-05-incheon-airport-to-gangneung-sokcho-ktx-bus",
+    "2026-12-06-unseo-station-public-parking-fee",
+    "2026-12-02-yeongjong-haerugil-fishing-guide",
+    "2026-12-02-yeongjong-night-weekend-clinic-pharmacy",
+]
+LLMS_UTILITIES = [
+    ("주차요금 계산기", "parking-calculator.html", "입차·출차 시각을 넣으면 인천공항·영종구 주차 요금과 할인 적용액을 계산합니다."),
+    ("마감 캘린더", "deadline.html", "영종구·인천의 신청 마감과 행사 종료일을 날짜순으로 모았습니다."),
+    ("통합검색", "search.html", "제목·요약·태그로 사이트 전체 글을 찾습니다."),
+    ("매일 돈 버는 루틴", "routine.html", "네이버페이·출석체크처럼 하루 5분으로 챙기는 포인트 루틴입니다."),
+    ("사이트 소개", "about.html", "영종인포가 무엇을 어떻게 확인해 쓰는지 밝힙니다."),
+]
+
+
+def llms_txt(posts: list[dict], en_posts: list[dict]) -> str:
+    """llmstxt.org 표준 형식의 /llms.txt. 글 목록은 빌드할 때마다 자동으로 갱신된다."""
+    lines: list[str] = [
+        "# 영종인포 (Yeongjong Info)",
+        "",
+        f"> {CONFIG['tagline']} — 인천 영종도·인천공항의 실생활 정보를 공식 자료와 현장 사진으로 "
+        "확인해 정리하는 지역 생활 매거진입니다.",
+        "",
+        "영종인포는 인천광역시 영종구 주민과 인천공항을 오가는 여행자를 위한 한국어 정보 사이트입니다. "
+        "영종구청·인천시·인천공항공사·인천시설공단 같은 기관의 공개 자료를 직접 확인하고, "
+        "현장에서 찍은 사진과 함께 글마다 '확인일'과 출처를 남깁니다. "
+        "주차·교통·야간 진료·지원금·해루질 물때처럼 실제로 돈과 시간이 걸리는 문제를 다룹니다.",
+        "",
+        f"- 운영: {CONFIG['author']} (개인이 직접 확인·작성)",
+        f"- 기본 언어: 한국어 ({BASE_URL}/) · English edition ({BASE_URL}/en/)",
+        "- 글마다 최초 발행일·최종 확인일·출처 표기",
+        f"- 문의: {CONFIG.get('contact_email', '')}",
+        "- 인용 시 출처로 사이트 이름(영종인포)과 해당 글 URL을 함께 적어 주세요.",
+        "",
+        "## 주요 섹션",
+    ]
+    for cat in CATEGORIES:
+        count = sum(1 for p in posts if cat["name"] in p["categories"])
+        lines.append(
+            f"- [{cat['name']}]({BASE_URL}/category/{cat['slug']}.html): "
+            f"{cat['desc']} (글 {count}편)"
+        )
+
+    featured = []
+    for slug in LLMS_FEATURED:
+        post = next((p for p in posts if p["slug"] == slug), None)
+        if post and post not in featured:
+            featured.append(post)
+    if featured:
+        lines += ["", "## 대표 글 (교통·주차·생활 상시 정보)"]
+        for post in featured:
+            lines.append(
+                f"- [{post['title']}]({url_for(post['path'])}): "
+                f"{iso_date(post['updated'])} 확인 · {llms_note(post['summary'])}"
+            )
+
+    lines += ["", "## 유틸리티"]
+    for name, path, note in LLMS_UTILITIES:
+        lines.append(f"- [{name}]({url_for(path)}): {note}")
+
+    lines += ["", f"## 전체 글 ({len(posts)}편, 최신순)"]
+    for post in posts:
+        cat = CAT_BY_NAME[post["categories"][0]]
+        lines.append(
+            f"- [{post['title']}]({url_for(post['path'])}): "
+            f"{iso_date(post['date'])} · {cat['name']} · {llms_note(post['summary'])}"
+        )
+
+    if en_posts:
+        lines += ["", f"## English edition ({len(en_posts)} guides)"]
+        lines.append(
+            f"- [{CONFIG['name_en']}]({BASE_URL}/en/): {CONFIG['description_en']}"
+        )
+        for post in en_posts:
+            lines.append(
+                f"- [{post['title']}]({url_for(post['path'])}): "
+                f"{iso_date(post['updated'])} checked · {llms_note(post['summary'])}"
+            )
+
+    lines += [
+        "",
+        "## 참고",
+        f"- [사이트맵]({BASE_URL}/sitemap.xml)",
+        f"- [RSS]({BASE_URL}/rss.xml) · [Atom]({BASE_URL}/feed.xml)",
+        f"- [개인정보처리방침]({BASE_URL}/privacy.html) · [문의]({BASE_URL}/contact.html)",
+        "",
+    ]
+    return "\n".join(lines)
 
 
 def build_ads_txt() -> str:
@@ -2623,7 +2755,7 @@ def verify_output() -> tuple[int, list[str]]:
                 problems.append(f"{path.relative_to(OUT)} → 없는 링크: {target}")
     for required in (
         "index.html", "about.html", "privacy.html", "contact.html",
-        "robots.txt", "sitemap.xml", "ads.txt", "feed.xml", "rss.xml",
+        "robots.txt", "llms.txt", "sitemap.xml", "ads.txt", "feed.xml", "rss.xml",
         "deadline.html", "search.html", "search-index.json", "routine.html",
         "parking-calculator.html",
         "static/og/default.png", "static/og/logo.png",
@@ -2641,6 +2773,14 @@ def verify_output() -> tuple[int, list[str]]:
             xml.etree.ElementTree.parse(target)
         except xml.etree.ElementTree.ParseError as exc:
             problems.append(f"{xml_name}: XML 형식 오류 ({exc})")
+    robots_path = OUT / "robots.txt"
+    if robots_path.exists():
+        robots_text = robots_path.read_text(encoding="utf-8")
+        for agent, _note in AI_CRAWLERS:
+            if f"User-agent: {agent}" not in robots_text:
+                problems.append(f"robots.txt: {agent} 허용 항목 누락")
+        if f"Sitemap: {BASE_URL}/sitemap.xml" not in robots_text:
+            problems.append("robots.txt: Sitemap 줄 누락")
     return checked, problems
 
 
@@ -2728,6 +2868,7 @@ def build() -> tuple[int, int, int, int]:
     (OUT / "en" / "search.html").write_text(build_search("en"), encoding="utf-8")
 
     (OUT / "robots.txt").write_text(build_robots(), encoding="utf-8")
+    (OUT / "llms.txt").write_text(llms_txt(posts, en_posts), encoding="utf-8")
     (OUT / "ads.txt").write_text(build_ads_txt(), encoding="utf-8")
     (OUT / "sitemap.xml").write_text(
         build_sitemap(posts, pages, en_posts, en_pages), encoding="utf-8"
