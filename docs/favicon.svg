@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="영종인포">
+  <title>영종인포 아이콘</title>
+  <rect width="512" height="512" fill="#090B0E"/>
+<g id="art">
+  <circle cx="256" cy="256" r="190" fill="none" stroke="#14B8A6" stroke-width="6.5"/>
+  <circle cx="388.0" cy="119.3" r="12" fill="#14B8A6"/>
+  <g fill="#FFFFFF"><g transform="translate(142.34 320.00) scale(0.085938 -0.085938)"><path d="M601 0L601 518L46 1490L521 1490L736 1040Q756 999 772 957Q789 915 804 868Q833 963 868 1040L1069 1490L1542 1490L1003 518L1003 0Z"/></g><g transform="translate(271.81 320.00) scale(0.085938 -0.085938)"><path d="M586 -20Q324 -20 182 106Q40 232 40 466L40 559L444 559L444 458Q444 294 586 294Q726 294 726 460L726 1490L1124 1490L1124 468Q1124 233 984 106Q845 -20 586 -20Z"/></g></g>
+</g>
+</svg>

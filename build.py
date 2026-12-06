@@ -2627,6 +2627,7 @@ def verify_output() -> tuple[int, list[str]]:
         "deadline.html", "search.html", "search-index.json", "routine.html",
         "parking-calculator.html",
         "static/og/default.png", "static/og/logo.png",
+        "favicon.svg", "apple-touch-icon.png", "icon-512.png",
         "en/index.html", "en/about.html", "en/privacy.html", "en/contact.html",
         "en/feed.xml", "en/category/life.html", "en/deadline.html", "en/search.html",
     ):
@@ -2676,6 +2677,13 @@ def build() -> tuple[int, int, int, int]:
     (OUT / "en" / "posts").mkdir()
     (OUT / "en" / "category").mkdir()
     shutil.copytree(STATIC, OUT / "static")
+
+    # 파비콘·애플 터치 아이콘은 루트에서도 바로 닿게 한 벌 더 둡니다.
+    # (iOS·일부 브라우저가 /apple-touch-icon.png, /favicon.svg 를 직접 찾습니다.)
+    for icon_name in ("favicon.svg", "apple-touch-icon.png", "icon-512.png"):
+        icon_src = STATIC / icon_name
+        if icon_src.exists():
+            shutil.copyfile(icon_src, OUT / icon_name)
 
     (OUT / "index.html").write_text(build_index(posts), encoding="utf-8")
     for cat in CATEGORIES:
