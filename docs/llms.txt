@@ -1,0 +1,67 @@
+# 영종인포 (Yeongjong Info)
+
+> 영종구·인천 생활소식과 지원금을 한곳에 — 인천 영종도·인천공항의 실생활 정보를 공식 자료와 현장 사진으로 확인해 정리하는 지역 생활 매거진입니다.
+
+영종인포는 인천광역시 영종구 주민과 인천공항을 오가는 여행자를 위한 한국어 정보 사이트입니다. 영종구청·인천시·인천공항공사·인천시설공단 같은 기관의 공개 자료를 직접 확인하고, 현장에서 찍은 사진과 함께 글마다 '확인일'과 출처를 남깁니다. 주차·교통·야간 진료·지원금·해루질 물때처럼 실제로 돈과 시간이 걸리는 문제를 다룹니다.
+
+- 운영: 영종인포 편집부 (개인이 직접 확인·작성)
+- 기본 언어: 한국어 (https://yeongjonginfo.com/) · English edition (https://yeongjonginfo.com/en/)
+- 글마다 최초 발행일·최종 확인일·출처 표기
+- 문의: n3vana@gmail.com
+- 인용 시 출처로 사이트 이름(영종인포)과 해당 글 URL을 함께 적어 주세요.
+
+## 주요 섹션
+- [생활소식](https://yeongjonginfo.com/category/life.html): 영종구청 공지와 동네에서 실제로 달라지는 일을 정리합니다. (글 10편)
+- [지원금·혜택](https://yeongjonginfo.com/category/benefits.html): 신청 기간을 놓치기 쉬운 지원금, 요금 감면, 교통비 환급을 모았습니다. (글 5편)
+- [문화·행사](https://yeongjonginfo.com/category/culture.html): 도서관, 청년공간, 계절 행사처럼 가까운 곳에서 즐길 거리를 소개합니다. (글 3편)
+- [교통·공고](https://yeongjonginfo.com/category/traffic.html): 버스·철도 변화와 공모, 모집 공고를 확인해 전합니다. (글 6편)
+
+## 대표 글 (교통·주차·생활 상시 정보)
+- [인천공항 주차요금 2026 — 장기주차 9,000원·예약주차·무료 셔틀](https://yeongjonginfo.com/posts/2026-12-02-incheon-airport-parking-guide.html): 2026-12-02 확인 · 인천공항 단기주차장은 하루 최대 24,000원, 장기·예약주차장은 9,000원입니다. 경차·다자녀·저공해 감면 조건과 2026년 12월 1일 바뀐 예약주차 약관, 무료 셔틀 5개 노선의 배차 간격을 영종인포가 표로 정리했습니다.
+- [인천공항 T2 공항철도 시간표·직통열차 예매 할인 총정리](https://yeongjonginfo.com/posts/2026-12-05-incheon-airport-t2-arex-timetable-guide.html): 2026-12-05 확인 · 2026년 10월 23일 개정된 인천공항2터미널역 공항철도 시간표를 직통열차 28편과 일반열차 첫차·막차까지 정리했습니다.
+- [인천공항 부산 가는 법 KTX 고속버스 비교·클룩 할인 티켓](https://yeongjonginfo.com/posts/2026-12-05-incheon-airport-to-busan-transport-klook.html): 2026-12-05 확인 · 인천공항에서 부산까지 가는 세 가지 길을 공식 자료로 비교했습니다. 직통 고속·시외버스는 T2에서 하루 18회(05:30~23:30), 노포 53,900원·약 4시간 40분입니다. 공항철도+KTX는 67,400원·약 4시간으로 1시간 빠릅니다.
+- [인천공항 강릉 속초 가는 법 KTX 버스 비교·설악산 투어](https://yeongjonginfo.com/posts/2026-12-05-incheon-airport-to-gangneung-sokcho-ktx-bus.html): 2026-12-05 확인 · 인천공항에서 강릉·속초로 가는 길을 공식 자료로 비교했습니다. T2에서 강릉행 시외버스가 하루 9회(07:20~21:10), 우등 41,000원·약 3시간 50분입니다.
+- [운서역 공영주차장 2일 20,000원, 공항 장기주차보다 비싸다](https://yeongjonginfo.com/posts/2026-12-06-unseo-station-public-parking-fee.html): 2026-12-06 확인 · 운서역 공영주차장은 5시간~24시간까지 4,000원이지만, 24시간을 넘기면 최초 입차 시점부터 1급지(1일 10,000원)로 다시 계산합니다.
+- [영종도 해루질 물때 보는 법 — 소무의도·금어기·주차·안전 (2026년 12월)](https://yeongjonginfo.com/posts/2026-12-02-yeongjong-haerugil-fishing-guide.html): 2026-12-02 확인 · 해루질은 물때를 잘못 보면 고립되고, 금어기를 모르면 벌금 대상이 됩니다. 소무의도 물때 읽는 법과 인천 지역 금어기·금지체장, 하나개·소무의도·을왕리 주차와 화장실, 최근 고립 사고 통계까지 영종인포가 한 번에 정리했습니다.
+- [영종도 야간·주말 진료 병원, 심야약국 2곳 (2026년 12월 기준)](https://yeongjonginfo.com/posts/2026-12-02-yeongjong-night-weekend-clinic-pharmacy.html): 2026-12-02 확인 · 영종도에서 밤이나 주말에 아플 때 갈 곳은 24시간 응급의료시설 영종국제병원과 달빛어린이병원 영종이엠365의원입니다. 공공심야약국 두 곳의 운영 요일과 전화번호, 상황별로 어디로 가야 하는지 영종인포가 정리했습니다.
+
+## 유틸리티
+- [주차요금 계산기](https://yeongjonginfo.com/parking-calculator.html): 입차·출차 시각을 넣으면 인천공항·영종구 주차 요금과 할인 적용액을 계산합니다.
+- [마감 캘린더](https://yeongjonginfo.com/deadline.html): 영종구·인천의 신청 마감과 행사 종료일을 날짜순으로 모았습니다.
+- [통합검색](https://yeongjonginfo.com/search.html): 제목·요약·태그로 사이트 전체 글을 찾습니다.
+- [매일 돈 버는 루틴](https://yeongjonginfo.com/routine.html): 네이버페이·출석체크처럼 하루 5분으로 챙기는 포인트 루틴입니다.
+- [사이트 소개](https://yeongjonginfo.com/about.html): 영종인포가 무엇을 어떻게 확인해 쓰는지 밝힙니다.
+
+## 전체 글 (18편, 최신순)
+- [운서역 공영주차장 2일 20,000원, 공항 장기주차보다 비싸다](https://yeongjonginfo.com/posts/2026-12-06-unseo-station-public-parking-fee.html): 2026-12-06 · 생활소식 · 운서역 공영주차장은 5시간~24시간까지 4,000원이지만, 24시간을 넘기면 최초 입차 시점부터 1급지(1일 10,000원)로 다시 계산합니다.
+- [영종도 굿윌스토어 영업시간 10:30~19:30 주차·기부 총정리](https://yeongjonginfo.com/posts/2026-12-06-goodwill-yeongjong-store-guide.html): 2026-12-06 · 생활소식 · 영종도 굿윌스토어 밀알영종도점은 인천 영종구 영종대로327번길 4(운서동 2927-1, 금호어울림 1단지 입구)에 있습니다. 월~토 10:30~19:30 영업하고 일요일은 휴무이며, 물품 기증 접수는 18:00에 마감합니다.
+- [영종도 채용·주부알바 6곳·12월6일 소무의도 물때·무료 기프티콘](https://yeongjonginfo.com/posts/2026-12-05-yeongjong-jobs-alba-tide-events-guide.html): 2026-12-05 · 생활소식 · 12월 9~10일 마감하는 인천공항에너지 정규직·영종구청 기간제·제설 단기알바부터 GS더프레시·우지커피·더벤티 주부알바까지 6건, 12월 6일 소무의도 간조 08:49와 사리 진입 일정, 12월 6일 밤 끝나는 무료 기프티콘 4건을 영종인포가 한…
+- [인천공항 강릉 속초 가는 법 KTX 버스 비교·설악산 투어](https://yeongjonginfo.com/posts/2026-12-05-incheon-airport-to-gangneung-sokcho-ktx-bus.html): 2026-12-05 · 교통·공고 · 인천공항에서 강릉·속초로 가는 길을 공식 자료로 비교했습니다. T2에서 강릉행 시외버스가 하루 9회(07:20~21:10), 우등 41,000원·약 3시간 50분입니다.
+- [인천공항 부산 가는 법 KTX 고속버스 비교·클룩 할인 티켓](https://yeongjonginfo.com/posts/2026-12-05-incheon-airport-to-busan-transport-klook.html): 2026-12-05 · 교통·공고 · 인천공항에서 부산까지 가는 세 가지 길을 공식 자료로 비교했습니다. 직통 고속·시외버스는 T2에서 하루 18회(05:30~23:30), 노포 53,900원·약 4시간 40분입니다. 공항철도+KTX는 67,400원·약 4시간으로 1시간 빠릅니다.
+- [인천공항 T2 공항철도 시간표·직통열차 예매 할인 총정리](https://yeongjonginfo.com/posts/2026-12-05-incheon-airport-t2-arex-timetable-guide.html): 2026-12-05 · 교통·공고 · 2026년 10월 23일 개정된 인천공항2터미널역 공항철도 시간표를 직통열차 28편과 일반열차 첫차·막차까지 정리했습니다.
+- [엔화 820원대 최저, 인천공항 환전 10만 엔 1만 4,360원 차이](https://yeongjonginfo.com/posts/2026-12-04-yen-820-incheon-airport-exchange-guide.html): 2026-12-04 · 생활소식 · 원·엔 환율이 100엔당 820원대로 19년 만에 최저입니다. 인천공항 창구에서 그냥 바꾸면 10만 엔에 1만 2,924원을 더 냅니다. 앱 90% 우대·트래블카드와 비교하고 제2터미널 24시간 환전소까지 영종인포가 정리했습니다.
+- [2026 연말정산 12월 체크리스트 — 카드·연금저축·고향사랑기부](https://yeongjonginfo.com/posts/2026-12-04-year-end-tax-checklist.html): 2026-12-04 · 지원금·혜택 · 2026 연말정산은 12월 31일까지가 승부입니다. 총급여 5,000만 원 김 대리 예로 카드 25% 문턱, 온누리상품권·연금저축·IRP 900만 원, 고향사랑기부 10만 원, 월세·청약까지 12월에 바꿔야 할 다섯 가지를 영종인포가 정리했습니다.
+- [영종도 가볼만한곳 로컬 즐길거리 총정리 — 경유·당일·1박 (2026년 12월)](https://yeongjonginfo.com/posts/2026-12-03-yeongjong-local-things-to-do.html): 2026-12-03 · 문화·행사 · 영종도 가볼만한곳을 씨사이드파크 맨발로, 실미도 물때, 마시안 갯벌 체험, 인스파이어 오로라(무료)로 묶었습니다.
+- [영종도 겨울 바다낚시 12월 가이드 — 무의도·연안부두 물때·금어기·주차](https://yeongjonginfo.com/posts/2026-12-02-yeongjong-winter-sea-fishing-guide.html): 2026-12-02 · 생활소식 · 12월 인천 바다는 도다리와 쥐노래미가 금어기입니다. 국립해양조사원 조석예보로 본 12월 첫 주 사리·조금, 인천시 금어기·금지체장 표, 영종구 공영주차장 요금, 연안부두 선상낚시 승선 규칙과 안전 수칙을 영종인포가 한 번에 정리했습니다.
+- [영종도 야간·주말 진료 병원, 심야약국 2곳 (2026년 12월 기준)](https://yeongjonginfo.com/posts/2026-12-02-yeongjong-night-weekend-clinic-pharmacy.html): 2026-12-02 · 생활소식 · 영종도에서 밤이나 주말에 아플 때 갈 곳은 24시간 응급의료시설 영종국제병원과 달빛어린이병원 영종이엠365의원입니다. 공공심야약국 두 곳의 운영 요일과 전화번호, 상황별로 어디로 가야 하는지 영종인포가 정리했습니다.
+- [영종구 무료 법률·세무상담 12월 16일, 도서관·청년내일기지 행사](https://yeongjonginfo.com/posts/2026-12-02-yeongjong-legal-tax-counseling-culture.html): 2026-12-02 · 생활소식 · 12월 영종구청 무료 법률상담은 2일과 16일, 세무상담은 16일 오후 2~4시에 열립니다. 3일 청년내일기지 LED 향초 만들기와 5일 영종국제도서관 송년 프로그램까지 신청 기간과 장소를 영종인포가 정리했습니다.
+- [영종도 해루질 물때 보는 법 — 소무의도·금어기·주차·안전 (2026년 12월)](https://yeongjonginfo.com/posts/2026-12-02-yeongjong-haerugil-fishing-guide.html): 2026-12-02 · 생활소식 · 해루질은 물때를 잘못 보면 고립되고, 금어기를 모르면 벌금 대상이 됩니다. 소무의도 물때 읽는 법과 인천 지역 금어기·금지체장, 하나개·소무의도·을왕리 주차와 화장실, 최근 고립 사고 통계까지 영종인포가 한 번에 정리했습니다.
+- [영종대교·인천대교·청라하늘대교 통행료 감면 총정리 (2026년 12월)](https://yeongjonginfo.com/posts/2026-12-02-yeongjong-bridge-toll-relief.html): 2026-12-02 · 교통·공고 · 영종·용유·북도면 주민은 1가구 1대, 하루 왕복 1회까지 영종대교와 인천대교 통행료를 내지 않습니다. 하이패스카드 등록 방법과 2026년에 달라진 장기임차·구 감면카드 종료, 청라하늘대교의 인천시민 무료 통행 조건까지 영종인포가 정리했습니다.
+- [도시가스 캐시백 신청방법 2026 — 인천은 기온 보정으로 환급액이 달라집니다](https://yeongjonginfo.com/posts/2026-12-02-winter-gas-cashback-ipass.html): 2026-12-02 · 지원금·혜택 · 2026년 12월부터 도시가스 절약 캐시백이 시작됐고, 배려대상자 요금경감은 동절기 월 최대 14만 8천 원까지 적용됩니다. 인천은 기온 보정이 붙어 실제로는 더 많이 줄여야 환급됩니다. i-패스·모두의카드 청소년 확대까지 영종인포가 정리했습니다.
+- [운서동 바다회집 — 영종도 공항운서역 도보 10분, 스끼다시 나오는 횟집](https://yeongjonginfo.com/posts/2026-12-02-unseo-badahoejip-sashimi.html): 2026-12-02 · 생활소식 · 공항운서역 2번 출구에서 도보 10분, 운서동 골목 안 바다회집입니다. 석화·치즈홍합·새우초밥·계란말이 등 스끼다시 여섯 가지와 회무침, 계란죽, 모둠회, 통고등어구이까지 사진으로 담은 상차림과, 출처마다 다르게 적힌 영업시간·휴무·주차 정보를…
+- [인천공항 주차요금 2026 — 장기주차 9,000원·예약주차·무료 셔틀](https://yeongjonginfo.com/posts/2026-12-02-incheon-airport-parking-guide.html): 2026-12-02 · 교통·공고 · 인천공항 단기주차장은 하루 최대 24,000원, 장기·예약주차장은 9,000원입니다. 경차·다자녀·저공해 감면 조건과 2026년 12월 1일 바뀐 예약주차 약관, 무료 셔틀 5개 노선의 배차 간격을 영종인포가 표로 정리했습니다.
+- [영종구 DRT 이름 공모 12월 15일까지, 크리스마스 조명 9곳](https://yeongjonginfo.com/posts/2026-12-02-drt-naming-christmas-lights.html): 2026-12-02 · 교통·공고 · 영종구 DRT 이름 공모가 2026년 12월 15일까지입니다. 최우수 30만 원 등 6명을 뽑고, 크리스마스 경관조명은 2027년 1월 31일까지 9곳에서 켜집니다. 응모 자격·접수처와 조명 9곳 위치를 영종인포가 정리했습니다.
+
+## English edition (6 guides)
+- [Yeongjong Info](https://yeongjonginfo.com/en/): A local guide for English-speaking residents and visitors on Yeongjong Island, Incheon: airport parking, night and weekend medical care, and safe shore fishing on the west coast.
+- [Goodwill Store on Yeongjong Island: Hours, Address and Secondhand Clothes Near Incheon Airport](https://yeongjonginfo.com/en/posts/2026-12-06-goodwill-yeongjong-store-guide.html): 2026-12-06 checked · The Goodwill Store at 4 Yeongjong-daero 327beon-gil (Unseo-dong 2927-1) opens Monday to Saturday, 10:30–19:30, and closes on Sundays.
+- [What Locals Actually Do on Yeongjong Island: Beyond the Airport & Convenience Stores](https://yeongjonginfo.com/en/posts/2026-12-03-yeongjong-local-things-to-do.html): 2026-12-03 checked · A practical local guide to spending a day on Yeongjong Island without going into Seoul: the Seaside Park barefoot trail and Incheon Bridge…
+- [Night and Weekend Care in Yeongjongdo: the 24-Hour Clinic, the Children's Night Clinic and Late-Night Pharmacies](https://yeongjonginfo.com/en/posts/2026-12-02-yeongjong-night-weekend-clinic-pharmacy.html): 2026-12-02 checked · Yeongjongdo has no general hospital. After hours, care runs through Yeongjong International Hospital, open around the clock as an emergency…
+- [Haerugil and Shore Fishing on Yeongjongdo and Somuido: Tides, Closed Seasons, Parking and Safety](https://yeongjonginfo.com/en/posts/2026-12-02-yeongjong-haerugil-fishing-guide.html): 2026-12-02 checked · On the west coast the wrong tide cuts you off and the wrong season makes what you catch illegal.
+- [Bada Hoejip in Unseo-dong: a sashimi house 10 minutes on foot from Unseo Station](https://yeongjonginfo.com/en/posts/2026-12-02-unseo-badahoejip-sashimi.html): 2026-12-02 checked · Bada Hoejip sits in a side street of Unseo-dong, a 10-minute walk from Unseo Station Exit 2 and a 10-15 minute drive from Incheon Airport.
+- [Incheon Airport Parking: Rates, Reserved Parking and the Free Shuttles at Terminals 1 and 2](https://yeongjonginfo.com/en/posts/2026-12-02-incheon-airport-parking-guide.html): 2026-12-02 checked · Short-term parking costs up to 24,000 won a day; long-term and reserved parking cost 9,000.
+
+## 참고
+- [사이트맵](https://yeongjonginfo.com/sitemap.xml)
+- [RSS](https://yeongjonginfo.com/rss.xml) · [Atom](https://yeongjonginfo.com/feed.xml)
+- [개인정보처리방침](https://yeongjonginfo.com/privacy.html) · [문의](https://yeongjonginfo.com/contact.html)

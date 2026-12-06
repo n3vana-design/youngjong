@@ -1,5 +1,52 @@
 User-agent: *
 Allow: /
 
+# 생성형 AI 검색 크롤러 (GEO: AI 검색에서 인용되도록 허용)
+# OpenAI 학습·수집
+User-agent: GPTBot
+Allow: /
+
+# ChatGPT 검색 색인
+User-agent: OAI-SearchBot
+Allow: /
+
+# ChatGPT 사용자 요청 열람
+User-agent: ChatGPT-User
+Allow: /
+
+# Perplexity 검색
+User-agent: PerplexityBot
+Allow: /
+
+# Anthropic 수집
+User-agent: ClaudeBot
+Allow: /
+
+# Claude 사용자 요청 열람
+User-agent: Claude-User
+Allow: /
+
+# Gemini 학습·생성
+User-agent: Google-Extended
+Allow: /
+
+# Apple Intelligence 생성
+User-agent: Applebot-Extended
+Allow: /
+
+# Common Crawl 공개 코퍼스
+User-agent: CCBot
+Allow: /
+
+# 네이버 검색
+User-agent: Yeti
+Allow: /
+
+# 빙 검색·Copilot
+User-agent: Bingbot
+Allow: /
+
 # 검색엔진에 알려 줄 사이트맵
 Sitemap: https://yeongjonginfo.com/sitemap.xml
+# AI 검색용 사이트 요약
+# llms.txt: https://yeongjonginfo.com/llms.txt
