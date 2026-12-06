@@ -240,7 +240,7 @@ img {
   background: radial-gradient(circle at 50% 50%, #12161c 0%, #090b0e 72%);
   color: #fff;
   font-family: var(--sans);
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 900;
   letter-spacing: -0.04em;
   padding-right: 1px;
@@ -2815,7 +2815,7 @@ body.lang-en .post-meta span + span::before {
     width: 38px;
     height: 38px;
     border-radius: 10px;
-    font-size: 14.5px;
+    font-size: 15px;
   }
 
   .brand-text strong {
