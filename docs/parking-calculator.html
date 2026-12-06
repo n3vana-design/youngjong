@@ -8,7 +8,9 @@
 <meta name="description" content="출국일과 귀국일만 넣으면 인천공항 단기·장기·예약주차와 운서역 공영주차장 요금을 한 번에 비교합니다. 경차·다자녀·저공해·당일 지하철 환승 감면까지 계산합니다.">
 <link rel="canonical" href="https://yeongjonginfo.com/parking-calculator.html">
 <link rel="icon" href="static/favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#0f5b4e">
+<link rel="icon" href="static/icon-512.png" sizes="512x512" type="image/png">
+<link rel="apple-touch-icon" sizes="180x180" href="static/apple-touch-icon.png">
+<meta name="theme-color" content="#090B0E">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="naver-site-verification" content="af2b5a1df4f8321b1610701a13f3517334f77b49" />
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2269115436552694" crossorigin="anonymous"></script>
@@ -95,9 +97,10 @@
   .brand{display:inline-flex;align-items:center;gap:9px;min-width:0;}
   .brand-mark{
     flex:0 0 auto;width:34px;height:34px;border-radius:10px;
-    background:#0f5b4e;color:#fffdf8;
+    background:#090b0e;color:#fff;
     display:flex;align-items:center;justify-content:center;
-    font-family:"Noto Serif KR","Apple SD Gothic Neo",serif;font-size:18px;font-weight:700;
+    font-family:Inter,"Noto Sans KR",system-ui,sans-serif;font-size:12.5px;font-weight:900;
+    letter-spacing:-.04em;box-shadow:inset 0 0 0 1.5px rgba(20,184,166,.6);
   }
   .brand-text{display:flex;flex-direction:column;min-width:0;line-height:1.2;}
   .brand-text strong{font-size:15px;font-weight:800;letter-spacing:-.02em;}
@@ -115,7 +118,7 @@
   .crumb [aria-current]{color:var(--text);font-weight:700;}
   @media (prefers-color-scheme: dark){
     .crumb a{color:var(--accent);}
-    .brand-mark{background:#1f7a68;color:#04120f;}
+    .brand-mark{background:#090b0e;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(20,184,166,.75);}
   }
 
   /* ── 머리말 카드 ───────────────────────────── */
@@ -326,7 +329,7 @@
 
   <header class="topbar">
     <a class="brand" href="index.html" aria-label="영종인포 홈">
-      <span class="brand-mark" aria-hidden="true">영</span>
+      <span class="brand-mark" aria-hidden="true">YJ</span>
       <span class="brand-text">
         <strong>영종인포</strong>
         <small>영종구·인천 생활소식과 지원금</small>

@@ -237,12 +237,14 @@ img {
   border-radius: 11px;
   display: grid;
   place-items: center;
-  background: linear-gradient(150deg, #17746a, #0e5c55);
+  background: radial-gradient(circle at 50% 50%, #12161c 0%, #090b0e 72%);
   color: #fff;
-  font-family: var(--serif);
-  font-size: 21px;
+  font-family: var(--sans);
+  font-size: 16px;
   font-weight: 900;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 6px 16px rgba(0, 0, 0, 0.3);
+  letter-spacing: -0.04em;
+  padding-right: 1px;
+  box-shadow: inset 0 0 0 1.5px rgba(20, 184, 166, 0.6), 0 6px 16px rgba(0, 0, 0, 0.35);
 }
 
 .brand-text {
@@ -2813,7 +2815,7 @@ body.lang-en .post-meta span + span::before {
     width: 38px;
     height: 38px;
     border-radius: 10px;
-    font-size: 19px;
+    font-size: 14.5px;
   }
 
   .brand-text strong {
