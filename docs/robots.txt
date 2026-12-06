@@ -18,8 +18,16 @@ Allow: /
 User-agent: PerplexityBot
 Allow: /
 
+# Perplexity 사용자 요청 열람
+User-agent: Perplexity-User
+Allow: /
+
 # Anthropic 수집
 User-agent: ClaudeBot
+Allow: /
+
+# Claude 검색 색인
+User-agent: Claude-SearchBot
 Allow: /
 
 # Claude 사용자 요청 열람
@@ -36,6 +44,18 @@ Allow: /
 
 # Common Crawl 공개 코퍼스
 User-agent: CCBot
+Allow: /
+
+# Meta AI 검색 색인
+User-agent: meta-webindexer
+Allow: /
+
+# Meta AI 사용자 요청 열람
+User-agent: meta-externalfetcher
+Allow: /
+
+# Meta AI 수집
+User-agent: meta-externalagent
 Allow: /
 
 # 네이버 검색
