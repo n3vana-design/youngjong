@@ -13,8 +13,8 @@
 ## 주요 섹션
 - [생활소식](https://yeongjonginfo.com/category/life.html): 영종구청 공지와 동네에서 실제로 달라지는 일을 정리합니다. (글 11편)
 - [지원금·혜택](https://yeongjonginfo.com/category/benefits.html): 신청 기간을 놓치기 쉬운 지원금, 요금 감면, 교통비 환급을 모았습니다. (글 5편)
-- [문화·행사](https://yeongjonginfo.com/category/culture.html): 도서관, 청년공간, 계절 행사처럼 가까운 곳에서 즐길 거리를 소개합니다. (글 4편)
-- [교통·공고](https://yeongjonginfo.com/category/traffic.html): 버스·철도 변화와 공모, 모집 공고를 확인해 전합니다. (글 7편)
+- [문화·행사](https://yeongjonginfo.com/category/culture.html): 도서관, 청년공간, 계절 행사처럼 가까운 곳에서 즐길 거리를 소개합니다. (글 5편)
+- [교통·공고](https://yeongjonginfo.com/category/traffic.html): 버스·철도 변화와 공모, 모집 공고를 확인해 전합니다. (글 8편)
 
 ## 대표 글 (교통·주차·생활 상시 정보)
 - [인천공항 주차요금 2026 — 장기주차 9,000원·예약주차·무료 셔틀](https://yeongjonginfo.com/posts/2026-12-02-incheon-airport-parking-guide.html): 2026-12-02 확인 · 인천공항 단기주차장은 하루 최대 24,000원, 장기·예약주차장은 9,000원입니다. 경차·다자녀·저공해 감면 조건과 2026년 12월 1일 바뀐 예약주차 약관, 무료 셔틀 5개 노선의 배차 간격을 영종인포가 표로 정리했습니다.
@@ -32,7 +32,8 @@
 - [매일 돈 버는 루틴](https://yeongjonginfo.com/routine.html): 네이버페이·출석체크처럼 하루 5분으로 챙기는 포인트 루틴입니다.
 - [사이트 소개](https://yeongjonginfo.com/about.html): 영종인포가 무엇을 어떻게 확인해 쓰는지 밝힙니다.
 
-## 전체 글 (20편, 최신순)
+## 전체 글 (21편, 최신순)
+- [케이팝 데몬 헌터스 서울 성지, 인천공항에서 세계 1위 종로3가·남산까지 하루 코스](https://yeongjonginfo.com/posts/2026-12-07-seoul-kpop-demon-hunters-photo-route.html): 2026-12-07 · 문화·행사 · 인천공항 T2에서 서울역까지 직통열차 51분·13,000원입니다. 2026년 타임아웃이 뽑은 '세계에서 가장 쿨한 동네' 1위는 종로3가로, 돈화문로 11길 포차 거리가 매일 17시부터 열립니다.
 - [운서역 공영주차장 2일 20,000원, 공항 장기주차보다 비싸다](https://yeongjonginfo.com/posts/2026-12-06-unseo-station-public-parking-fee.html): 2026-12-06 · 생활소식 · 운서역 공영주차장은 5시간~24시간까지 4,000원이지만, 24시간을 넘기면 최초 입차 시점부터 1급지(1일 10,000원)로 다시 계산합니다.
 - [출국 전 인천공항 다이소, TSA 자물쇠 2,000원에 끝내는 준비물 20](https://yeongjonginfo.com/posts/2026-12-06-unnam-dong-daiso-travel-essentials.html): 2026-12-06 · 교통·공고 · 인천 영종구 운남동 다이소(e에브리데이인천영종점, 흰바위로 284·운서역 푸르지오 더 스카이 아파트 앞 디딤돌프라자)는 10:00~23:00 운영하고 T2에서 차로 20분입니다.
 - [인스파이어 식당 13곳 동선·영업시간, 4만원 결제하면 주차비 0원](https://yeongjonginfo.com/posts/2026-12-06-inspire-resort-dining-guide.html): 2026-12-06 · 문화·행사 · 인스파이어 식당은 시그니처 레스토랑(1층)·오로라(2층)·인스파이어 몰 1층 푸드코트 세 구역에 13곳이 모여 있습니다. 아레나 공연 전이라면 오로라 2층 MJ23·하이파이가 자정까지 열고, 결제 4만원이면 당일 주차가 무료입니다.
@@ -54,8 +55,9 @@
 - [인천공항 주차요금 2026 — 장기주차 9,000원·예약주차·무료 셔틀](https://yeongjonginfo.com/posts/2026-12-02-incheon-airport-parking-guide.html): 2026-12-02 · 교통·공고 · 인천공항 단기주차장은 하루 최대 24,000원, 장기·예약주차장은 9,000원입니다. 경차·다자녀·저공해 감면 조건과 2026년 12월 1일 바뀐 예약주차 약관, 무료 셔틀 5개 노선의 배차 간격을 영종인포가 표로 정리했습니다.
 - [영종구 DRT 이름 공모 12월 15일까지, 크리스마스 조명 9곳](https://yeongjonginfo.com/posts/2026-12-02-drt-naming-christmas-lights.html): 2026-12-02 · 교통·공고 · 영종구 DRT 이름 공모가 2026년 12월 15일까지입니다. 최우수 30만 원 등 6명을 뽑고, 크리스마스 경관조명은 2027년 1월 31일까지 9곳에서 켜집니다. 응모 자격·접수처와 조명 9곳 위치를 영종인포가 정리했습니다.
 
-## English edition (9 guides)
+## English edition (10 guides)
 - [Yeongjong Info](https://yeongjonginfo.com/en/): A local guide for English-speaking residents and visitors on Yeongjong Island, Incheon: airport parking, night and weekend medical care, and safe shore fishing on the west coast.
+- [KPop Demon Hunters Seoul Spots: Incheon Airport to Jongno 3-ga, the World's Coolest Neighbourhood](https://yeongjonginfo.com/en/posts/2026-12-07-seoul-kpop-demon-hunters-photo-route.html): 2026-12-07 checked · The AREX express from Incheon Airport T2 to Seoul Station takes 51 minutes for 13,000 won, and Line 4 adds 8 minutes to the National Museum…
 - [Goodwill Store on Yeongjong Island: Hours, Address and Secondhand Clothes Near Incheon Airport](https://yeongjonginfo.com/en/posts/2026-12-06-goodwill-yeongjong-store-guide.html): 2026-12-06 checked · The Goodwill Store at 4 Yeongjong-daero 327beon-gil (Unseo-dong 2927-1) opens Monday to Saturday, 10:30–19:30, and closes on Sundays.
 - [Incheon Airport to Gangneung and Sokcho: Bus Times, KTX and the 15:10 Trap](https://yeongjonginfo.com/en/posts/2026-12-05-incheon-airport-to-gangneung-sokcho-ktx-bus.html): 2026-12-06 checked · Buses from Terminal 2 reach Gangneung in about 3 hours 50 minutes for 41,000 won, nine times a day between 07:20 and 21:10.
 - [Incheon Airport to Busan: 18 Daily Buses or KTX via Seoul Station](https://yeongjonginfo.com/en/posts/2026-12-05-incheon-airport-to-busan-transport-klook.html): 2026-12-06 checked · There is no direct KTX from Incheon Airport to Busan.
