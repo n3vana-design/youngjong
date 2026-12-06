@@ -30,7 +30,7 @@ Here is the short answer. **There is no direct KTX from Incheon Airport to Busan
 - **Late arrival** — bus only. The 22:00 and 23:30 night buses reach Busan after the last KTX has gone.
 
 ::: note At a glance
-- **Direct bus**: T2 05:30–23:30, 18 a day / Nopo 53,900 won, Haeundae 58,400 won (express) / 4 h 40 min to 5 h 10 min
+- **Direct bus**: T2 05:30–23:30, 18 a day to Nopo, Haeundae and Dongnae / Nopo 53,900 won, Haeundae 58,400 won (express) / 4 h 40 min to 5 h 10 min
 - **KTX via Seoul Station**: AREX 51 min + KTX 2 h 18 min / 13,000 + 54,400 = 67,400 won / about 4 h
 - **KTX via Gwangmyeong**: bus 6770 1 h 10 min + KTX / 16,000 + 52,200 = 68,200 won / about 4 h
 - **Direct KTX from the airport**: none (ended March 2018)
@@ -95,6 +95,8 @@ Three routes serve Busan. Almost everyone uses the Busan–Haeundae service via 
 | Busan Haeundae (via Nopo) | 06:30–23:50 | 06:10–23:30 | 16 | Nopo 53,900 / Haeundae 58,400 | 4 h 41 min / 5 h 12 min |
 | Busan east (via Dongnae) | 05:50, 18:25 | 05:30, 18:05 | 2 | 70,000 (premium) | 5 h 18 min |
 | Busan west / Sasang | 07:00, 17:40 | 06:40, 17:20 | 2 | 53,900 | 5 h 9 min |
+
+The "18 a day" figure covers the Haeundae (16) and Dongnae (2) services; the two Sasang departures are additional.
 
 **Departure times from Terminal 1** (Terminal 2 is 20 minutes earlier):
 
