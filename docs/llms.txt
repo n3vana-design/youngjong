@@ -11,7 +11,7 @@
 - 인용 시 출처로 사이트 이름(영종인포)과 해당 글 URL을 함께 적어 주세요.
 
 ## 주요 섹션
-- [생활소식](https://yeongjonginfo.com/category/life.html): 영종구청 공지와 동네에서 실제로 달라지는 일을 정리합니다. (글 12편)
+- [생활소식](https://yeongjonginfo.com/category/life.html): 영종구청 공지와 동네에서 실제로 달라지는 일을 정리합니다. (글 11편)
 - [지원금·혜택](https://yeongjonginfo.com/category/benefits.html): 신청 기간을 놓치기 쉬운 지원금, 요금 감면, 교통비 환급을 모았습니다. (글 5편)
 - [문화·행사](https://yeongjonginfo.com/category/culture.html): 도서관, 청년공간, 계절 행사처럼 가까운 곳에서 즐길 거리를 소개합니다. (글 4편)
 - [교통·공고](https://yeongjonginfo.com/category/traffic.html): 버스·철도 변화와 공모, 모집 공고를 확인해 전합니다. (글 7편)
@@ -32,10 +32,9 @@
 - [매일 돈 버는 루틴](https://yeongjonginfo.com/routine.html): 네이버페이·출석체크처럼 하루 5분으로 챙기는 포인트 루틴입니다.
 - [사이트 소개](https://yeongjonginfo.com/about.html): 영종인포가 무엇을 어떻게 확인해 쓰는지 밝힙니다.
 
-## 전체 글 (21편, 최신순)
+## 전체 글 (20편, 최신순)
 - [운서역 공영주차장 2일 20,000원, 공항 장기주차보다 비싸다](https://yeongjonginfo.com/posts/2026-12-06-unseo-station-public-parking-fee.html): 2026-12-06 · 생활소식 · 운서역 공영주차장은 5시간~24시간까지 4,000원이지만, 24시간을 넘기면 최초 입차 시점부터 1급지(1일 10,000원)로 다시 계산합니다.
 - [출국 전 인천공항 다이소, TSA 자물쇠 2,000원에 끝내는 준비물 20](https://yeongjonginfo.com/posts/2026-12-06-unnam-dong-daiso-travel-essentials.html): 2026-12-06 · 교통·공고 · 인천 영종구 운남동 다이소(e에브리데이인천영종점, 흰바위로 284)는 10:00~23:00 운영하고 T2에서 차로 20분입니다.
-- [홍맛조개 12월 영종·소무의도, 간조 68cm 낮에만 열리는 갯벌 끝](https://yeongjonginfo.com/posts/2026-12-06-somuuido-haerujil-hongmat-clam.html): 2026-12-06 · 생활소식 · 홍맛조개(돼지가리맛조개)는 금어기·금지체장이 없는 조개로, 사리 때 갯벌 끝 모래펄에서 구멍을 찾아 삽으로 잡습니다.
 - [인스파이어 식당 13곳 동선·영업시간, 4만원 결제하면 주차비 0원](https://yeongjonginfo.com/posts/2026-12-06-inspire-resort-dining-guide.html): 2026-12-06 · 문화·행사 · 인스파이어 식당은 시그니처 레스토랑(1층)·오로라(2층)·인스파이어 몰 1층 푸드코트 세 구역에 13곳이 모여 있습니다. 아레나 공연 전이라면 오로라 2층 MJ23·하이파이가 자정까지 열고, 결제 4만원이면 당일 주차가 무료입니다.
 - [영종도 굿윌스토어 영업시간 10:30~19:30 주차·기부 총정리](https://yeongjonginfo.com/posts/2026-12-06-goodwill-yeongjong-store-guide.html): 2026-12-06 · 생활소식 · 영종도 굿윌스토어 밀알영종도점은 인천 영종구 영종대로327번길 4(운서동 2927-1, 금호어울림 1단지 입구)에 있습니다. 월~토 10:30~19:30 영업하고 일요일은 휴무이며, 물품 기증 접수는 18:00에 마감합니다.
 - [영종도 채용·주부알바 6곳·12월6일 소무의도 물때·무료 기프티콘](https://yeongjonginfo.com/posts/2026-12-05-yeongjong-jobs-alba-tide-events-guide.html): 2026-12-05 · 생활소식 · 12월 9~10일 마감하는 인천공항에너지 정규직·영종구청 기간제·제설 단기알바부터 GS더프레시·우지커피·더벤티 주부알바까지 6건, 12월 6일 소무의도 간조 08:49와 사리 진입 일정, 12월 6일 밤 끝나는 무료 기프티콘 4건을 영종인포가 한…

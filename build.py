@@ -710,12 +710,12 @@ def fmt_date_short(value: str) -> str:
 
 
 def category_og_path(cat: dict, lang: str = "ko") -> str:
-    folder = "static/og/en/" if lang == "en" else "static/og/"
+    folder = "static/og/v2/en/" if lang == "en" else "static/og/v2/"
     return f"/{folder}{cat['slug']}.png"
 
 
 def default_og_path(lang: str = "ko") -> str:
-    return "/static/og/en/default.png" if lang == "en" else "/static/og/default.png"
+    return "/static/og/v2/en/default.png" if lang == "en" else "/static/og/v2/default.png"
 
 
 def post_thumb_path(post: dict, lang: str = "ko") -> str:
@@ -1078,7 +1078,7 @@ def article_jsonld(post: dict) -> str:
                     "name": publisher_name,
                     "logo": {
                         "@type": "ImageObject",
-                        "url": absolute_asset("/static/og/logo.png"),
+                        "url": absolute_asset("/static/og/v2/logo.png"),
                         "width": 512,
                         "height": 512,
                     },
@@ -1143,7 +1143,7 @@ def site_jsonld(lang: str = "ko") -> str:
         "url": BASE_URL + "/",
         "logo": {
             "@type": "ImageObject",
-            "url": absolute_asset("/static/og/logo.png"),
+            "url": absolute_asset("/static/og/v2/logo.png"),
             "width": 512,
             "height": 512,
         },
@@ -2827,8 +2827,8 @@ def verify_output() -> tuple[int, list[str]]:
         "robots.txt", "llms.txt", "sitemap.xml", "ads.txt", "feed.xml", "rss.xml",
         "deadline.html", "search.html", "search-index.json", "routine.html",
         "parking-calculator.html",
-        "static/og/default.png", "static/og/logo.png",
-        "favicon.svg", "apple-touch-icon.png", "icon-512.png",
+        "static/og/v2/default.png", "static/og/v2/logo.png",
+        "favicon.ico", "favicon.svg", "apple-touch-icon.png", "icon-512.png",
         "en/index.html", "en/about.html", "en/privacy.html", "en/contact.html",
         "en/feed.xml", "en/category/life.html", "en/deadline.html", "en/search.html",
     ):
@@ -2888,8 +2888,9 @@ def build() -> tuple[int, int, int, int]:
     shutil.copytree(STATIC, OUT / "static")
 
     # 파비콘·애플 터치 아이콘은 루트에서도 바로 닿게 한 벌 더 둡니다.
-    # (iOS·일부 브라우저가 /apple-touch-icon.png, /favicon.svg 를 직접 찾습니다.)
-    for icon_name in ("favicon.svg", "apple-touch-icon.png", "icon-512.png"):
+    # (iOS·일부 브라우저·검색 크롤러가 /apple-touch-icon.png, /favicon.svg, /favicon.ico 를
+    #  <link> 보다 먼저 직접 요청합니다.)
+    for icon_name in ("favicon.ico", "favicon.svg", "apple-touch-icon.png", "icon-512.png"):
         icon_src = STATIC / icon_name
         if icon_src.exists():
             shutil.copyfile(icon_src, OUT / icon_name)

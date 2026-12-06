@@ -2,18 +2,22 @@
 # -*- coding: utf-8 -*-
 """영종인포 공유 카드(og:image)와 로고를 만드는 스크립트.
 
-한 번만 돌리면 static/og/ 아래에 PNG 가 생깁니다. 사이트 빌드(build.py)는 이미 만들어진
-이미지를 그대로 docs/ 로 복사하므로, 문구나 색을 바꿀 때만 다시 실행하면 됩니다.
+2026-12-06에 바뀐 블랙 + 민트 궤도 + 흰 YJ 아이콘(static/icon-512.png)에 맞춰
+공유 카드 전체를 다시 그린다. 예전 초록 바탕 + '영' 글자 카드는 카카오톡·문자·SNS
+링크 미리보기에 그대로 남아 있었기 때문에, 파일 이름도 `static/og/v2/` 아래로 새로
+쓰고 build.py 가 v2 경로를 가리키게 해서 각 플랫폼의 이미지 캐시를 비껴가게 했다.
 
     python3 tools/make_og_images.py
     python3 tools/make_og_images.py --font /path/to/NotoSansCJKkr-Bold.otf
 
-한글 폰트가 필요합니다( Noto Sans CJK KR Bold, OFL 라이선스 ). 폰트 파일은 저장소에 넣지
-않고 아래 순서로 찾습니다.
+한글 폰트가 필요하다( Noto Sans CJK KR Bold, OFL 라이선스 ). 폰트 파일은 저장소에 넣지
+않고 아래 순서로 찾는다.
     1) --font 로 준 경로
     2) 환경변수 YEONGJONG_FONT
     3) ../downloads/yeongjong-og-font/NotoSansCJKkr-Bold.otf (작업 공간 기준)
-    4) /usr/share/fonts/pickle-hwp/NotoSansCJKkr-Regular.otf (굵기 보정해서 사용)
+    4) /usr/share/fonts/pickle-hwp/NotoSansCJKkr-Bold.otf (굵기 보정해서 사용)
+
+YJ 마크는 Inter Black(없으면 한글 볼드 폰트)으로 그린다.
 """
 from __future__ import annotations
 
@@ -24,15 +28,14 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "static" / "og"
+OUT = ROOT / "static" / "og" / "v2"
 
 W, H = 1200, 630
-GREEN_DARK = (11, 70, 60)
-GREEN = (15, 91, 78)
-GREEN_LIGHT = (26, 117, 99)
-CREAM = (246, 242, 229)
-MUTED = (168, 192, 182)
-WARM = (181, 104, 63)
+BLACK = (9, 11, 14)          # #090B0E — 아이콘 바탕
+BLACK_SOFT = (18, 22, 28)    # 카드 안쪽 그라데이션 끝
+TEAL = (20, 184, 166)        # #14B8A6 — 아이콘 궤도
+WHITE = (255, 255, 255)
+MUTED = (154, 172, 178)
 
 CARDS = [
     {
@@ -40,7 +43,7 @@ CARDS = [
         "label_ko": "영종·인천 생활정보",
         "sub_ko": "구청 공지·지원금·행사·교통을 직접 확인해 정리합니다",
         "label_en": "Yeongjong & Incheon",
-        "sub_en": "Local notices, benefits, events and transport, checked and explained",
+        "sub_en": "Notices, benefits, events and transport, checked and explained",
         "brand_only": True,
     },
     {
@@ -98,34 +101,93 @@ def find_font(explicit: str | None) -> tuple[Path, int]:
     )
 
 
+def find_latin_font(fallback: Path) -> Path:
+    """YJ 마크용 라틴 블랙 폰트. 없으면 한글 볼드로 대신한다."""
+    candidates = [
+        ROOT.parent / "work" / "icon-build" / "fonts" / "Inter-Black.ttf",
+        Path("/usr/share/fonts/truetype/inter/Inter-Black.ttf"),
+    ]
+    for path in candidates:
+        if path.exists():
+            return path
+    return fallback
+
+
 def gradient(size: tuple[int, int]) -> Image.Image:
-    """대각선 그라데이션 배경. 작은 이미지를 늘려 부드럽게 만든다."""
+    """검정 바탕에 아주 옅은 대각선 명암만 준다(아이콘과 같은 톤)."""
     small = Image.new("RGB", (48, 24))
     px = small.load()
     for y in range(24):
         for x in range(48):
-            t = (x / 47) * 0.55 + (y / 23) * 0.45
-            r = int(GREEN_DARK[0] + (GREEN_LIGHT[0] - GREEN_DARK[0]) * t)
-            g = int(GREEN_DARK[1] + (GREEN_LIGHT[1] - GREEN_DARK[1]) * t)
-            b = int(GREEN_DARK[2] + (GREEN_LIGHT[2] - GREEN_DARK[2]) * t)
-            px[x, y] = (r, g, b)
+            t = (x / 47) * 0.6 + (y / 23) * 0.4
+            px[x, y] = tuple(
+                int(BLACK[i] + (BLACK_SOFT[i] - BLACK[i]) * t) for i in range(3)
+            )
     return small.resize(size, Image.LANCZOS)
 
 
+def glow(size: tuple[int, int], center: tuple[float, float], radius: float,
+         color: tuple[int, int, int], strength: int) -> Image.Image:
+    """부드러운 원형 발광. 작게 그려 늘린다."""
+    small = Image.new("L", (80, 80), 0)
+    d = ImageDraw.Draw(small)
+    for i in range(38, 0, -1):
+        r = 40 * i / 38
+        d.ellipse((40 - r, 40 - r, 40 + r, 40 + r), fill=int(strength * (1 - i / 38) ** 1.6))
+    mask = small.resize(size, Image.LANCZOS)
+    layer = Image.new("RGBA", (size[0], size[1]), color + (0,))
+    layer.putalpha(mask)
+    return layer
+
+
 def decorate(img: Image.Image) -> None:
-    """가장자리 장식. 사진이 없어도 빈 카드로 보이지 않게 한다."""
+    """궤도 링·점 장식. 아이콘의 민트 궤도 문법을 카드로 넓힌 것."""
+    img.alpha_composite(glow(img.size, (W - 150, 120), 420, TEAL, 46))
     layer = Image.new("RGBA", img.size, (0, 0, 0, 0))
     d = ImageDraw.Draw(layer)
-    d.ellipse((W - 300, -180, W + 180, 300), outline=(255, 255, 255, 40), width=2)
-    d.ellipse((W - 380, -110, W + 260, 530), outline=(255, 255, 255, 26), width=2)
-    d.ellipse((W - 120, H - 320, W + 320, H + 120), fill=(WARM[0], WARM[1], WARM[2], 46))
-    d.ellipse((W + 40, H - 220, W + 300, H + 40), fill=(WARM[0], WARM[1], WARM[2], 34))
-    for i in range(7):
-        for j in range(5):
-            x = W - 250 + i * 22
-            y = 210 + j * 22
-            d.ellipse((x, y, x + 4, y + 4), fill=(255, 255, 255, 34))
+    d.ellipse((W - 470, -250, W + 190, 410), outline=TEAL + (54,), width=2)
+    d.ellipse((W - 570, -170, W + 300, 700), outline=(255, 255, 255, 24), width=2)
+    # 궤도 위의 민트 점 — 아이콘의 그 점과 같은 자리(오른쪽 위)
+    import math
+    cx, cy, r = W - 140, 80, 330
+    a = math.radians(44)
+    px, py = cx + r * math.sin(a), cy - r * math.cos(a)
+    d.ellipse((px - 7, py - 7, px + 7, py + 7), fill=TEAL + (255,))
+    for i in range(6):
+        for j in range(4):
+            x = W - 320 + i * 24
+            y = 330 + j * 24
+            d.ellipse((x, y, x + 3, y + 3), fill=(255, 255, 255, 30))
     img.alpha_composite(layer)
+
+
+def draw_yj_mark(d: ImageDraw.ImageDraw, box: tuple[int, int, int, int],
+                 latin: Path, fallback: Path, stroke: int) -> None:
+    """아이콘과 같은 YJ 마크 — 민트 원 궤도 + 흰 YJ."""
+    x0, y0, x1, y1 = box
+    size = x1 - x0
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    # static/icon-512.png(512px 기준 궤도 r=190, YJ 폭 약 0.50S)와 같은 비율
+    r = size * 0.371
+    d.ellipse((cx - r, cy - r, cx + r, cy + r), outline=TEAL + (255,), width=max(2, int(size * 0.0127)))
+    import math
+    a = math.radians(44)
+    dx, dy, dr = cx + r * math.sin(a), cy - r * math.cos(a), size * 0.0234
+    d.ellipse((dx - dr, dy - dr, dx + dr, dy + dr), fill=TEAL + (255,))
+    font_path = latin if latin.exists() else fallback
+    target_w = size * 0.50
+    font_size = int(target_w * 1.05)
+    while font_size > 6:
+        font = ImageFont.truetype(str(font_path), font_size)
+        tb = d.textbbox((0, 0), "YJ", font=font, stroke_width=stroke)
+        if (tb[2] - tb[0]) <= target_w:
+            break
+        font_size -= 1
+    font = ImageFont.truetype(str(font_path), font_size)
+    tb = d.textbbox((0, 0), "YJ", font=font, stroke_width=stroke)
+    tw, th = tb[2] - tb[0], tb[3] - tb[1]
+    d.text((cx - tw / 2 - tb[0], cy - th / 2 - tb[1]), "YJ", font=font,
+           fill=WHITE, stroke_width=stroke, stroke_fill=WHITE)
 
 
 def fit_text(draw: ImageDraw.ImageDraw, text: str, font: ImageFont.FreeTypeFont,
@@ -139,63 +201,52 @@ def fit_text(draw: ImageDraw.ImageDraw, text: str, font: ImageFont.FreeTypeFont,
     return cut.rstrip() + "…"
 
 
-def draw_card(card: dict, lang: str, font_path: Path, stroke: int) -> Image.Image:
+def draw_card(card: dict, lang: str, font_path: Path, latin: Path,
+              stroke: int) -> Image.Image:
     img = gradient((W, H)).convert("RGBA")
     decorate(img)
     d = ImageDraw.Draw(img)
 
     label = card[f"label_{lang}"]
     sub = card[f"sub_{lang}"]
-    big = ImageFont.truetype(str(font_path), 92 if lang == "ko" else 82)
-    mid = ImageFont.truetype(str(font_path), 30)
+    big = ImageFont.truetype(str(font_path), 92 if lang == "ko" else 78)
+    mid = ImageFont.truetype(str(font_path), 30 if lang == "ko" else 28)
     small = ImageFont.truetype(str(font_path), 24)
-    brand_size = 34
-    brand = ImageFont.truetype(str(font_path), brand_size)
+    brand = ImageFont.truetype(str(font_path), 34)
 
-    # 브랜드 마크 — 크림색 바탕에 진한 초록 글자
-    d.rounded_rectangle((74, 58, 150, 134), radius=21, fill=CREAM)
-    mark_font = ImageFont.truetype(str(font_path), 50)
-    mb = d.textbbox((0, 0), "영", font=mark_font, stroke_width=stroke)
-    mw, mh = mb[2] - mb[0], mb[3] - mb[1]
-    d.text((112 - mw / 2 - mb[0], 96 - mh / 2 - mb[1]), "영", font=mark_font,
-           fill=GREEN_DARK, stroke_width=stroke, stroke_fill=GREEN_DARK)
-
+    # 브랜드 마크 + 이름
+    draw_yj_mark(d, (70, 56, 158, 144), latin, font_path, stroke)
     name = "영종인포" if lang == "ko" else "Yeongjong Info"
-    d.text((168, 78), name, font=brand, fill=CREAM, stroke_width=stroke, stroke_fill=CREAM)
-    d.text((169, 120), "yeongjonginfo.com", font=small, fill=(198, 216, 207))
+    d.text((176, 74), name, font=brand, fill=WHITE, stroke_width=stroke, stroke_fill=WHITE)
+    d.text((177, 118), "yeongjonginfo.com", font=small, fill=MUTED)
 
     # 큰 갈래 이름
     top = 250 if not card.get("brand_only") else 260
-    d.rounded_rectangle((80, top - 26, 88, top + 118), radius=4, fill=WARM)
+    d.rounded_rectangle((80, top - 24, 88, top + 120), radius=4, fill=TEAL)
     label_text = fit_text(d, label, big, W - 210)
-    d.text((112, top), label_text, font=big, fill=CREAM, stroke_width=stroke, stroke_fill=CREAM)
+    d.text((112, top), label_text, font=big, fill=WHITE, stroke_width=stroke, stroke_fill=WHITE)
 
     sub_text = fit_text(d, sub, mid, W - 200)
-    d.text((114, top + 136), sub_text, font=mid, fill=(206, 222, 214),
-           stroke_width=stroke, stroke_fill=(206, 222, 214))
+    d.text((114, top + 140), sub_text, font=mid, fill=(206, 218, 222),
+           stroke_width=stroke, stroke_fill=(206, 218, 222))
 
     # 아래쪽 한 줄
     d.line((80, H - 96, W - 80, H - 96), fill=(255, 255, 255, 40), width=1)
     foot = "영종구 · 인천 생활 매거진" if lang == "ko" else "A local guide to Yeongjong Island, Incheon"
-    d.text((80, H - 76), foot, font=small, fill=(214, 226, 219), stroke_width=stroke, stroke_fill=(214, 226, 219))
+    d.text((80, H - 76), foot, font=small, fill=MUTED, stroke_width=stroke, stroke_fill=MUTED)
     site = "yeongjonginfo.com"
     sw = d.textlength(site, font=small)
-    d.text((W - 80 - sw, H - 76), site, font=small, fill=(214, 226, 219))
+    d.text((W - 80 - sw, H - 76), site, font=small, fill=MUTED, stroke_width=stroke, stroke_fill=MUTED)
 
     return img.convert("RGB")
 
 
-def draw_logo(font_path: Path, stroke: int) -> Image.Image:
+def draw_logo(font_path: Path, latin: Path, stroke: int) -> Image.Image:
+    """static/icon-512.png 와 같은 마크(검정 바탕 + 민트 궤도 + 흰 YJ)."""
     size = 512
-    img = gradient((size, size)).convert("RGBA")
+    img = Image.new("RGBA", (size, size), BLACK + (255,))
     d = ImageDraw.Draw(img)
-    d.rounded_rectangle((0, 0, size - 1, size - 1), radius=96, outline=(255, 255, 255, 40), width=6)
-    font = ImageFont.truetype(str(font_path), 300)
-    glyph = "영"
-    gb = d.textbbox((0, 0), glyph, font=font, stroke_width=stroke)
-    x = (size - (gb[2] - gb[0])) / 2 - gb[0]
-    y = (size - (gb[3] - gb[1])) / 2 - gb[1] - 10
-    d.text((x, y), glyph, font=font, fill=CREAM, stroke_width=stroke, stroke_fill=CREAM)
+    draw_yj_mark(d, (0, 0, size, size), latin, font_path, stroke)
     return img.convert("RGB")
 
 
@@ -205,17 +256,19 @@ def main() -> None:
     args = parser.parse_args()
 
     font_path, stroke = find_font(args.font)
+    latin = find_latin_font(font_path)
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "en").mkdir(exist_ok=True)
 
     for card in CARDS:
-        ko = draw_card(card, "ko", font_path, stroke)
-        ko.save(OUT / f"{card['slug']}.png", optimize=True)
-        en = draw_card(card, "en", font_path, stroke)
-        en.save(OUT / "en" / f"{card['slug']}.png", optimize=True)
-    logo = draw_logo(font_path, stroke)
-    logo.save(OUT / "logo.png", optimize=True)
-    print(f"폰트: {font_path}")
+        draw_card(card, "ko", font_path, latin, stroke).save(
+            OUT / f"{card['slug']}.png", optimize=True
+        )
+        draw_card(card, "en", font_path, latin, stroke).save(
+            OUT / "en" / f"{card['slug']}.png", optimize=True
+        )
+    draw_logo(font_path, latin, stroke).save(OUT / "logo.png", optimize=True)
+    print(f"폰트: {font_path} / 마크: {latin}")
     print(f"{len(CARDS) * 2}장 + 로고 1장을 {OUT} 에 만들었습니다.")
 
 
