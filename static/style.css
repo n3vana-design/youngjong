@@ -714,6 +714,11 @@ button {
   color: var(--muted);
 }
 
+/* 분야 띠는 16:10 으로 조금 낮게 — 최신 글 1:1 과 리듬을 준다 */
+.catband .thumb {
+  aspect-ratio: 16 / 10;
+}
+
 .hcard h3 {
   margin: 12px 0 0;
   font-size: 16px;
