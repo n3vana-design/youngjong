@@ -27,17 +27,19 @@
   <meta name="twitter:title" content="영종도 가볼만한곳 로컬 즐길거리 총정리 — 경유·당일·1박 (2026년 12월) — 영종인포">
   <meta name="twitter:description" content="영종도 가볼만한곳을 씨사이드파크 맨발로, 실미도 물때, 마시안 갯벌 체험, 인스파이어 오로라(무료)로 묶었습니다. 하나개 해상탐방로 통제 시간과 실미유원지 요금, 인천학생과학관·영종역사관 휴관일까지 2026년 12월 3일 확인한 정보로 영종인포가 담았습니다.">
   <meta name="twitter:image" content="https://yeongjonginfo.com/static/og/v2/culture.png">
-  <meta name="theme-color" content="#090B0E">
+  <meta name="theme-color" content="#ffffff">
 
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/static/icon-512.png" sizes="512x512" type="image/png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/static/apple-touch-icon.png">
-  <link rel="stylesheet" href="../static/style.css">
+  <link rel="apple-touch-icon" sizes="180x180" href="/static/apple-touch-icon.png?v=2">
+  <link rel="stylesheet" href="../static/style.css?v=3">
   <link rel="alternate" type="application/atom+xml" title="영종인포 새 글 피드" href="../feed.xml">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&family=Noto+Sans+KR:wght@400;500;700;800;900&family=Noto+Serif+KR:wght@600;700;900&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- 애드센스 사이트 소유 확인용 메타 태그가 필요하면 이 아래에 넣으세요. -->
     <meta property="article:published_time" content="2026-12-03T09:00:00+09:00">
@@ -58,6 +60,7 @@
   <div class="topbar">
     <div class="wrap topbar-inner">
       <span class="tb-date" data-today>—</span>
+      <span class="tb-sep" aria-hidden="true"></span>
       <div class="tb-ticker"><b>마감 임박</b><span class="tb-item" data-until="2026-12-15"><a href="../posts/2026-12-02-drt-naming-christmas-lights.html">영종구 DRT 이름 공모 12월 15일까지…</a></span><i>·</i><span class="tb-item" data-until="2026-12-16"><a href="../posts/2026-12-02-yeongjong-legal-tax-counseling-culture.html">영종구 무료 법률·세무상담 12월 16일…</a></span><i>·</i><span class="tb-item" data-until="2026-12-31"><a href="../posts/2026-12-02-yeongjong-winter-sea-fishing-guide.html">영종도 겨울 바다낚시 12월 가이드…</a></span></div>
       <div class="tb-right">
         <span class="tb-weather" data-today-weather hidden></span>
@@ -69,10 +72,17 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="../index.html" aria-label="영종인포 홈">
-        <span class="brand-mark" aria-hidden="true">YJ</span>
+        <svg class="brand-mark" viewBox="0 0 512 512" aria-hidden="true" focusable="false">
+          <rect width="512" height="512" rx="104" fill="#090B0E"/>
+          <circle cx="256" cy="256" r="190" fill="none" stroke="#14B8A6" stroke-width="15"/>
+          <circle cx="388" cy="119.3" r="17" fill="#14B8A6"/>
+          <g fill="#FFFFFF">
+            <g transform="translate(142.34 320.00) scale(0.085938 -0.085938)"><path d="M601 0L601 518L46 1490L521 1490L736 1040Q756 999 772 957Q789 915 804 868Q833 963 868 1040L1069 1490L1542 1490L1003 518L1003 0Z"/></g>
+            <g transform="translate(271.81 320.00) scale(0.085938 -0.085938)"><path d="M586 -20Q324 -20 182 106Q40 232 40 466L40 559L444 559L444 458Q444 294 586 294Q726 294 726 460L726 1490L1124 1490L1124 468Q1124 233 984 106Q845 -20 586 -20Z"/></g>
+          </g>
+        </svg>
         <span class="brand-text">
           <strong>영종인포</strong>
-          <small>영종구·인천 생활소식과 지원금을 한곳에</small>
         </span>
       </a>
       <nav class="nav" id="site-nav" aria-label="주요 메뉴">
@@ -84,7 +94,7 @@
           <a href="../deadline.html">마감</a>
       </nav>
       <div class="header-tools">
-        <a class="btn-search" href="../search.html"><span aria-hidden="true">🔍</span>검색</a><a class="btn-calc" href="../parking-calculator.html"><span aria-hidden="true">🧮</span>주차 계산기</a>
+        <a class="tool-btn" href="../search.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.6"/><path d="M16 16l4.6 4.6"/></svg><span>검색</span></a><a class="tool-btn tool-btn-calc" href="../parking-calculator.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="4.5" y="2.8" width="15" height="18.4" rx="2.4"/><rect x="7.6" y="5.8" width="8.8" height="3.4" rx="1"/><path d="M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01M16 17h.01"/></svg><span>주차 계산기</span></a>
         <div class="lang-switch" role="group" aria-label="언어 선택"><a href="2026-12-03-yeongjong-local-things-to-do.html" lang="ko" hreflang="ko" aria-current="true">KR</a><a href="../en/posts/2026-12-03-yeongjong-local-things-to-do.html" lang="en" hreflang="en">EN</a></div>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="메뉴 열기">
           <i aria-hidden="true"></i>
@@ -94,45 +104,49 @@
   </header>
 
   <main id="main">
+  <section class="post-hero">
+    <div class="wrap">
+      <nav class="crumb" aria-label="위치">
+        <a href="../index.html">홈</a>
+        <span class="sep" aria-hidden="true">›</span>
+        <a href="../category/culture.html">문화·행사</a>
+        <span class="sep" aria-hidden="true">›</span>
+        <span class="cur">영종도 가볼만한곳 로컬 즐길거리…</span>
+      </nav>
+      <h1>영종도 가볼만한곳 로컬 즐길거리 총정리 — 경유·당일·1박 (2026년 12월)</h1>
+      <p class="lead">영종도 가볼만한곳을 씨사이드파크 맨발로, 실미도 물때, 마시안 갯벌 체험, 인스파이어 오로라(무료)로 묶었습니다. 하나개 해상탐방로 통제 시간과 실미유원지 요금, 인천학생과학관·영종역사관 휴관일까지 2026년 12월 3일 확인한 정보로 영종인포가 담았습니다.</p>
+      <div class="badges"><span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.2 18 20 6.5"/></svg>확인일 2026.12.03</span><span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 7v5l3.2 2"/><circle cx="12" cy="12" r="9"/></svg>19분 읽기</span></div>
+      <div class="byline"><span class="av" aria-hidden="true">영</span><b>영종인포 편집부</b><span class="dot" aria-hidden="true"></span><span>2026년 12월 3일 (목) 기준 확인</span></div>
+    </div>
+  </section>
   <div class="wrap">
-    <nav class="breadcrumb" aria-label="위치">
-      <a href="../index.html">홈</a>
-      <span aria-hidden="true">›</span>
-      <a href="../category/culture.html">문화·행사</a>
-    </nav>
-    <article class="post">
-      <header class="post-head">
-        <div class="card-cats"><a class="chip chip-culture" href="../category/culture.html">문화·행사</a></div>
-        <h1>영종도 가볼만한곳 로컬 즐길거리 총정리 — 경유·당일·1박 (2026년 12월)</h1>
-        <p class="post-summary">영종도 가볼만한곳을 씨사이드파크 맨발로, 실미도 물때, 마시안 갯벌 체험, 인스파이어 오로라(무료)로 묶었습니다. 하나개 해상탐방로 통제 시간과 실미유원지 요금, 인천학생과학관·영종역사관 휴관일까지 2026년 12월 3일 확인한 정보로 영종인포가 담았습니다.</p>
-        <div class="post-meta">
-          <time datetime="2026-12-03">2026년 12월 3일 (목)</time>
-          <span>읽기 약 19분</span>
-          <span>확인일 2026-12-03</span>
-        </div>
-        <dl class="fact-card">
-          <div><dt>분야</dt><dd>문화·행사</dd></div><div><dt>최초 발행</dt><dd><time datetime="2026-12-03">2026.12.03</time></dd></div><div><dt>최종 확인</dt><dd><time datetime="2026-12-03">2026.12.03</time></dd></div><div><dt>분량</dt><dd>약 19분</dd></div>
-          
-        </dl>
+    <div class="post-layout">
+      <article class="post">
         <section class="key-summary" aria-label="3줄 핵심 요약">
           <div class="key-summary-head">
-            <p class="key-summary-title">3줄 핵심 요약</p>
-            <button type="button" class="copy-btn" data-copy="key-summary">요약 복사</button>
+            <p class="key-summary-title">요약</p>
+            <button type="button" class="copy-btn" data-copy="key-summary">복사</button>
           </div>
+          <h2 class="key-summary-h">3줄 핵심 요약</h2>
           <ul><li>씨사이드파크 맨발로는 왕복 800m이고, 바다전망대는 매일 09~18시예요. 해수족욕장은 11월 15일 운영 종료했습니다</li><li>실미도는 썰물에만 모랫길로 들어가고, 마시안 갯벌 체험은 고조 3시간 후~다음 고조 3시간 전이에요</li><li>인스파이어 오로라는 무료(08~24시), 인천학생과학관도 무료지만 월요일은 휴관이에요</li></ul>
         </section>
-      </header>
+        <dl class="fact-card"><div><dt>분야</dt><dd>문화·행사</dd></div><div><dt>발행</dt><dd><time datetime="2026-12-03">2026.12.03</time></dd></div><div><dt>확인</dt><dd><time datetime="2026-12-03">2026.12.03</time></dd></div><div><dt>분량</dt><dd>약 19분</dd></div></dl>
+      <div class="toc-mobile">
+        <button class="toc-toggle" type="button" data-toc-toggle aria-expanded="false" aria-controls="toc-box">
+          <span>목차</span><b>21개</b>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="toc-box" id="toc-box" hidden>
+          <ol><li><a href="#sec-1">12월 영종도에서 먼저 알아둘 세 가지</a></li><li><a href="#sec-2">산책·바다·포토 코스 — 맑은 날 오전에서 오후 4시까지</a></li><li class="toc-sub"><a href="#sec-3">씨사이드파크 — 맨발로와 인천대교 뷰</a></li><li class="toc-sub"><a href="#sec-4">손커피연구소 영종하늘도시점 — 맨발로 뒤에 들르는 커피 한 잔</a></li><li class="toc-sub"><a href="#sec-5">하나개해수욕장 해상탐방로 — 통제 시간을 꼭 확인</a></li><li class="toc-sub"><a href="#sec-6">실미도 — 썰물에만 걸어 들어가는 섬</a></li><li class="toc-sub"><a href="#sec-7">마시안해변 바지락 체험 — 물때와 해감, 두 가지만 알면 됩니다</a></li><li><a href="#sec-8">실내·리조트·사찰·무료 문화 코스 — 겨울·우천 대안</a></li><li class="toc-sub"><a href="#sec-9">인스파이어 리조트 오로라 — 무료인데 가장 화려한 실내</a></li><li class="toc-sub"><a href="#sec-10">백운산 &amp; 용궁사 — 산과 바다를 한 번에</a></li><li class="toc-sub"><a href="#sec-11">인천학생과학관 — 입장료도 주차비도 없습니다</a></li><li class="toc-sub"><a href="#sec-12">영종역사관 — 1,000원으로 보는 영종의 옛 모습</a></li><li class="toc-sub"><a href="#sec-13">하늘도시 저녁 — 볼링장과 코인노래방</a></li><li><a href="#sec-14">근교 30분 &amp; 서울 연계 코스</a></li><li class="toc-sub"><a href="#sec-15">청라 코스트코 — 차로 25분</a></li><li class="toc-sub"><a href="#sec-16">송도 — 아울렛과 센트럴파크</a></li><li class="toc-sub"><a href="#sec-17">공항철도로 서울 — 홍대입구 46분, 서울역 53분</a></li><li class="toc-sub"><a href="#sec-18">인천시티투어 바다노선 — 지금은 운행하지 않습니다</a></li><li><a href="#sec-19">일정 세 가지 — 경유·당일·1박</a></li><li><a href="#sec-20">겨울에 특히 조심할 것</a></li><li><a href="#sec-21">출처</a></li></ol>
+        </div>
+      </div>
         <!-- ===== 애드센스 광고 슬롯: 본문 상단 =====
              애드센스 승인 후 아래 주석 안에 광고 단위 코드를 붙여넣으세요.
              <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
                   data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
              <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
         ===== 애드센스 광고 슬롯 끝 ===== -->
-        <nav class="toc" aria-label="글 목차">
-          <p class="toc-title">목차</p>
-          <ol><li><a href="#sec-1">12월 영종도에서 먼저 알아둘 세 가지</a></li><li><a href="#sec-2">산책·바다·포토 코스 — 맑은 날 오전에서 오후 4시까지</a></li><li class="toc-sub"><a href="#sec-3">씨사이드파크 — 맨발로와 인천대교 뷰</a></li><li class="toc-sub"><a href="#sec-4">손커피연구소 영종하늘도시점 — 맨발로 뒤에 들르는 커피 한 잔</a></li><li class="toc-sub"><a href="#sec-5">하나개해수욕장 해상탐방로 — 통제 시간을 꼭 확인</a></li><li class="toc-sub"><a href="#sec-6">실미도 — 썰물에만 걸어 들어가는 섬</a></li><li class="toc-sub"><a href="#sec-7">마시안해변 바지락 체험 — 물때와 해감, 두 가지만 알면 됩니다</a></li><li><a href="#sec-8">실내·리조트·사찰·무료 문화 코스 — 겨울·우천 대안</a></li><li class="toc-sub"><a href="#sec-9">인스파이어 리조트 오로라 — 무료인데 가장 화려한 실내</a></li><li class="toc-sub"><a href="#sec-10">백운산 &amp; 용궁사 — 산과 바다를 한 번에</a></li><li class="toc-sub"><a href="#sec-11">인천학생과학관 — 입장료도 주차비도 없습니다</a></li><li class="toc-sub"><a href="#sec-12">영종역사관 — 1,000원으로 보는 영종의 옛 모습</a></li><li class="toc-sub"><a href="#sec-13">하늘도시 저녁 — 볼링장과 코인노래방</a></li><li><a href="#sec-14">근교 30분 &amp; 서울 연계 코스</a></li><li class="toc-sub"><a href="#sec-15">청라 코스트코 — 차로 25분</a></li><li class="toc-sub"><a href="#sec-16">송도 — 아울렛과 센트럴파크</a></li><li class="toc-sub"><a href="#sec-17">공항철도로 서울 — 홍대입구 46분, 서울역 53분</a></li><li class="toc-sub"><a href="#sec-18">인천시티투어 바다노선 — 지금은 운행하지 않습니다</a></li><li><a href="#sec-19">일정 세 가지 — 경유·당일·1박</a></li><li><a href="#sec-20">겨울에 특히 조심할 것</a></li><li><a href="#sec-21">출처</a></li></ol>
-        </nav>
-      <div class="post-body">
+        <div class="post-body">
 <p>주말에 서울 나들이를 미루는 이유는 늘 같습니다. 왕복 두 시간, 기차값, 사람 많은 거리.</p>
 <p>그런데 막상 집에만 있으면 하루가 아깝죠. 영종도 안에도 바다를 보고, 산을 오르고, 아이 손을 잡고 실내에서 두 시간을 보낼 곳이 꽤 있습니다.</p>
 <p>문제는 그 장소들이 흩어져 있고, <strong>물때와 휴관일과 통제 시간이 제각각</strong>이라는 점입니다. 당일 아침 검색으로는 정리가 안 됩니다.</p>
@@ -174,7 +188,7 @@
 <h3 id="sec-7">마시안해변 바지락 체험 — 물때와 해감, 두 가지만 알면 됩니다</h3>
 <p>마시안해변은 길이 3km의 모래사장과 갯벌이 붙어 있는 해변입니다. 물이 들어오면 백사장, 빠지면 끝이 안 보이는 갯벌이 됩니다.</p>
 <p>체험은 해변 안쪽 <strong>마시안갯벌체험장</strong>(마시란로 107-8, 032-746-3093)에서 운영합니다. 입구에서 체험료를 내면 주황색 조끼와 2kg짜리 망을 받습니다. 조끼는 보증금을 내고 반납하면 돌려받습니다.</p>
-<div class="table-wrap"><table><thead><tr><th>구분</th><th>내용</th></tr></thead><tbody><tr><td>체험료</td><td>대인(중등 이상) 10,000원 / 초등 5,000원 / 미취학 3,000원</td></tr><tr><td>대여</td><td>장화 2,000원, 갈고리 1,000원, 양말 1,000원, 장갑 500원</td></tr><tr><td>보증금</td><td>조끼·장비 대여 시 2,000~8,000원(반납 시 환불)</td></tr><tr><td>체험 시간</td><td>그날 고조 3시간 후부터 다음 고조 3시간 전까지</td></tr><tr><td>채취량</td><td>1인당 2kg 망 하나</td></tr><tr><td>주차</td><td>체험장 주차장 50대, 체험객 무료</td></tr><tr><td>문의</td><td>032-746-3093</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>구분</th><th>내용</th></tr></thead><tbody><tr><td data-label="구분">체험료</td><td data-label="내용">대인(중등 이상) 10,000원 / 초등 5,000원 / 미취학 3,000원</td></tr><tr><td data-label="구분">대여</td><td data-label="내용">장화 2,000원, 갈고리 1,000원, 양말 1,000원, 장갑 500원</td></tr><tr><td data-label="구분">보증금</td><td data-label="내용">조끼·장비 대여 시 2,000~8,000원(반납 시 환불)</td></tr><tr><td data-label="구분">체험 시간</td><td data-label="내용">그날 고조 3시간 후부터 다음 고조 3시간 전까지</td></tr><tr><td data-label="구분">채취량</td><td data-label="내용">1인당 2kg 망 하나</td></tr><tr><td data-label="구분">주차</td><td data-label="내용">체험장 주차장 50대, 체험객 무료</td></tr><tr><td data-label="구분">문의</td><td data-label="내용">032-746-3093</td></tr></tbody></table></div>
 <p>어른 둘에 초등 하나면 체험료는 25,000원입니다. 세 명이 장화(2,000원)와 갈고리(1,000원)를 모두 빌리면 9,000원이 더 나옵니다.</p>
 <p><strong>해감 요령</strong>은 이렇습니다. 받아 온 바닷물에 그대로 담가 3~4시간 두면 모래가 절반쯤 빠집니다. 그다음 소금물(물 1L에 소금 30g 정도)에 30분~1시간 두면 나머지 모래가 나옵니다.</p>
 <p>중간에 두세 번 물을 갈아 주고, 입을 벌리지 않은 것과 깨진 것은 골라 버리세요. 당일 저녁에 조리하는 것이 가장 맛있고, 남기면 해감한 상태로 물을 따라 버리고 냉동합니다.</p>
@@ -200,7 +214,7 @@
 <p>12월에는 오후 4시면 그늘이 지므로 오전 산행을 권합니다.</p>
 <p>내려와서 점심이나 저녁은 <strong>순대국밥이나 소고기</strong>로 정리하는 사람이 많습니다. 운서동·중산동 쪽에 국밥집과 고깃집이 모여 있어, 산행 뒤 국물 있는 한 그릇이 잘 맞습니다. 회를 먹고 싶다면 <a href="2026-12-02-unseo-badahoejip-sashimi.html">운서동 바다회집</a>도 같은 동선 안에 있습니다.</p>
 <figure class="post-figure">
-<img src="../static/assets/images/2026-12-02-badahoejip/04-assorted-sashimi.jpg" alt="운서동 바다회집의 모둠회" loading="lazy" decoding="async">
+<img src="../static/assets/images/2026-12-02-badahoejip/04-assorted-sashimi.jpg" alt="운서동 바다회집의 모둠회" width="1200" height="900" loading="lazy" decoding="async">
 <figcaption>운서동 바다회집의 모둠회</figcaption>
 </figure>
 <h3 id="sec-11">인천학생과학관 — 입장료도 주차비도 없습니다</h3>
@@ -236,7 +250,7 @@
 <p>💡 한 줄 정리</p>
 <ul><li>차가 있으면 청라·송도까지 30분, 없으면 운서역에서 공항철도가 가장 확실합니다.</li></ul>
 <h2 id="sec-19">일정 세 가지 — 경유·당일·1박</h2>
-<div class="table-wrap"><table><thead><tr><th>코스</th><th>시간</th><th>동선</th></tr></thead><tbody><tr><td>경유(환승 대기)</td><td>3~4시간</td><td>인천공항T2 → 공항철도 2정거장(운서) → 인스파이어 오로라(무료) → 운서동 점심 → T2 복귀</td></tr><tr><td>당일</td><td>6~8시간</td><td>씨사이드파크 맨발로·바다전망대 → 인천대교기념관 → 점심 → 용궁사·백운산 → 하늘도시 저녁</td></tr><tr><td>1박</td><td>1박 2일</td><td>파라다이스시티 또는 인스파이어 숙박 → 다음 날 물때 맞춰 실미도 → 하나개 해상탐방로</td></tr><tr><td>비 오는 날</td><td>4~5시간</td><td>인스파이어 오로라 → 인천학생과학관 → 영종역사관(수요일 무료)</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>코스</th><th>시간</th><th>동선</th></tr></thead><tbody><tr><td data-label="코스">경유(환승 대기)</td><td data-label="시간">3~4시간</td><td data-label="동선">인천공항T2 → 공항철도 2정거장(운서) → 인스파이어 오로라(무료) → 운서동 점심 → T2 복귀</td></tr><tr><td data-label="코스">당일</td><td data-label="시간">6~8시간</td><td data-label="동선">씨사이드파크 맨발로·바다전망대 → 인천대교기념관 → 점심 → 용궁사·백운산 → 하늘도시 저녁</td></tr><tr><td data-label="코스">1박</td><td data-label="시간">1박 2일</td><td data-label="동선">파라다이스시티 또는 인스파이어 숙박 → 다음 날 물때 맞춰 실미도 → 하나개 해상탐방로</td></tr><tr><td data-label="코스">비 오는 날</td><td data-label="시간">4~5시간</td><td data-label="동선">인스파이어 오로라 → 인천학생과학관 → 영종역사관(수요일 무료)</td></tr></tbody></table></div>
 <p>경유 코스는 짐이 문제입니다. 인스파이어와 공항철도역 모두 대형 캐리어를 끌고 다니기 번거로우니, 수하물을 맡길 곳이 있는지 먼저 확인하고, 짐이 많으면 리조트 안에서 두 시간을 보내고 돌아오는 편이 낫습니다.</p>
 <p>👉 지금 할 일</p>
 <ul><li>비행기 시간을 기준으로 3~4시간이 남는지, 하루가 남는지 먼저 정하세요.</li><li>1박이라면 둘째 날 물때를 확인해 실미도와 하나개 중 하나만 고르세요.</li></ul>
@@ -253,17 +267,30 @@
 <h2 id="sec-21">출처</h2>
 <ul><li>인천시설공단 씨사이드파크, 공원 안내·주요 시설: <a href="https://www.insiseol.or.kr/park/seaside/">https://www.insiseol.or.kr/park/seaside/</a> (바다전망대 09:00~18:00, 2026년 12월 3일 확인)</li><li>인천시설공단, 「씨사이드파크 명품 맨발로(路) 개장」 (2023년 5월 4일): <a href="https://www.insiseol.or.kr/main/bbs/bbsMsgDetail.do?bcd=pub_report&amp;msg_seq=237">https://www.insiseol.or.kr/main/bbs/bbsMsgDetail.do?bcd=pub_report&amp;msg_seq=237</a></li><li>인천시설공단, 「해수족욕장은 언제 개장하나요?」 (2026년 4월 24일): <a href="https://www.insiseol.or.kr/main/bbs/bbsMsgDetail.do?bcd=faq&amp;msg_seq=1503">https://www.insiseol.or.kr/main/bbs/bbsMsgDetail.do?bcd=faq&amp;msg_seq=1503</a></li><li>인천시설공단, 「2026년 씨사이드파크 12월 체육시설 운영 안내」 (2026년 11월 17일): <a href="https://www.insiseol.or.kr/park/seaside/bbs/bbsMsgDetail.do?bcd=notice&amp;msg_seq=37138">https://www.insiseol.or.kr/park/seaside/bbs/bbsMsgDetail.do?bcd=notice&amp;msg_seq=37138</a></li><li>구글 지도, 손커피연구소 영종하늘도시점 (해맞이길 35, 11:00~21:00): <a href="https://maps.google.com/?cid=6251615161635623996">https://maps.google.com/?cid=6251615161635623996</a></li><li>인천해양경찰서 고시 제2024-2호, 하나개해수욕장 갯벌 일부 출입통제구역: <a href="https://www.kcg.go.kr/common/nttFileDownload.do?fileKey=0908e827fba1cb1c4e59e2cf14d3eca1">https://www.kcg.go.kr/common/nttFileDownload.do?fileKey=0908e827fba1cb1c4e59e2cf14d3eca1</a></li><li>경기일보, 「인천해경, 가을철 출입통제장소 집중 안전관리 실시」 (2025년 11월 5일): <a href="https://www.kyeonggi.com/article/20251105580267">https://www.kyeonggi.com/article/20251105580267</a></li><li>국립해양조사원, 해양생활 바다갈라짐 예보 — 실미도 (2026년 12월): <a href="https://www.khoa.go.kr/kcom/cnt/sub.do?cmsCd=CM1059&amp;rid=6">https://www.khoa.go.kr/kcom/cnt/sub.do?cmsCd=CM1059&amp;rid=6</a></li><li>인천투어, 실미도: <a href="https://itour.incheon.go.kr/ssst/ssst/detail.do?cotId=ITD21123009344247067">https://itour.incheon.go.kr/ssst/ssst/detail.do?cotId=ITD21123009344247067</a></li><li>인천투어, 실미해수욕장 (입장료·주차·운영시간): <a href="https://itour.incheon.go.kr/ssst/ssst/detail.do?cotId=ITD21122410215569371">https://itour.incheon.go.kr/ssst/ssst/detail.do?cotId=ITD21122410215569371</a></li><li>인천투어, 마시안 갯벌 체험장 (체험료·물때): <a href="https://itour.incheon.go.kr/ssst/ssst/detail.do?cotId=ITD22012115265412706">https://itour.incheon.go.kr/ssst/ssst/detail.do?cotId=ITD22012115265412706</a></li><li>영종구청, 마시안해변 테마여행 (2026년 8월 24일 최종 업데이트): <a href="https://www.yeongjong.go.kr/tour/theme_tour/view.do?trspt_sn=116">https://www.yeongjong.go.kr/tour/theme_tour/view.do?trspt_sn=116</a></li><li>구글 지도, 인스파이어 리조트 오로라 (공항문화로 127, 2층): <a href="https://maps.google.com/?cid=693314977852635336">https://maps.google.com/?cid=693314977852635336</a></li><li>구글 지도, 파라다이스시티: <a href="https://maps.google.com/?cid=4593638185830636742">https://maps.google.com/?cid=4593638185830636742</a></li><li>영종구청, 백운산 등산 코스 안내: <a href="https://www.yeongjong.go.kr/tour/content/view.do?sn=910">https://www.yeongjong.go.kr/tour/content/view.do?sn=910</a></li><li>구글 지도, 용궁사 (운남로 199-1, 07:00~17:00): <a href="https://maps.google.com/?cid=8632547088510500718">https://maps.google.com/?cid=8632547088510500718</a></li><li>인천학생과학관 홈페이지·12월 휴관일 공지: <a href="http://science.ice.go.kr/">http://science.ice.go.kr/</a>, <a href="https://aicei.ice.go.kr/science/na/ntt/selectNttInfo.do?mi=1089&amp;nttSn=150019&amp;bbsId=1027">https://aicei.ice.go.kr/science/na/ntt/selectNttInfo.do?mi=1089&amp;nttSn=150019&amp;bbsId=1027</a></li><li>인천투어, 인천학생과학관 (관람 무료·주차 무료): <a href="https://itour.incheon.go.kr/ssst/ssst/detail.do?cotId=ITD21121616093147774">https://itour.incheon.go.kr/ssst/ssst/detail.do?cotId=ITD21121616093147774</a></li><li>영종구청, 영종역사관 이용안내 및 오시는 길 (관람료·수요일 무료): <a href="https://www.yeongjong.go.kr/tour/content/view.do?sn=826">https://www.yeongjong.go.kr/tour/content/view.do?sn=826</a></li><li>카카오맵, 비볼링센터: <a href="http://place.map.kakao.com/2095999540">http://place.map.kakao.com/2095999540</a></li><li>코스트코 청라점 영업시간·휴무 (공식 매장 정보, 2026년 12월 3일 확인): <a href="https://www.costco.co.kr/closedSchedule">https://www.costco.co.kr/closedSchedule</a></li><li>딜사이트, 「스타필드 청라, 2027년 말 준공·2028년 초 개장 목표」 (2026년 9월 22일): <a href="https://dealsite.co.kr/articles/169309">https://dealsite.co.kr/articles/169309</a></li><li>인천투데이, 「서울7호선 청라연장 공사 중단…스타필드 청라역 준공 안갯속」 (2026년 9월 18일): <a href="https://www.incheontoday.com/news/articleView.html?idxno=323865">https://www.incheontoday.com/news/articleView.html?idxno=323865</a></li><li>구글 지도, 현대프리미엄아울렛 송도점 (10:30~21:00): <a href="https://maps.google.com/?cid=5145035957854057166">https://maps.google.com/?cid=5145035957854057166</a></li><li>인천시티투어, 「바다노선 및 통합권 이용 한시적 중단 안내」 (2026년 9월 16일): <a href="https://mirihae.com/itoct/citytour/cs/notice/detail.do?boardGubun=notice&amp;nttId=NTT_0000000000002771">https://mirihae.com/itoct/citytour/cs/notice/detail.do?boardGubun=notice&amp;nttId=NTT_0000000000002771</a></li><li>중부일보, 「인천시티투어 노선 전면개편안 내년 초 나올듯」 (2026년 9월 29일): <a href="https://www.joongboo.com/news/articleView.html?idxno=363738012">https://www.joongboo.com/news/articleView.html?idxno=363738012</a></li><li>공항철도 소요 시간: 구글 지도 경로 조회, 운서역→홍대입구 46분·서울역 53분 (2026년 12월 3일)</li></ul>
 <p><strong>확인일: 2026년 12월 3일.</strong> 운영 시간·요금·휴관일은 시설 사정으로 바뀔 수 있습니다. 물때가 걸린 장소는 출발 전에 조석 예보를 다시 확인하세요. 영종인포는 시설 공식 안내와 현장 공지를 확인해 정리합니다.</p>
-      </div>
-      <div class="post-foot">
-        <p class="post-foot-note">이 글은 2026년 12월 3일 (목) 기준으로 공개된 자료를 확인해 정리했습니다. 일정·영업시간은 사정으로 바뀔 수 있으니 방문 전에 확인하세요.</p>
-        <div class="post-tags"><span class="tag">#영종도가볼만한곳</span><span class="tag">#씨사이드파크</span><span class="tag">#실미도물때</span><span class="tag">#하나개해수욕장</span><span class="tag">#마시안갯벌체험</span><span class="tag">#인스파이어오로라</span><span class="tag">#용궁사</span><span class="tag">#인천학생과학관</span></div>
-      </div>
-      <aside class="related">
-        <h2 class="side-title">함께 읽으면 좋은 글</h2>
-        <ul><li><a href="../posts/2026-12-02-yeongjong-haerugil-fishing-guide.html">영종도 해루질 물때 보는 법 — 소무의도·금어기·주차·안전 (2026년 12월)</a><span>2026년 12월 2일 (수) · 생활소식</span></li><li><a href="../posts/2026-12-07-seoul-kpop-demon-hunters-photo-route.html">케이팝 데몬 헌터스 서울 성지, 인천공항에서 세계 1위 종로3가·남산까지 하루 코스</a><span>2026년 12월 7일 (월) · 문화·행사</span></li><li><a href="../posts/2026-12-06-inspire-resort-dining-guide.html">인스파이어 식당 13곳 동선·영업시간, 4만원 결제하면 주차비 0원</a><span>2026년 12월 6일 (일) · 문화·행사</span></li><li><a href="../posts/2026-12-02-yeongjong-legal-tax-counseling-culture.html">영종구 무료 법률·세무상담 12월 16일, 도서관·청년내일기지 행사</a><span>2026년 12월 2일 (수) · 생활소식</span></li><li><a href="../posts/2026-12-02-drt-naming-christmas-lights.html">영종구 DRT 이름 공모 12월 15일까지, 크리스마스 조명 9곳</a><span>2026년 12월 2일 (수) · 교통·공고</span></li></ul>
+        </div>
+        <div class="post-foot">
+          <p class="post-foot-note">이 글은 2026년 12월 3일 (목) 기준으로 공개된 자료를 확인해 정리했습니다. 일정·영업시간은 사정으로 바뀔 수 있으니 방문 전에 확인하세요.</p>
+          <div class="post-tags"><span class="tag">#영종도가볼만한곳</span><span class="tag">#씨사이드파크</span><span class="tag">#실미도물때</span><span class="tag">#하나개해수욕장</span><span class="tag">#마시안갯벌체험</span><span class="tag">#인스파이어오로라</span><span class="tag">#용궁사</span><span class="tag">#인천학생과학관</span></div>
+        </div>
+        <aside class="related">
+          <h2 class="side-title">함께 읽으면 좋은 글</h2>
+          <ul><li><a href="../posts/2026-12-02-yeongjong-haerugil-fishing-guide.html">영종도 해루질 물때 보는 법 — 소무의도·금어기·주차·안전 (2026년 12월)</a><span>2026년 12월 2일 (수) · 생활소식</span></li><li><a href="../posts/2026-12-07-seoul-kpop-demon-hunters-photo-route.html">케이팝 데몬 헌터스 서울 성지, 인천공항에서 세계 1위 종로3가·남산까지 하루 코스</a><span>2026년 12월 7일 (월) · 문화·행사</span></li><li><a href="../posts/2026-12-06-inspire-resort-dining-guide.html">인스파이어 식당 13곳 동선·영업시간, 4만원 결제하면 주차비 0원</a><span>2026년 12월 6일 (일) · 문화·행사</span></li><li><a href="../posts/2026-12-02-yeongjong-legal-tax-counseling-culture.html">영종구 무료 법률·세무상담 12월 16일, 도서관·청년내일기지 행사</a><span>2026년 12월 2일 (수) · 생활소식</span></li></ul>
+        </aside>
+        <nav class="prev-next" aria-label="이전·다음 글"><a class="pn-prev" href="../posts/2026-12-04-year-end-tax-checklist.html"><span>최신 글</span>2026 연말정산 12월 체크리스트 — 카드·연금저축·고향사랑기부</a><a class="pn-next" href="../posts/2026-12-02-yeongjong-winter-sea-fishing-guide.html"><span>이전 글</span>영종도 겨울 바다낚시 12월 가이드 — 무의도·연안부두 물때·금어기·주차</a></nav>
+      </article>
+      <aside class="post-rail">
+        <nav class="toc" data-toc aria-label="글 목차">
+          <p class="toc-h">이 글에서</p>
+          <ol><li><a href="#sec-1">12월 영종도에서 먼저 알아둘 세 가지</a></li><li><a href="#sec-2">산책·바다·포토 코스 — 맑은 날 오전에서 오후 4시까지</a></li><li class="toc-sub"><a href="#sec-3">씨사이드파크 — 맨발로와 인천대교 뷰</a></li><li class="toc-sub"><a href="#sec-4">손커피연구소 영종하늘도시점 — 맨발로 뒤에 들르는 커피 한 잔</a></li><li class="toc-sub"><a href="#sec-5">하나개해수욕장 해상탐방로 — 통제 시간을 꼭 확인</a></li><li class="toc-sub"><a href="#sec-6">실미도 — 썰물에만 걸어 들어가는 섬</a></li><li class="toc-sub"><a href="#sec-7">마시안해변 바지락 체험 — 물때와 해감, 두 가지만 알면 됩니다</a></li><li><a href="#sec-8">실내·리조트·사찰·무료 문화 코스 — 겨울·우천 대안</a></li><li class="toc-sub"><a href="#sec-9">인스파이어 리조트 오로라 — 무료인데 가장 화려한 실내</a></li><li class="toc-sub"><a href="#sec-10">백운산 &amp; 용궁사 — 산과 바다를 한 번에</a></li><li class="toc-sub"><a href="#sec-11">인천학생과학관 — 입장료도 주차비도 없습니다</a></li><li class="toc-sub"><a href="#sec-12">영종역사관 — 1,000원으로 보는 영종의 옛 모습</a></li><li class="toc-sub"><a href="#sec-13">하늘도시 저녁 — 볼링장과 코인노래방</a></li><li><a href="#sec-14">근교 30분 &amp; 서울 연계 코스</a></li><li class="toc-sub"><a href="#sec-15">청라 코스트코 — 차로 25분</a></li><li class="toc-sub"><a href="#sec-16">송도 — 아울렛과 센트럴파크</a></li><li class="toc-sub"><a href="#sec-17">공항철도로 서울 — 홍대입구 46분, 서울역 53분</a></li><li class="toc-sub"><a href="#sec-18">인천시티투어 바다노선 — 지금은 운행하지 않습니다</a></li><li><a href="#sec-19">일정 세 가지 — 경유·당일·1박</a></li><li><a href="#sec-20">겨울에 특히 조심할 것</a></li><li><a href="#sec-21">출처</a></li></ol>
+        </nav>
+        <div class="rail-cta">
+          <h4>주차요금, 미리 계산해 두세요</h4>
+          <p>출차 시각만 넣으면 인천공항·운서역 요금과 감면액이 바로 나옵니다.</p>
+          <a class="btn-pri" href="../parking-calculator.html">주차요금 계산하기</a>
+          <a class="rail-link" href="../deadline.html">마감 캘린더 보기 →</a>
+        </div>
       </aside>
-      <nav class="prev-next" aria-label="이전·다음 글"><a class="pn-prev" href="../posts/2026-12-04-year-end-tax-checklist.html"><span>최신 글</span>2026 연말정산 12월 체크리스트 — 카드·연금저축·고향사랑기부</a><a class="pn-next" href="../posts/2026-12-02-yeongjong-winter-sea-fishing-guide.html"><span>이전 글</span>영종도 겨울 바다낚시 12월 가이드 — 무의도·연안부두 물때·금어기·주차</a></nav>
-    </article>
+    </div>
   </div>
   </main>
 
@@ -419,6 +446,34 @@
         }
       });
     });
+
+    // 글 상세 목차: 모바일 접기/펴기 + 읽는 위치 표시
+    document.querySelectorAll('[data-toc-toggle]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var box = document.getElementById(btn.getAttribute('aria-controls'));
+        if (!box) { return; }
+        var open = box.hasAttribute('hidden');
+        if (open) { box.removeAttribute('hidden'); } else { box.setAttribute('hidden', ''); }
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    });
+
+    var tocLinks = Array.prototype.slice.call(document.querySelectorAll('[data-toc] a[href^="#"]'));
+    var headings = tocLinks.map(function (a) {
+      return document.getElementById(a.getAttribute('href').slice(1));
+    });
+    if (tocLinks.length && 'IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) { return; }
+          var id = entry.target.id;
+          tocLinks.forEach(function (a) {
+            a.classList.toggle('on', a.getAttribute('href') === '#' + id);
+          });
+        });
+      }, { rootMargin: '-96px 0px -70% 0px', threshold: 0 });
+      headings.forEach(function (h) { if (h) { io.observe(h); } });
+    }
   })();
   </script>
 </body>

@@ -25,17 +25,19 @@
   <meta name="twitter:title" content="도시가스 캐시백 신청방법 2026 — 인천은 기온 보정으로 환급액이 달라집니다 — 영종인포">
   <meta name="twitter:description" content="2026년 12월부터 도시가스 절약 캐시백이 시작됐고, 배려대상자 요금경감은 동절기 월 최대 14만 8천 원까지 적용됩니다. 인천은 기온 보정이 붙어 실제로는 더 많이 줄여야 환급됩니다. i-패스·모두의카드 청소년 확대까지 영종인포가 정리했습니다.">
   <meta name="twitter:image" content="https://yeongjonginfo.com/static/og/v2/benefits.png">
-  <meta name="theme-color" content="#090B0E">
+  <meta name="theme-color" content="#ffffff">
 
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/static/icon-512.png" sizes="512x512" type="image/png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/static/apple-touch-icon.png">
-  <link rel="stylesheet" href="../static/style.css">
+  <link rel="apple-touch-icon" sizes="180x180" href="/static/apple-touch-icon.png?v=2">
+  <link rel="stylesheet" href="../static/style.css?v=3">
   <link rel="alternate" type="application/atom+xml" title="영종인포 새 글 피드" href="../feed.xml">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&family=Noto+Sans+KR:wght@400;500;700;800;900&family=Noto+Serif+KR:wght@600;700;900&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- 애드센스 사이트 소유 확인용 메타 태그가 필요하면 이 아래에 넣으세요. -->
     <meta property="article:published_time" content="2026-12-02T09:00:00+09:00">
@@ -56,6 +58,7 @@
   <div class="topbar">
     <div class="wrap topbar-inner">
       <span class="tb-date" data-today>—</span>
+      <span class="tb-sep" aria-hidden="true"></span>
       <div class="tb-ticker"><b>마감 임박</b><span class="tb-item" data-until="2026-12-15"><a href="../posts/2026-12-02-drt-naming-christmas-lights.html">영종구 DRT 이름 공모 12월 15일까지…</a></span><i>·</i><span class="tb-item" data-until="2026-12-16"><a href="../posts/2026-12-02-yeongjong-legal-tax-counseling-culture.html">영종구 무료 법률·세무상담 12월 16일…</a></span><i>·</i><span class="tb-item" data-until="2026-12-31"><a href="../posts/2026-12-02-yeongjong-winter-sea-fishing-guide.html">영종도 겨울 바다낚시 12월 가이드…</a></span></div>
       <div class="tb-right">
         <span class="tb-weather" data-today-weather hidden></span>
@@ -67,10 +70,17 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="../index.html" aria-label="영종인포 홈">
-        <span class="brand-mark" aria-hidden="true">YJ</span>
+        <svg class="brand-mark" viewBox="0 0 512 512" aria-hidden="true" focusable="false">
+          <rect width="512" height="512" rx="104" fill="#090B0E"/>
+          <circle cx="256" cy="256" r="190" fill="none" stroke="#14B8A6" stroke-width="15"/>
+          <circle cx="388" cy="119.3" r="17" fill="#14B8A6"/>
+          <g fill="#FFFFFF">
+            <g transform="translate(142.34 320.00) scale(0.085938 -0.085938)"><path d="M601 0L601 518L46 1490L521 1490L736 1040Q756 999 772 957Q789 915 804 868Q833 963 868 1040L1069 1490L1542 1490L1003 518L1003 0Z"/></g>
+            <g transform="translate(271.81 320.00) scale(0.085938 -0.085938)"><path d="M586 -20Q324 -20 182 106Q40 232 40 466L40 559L444 559L444 458Q444 294 586 294Q726 294 726 460L726 1490L1124 1490L1124 468Q1124 233 984 106Q845 -20 586 -20Z"/></g>
+          </g>
+        </svg>
         <span class="brand-text">
           <strong>영종인포</strong>
-          <small>영종구·인천 생활소식과 지원금을 한곳에</small>
         </span>
       </a>
       <nav class="nav" id="site-nav" aria-label="주요 메뉴">
@@ -82,7 +92,7 @@
           <a href="../deadline.html">마감</a>
       </nav>
       <div class="header-tools">
-        <a class="btn-search" href="../search.html"><span aria-hidden="true">🔍</span>검색</a><a class="btn-calc" href="../parking-calculator.html"><span aria-hidden="true">🧮</span>주차 계산기</a>
+        <a class="tool-btn" href="../search.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.6"/><path d="M16 16l4.6 4.6"/></svg><span>검색</span></a><a class="tool-btn tool-btn-calc" href="../parking-calculator.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="4.5" y="2.8" width="15" height="18.4" rx="2.4"/><rect x="7.6" y="5.8" width="8.8" height="3.4" rx="1"/><path d="M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01M16 17h.01"/></svg><span>주차 계산기</span></a>
         <div class="lang-switch" role="group" aria-label="언어 선택"><a href="2026-12-02-winter-gas-cashback-ipass.html" lang="ko" hreflang="ko" aria-current="true">KR</a><a href="../en/index.html" lang="en" hreflang="en">EN</a></div>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="메뉴 열기">
           <i aria-hidden="true"></i>
@@ -92,45 +102,49 @@
   </header>
 
   <main id="main">
+  <section class="post-hero">
+    <div class="wrap">
+      <nav class="crumb" aria-label="위치">
+        <a href="../index.html">홈</a>
+        <span class="sep" aria-hidden="true">›</span>
+        <a href="../category/benefits.html">지원금·혜택</a>
+        <span class="sep" aria-hidden="true">›</span>
+        <span class="cur">도시가스 캐시백 신청방법 2026…</span>
+      </nav>
+      <h1>도시가스 캐시백 신청방법 2026 — 인천은 기온 보정으로 환급액이 달라집니다</h1>
+      <p class="lead">2026년 12월부터 도시가스 절약 캐시백이 시작됐고, 배려대상자 요금경감은 동절기 월 최대 14만 8천 원까지 적용됩니다. 인천은 기온 보정이 붙어 실제로는 더 많이 줄여야 환급됩니다. i-패스·모두의카드 청소년 확대까지 영종인포가 정리했습니다.</p>
+      <div class="badges"><span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.2 18 20 6.5"/></svg>확인일 2026.12.02</span><span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 7v5l3.2 2"/><circle cx="12" cy="12" r="9"/></svg>11분 읽기</span></div>
+      <div class="byline"><span class="av" aria-hidden="true">영</span><b>영종인포 편집부</b><span class="dot" aria-hidden="true"></span><span>2026년 12월 2일 (수) 기준 확인</span></div>
+    </div>
+  </section>
   <div class="wrap">
-    <nav class="breadcrumb" aria-label="위치">
-      <a href="../index.html">홈</a>
-      <span aria-hidden="true">›</span>
-      <a href="../category/benefits.html">지원금·혜택</a>
-    </nav>
-    <article class="post">
-      <header class="post-head">
-        <div class="card-cats"><a class="chip chip-benefits" href="../category/benefits.html">지원금·혜택</a></div>
-        <h1>도시가스 캐시백 신청방법 2026 — 인천은 기온 보정으로 환급액이 달라집니다</h1>
-        <p class="post-summary">2026년 12월부터 도시가스 절약 캐시백이 시작됐고, 배려대상자 요금경감은 동절기 월 최대 14만 8천 원까지 적용됩니다. 인천은 기온 보정이 붙어 실제로는 더 많이 줄여야 환급됩니다. i-패스·모두의카드 청소년 확대까지 영종인포가 정리했습니다.</p>
-        <div class="post-meta">
-          <time datetime="2026-12-02">2026년 12월 2일 (수)</time>
-          <span>읽기 약 11분</span>
-          <span>확인일 2026-12-02</span>
-        </div>
-        <dl class="fact-card">
-          <div><dt>분야</dt><dd>지원금·혜택</dd></div><div><dt>최초 발행</dt><dd><time datetime="2026-12-02">2026.12.02</time></dd></div><div><dt>최종 확인</dt><dd><time datetime="2026-12-02">2026.12.02</time></dd></div><div><dt>분량</dt><dd>약 11분</dd></div>
-          <div class="fact-period"><dt>캐시백 신청 마감</dt><dd><span class="dday" data-until="2027-03-31"><time datetime="2027-03-31">2027.03.31</time></span><span class="fact-dates">2026.12.01 ~ 2027.03.31</span></dd></div>
-        </dl>
+    <div class="post-layout">
+      <article class="post">
         <section class="key-summary" aria-label="3줄 핵심 요약">
           <div class="key-summary-head">
-            <p class="key-summary-title">3줄 핵심 요약</p>
-            <button type="button" class="copy-btn" data-copy="key-summary">요약 복사</button>
+            <p class="key-summary-title">요약</p>
+            <button type="button" class="copy-btn" data-copy="key-summary">복사</button>
           </div>
+          <h2 class="key-summary-h">3줄 핵심 요약</h2>
           <ul><li>도시가스 캐시백은 2026년 12월~2027년 3월 절감분을 환급해요. 절감률 3% 이상부터 ㎥당 50·100·200원</li><li>배려대상자 요금경감은 동절기 월 최대 148,000원(에너지바우처 수급자는 86,000원)이고, 사용요금 안에서만 차감돼요</li><li>인천 i-패스·모두의카드는 2026년 12월 1일부터 만 13~18세도 교통비 20%를 돌려받아요</li></ul>
         </section>
-      </header>
+        <dl class="fact-card"><div><dt>분야</dt><dd>지원금·혜택</dd></div><div><dt>발행</dt><dd><time datetime="2026-12-02">2026.12.02</time></dd></div><div><dt>확인</dt><dd><time datetime="2026-12-02">2026.12.02</time></dd></div><div><dt>분량</dt><dd>약 11분</dd></div><div class="fact-period"><dt>캐시백 신청 마감</dt><dd><span class="dday" data-until="2027-03-31"><time datetime="2027-03-31">2027.03.31</time></span><span class="fact-dates">2026.12.01 ~ 2027.03.31</span></dd></div></dl>
+      <div class="toc-mobile">
+        <button class="toc-toggle" type="button" data-toc-toggle aria-expanded="false" aria-controls="toc-box">
+          <span>목차</span><b>12개</b>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="toc-box" id="toc-box" hidden>
+          <ol><li><a href="#sec-1">도시가스 캐시백 — 얼마나 돌려받나요?</a></li><li class="toc-sub"><a href="#sec-2">절감률이 높을수록 단가가 올라갑니다</a></li><li class="toc-sub"><a href="#sec-3">예: 우리 집은 얼마인가</a></li><li class="toc-sub"><a href="#sec-4">인천은 기온 보정이 붙습니다 — 여기가 함정입니다</a></li><li class="toc-sub"><a href="#sec-5">가입은 12월 안에 마치는 게 안전합니다</a></li><li><a href="#sec-6">배려대상자 요금경감 — 월 최대 14만 8천 원</a></li><li class="toc-sub"><a href="#sec-7">신청 방법과 적용 시점</a></li><li><a href="#sec-8">인천 i-패스·모두의카드 — 12월 1일부터 청소년까지</a></li><li class="toc-sub"><a href="#sec-9">인천 i-패스는 청년·저소득층 혜택이 더 큽니다</a></li><li><a href="#sec-10">신청 전에 확인할 세 가지</a></li><li><a href="#sec-11">함께 보면 좋은 글</a></li><li><a href="#sec-12">출처</a></li></ol>
+        </div>
+      </div>
         <!-- ===== 애드센스 광고 슬롯: 본문 상단 =====
              애드센스 승인 후 아래 주석 안에 광고 단위 코드를 붙여넣으세요.
              <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
                   data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
              <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
         ===== 애드센스 광고 슬롯 끝 ===== -->
-        <nav class="toc" aria-label="글 목차">
-          <p class="toc-title">목차</p>
-          <ol><li><a href="#sec-1">도시가스 캐시백 — 얼마나 돌려받나요?</a></li><li class="toc-sub"><a href="#sec-2">절감률이 높을수록 단가가 올라갑니다</a></li><li class="toc-sub"><a href="#sec-3">예: 우리 집은 얼마인가</a></li><li class="toc-sub"><a href="#sec-4">인천은 기온 보정이 붙습니다 — 여기가 함정입니다</a></li><li class="toc-sub"><a href="#sec-5">가입은 12월 안에 마치는 게 안전합니다</a></li><li><a href="#sec-6">배려대상자 요금경감 — 월 최대 14만 8천 원</a></li><li class="toc-sub"><a href="#sec-7">신청 방법과 적용 시점</a></li><li><a href="#sec-8">인천 i-패스·모두의카드 — 12월 1일부터 청소년까지</a></li><li class="toc-sub"><a href="#sec-9">인천 i-패스는 청년·저소득층 혜택이 더 큽니다</a></li><li><a href="#sec-10">신청 전에 확인할 세 가지</a></li><li><a href="#sec-11">함께 보면 좋은 글</a></li><li><a href="#sec-12">출처</a></li></ol>
-        </nav>
-      <div class="post-body">
+        <div class="post-body">
 <p>12월 고지서부터 난방비가 확 올라갑니다. 그런데 이번 겨울에는 <strong>덜 쓴 만큼 현금으로 돌려받는 제도</strong>와 <strong>고지서에서 바로 깎아 주는 제도</strong>가 같이 돌아갑니다.</p>
 <p>캐시백은 신청해야 하고, 요금경감은 자격이 있으면 신청해야 합니다. 둘 다 &quot;가만히 있으면 못 받는&quot; 쪽입니다.</p>
 <p>세 제도를 한 번에 정리했습니다. 도시가스 캐시백, 배려대상자 요금경감, 그리고 12월 1일부터 청소년까지 넓어진 인천 i-패스입니다.</p>
@@ -139,15 +153,15 @@
 <p>한국가스공사의 가정용 도시가스 절약 캐시백이 2026년 12월부터 2027년 3월까지 시행됩니다.</p>
 <p>이 기간에 쓴 가스량을 지난겨울(2025년 12월~2026년 3월) 같은 기간과 비교해, 절감률이 기준을 넘으면 줄인 양에 구간별 단가를 곱해 현금으로 돌려받는 방식입니다.</p>
 <p>신청은 2027년 3월까지 받고, 그때까지 신청한 가구만 이번 시즌 실적으로 인정됩니다.</p>
-<div class="table-wrap"><table><thead><tr><th>구분</th><th>내용</th></tr></thead><tbody><tr><td>절감 기간</td><td>2026년 12월 ~ 2027년 3월 (4개월)</td></tr><tr><td>신청 기간</td><td>2027년 3월까지 (이 기간 신청자에 한해 이번 시즌 반영)</td></tr><tr><td>대상</td><td>주택난방용(개별난방·중앙난방) 도시가스 사용 가구</td></tr><tr><td>제외</td><td>취사 전용 요금제, 지역난방(열병합) 아파트, 전년 동절기 사용량 자료가 없는 가구</td></tr><tr><td>신청처</td><td>도시가스 캐시백 누리집 <a href="https://k-gascashback.or.kr/ko/">https://k-gascashback.or.kr/ko/</a></td></tr><tr><td>문의</td><td>도시가스 캐시백 콜센터 1522-2011 (평일 10:00~17:00)</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>구분</th><th>내용</th></tr></thead><tbody><tr><td data-label="구분">절감 기간</td><td data-label="내용">2026년 12월 ~ 2027년 3월 (4개월)</td></tr><tr><td data-label="구분">신청 기간</td><td data-label="내용">2027년 3월까지 (이 기간 신청자에 한해 이번 시즌 반영)</td></tr><tr><td data-label="구분">대상</td><td data-label="내용">주택난방용(개별난방·중앙난방) 도시가스 사용 가구</td></tr><tr><td data-label="구분">제외</td><td data-label="내용">취사 전용 요금제, 지역난방(열병합) 아파트, 전년 동절기 사용량 자료가 없는 가구</td></tr><tr><td data-label="구분">신청처</td><td data-label="내용">도시가스 캐시백 누리집 <a href="https://k-gascashback.or.kr/ko/">https://k-gascashback.or.kr/ko/</a></td></tr><tr><td data-label="구분">문의</td><td data-label="내용">도시가스 캐시백 콜센터 1522-2011 (평일 10:00~17:00)</td></tr></tbody></table></div>
 <h3 id="sec-2">절감률이 높을수록 단가가 올라갑니다</h3>
 <p>절감률은 (지난겨울 사용량 − 이번 겨울 사용량) ÷ 지난겨울 사용량으로 계산합니다. 구간이 높아질수록 ㎥당 단가가 올라가고, 인정되는 절감률은 최대 30%까지입니다.</p>
-<div class="table-wrap"><table><thead><tr><th>절감률(기온 보정 전)</th><th>㎥당 환급 단가</th></tr></thead><tbody><tr><td>3% 이상 ~ 10% 미만</td><td>50원</td></tr><tr><td>10% 이상 ~ 20% 미만</td><td>100원</td></tr><tr><td>20% 이상 ~ 30% 이하</td><td>200원 (30%까지만 인정)</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>절감률(기온 보정 전)</th><th>㎥당 환급 단가</th></tr></thead><tbody><tr><td data-label="절감률(기온 보정 전)">3% 이상 ~ 10% 미만</td><td data-label="㎥당 환급 단가">50원</td></tr><tr><td data-label="절감률(기온 보정 전)">10% 이상 ~ 20% 미만</td><td data-label="㎥당 환급 단가">100원</td></tr><tr><td data-label="절감률(기온 보정 전)">20% 이상 ~ 30% 이하</td><td data-label="㎥당 환급 단가">200원 (30%까지만 인정)</td></tr></tbody></table></div>
 <p>캐시백 누리집의 산정 예시를 보면, 지난겨울 400㎥를 쓰고 이번 겨울 340㎥로 60㎥(15%)를 줄이면 60㎥ × 100원 = 6,000원입니다.</p>
 <p>줄인 양이 같아도 절감률이 20%를 넘으면 200원이 적용돼 환급액이 두 배가 됩니다. 그래서 &quot;조금 아끼기&quot;보다 &quot;확실히 아끼기&quot;가 유리합니다.</p>
 <h3 id="sec-3">예: 우리 집은 얼마인가</h3>
 <p>지난겨울 같은 기간에 300㎥를 쓴 집을 기준으로 계산해 봤습니다.</p>
-<div class="table-wrap"><table><thead><tr><th>이번 겨울 사용량</th><th>절감률</th><th>단가</th><th>환급액</th></tr></thead><tbody><tr><td>290㎥</td><td>3.3%</td><td>50원</td><td>500원</td></tr><tr><td>270㎥</td><td>10%</td><td>100원</td><td>3,000원</td></tr><tr><td>240㎥</td><td>20%</td><td>200원</td><td>12,000원</td></tr><tr><td>225㎥</td><td>25%</td><td>200원</td><td>15,000원</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>이번 겨울 사용량</th><th>절감률</th><th>단가</th><th>환급액</th></tr></thead><tbody><tr><td data-label="이번 겨울 사용량">290㎥</td><td data-label="절감률">3.3%</td><td data-label="단가">50원</td><td data-label="환급액">500원</td></tr><tr><td data-label="이번 겨울 사용량">270㎥</td><td data-label="절감률">10%</td><td data-label="단가">100원</td><td data-label="환급액">3,000원</td></tr><tr><td data-label="이번 겨울 사용량">240㎥</td><td data-label="절감률">20%</td><td data-label="단가">200원</td><td data-label="환급액">12,000원</td></tr><tr><td data-label="이번 겨울 사용량">225㎥</td><td data-label="절감률">25%</td><td data-label="단가">200원</td><td data-label="환급액">15,000원</td></tr></tbody></table></div>
 <p>겨울 도시가스 요금이 20만 원 나오는 집이라면, 10%를 아껴도 환급은 위 표 기준 3,000원 수준입니다. 난방비 자체를 줄이는 것만큼 큰돈은 아니라는 뜻입니다.</p>
 <p>그래서 이 제도는 &quot;고지서를 확 줄이는 용도&quot;보다 &quot;지난겨울보다 덜 쓴 것을 확인하는 용도&quot;로 보는 편이 현실적입니다.</p>
 <p>💡 한 줄 정리</p>
@@ -167,7 +181,7 @@
 <h2 id="sec-6">배려대상자 요금경감 — 월 최대 14만 8천 원</h2>
 <p>산업통상부는 12월 1일 자로 「도시가스요금 경감지원금액 한도 산정 등에 관한 지침」을 일부 개정해, 확대된 경감 한도의 적용 기한을 <strong>2027년 11월 30일</strong>까지로 연장했습니다(산업통상부고시 제2026-147호).</p>
 <p>이에 따라 동절기(12월~3월)에는 자격에 따라 월 최대 14만 8천 원까지 도시가스 요금이 깎입니다.</p>
-<div class="table-wrap"><table><thead><tr><th>대상</th><th>동절기 월 경감 한도(취사난방용)</th></tr></thead><tbody><tr><td>생계·의료·주거·교육급여 수급자, 차상위계층 (에너지바우처 미수급)</td><td>148,000원</td></tr><tr><td>위 자격 중 에너지바우처 수급자</td><td>86,000원</td></tr><tr><td>장애의 정도가 심한 장애인, 국가유공자·독립유공자</td><td>72,000원</td></tr><tr><td>차상위계층 확인서 발급대상, 다자녀가구(3자녀 이상)</td><td>18,000원</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>대상</th><th>동절기 월 경감 한도(취사난방용)</th></tr></thead><tbody><tr><td data-label="대상">생계·의료·주거·교육급여 수급자, 차상위계층 (에너지바우처 미수급)</td><td data-label="동절기 월 경감 한도(취사난방용)">148,000원</td></tr><tr><td data-label="대상">위 자격 중 에너지바우처 수급자</td><td data-label="동절기 월 경감 한도(취사난방용)">86,000원</td></tr><tr><td data-label="대상">장애의 정도가 심한 장애인, 국가유공자·독립유공자</td><td data-label="동절기 월 경감 한도(취사난방용)">72,000원</td></tr><tr><td data-label="대상">차상위계층 확인서 발급대상, 다자녀가구(3자녀 이상)</td><td data-label="동절기 월 경감 한도(취사난방용)">18,000원</td></tr></tbody></table></div>
 <p>월 한도는 <strong>기본요금을 뺀 사용요금 안에서</strong> 차감됩니다. 한도가 14만 8천 원이어도 그달 사용요금이 7만 원이라면 실제로 깎이는 금액은 7만 원입니다.</p>
 <p>남은 한도가 다음 달로 넘어가거나 계좌로 입금되지는 않습니다.</p>
 <p>네 달을 모두 채우면 최대 59만 2천 원(148,000원 × 4개월)이 되지만, 이는 사용요금이 매달 한도를 넘는 가구의 최대치입니다.</p>
@@ -183,13 +197,13 @@
         ===== 애드센스 광고 슬롯 끝 ===== -->
 <h2 id="sec-8">인천 i-패스·모두의카드 — 12월 1일부터 청소년까지</h2>
 <p>인천시는 12월 1일부터 &#x27;모두의카드/인천 i-패스&#x27; 교통비 환급 대상을 기존 만 19세 이상에서 <strong>만 13~18세 청소년</strong>까지 확대했습니다. 청소년도 대중교통을 월 15회 이상 이용하면 교통비의 20%를 돌려받을 수 있습니다.</p>
-<div class="table-wrap"><table><thead><tr><th>구분</th><th>내용</th></tr></thead><tbody><tr><td>시행일</td><td>2026년 12월 1일(화)</td></tr><tr><td>확대 대상</td><td>만 13~18세 청소년 (기존 대상자는 그대로)</td></tr><tr><td>환급률</td><td>정률형 20%, 정액형은 수도권 일반형 기준 월 6만 2천 원 초과분</td></tr><tr><td>이용 조건</td><td>월 15회 이상 대중교통 이용 (가입 첫 달은 15회 미만도 환급)</td></tr><tr><td>카드</td><td>모두의카드 선불·체크카드. 12개 카드사에서 발급, 카카오뱅크·케이뱅크는 만 18세부터</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>구분</th><th>내용</th></tr></thead><tbody><tr><td data-label="구분">시행일</td><td data-label="내용">2026년 12월 1일(화)</td></tr><tr><td data-label="구분">확대 대상</td><td data-label="내용">만 13~18세 청소년 (기존 대상자는 그대로)</td></tr><tr><td data-label="구분">환급률</td><td data-label="내용">정률형 20%, 정액형은 수도권 일반형 기준 월 6만 2천 원 초과분</td></tr><tr><td data-label="구분">이용 조건</td><td data-label="내용">월 15회 이상 대중교통 이용 (가입 첫 달은 15회 미만도 환급)</td></tr><tr><td data-label="구분">카드</td><td data-label="내용">모두의카드 선불·체크카드. 12개 카드사에서 발급, 카카오뱅크·케이뱅크는 만 18세부터</td></tr></tbody></table></div>
 <p>청소년은 카드를 발급받은 뒤 모두의카드 앱이나 누리집에서 회원가입과 카드 등록을 마쳐야 환급을 받을 수 있습니다. 정률형과 정액형 중 유리한 방식은 자동으로 적용됩니다.</p>
 <p>예를 들어 고등학생이 한 달에 6만 원을 쓰면 20%인 12,000원을 돌려받습니다. 3만 원을 쓰면 6,000원입니다.</p>
 <p>등교만 해도 월 15회는 금방 채우니, 학원이나 친구를 만나러 가는 이동까지 합치면 그대로 혜택이 됩니다.</p>
 <h3 id="sec-9">인천 i-패스는 청년·저소득층 혜택이 더 큽니다</h3>
 <p>인천 i-패스는 정부의 모두의카드(K-패스)를 기반으로 인천시가 시비를 더해 혜택을 넓힌 사업입니다. K-패스 카드를 발급받아 K-패스에 등록하면 인천 i-패스 혜택이 자동 적용됩니다.</p>
-<div class="table-wrap"><table><thead><tr><th>대상</th><th>환급률</th></tr></thead><tbody><tr><td>일반·청소년(13~18세)</td><td>20%</td></tr><tr><td>청년(19~39세), 65세 이상</td><td>30%</td></tr><tr><td>저소득층(기초생활수급자·차상위계층)</td><td>53%</td></tr><tr><td>다자녀 2자녀</td><td>30%</td></tr><tr><td>다자녀 3자녀 이상</td><td>50%</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>대상</th><th>환급률</th></tr></thead><tbody><tr><td data-label="대상">일반·청소년(13~18세)</td><td data-label="환급률">20%</td></tr><tr><td data-label="대상">청년(19~39세), 65세 이상</td><td data-label="환급률">30%</td></tr><tr><td data-label="대상">저소득층(기초생활수급자·차상위계층)</td><td data-label="환급률">53%</td></tr><tr><td data-label="대상">다자녀 2자녀</td><td data-label="환급률">30%</td></tr><tr><td data-label="대상">다자녀 3자녀 이상</td><td data-label="환급률">50%</td></tr></tbody></table></div>
 <p>출퇴근 시차 시간대(5:30~6:30, 9:00~10:00, 16:00~17:00, 19:00~20:00)에는 환급률이 더 높아집니다. 일반·청소년 50%, 청년·2자녀·어르신 60%, 3자녀 이상 80%, 저소득층 83.3%입니다.</p>
 <p>정률형과 정액형(모두의카드) 중 가장 큰 환급액이 자동으로 적용됩니다.</p>
 <p>인천 i-패스는 청년 연령을 39세까지 넓혀 적용하고, 2025년 이후 자녀가 태어난 가구에는 첫째아 50%·둘째아 이상 70%의 추가 혜택(i+차비드림)도 둡니다.</p>
@@ -211,17 +225,30 @@
 <h2 id="sec-12">출처</h2>
 <ul><li>도시가스 캐시백 공식 누리집: <a href="https://k-gascashback.or.kr/ko/">https://k-gascashback.or.kr/ko/</a></li><li>도시가스 캐시백 「캐시백 지급방식·절감률별 지급단가·지역별 온도 보정표」: <a href="https://k-gascashback.or.kr/ko/intro/cashback/">https://k-gascashback.or.kr/ko/intro/cashback/</a></li><li>도시가스 캐시백 공지사항(2026년 12월 1일 「26년 동절기 도시가스 절약 캐시백 시행 알림」): <a href="https://k-gascashback.or.kr/ko/bbs/notice/">https://k-gascashback.or.kr/ko/bbs/notice/</a></li><li>서울도시가스, 2026년 11월 30일 「한국가스공사 가정용 도시가스 절약 캐시백 시행안내」: <a href="https://www.seoulgas.co.kr/front/scggroup/noticeView?noticeSeq=0000000203">https://www.seoulgas.co.kr/front/scggroup/noticeView?noticeSeq=0000000203</a></li><li>국가법령정보센터, 「도시가스요금 경감지원금액 한도 산정 등에 관한 지침」(산업통상부고시 제2026-147호, 2026년 12월 1일 시행): <a href="https://www.law.go.kr/행정규칙/도시가스요금%20경감지원금액%20한도%20산정%20등에%20관한%20지침">https://www.law.go.kr/행정규칙/도시가스요금%20경감지원금액%20한도%20산정%20등에%20관한%20지침</a></li><li>한국도시가스협회, 동절기 한시적 도시가스 요금 경감 관련 Q&amp;A: <a href="http://www.citygas.or.kr/service/notice/read.jsp?no=233">http://www.citygas.or.kr/service/notice/read.jsp?no=233</a></li><li>인천광역시, 2026년 12월 1일 「12월 1일부터 모두의카드/인천i-패스 이용 대상이 청소년까지 확대됩니다」: <a href="https://www.incheon.go.kr/IC010101/view?nttNo=2046383">https://www.incheon.go.kr/IC010101/view?nttNo=2046383</a></li><li>인천광역시 인천 i-패스 사업소개: <a href="https://www.incheon.go.kr/traffic/TR080101">https://www.incheon.go.kr/traffic/TR080101</a></li><li>연합뉴스, 2026년 11월 25일 「13~18세 청소년도 다음 달부터 모두의카드로 대중교통비 환급」: <a href="https://www.yna.co.kr/view/AKR20261125058500003">https://www.yna.co.kr/view/AKR20261125058500003</a></li><li>인천투데이, 2026년 12월 1일 「인천시, 1일부터 인천 i-패스 환급 대상 청소년까지 확대」: <a href="https://www.incheontoday.com/news/articleView.html?idxno=327164">https://www.incheontoday.com/news/articleView.html?idxno=327164</a></li></ul>
 <p><strong>확인일: 2026년 12월 2일.</strong> 금액과 조건은 정부·지자체 고시와 공지에 따라 달라질 수 있습니다. 신청 전에 도시가스 캐시백 누리집, 관할 도시가스사, 인천시 안내에서 최신 내용을 확인하세요. 영종인포는 고시 원문과 지자체 보도자료를 대조해 정리합니다.</p>
-      </div>
-      <div class="post-foot">
-        <p class="post-foot-note">이 글은 2026년 12월 2일 (수) 기준으로 공개된 자료를 확인해 정리했습니다. 일정·영업시간은 사정으로 바뀔 수 있으니 방문 전에 확인하세요.</p>
-        <div class="post-tags"><span class="tag">#도시가스캐시백</span><span class="tag">#요금경감</span><span class="tag">#에너지바우처</span><span class="tag">#인천i패스</span><span class="tag">#모두의카드</span></div>
-      </div>
-      <aside class="related">
-        <h2 class="side-title">함께 읽으면 좋은 글</h2>
-        <ul><li><a href="../posts/2026-12-05-yeongjong-jobs-alba-tide-events-guide.html">영종도 채용·주부알바 6곳·12월6일 소무의도 물때·무료 기프티콘</a><span>2026년 12월 5일 (토) · 생활소식</span></li><li><a href="../posts/2026-12-04-yen-820-incheon-airport-exchange-guide.html">엔화 820원대 최저, 인천공항 환전 10만 엔 1만 4,360원 차이</a><span>2026년 12월 4일 (금) · 생활소식</span></li><li><a href="../posts/2026-12-04-year-end-tax-checklist.html">2026 연말정산 12월 체크리스트 — 카드·연금저축·고향사랑기부</a><span>2026년 12월 4일 (금) · 지원금·혜택</span></li><li><a href="../posts/2026-12-02-yeongjong-bridge-toll-relief.html">영종대교·인천대교·청라하늘대교 통행료 감면 총정리 (2026년 12월)</a><span>2026년 12월 2일 (수) · 교통·공고</span></li><li><a href="../posts/2026-12-08-incheon-airport-t2-duty-free-pickup-location.html">인천공항 T2 면세품 인도장, 3층이 아니라 2층입니다 — 274·225번 게이트 에스컬레이터 내려가는 길</a><span>2026년 12월 8일 (화) · 교통·공고</span></li></ul>
+        </div>
+        <div class="post-foot">
+          <p class="post-foot-note">이 글은 2026년 12월 2일 (수) 기준으로 공개된 자료를 확인해 정리했습니다. 일정·영업시간은 사정으로 바뀔 수 있으니 방문 전에 확인하세요.</p>
+          <div class="post-tags"><span class="tag">#도시가스캐시백</span><span class="tag">#요금경감</span><span class="tag">#에너지바우처</span><span class="tag">#인천i패스</span><span class="tag">#모두의카드</span></div>
+        </div>
+        <aside class="related">
+          <h2 class="side-title">함께 읽으면 좋은 글</h2>
+          <ul><li><a href="../posts/2026-12-05-yeongjong-jobs-alba-tide-events-guide.html">영종도 채용·주부알바 6곳·12월6일 소무의도 물때·무료 기프티콘</a><span>2026년 12월 5일 (토) · 생활소식</span></li><li><a href="../posts/2026-12-04-yen-820-incheon-airport-exchange-guide.html">엔화 820원대 최저, 인천공항 환전 10만 엔 1만 4,360원 차이</a><span>2026년 12월 4일 (금) · 생활소식</span></li><li><a href="../posts/2026-12-04-year-end-tax-checklist.html">2026 연말정산 12월 체크리스트 — 카드·연금저축·고향사랑기부</a><span>2026년 12월 4일 (금) · 지원금·혜택</span></li><li><a href="../posts/2026-12-02-yeongjong-bridge-toll-relief.html">영종대교·인천대교·청라하늘대교 통행료 감면 총정리 (2026년 12월)</a><span>2026년 12월 2일 (수) · 교통·공고</span></li></ul>
+        </aside>
+        <nav class="prev-next" aria-label="이전·다음 글"><a class="pn-prev" href="../posts/2026-12-02-yeongjong-bridge-toll-relief.html"><span>최신 글</span>영종대교·인천대교·청라하늘대교 통행료 감면 총정리 (2026년 12월)</a><a class="pn-next" href="../posts/2026-12-02-unseo-badahoejip-sashimi.html"><span>이전 글</span>운서동 바다회집 — 영종도 공항운서역 도보 10분, 스끼다시 나오는 횟집</a></nav>
+      </article>
+      <aside class="post-rail">
+        <nav class="toc" data-toc aria-label="글 목차">
+          <p class="toc-h">이 글에서</p>
+          <ol><li><a href="#sec-1">도시가스 캐시백 — 얼마나 돌려받나요?</a></li><li class="toc-sub"><a href="#sec-2">절감률이 높을수록 단가가 올라갑니다</a></li><li class="toc-sub"><a href="#sec-3">예: 우리 집은 얼마인가</a></li><li class="toc-sub"><a href="#sec-4">인천은 기온 보정이 붙습니다 — 여기가 함정입니다</a></li><li class="toc-sub"><a href="#sec-5">가입은 12월 안에 마치는 게 안전합니다</a></li><li><a href="#sec-6">배려대상자 요금경감 — 월 최대 14만 8천 원</a></li><li class="toc-sub"><a href="#sec-7">신청 방법과 적용 시점</a></li><li><a href="#sec-8">인천 i-패스·모두의카드 — 12월 1일부터 청소년까지</a></li><li class="toc-sub"><a href="#sec-9">인천 i-패스는 청년·저소득층 혜택이 더 큽니다</a></li><li><a href="#sec-10">신청 전에 확인할 세 가지</a></li><li><a href="#sec-11">함께 보면 좋은 글</a></li><li><a href="#sec-12">출처</a></li></ol>
+        </nav>
+        <div class="rail-cta">
+          <h4>주차요금, 미리 계산해 두세요</h4>
+          <p>출차 시각만 넣으면 인천공항·운서역 요금과 감면액이 바로 나옵니다.</p>
+          <a class="btn-pri" href="../parking-calculator.html">주차요금 계산하기</a>
+          <a class="rail-link" href="../deadline.html">마감 캘린더 보기 →</a>
+        </div>
       </aside>
-      <nav class="prev-next" aria-label="이전·다음 글"><a class="pn-prev" href="../posts/2026-12-02-yeongjong-bridge-toll-relief.html"><span>최신 글</span>영종대교·인천대교·청라하늘대교 통행료 감면 총정리 (2026년 12월)</a><a class="pn-next" href="../posts/2026-12-02-unseo-badahoejip-sashimi.html"><span>이전 글</span>운서동 바다회집 — 영종도 공항운서역 도보 10분, 스끼다시 나오는 횟집</a></nav>
-    </article>
+    </div>
   </div>
   </main>
 
@@ -377,6 +404,34 @@
         }
       });
     });
+
+    // 글 상세 목차: 모바일 접기/펴기 + 읽는 위치 표시
+    document.querySelectorAll('[data-toc-toggle]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var box = document.getElementById(btn.getAttribute('aria-controls'));
+        if (!box) { return; }
+        var open = box.hasAttribute('hidden');
+        if (open) { box.removeAttribute('hidden'); } else { box.setAttribute('hidden', ''); }
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    });
+
+    var tocLinks = Array.prototype.slice.call(document.querySelectorAll('[data-toc] a[href^="#"]'));
+    var headings = tocLinks.map(function (a) {
+      return document.getElementById(a.getAttribute('href').slice(1));
+    });
+    if (tocLinks.length && 'IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) { return; }
+          var id = entry.target.id;
+          tocLinks.forEach(function (a) {
+            a.classList.toggle('on', a.getAttribute('href') === '#' + id);
+          });
+        });
+      }, { rootMargin: '-96px 0px -70% 0px', threshold: 0 });
+      headings.forEach(function (h) { if (h) { io.observe(h); } });
+    }
   })();
   </script>
 </body>

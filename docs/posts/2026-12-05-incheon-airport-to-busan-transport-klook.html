@@ -27,17 +27,19 @@
   <meta name="twitter:title" content="인천공항 부산 가는 법 KTX 고속버스 비교·클룩 할인 티켓 — 영종인포">
   <meta name="twitter:description" content="인천공항에서 부산까지 가는 세 가지 길을 공식 자료로 비교했습니다. 직통 고속·시외버스는 T2에서 하루 18회(05:30~23:30), 노포 53,900원·약 4시간 40분입니다. 공항철도+KTX는 67,400원·약 4시간으로 1시간 빠릅니다. 인천공항발 KTX 직통은 없고, 환승전용 내항기는 국제선 연결 승객만 탈 수 있습니다. 클룩 AREX 11,500원과 부산 인기 티켓 3종 가격도 함께 정리했습니다.">
   <meta name="twitter:image" content="https://yeongjonginfo.com/static/assets/images/2026-12-05-icn-busan/01-t2-b1-bus-ticket-office.jpg">
-  <meta name="theme-color" content="#090B0E">
+  <meta name="theme-color" content="#ffffff">
 
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/static/icon-512.png" sizes="512x512" type="image/png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/static/apple-touch-icon.png">
-  <link rel="stylesheet" href="../static/style.css">
+  <link rel="apple-touch-icon" sizes="180x180" href="/static/apple-touch-icon.png?v=2">
+  <link rel="stylesheet" href="../static/style.css?v=3">
   <link rel="alternate" type="application/atom+xml" title="영종인포 새 글 피드" href="../feed.xml">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&family=Noto+Sans+KR:wght@400;500;700;800;900&family=Noto+Serif+KR:wght@600;700;900&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- 애드센스 사이트 소유 확인용 메타 태그가 필요하면 이 아래에 넣으세요. -->
     <meta property="article:published_time" content="2026-12-05T09:00:00+09:00">
@@ -58,6 +60,7 @@
   <div class="topbar">
     <div class="wrap topbar-inner">
       <span class="tb-date" data-today>—</span>
+      <span class="tb-sep" aria-hidden="true"></span>
       <div class="tb-ticker"><b>마감 임박</b><span class="tb-item" data-until="2026-12-15"><a href="../posts/2026-12-02-drt-naming-christmas-lights.html">영종구 DRT 이름 공모 12월 15일까지…</a></span><i>·</i><span class="tb-item" data-until="2026-12-16"><a href="../posts/2026-12-02-yeongjong-legal-tax-counseling-culture.html">영종구 무료 법률·세무상담 12월 16일…</a></span><i>·</i><span class="tb-item" data-until="2026-12-31"><a href="../posts/2026-12-02-yeongjong-winter-sea-fishing-guide.html">영종도 겨울 바다낚시 12월 가이드…</a></span></div>
       <div class="tb-right">
         <span class="tb-weather" data-today-weather hidden></span>
@@ -69,10 +72,17 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="../index.html" aria-label="영종인포 홈">
-        <span class="brand-mark" aria-hidden="true">YJ</span>
+        <svg class="brand-mark" viewBox="0 0 512 512" aria-hidden="true" focusable="false">
+          <rect width="512" height="512" rx="104" fill="#090B0E"/>
+          <circle cx="256" cy="256" r="190" fill="none" stroke="#14B8A6" stroke-width="15"/>
+          <circle cx="388" cy="119.3" r="17" fill="#14B8A6"/>
+          <g fill="#FFFFFF">
+            <g transform="translate(142.34 320.00) scale(0.085938 -0.085938)"><path d="M601 0L601 518L46 1490L521 1490L736 1040Q756 999 772 957Q789 915 804 868Q833 963 868 1040L1069 1490L1542 1490L1003 518L1003 0Z"/></g>
+            <g transform="translate(271.81 320.00) scale(0.085938 -0.085938)"><path d="M586 -20Q324 -20 182 106Q40 232 40 466L40 559L444 559L444 458Q444 294 586 294Q726 294 726 460L726 1490L1124 1490L1124 468Q1124 233 984 106Q845 -20 586 -20Z"/></g>
+          </g>
+        </svg>
         <span class="brand-text">
           <strong>영종인포</strong>
-          <small>영종구·인천 생활소식과 지원금을 한곳에</small>
         </span>
       </a>
       <nav class="nav" id="site-nav" aria-label="주요 메뉴">
@@ -84,7 +94,7 @@
           <a href="../deadline.html">마감</a>
       </nav>
       <div class="header-tools">
-        <a class="btn-search" href="../search.html"><span aria-hidden="true">🔍</span>검색</a><a class="btn-calc" href="../parking-calculator.html"><span aria-hidden="true">🧮</span>주차 계산기</a>
+        <a class="tool-btn" href="../search.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.6"/><path d="M16 16l4.6 4.6"/></svg><span>검색</span></a><a class="tool-btn tool-btn-calc" href="../parking-calculator.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="4.5" y="2.8" width="15" height="18.4" rx="2.4"/><rect x="7.6" y="5.8" width="8.8" height="3.4" rx="1"/><path d="M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01M16 17h.01"/></svg><span>주차 계산기</span></a>
         <div class="lang-switch" role="group" aria-label="언어 선택"><a href="2026-12-05-incheon-airport-to-busan-transport-klook.html" lang="ko" hreflang="ko" aria-current="true">KR</a><a href="../en/posts/2026-12-05-incheon-airport-to-busan-transport-klook.html" lang="en" hreflang="en">EN</a></div>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="메뉴 열기">
           <i aria-hidden="true"></i>
@@ -94,58 +104,62 @@
   </header>
 
   <main id="main">
+  <section class="post-hero">
+    <div class="wrap">
+      <nav class="crumb" aria-label="위치">
+        <a href="../index.html">홈</a>
+        <span class="sep" aria-hidden="true">›</span>
+        <a href="../category/traffic.html">교통·공고</a>
+        <span class="sep" aria-hidden="true">›</span>
+        <span class="cur">인천공항 부산 가는 법 KTX…</span>
+      </nav>
+      <h1>인천공항 부산 가는 법 KTX 고속버스 비교·클룩 할인 티켓</h1>
+      <p class="lead">인천공항에서 부산까지 가는 세 가지 길을 공식 자료로 비교했습니다. 직통 고속·시외버스는 T2에서 하루 18회(05:30~23:30), 노포 53,900원·약 4시간 40분입니다. 공항철도+KTX는 67,400원·약 4시간으로 1시간 빠릅니다. 인천공항발 KTX 직통은 없고, 환승전용 내항기는 국제선 연결 승객만 탈 수 있습니다. 클룩 AREX 11,500원과 부산 인기 티켓 3종 가격도 함께 정리했습니다.</p>
+      <div class="badges"><span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.2 18 20 6.5"/></svg>확인일 2026.12.05</span><span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 7v5l3.2 2"/><circle cx="12" cy="12" r="9"/></svg>16분 읽기</span></div>
+      <div class="byline"><span class="av" aria-hidden="true">영</span><b>영종인포 편집부</b><span class="dot" aria-hidden="true"></span><span>2026년 12월 5일 (토) 기준 확인</span></div>
+    </div>
+  </section>
   <div class="wrap">
-    <nav class="breadcrumb" aria-label="위치">
-      <a href="../index.html">홈</a>
-      <span aria-hidden="true">›</span>
-      <a href="../category/traffic.html">교통·공고</a>
-    </nav>
-    <article class="post">
-      <header class="post-head">
-        <div class="card-cats"><a class="chip chip-traffic" href="../category/traffic.html">교통·공고</a></div>
-        <h1>인천공항 부산 가는 법 KTX 고속버스 비교·클룩 할인 티켓</h1>
-        <p class="post-summary">인천공항에서 부산까지 가는 세 가지 길을 공식 자료로 비교했습니다. 직통 고속·시외버스는 T2에서 하루 18회(05:30~23:30), 노포 53,900원·약 4시간 40분입니다. 공항철도+KTX는 67,400원·약 4시간으로 1시간 빠릅니다. 인천공항발 KTX 직통은 없고, 환승전용 내항기는 국제선 연결 승객만 탈 수 있습니다. 클룩 AREX 11,500원과 부산 인기 티켓 3종 가격도 함께 정리했습니다.</p>
-        <div class="post-meta">
-          <time datetime="2026-12-05">2026년 12월 5일 (토)</time>
-          <span>읽기 약 16분</span>
-          <span>확인일 2026-12-05</span>
-        </div>
-        <dl class="fact-card">
-          <div><dt>분야</dt><dd>교통·공고</dd></div><div><dt>최초 발행</dt><dd><time datetime="2026-12-05">2026.12.05</time></dd></div><div><dt>최종 확인</dt><dd><time datetime="2026-12-05">2026.12.05</time></dd></div><div><dt>분량</dt><dd>약 16분</dd></div>
-          
-        </dl>
+    <div class="post-layout">
+      <article class="post">
         <section class="key-summary" aria-label="3줄 핵심 요약">
           <div class="key-summary-head">
-            <p class="key-summary-title">3줄 핵심 요약</p>
-            <button type="button" class="copy-btn" data-copy="key-summary">요약 복사</button>
+            <p class="key-summary-title">요약</p>
+            <button type="button" class="copy-btn" data-copy="key-summary">복사</button>
           </div>
+          <h2 class="key-summary-h">3줄 핵심 요약</h2>
           <ul><li>인천공항 T2에서 부산으로 가는 직통 고속·시외버스는 하루 18회입니다. 첫차 05:30(동래 경유)·06:10(해운대행), 막차 23:30이고, 부산종합버스터미널(노포)까지 우등 53,900원·약 4시간 40분~5시간입니다</li><li>공항철도로 서울역까지 51분, 서울역~부산 KTX 일반실 54,400원·최단 2시간 18분입니다. 환승 15분을 더하면 문에서 문까지 약 4시간, 67,400원으로 버스보다 1시간 빠르고 13,500원 비쌉니다</li><li>인천공항역 KTX 직통은 2018년 3월 폐지됐고, 송도역 인천발 KTX도 2026년 12월 기준 개통 전입니다. 인천~김해 환승전용 내항기는 국제선과 연결 발권한 승객만 탑승할 수 있어 부산 여행 목적으로는 탈 수 없습니다</li></ul>
         </section>
-      </header>
+        <dl class="fact-card"><div><dt>분야</dt><dd>교통·공고</dd></div><div><dt>발행</dt><dd><time datetime="2026-12-05">2026.12.05</time></dd></div><div><dt>확인</dt><dd><time datetime="2026-12-05">2026.12.05</time></dd></div><div><dt>분량</dt><dd>약 16분</dd></div></dl>
+      <div class="toc-mobile">
+        <button class="toc-toggle" type="button" data-toc-toggle aria-expanded="false" aria-controls="toc-box">
+          <span>목차</span><b>18개</b>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="toc-box" id="toc-box" hidden>
+          <ol><li><a href="#sec-1">1. 세 가지 길을 숫자로만 비교했습니다</a></li><li><a href="#sec-2">2. KTX로 갈 때 — 공항철도 51분 + 서울역 환승</a></li><li class="toc-sub"><a href="#sec-3">실제로 계산해 봤습니다</a></li><li><a href="#sec-4">3. 광명역으로 우회하는 길 — 서울역을 건너뛰는 방법</a></li><li><a href="#sec-5">4. 직통버스 — T2에서 하루 18회, 짐은 한 번만</a></li><li class="toc-sub"><a href="#sec-6">등급과 요금을 헷갈리지 않으려면</a></li><li><a href="#sec-7">5. 표는 어디서 사나 — T2 지하 1층 버스매표소</a></li><li><a href="#sec-8">6. 비행기로 가는 두 가지 — 하나는 아예 탈 수 없습니다</a></li><li class="toc-sub"><a href="#sec-9">① 인천~김해 환승전용 내항기 — 부산 여행자는 못 탑니다</a></li><li class="toc-sub"><a href="#sec-10">② 김포공항 경유 국내선 — 되지만 권하지 않습니다</a></li><li><a href="#sec-11">7. 부산 인기 티켓 — 클룩에서 미리 사면 얼마인가</a></li><li class="toc-sub"><a href="#sec-12">① AREX 인천공항 공항철도 (서울역 이동용)</a></li><li class="toc-sub"><a href="#sec-13">② 해운대 블루라인파크 — 스카이캡슐·해변열차</a></li><li class="toc-sub"><a href="#sec-14">③ 센텀시티 스파랜드 — 비 오는 날 대안</a></li><li class="toc-sub"><a href="#sec-15">④ 해운대 요트 투어 (더베이 101)</a></li><li><a href="#sec-16">8. 정리 — 오늘 결정할 세 가지</a></li><li class="toc-sub"><a href="#sec-17">함께 보면 좋은 글</a></li><li><a href="#sec-18">출처</a></li></ol>
+        </div>
+      </div>
         <!-- ===== 애드센스 광고 슬롯: 본문 상단 =====
              애드센스 승인 후 아래 주석 안에 광고 단위 코드를 붙여넣으세요.
              <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
                   data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
              <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
         ===== 애드센스 광고 슬롯 끝 ===== -->
-        <nav class="toc" aria-label="글 목차">
-          <p class="toc-title">목차</p>
-          <ol><li><a href="#sec-1">1. 세 가지 길을 숫자로만 비교했습니다</a></li><li><a href="#sec-2">2. KTX로 갈 때 — 공항철도 51분 + 서울역 환승</a></li><li class="toc-sub"><a href="#sec-3">실제로 계산해 봤습니다</a></li><li><a href="#sec-4">3. 광명역으로 우회하는 길 — 서울역을 건너뛰는 방법</a></li><li><a href="#sec-5">4. 직통버스 — T2에서 하루 18회, 짐은 한 번만</a></li><li class="toc-sub"><a href="#sec-6">등급과 요금을 헷갈리지 않으려면</a></li><li><a href="#sec-7">5. 표는 어디서 사나 — T2 지하 1층 버스매표소</a></li><li><a href="#sec-8">6. 비행기로 가는 두 가지 — 하나는 아예 탈 수 없습니다</a></li><li class="toc-sub"><a href="#sec-9">① 인천~김해 환승전용 내항기 — 부산 여행자는 못 탑니다</a></li><li class="toc-sub"><a href="#sec-10">② 김포공항 경유 국내선 — 되지만 권하지 않습니다</a></li><li><a href="#sec-11">7. 부산 인기 티켓 — 클룩에서 미리 사면 얼마인가</a></li><li class="toc-sub"><a href="#sec-12">① AREX 인천공항 공항철도 (서울역 이동용)</a></li><li class="toc-sub"><a href="#sec-13">② 해운대 블루라인파크 — 스카이캡슐·해변열차</a></li><li class="toc-sub"><a href="#sec-14">③ 센텀시티 스파랜드 — 비 오는 날 대안</a></li><li class="toc-sub"><a href="#sec-15">④ 해운대 요트 투어 (더베이 101)</a></li><li><a href="#sec-16">8. 정리 — 오늘 결정할 세 가지</a></li><li class="toc-sub"><a href="#sec-17">함께 보면 좋은 글</a></li><li><a href="#sec-18">출처</a></li></ol>
-        </nav>
-      <div class="post-body">
+        <div class="post-body">
 <p>새벽에 인천공항에 내렸는데 부산행 비행기는 없고, KTX 표를 찾아보니 인천공항역이 나오지 않습니다. 버스 시간표를 봐도 노포인지 해운대인지, 5시간이 맞는지 헷갈립니다. 영종도에 살면서 부산에 볼일이 생기면 매번 같은 곳에서 막힙니다.</p>
 <p>답부터 정리합니다. <strong>인천공항에서 부산으로 바로 가는 KTX는 없습니다.</strong> 대신 T2에서 <strong>부산행 고속·시외버스가 하루 18회(05:30~23:30)</strong> 서고, <strong>노포까지 우등 53,900원·약 4시간 40분</strong>입니다. 시간을 아끼려면 <strong>공항철도 51분 + 서울역 KTX 2시간 18분</strong>, 합계 <strong>67,400원·약 4시간</strong>입니다.</p>
 <ul><li><strong>가장 싸고 짐이 편한 길</strong> — 직통버스. 노포 53,900원, 해운대 58,400원, 4시간 40분~6시간.</li><li><strong>가장 빠른 길</strong> — 공항철도(13,000원) + 서울역 KTX(54,400원). 약 1시간 단축, 13,500원 더.</li><li><strong>밤 도착이라면</strong> — 버스뿐입니다. T2 22:00·23:30 심야편은 서울역 KTX 막차(22:49)보다 늦게까지 부산으로 갑니다.</li></ul>
 <div class="callout callout-note"><p class="callout-title">한눈에 보기</p><ul><li><strong>버스(직통)</strong>: T2 05:30~23:30 하루 18회 / 노포 53,900원·해운대 58,400원(우등) / 4시간 40분~6시간</li><li><strong>KTX(서울역 환승)</strong>: 공항철도 51분+KTX 최단 2시간 18분 / 13,000+54,400=67,400원 / 약 4시간</li><li><strong>KTX(광명역 환승)</strong>: 6770 공항버스 1시간 10분+KTX / 16,000+52,200=68,200원 / 약 4시간</li><li><strong>인천공항발 KTX 직통</strong>: 없음(2018년 3월 폐지). 인천발 KTX(송도)도 2026년 12월 기준 개통 전</li><li><strong>환승전용 내항기(인천~김해)</strong>: 국제선 연결 발권 승객만. 부산 여행 목적으론 이용 불가</li></ul></div>
 <h2 id="sec-1">1. 세 가지 길을 숫자로만 비교했습니다</h2>
 <p>먼저 결론을 표로 봅니다. 모든 시각은 <strong>짐을 찾고 입국장을 나온 뒤</strong>를 기준으로 잡았습니다.</p>
-<div class="table-wrap"><table><thead><tr><th>구분</th><th>소요(문~문)</th><th>비용(어른 1인)</th><th>짐 옮기는 횟수</th><th>이런 사람에게</th></tr></thead><tbody><tr><td>직통버스(노포)</td><td>약 4시간 40분~5시간</td><td>53,900원(우등)</td><td>1회(공항에서 맡기면 부산까지)</td><td>짐 많고, 해운대·노포 방면</td></tr><tr><td>직통버스(해운대)</td><td>약 5시간 10분~6시간</td><td>58,400원(우등)</td><td>1회</td><td>해운대·광안리 숙소</td></tr><tr><td>공항철도+서울역 KTX</td><td>약 3시간 30분~4시간</td><td>67,400원</td><td>3회(공항철도→서울역 이동→KTX)</td><td>부산역·서면·남포, 시간이 급함</td></tr><tr><td>광명역 경유 KTX</td><td>약 3시간 50분~4시간 20분</td><td>68,200원</td><td>2회(버스→KTX)</td><td>광명역 KTX 좌석이 있을 때</td></tr><tr><td>김포공항 경유 국내선</td><td>약 4시간 30분 이상</td><td>8만~12만원</td><td>3회 이상</td><td>거의 없음(비추천)</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="is-wide"><thead><tr><th>구분</th><th>소요(문~문)</th><th>비용(어른 1인)</th><th>짐 옮기는 횟수</th><th>이런 사람에게</th></tr></thead><tbody><tr><td data-label="구분">직통버스(노포)</td><td data-label="소요(문~문)">약 4시간 40분~5시간</td><td data-label="비용(어른 1인)">53,900원(우등)</td><td data-label="짐 옮기는 횟수">1회(공항에서 맡기면 부산까지)</td><td data-label="이런 사람에게">짐 많고, 해운대·노포 방면</td></tr><tr><td data-label="구분">직통버스(해운대)</td><td data-label="소요(문~문)">약 5시간 10분~6시간</td><td data-label="비용(어른 1인)">58,400원(우등)</td><td data-label="짐 옮기는 횟수">1회</td><td data-label="이런 사람에게">해운대·광안리 숙소</td></tr><tr><td data-label="구분">공항철도+서울역 KTX</td><td data-label="소요(문~문)">약 3시간 30분~4시간</td><td data-label="비용(어른 1인)">67,400원</td><td data-label="짐 옮기는 횟수">3회(공항철도→서울역 이동→KTX)</td><td data-label="이런 사람에게">부산역·서면·남포, 시간이 급함</td></tr><tr><td data-label="구분">광명역 경유 KTX</td><td data-label="소요(문~문)">약 3시간 50분~4시간 20분</td><td data-label="비용(어른 1인)">68,200원</td><td data-label="짐 옮기는 횟수">2회(버스→KTX)</td><td data-label="이런 사람에게">광명역 KTX 좌석이 있을 때</td></tr><tr><td data-label="구분">김포공항 경유 국내선</td><td data-label="소요(문~문)">약 4시간 30분 이상</td><td data-label="비용(어른 1인)">8만~12만원</td><td data-label="짐 옮기는 횟수">3회 이상</td><td data-label="이런 사람에게">거의 없음(비추천)</td></tr></tbody></table></div>
 <p>숫자가 말하는 결론은 하나입니다. <strong>버스와 KTX의 차이는 13,500원과 1시간입니다.</strong> 5시간 버스가 부담스럽지 않으면 버스가 낫고, 1시간이 아깝거나 부산역·서면으로 바로 가야 하면 KTX입니다.</p>
 <p>여기서 흔한 오해를 하나 짚습니다. &quot;인천공항에서 KTX 타고 부산 간다&quot;는 말은 2018년 3월 이전 이야기입니다. 지금은 공항철도로 서울역까지 올라간 뒤 KTX로 갈아타야 합니다.</p>
 <blockquote><p><strong>👉 지금 할 일:</strong> 짐 개수부터 세기. 캐리어 2개 이상이면 아래 4장(버스)으로, 배낭 하나면 2장(KTX)으로 바로 넘어가기.</p></blockquote>
 <h2 id="sec-2">2. KTX로 갈 때 — 공항철도 51분 + 서울역 환승</h2>
 <p>인천공항2터미널역에서 서울역까지 직통열차는 <strong>51분·13,000원</strong>입니다. 그 위층 KTX 승강장에서 부산행을 타면 <strong>최단 2시간 18분</strong>입니다. 환승에 15분을 잡으면 <strong>문에서 문까지 약 4시간</strong>입니다.</p>
-<div class="table-wrap"><table><thead><tr><th>구간</th><th>시간</th><th>요금</th></tr></thead><tbody><tr><td>T2 → 서울역 (공항철도 직통열차)</td><td>51분</td><td>13,000원 (클룩 11,500원)</td></tr><tr><td>서울역 환승(지하 7층 → 지상 KTX 승강장)</td><td>10~15분</td><td>—</td></tr><tr><td>서울역 → 부산역 (KTX 일반실)</td><td>2시간 18분~2시간 50분</td><td>54,400원</td></tr><tr><td>합계</td><td>약 3시간 30분~4시간</td><td>67,400원</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>구간</th><th>시간</th><th>요금</th></tr></thead><tbody><tr><td data-label="구간">T2 → 서울역 (공항철도 직통열차)</td><td data-label="시간">51분</td><td data-label="요금">13,000원 (클룩 11,500원)</td></tr><tr><td data-label="구간">서울역 환승(지하 7층 → 지상 KTX 승강장)</td><td data-label="시간">10~15분</td><td data-label="요금">—</td></tr><tr><td data-label="구간">서울역 → 부산역 (KTX 일반실)</td><td data-label="시간">2시간 18분~2시간 50분</td><td data-label="요금">54,400원</td></tr><tr><td data-label="구간">합계</td><td data-label="시간">약 3시간 30분~4시간</td><td data-label="요금">67,400원</td></tr></tbody></table></div>
 <p>서울역~부산 KTX는 <strong>2026년 9월 1일 KTX·SRT 통합 이후 일반실 54,400원</strong>입니다. 8월까지 59,800원이었으니 5,400원 내렸습니다. 하루 <strong>89편</strong>, 서울역 첫차 05:13·막차 22:49(금·토·일)이고, 2시간 18분짜리 빠른 편은 하루 몇 편뿐이라 <strong>출발 시각보다 소요 시간을 먼저 보고 고르는 게 낫습니다.</strong></p>
 <h3 id="sec-3">실제로 계산해 봤습니다</h3>
 <p>T2에서 <strong>17:00 비행기</strong>를 타러 가는 게 아니라, 반대로 <strong>부산에서 17:00 약속</strong>이 있다고 해봅시다.</p>
@@ -155,29 +169,29 @@
 <blockquote><p><strong>👉 지금 할 일:</strong> 코레일 앱(코레일+)에서 서울→부산 열차를 조회할 때 &#x27;소요시간 2시간 20분대&#x27; 편만 골라 보기. 3시간 넘는 편은 요금이 조금 싼 대신 KTX의 장점이 사라집니다.</p></blockquote>
 <h2 id="sec-4">3. 광명역으로 우회하는 길 — 서울역을 건너뛰는 방법</h2>
 <p>서울역까지 올라갔다가 다시 내려오는 게 아깝다면 <strong>광명역</strong>에서 KTX를 타는 방법이 있습니다. 공항에서 광명역까지는 코레일이 운영하는 <strong>6770번 공항버스</strong>가 잇습니다.</p>
-<div class="table-wrap"><table><thead><tr><th>구간</th><th>시간</th><th>요금</th></tr></thead><tbody><tr><td>T2 → 광명역 (6770번)</td><td>약 1시간 10분</td><td>16,000원</td></tr><tr><td>광명역 → 부산역 (KTX)</td><td>2시간 4분~2시간 30분</td><td>52,200원</td></tr><tr><td>합계</td><td>약 3시간 50분~4시간 20분</td><td>68,200원</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>구간</th><th>시간</th><th>요금</th></tr></thead><tbody><tr><td data-label="구간">T2 → 광명역 (6770번)</td><td data-label="시간">약 1시간 10분</td><td data-label="요금">16,000원</td></tr><tr><td data-label="구간">광명역 → 부산역 (KTX)</td><td data-label="시간">2시간 4분~2시간 30분</td><td data-label="요금">52,200원</td></tr><tr><td data-label="구간">합계</td><td data-label="시간">약 3시간 50분~4시간 20분</td><td data-label="요금">68,200원</td></tr></tbody></table></div>
 <ul><li><strong>배차</strong>: T2 06:00~22:00, T1 06:25~22:25, <strong>20~30분 간격</strong></li><li><strong>타는 곳</strong>: T1 1층 8B, T2 교통센터 지하 1층 45번</li><li><strong>광명역 KTX</strong>: 하루 46편, 첫차 05:32·막차 23:08</li><li><strong>장점</strong>: 광명역 도심공항터미널에서 <strong>탑승수속과 짐 부치기</strong>를 먼저 끝낼 수 있습니다(06:30~17:00). 공항으로 돌아올 때 쓸모 있습니다.</li><li><strong>단점</strong>: 광명역 KTX 편수가 서울역의 절반이고, 버스가 정체를 타면 1시간 10분이 1시간 30분이 됩니다.</li></ul>
 <p>총액은 서울역 경유(67,400원)와 800원 차이입니다. <strong>서울역 환승이 부담스럽거나 광명역 출발 표가 남아 있을 때만 고르는 우회로</strong>로 보면 됩니다.</p>
 <blockquote><p><strong>👉 지금 할 일:</strong> 코레일 앱에서 &#x27;광명→부산&#x27;과 &#x27;서울→부산&#x27;을 같은 시각대로 조회해, 두 시간대 중 어느 쪽이 내 일정에 맞는지 비교하기.</p></blockquote>
 <h2 id="sec-5">4. 직통버스 — T2에서 하루 18회, 짐은 한 번만</h2>
 <p>부산 방면 직통버스는 세 갈래입니다. 대부분 사람이 타는 건 <strong>부산동부(노포)–해운대</strong> 노선입니다.</p>
-<div class="table-wrap"><table><thead><tr><th>노선</th><th>T1 출발</th><th>T2 출발</th><th>하루</th><th>요금(어른)</th><th>소요</th></tr></thead><tbody><tr><td>부산해운대 (노포 경유)</td><td>06:30~23:50</td><td>06:10~23:30</td><td>16회</td><td>노포 53,900원 / 해운대 58,400원</td><td>노포 4시간 41분, 해운대 5시간 12분</td></tr><tr><td>부산동부 (동래 경유)</td><td>05:50, 18:25</td><td>05:30, 18:05</td><td>2회</td><td>70,000원(프리미엄)</td><td>5시간 18분</td></tr><tr><td>부산서부·사상</td><td>07:00, 17:40</td><td>06:40, 17:20</td><td>2회</td><td>53,900원</td><td>5시간 9분</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="is-wide"><thead><tr><th>노선</th><th>T1 출발</th><th>T2 출발</th><th>하루</th><th>요금(어른)</th><th>소요</th></tr></thead><tbody><tr><td data-label="노선">부산해운대 (노포 경유)</td><td data-label="T1 출발">06:30~23:50</td><td data-label="T2 출발">06:10~23:30</td><td data-label="하루">16회</td><td data-label="요금(어른)">노포 53,900원 / 해운대 58,400원</td><td data-label="소요">노포 4시간 41분, 해운대 5시간 12분</td></tr><tr><td data-label="노선">부산동부 (동래 경유)</td><td data-label="T1 출발">05:50, 18:25</td><td data-label="T2 출발">05:30, 18:05</td><td data-label="하루">2회</td><td data-label="요금(어른)">70,000원(프리미엄)</td><td data-label="소요">5시간 18분</td></tr><tr><td data-label="노선">부산서부·사상</td><td data-label="T1 출발">07:00, 17:40</td><td data-label="T2 출발">06:40, 17:20</td><td data-label="하루">2회</td><td data-label="요금(어른)">53,900원</td><td data-label="소요">5시간 9분</td></tr></tbody></table></div>
 <p><strong>T1 기준 전체 출발 시각</strong>은 이렇습니다. T2는 여기서 20분 앞당기면 됩니다.</p>
 <ul><li><strong>오전</strong>: 05:50(프리미엄·동래 경유) · 06:30(프리미엄) · 07:50 · 09:00 · 09:50(프리미엄) · 10:30 · 11:10(프리미엄)</li><li><strong>정오 이후</strong>: 12:10 · 13:10 · 14:00 · 15:00 · 16:00 · 17:00 · 19:40 · 21:00 (모두 우등)</li><li><strong>동래 경유</strong>: 18:25 (프리미엄 70,000원, 해운대는 가지 않음)</li><li><strong>심야</strong>: 22:20 심야우등 64,700원 · 23:50 심야프리미엄 84,000원</li></ul>
 <p>표를 보면 <strong>해운대행 기준 17:00과 19:40 사이에 2시간 40분 구멍</strong>이 있습니다. 그 사이엔 동래까지만 가는 18:25 프리미엄편 하나뿐입니다. 오후 3~5시에 입국장을 나왔다면 이 구간에 걸리기 쉬우니, 그 시간대에는 KTX와 비교해 보세요.</p>
 <h3 id="sec-6">등급과 요금을 헷갈리지 않으려면</h3>
-<div class="table-wrap"><table><thead><tr><th>등급</th><th>노포까지</th><th>해운대까지</th></tr></thead><tbody><tr><td>우등</td><td>53,900원</td><td>58,400원</td></tr><tr><td>프리미엄</td><td>70,000원</td><td>76,100원</td></tr><tr><td>심야우등</td><td>64,700원</td><td>70,100원</td></tr><tr><td>심야프리미엄</td><td>84,000원</td><td>91,300원</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>등급</th><th>노포까지</th><th>해운대까지</th></tr></thead><tbody><tr><td data-label="등급">우등</td><td data-label="노포까지">53,900원</td><td data-label="해운대까지">58,400원</td></tr><tr><td data-label="등급">프리미엄</td><td data-label="노포까지">70,000원</td><td data-label="해운대까지">76,100원</td></tr><tr><td data-label="등급">심야우등</td><td data-label="노포까지">64,700원</td><td data-label="해운대까지">70,100원</td></tr><tr><td data-label="등급">심야프리미엄</td><td data-label="노포까지">84,000원</td><td data-label="해운대까지">91,300원</td></tr></tbody></table></div>
 <p>같은 버스인데 <strong>종점이 노포냐 해운대냐에 따라 4,500~7,300원</strong> 차이가 납니다. 해운대 숙소라면 어차피 갈 돈이니 그냥 해운대까지 끊는 게 낫고, 서면·남포로 갈 사람은 노포에서 내려 지하철 1호선을 타면 됩니다(노포역 바로 옆).</p>
 <div class="callout callout-note"><p class="callout-title">탑승 위치 — T2는 지하 1층입니다</p><ul><li><strong>T1</strong>: 1층(도착층) 10B 승차장. 11~13번 출구 밖 지방버스 구역입니다.</li><li><strong>T2</strong>: 교통센터 <strong>지하 1층 4번</strong>(부산해운대·부산동부), <strong>3번</strong>(부산서부·사상)</li><li><strong>매표소</strong>: T1 도착층, T2 교통센터 지하 1층. 무인발권기는 <strong>카드 전용</strong>입니다.</li></ul></div>
 <h2 id="sec-7">5. 표는 어디서 사나 — T2 지하 1층 버스매표소</h2>
 <p>인천공항 제2터미널에서 부산행 버스를 타려면 지하 1층 교통센터로 내려갑니다. 공항철도 개찰구와 나란히 있어 처음엔 같은 곳처럼 보이지만, 방향은 정반대입니다.</p>
 <figure class="post-figure">
-<img src="../static/assets/images/2026-12-05-icn-busan/01-t2-b1-bus-ticket-office.jpg" alt="인천공항2터미널 지하 1층 버스매표소. 위쪽 간판이 &#x27;버스매표소 BUS TICKET&#x27;, 왼쪽 기둥에 &#x27;버스무인발권기&#x27; 안내가 붙어 있습니다" loading="lazy" decoding="async">
+<img src="../static/assets/images/2026-12-05-icn-busan/01-t2-b1-bus-ticket-office.jpg" alt="인천공항2터미널 지하 1층 버스매표소. 위쪽 간판이 &#x27;버스매표소 BUS TICKET&#x27;, 왼쪽 기둥에 &#x27;버스무인발권기&#x27; 안내가 붙어 있습니다" width="1200" height="932" loading="lazy" decoding="async">
 <figcaption>인천공항2터미널 지하 1층 버스매표소. 위쪽 간판이 &#x27;버스매표소 BUS TICKET&#x27;, 왼쪽 기둥에 &#x27;버스무인발권기&#x27; 안내가 붙어 있습니다</figcaption>
 </figure>
 <p>버스 표는 세 가지 방법으로 삽니다. 매표 창구, 무인발권기, 그리고 앱입니다.</p>
 <figure class="post-figure">
-<img src="../static/assets/images/2026-12-05-icn-busan/02-t2-bus-ticket-kiosk.jpg" alt="인천공항2터미널 버스승차권 발매기. 한국어·English·중국어·日本語를 고를 수 있고, 신용카드 전용이라는 안내가 붙어 있습니다" loading="lazy" decoding="async">
+<img src="../static/assets/images/2026-12-05-icn-busan/02-t2-bus-ticket-kiosk.jpg" alt="인천공항2터미널 버스승차권 발매기. 한국어·English·중국어·日本語를 고를 수 있고, 신용카드 전용이라는 안내가 붙어 있습니다" width="900" height="1200" loading="lazy" decoding="async">
 <figcaption>인천공항2터미널 버스승차권 발매기. 한국어·English·중국어·日本語를 고를 수 있고, 신용카드 전용이라는 안내가 붙어 있습니다</figcaption>
 </figure>
 <p>발권기 화면은 <strong>예매 발권 / 현장 발권 / 환불</strong> 세 갈래입니다. 앱으로 미리 예매했다면 &#x27;예매 발권&#x27;에서 승차권을 뽑거나, 티머니GO 앱의 QR로 바로 탑승하면 됩니다.</p>
@@ -227,17 +241,30 @@
 <h2 id="sec-18">출처</h2>
 <ul><li>인천국제공항공사, 대중교통·버스 안내(부산해운대·부산동부·부산서부(사상) 노선, 승차장, 운임): <a href="https://www.airport.kr/ap_cnt/ko/svc/transport/transport.do">https://www.airport.kr/ap_cnt/ko/svc/transport/transport.do</a></li><li>국토교통부 TAGO 국가대중교통정보센터, 고속버스 운행정보: <a href="https://www.tago.go.kr/expbus/realtimeSchedule">https://www.tago.go.kr/expbus/realtimeSchedule</a></li><li>시외버스 통합예매시스템: <a href="https://txbus.t-money.co.kr">https://txbus.t-money.co.kr</a></li><li>코레일, KTX 운임·시간표(2026년 9월 1일 KTX·SRT 통합 이후): <a href="https://www.letskorail.com">https://www.letskorail.com</a></li><li>공항철도(AREX), 직통열차 시각표·운임: <a href="https://www.airportrailroad.com/train/express/info">https://www.airportrailroad.com/train/express/info</a></li><li>한국철도공사 보도자료, 「광명역에서 인천공항까지, 친환경 수소버스 타고 가세요」(2026-11-26) 및 광명역 공항버스(6770) 안내: <a href="https://info.korail.com">https://info.korail.com</a></li><li>트래블포스트, 「광명역 공항버스, 짐 부치고 인천공항 간다」(2026-11-30): <a href="https://travelpost.kr/gwangmyeong-station-airport-bus-hydrogen-december-2026/">https://travelpost.kr/gwangmyeong-station-airport-bus-hydrogen-december-2026/</a></li><li>연합뉴스, 「대한항공, 인천~부산 국제선 환승 전용기 주 39회로 4편 증편」(2026-04-03): <a href="https://www.yna.co.kr/view/AKR20260403065100051">https://www.yna.co.kr/view/AKR20260403065100051</a></li><li>대한항공 뉴스룸, 환승 전용 내항기 이용 안내: <a href="https://news.koreanair.com">https://news.koreanair.com</a></li><li>철도경제신문, 「인천발 KTX 개통, 빨라야 내년 4월…」(2026-12-01): <a href="https://www.redaily.co.kr/news/articleView.html?idxno=18337">https://www.redaily.co.kr/news/articleView.html?idxno=18337</a></li><li>조선일보, 「인천공항서 KTX 바로 탄다… 부산까지 2시간 30분」(2026-12-05): <a href="https://www.chosun.com/national/transport-environment/2026/12/05/UUKM25MLZNBAZMKQQA3TWPZBBE/">https://www.chosun.com/national/transport-environment/2026/12/05/UUKM25MLZNBAZMKQQA3TWPZBBE/</a></li><li>해운대블루라인파크, 스카이캡슐 요금(2인승 40,000원·3인승 45,000원·4인승 50,000원): <a href="https://www.bluelinepark.com/skyCapsuleFare.do">https://www.bluelinepark.com/skyCapsuleFare.do</a></li><li>클룩, AREX 공항철도(11,500원)·해운대 블루라인파크(해변열차 9,800원)·센텀시티 스파랜드(18,800원)·해운대 요트 투어(26,400원) — 2026년 12월 5일 상품 페이지 확인(제휴 링크)</li><li>인천공항2터미널 지하 1층 버스매표소·버스승차권 발매기 직접 촬영</li></ul>
 <p><strong>확인일: 2026년 12월 5일.</strong> 버스 시각·요금은 인천국제공항공사 버스 안내와 국토교통부 TAGO 자료를 대조했고, KTX 운임은 2026년 9월 1일 통합 이후 기준입니다. 클룩 금액은 같은 날 상품 페이지에 표시된 값이고, 항공편·열차 시각은 계절과 운행 계획에 따라 바뀝니다. 출발 당일에는 예매 화면에서 다시 확인하세요. 영종인포는 공식 안내와 현장 게시물을 함께 확인해 정리합니다.</p>
-      </div>
-      <div class="post-foot">
-        <p class="post-foot-note">이 글은 2026년 12월 5일 (토) 기준으로 공개된 자료를 확인해 정리했습니다. 일정·영업시간은 사정으로 바뀔 수 있으니 방문 전에 확인하세요.</p>
-        <div class="post-tags"><span class="tag">#인천공항부산</span><span class="tag">#인천공항부산버스</span><span class="tag">#공항철도KTX</span><span class="tag">#부산KTX</span><span class="tag">#인천공항고속버스</span><span class="tag">#클룩부산</span><span class="tag">#환승전용내항기</span><span class="tag">#인천발KTX</span></div>
-      </div>
-      <aside class="related">
-        <h2 class="side-title">함께 읽으면 좋은 글</h2>
-        <ul><li><a href="../posts/2026-12-08-incheon-airport-t2-duty-free-pickup-location.html">인천공항 T2 면세품 인도장, 3층이 아니라 2층입니다 — 274·225번 게이트 에스컬레이터 내려가는 길</a><span>2026년 12월 8일 (화) · 교통·공고</span></li><li><a href="../posts/2026-12-07-strong-wind-flight-cancellation-compensation.html">강풍 비행기 결항 보상, 항공사 0원일 때 돈 받는 3곳</a><span>2026년 12월 7일 (월) · 교통·공고</span></li><li><a href="../posts/2026-12-07-seoul-kpop-demon-hunters-photo-route.html">케이팝 데몬 헌터스 서울 성지, 인천공항에서 세계 1위 종로3가·남산까지 하루 코스</a><span>2026년 12월 7일 (월) · 문화·행사</span></li><li><a href="../posts/2026-12-07-incheon-airport-coat-storage-fee.html">인천공항 외투보관 T1·T2 3박4일 1만원, KE 탑승권이면 0원</a><span>2026년 12월 7일 (월) · 교통·공고</span></li><li><a href="../posts/2026-12-07-car-fine-check-20-percent-discount.html">자동차 과태료 조회 이파인·위택스 3곳, 안 내면 4만원이 7만원</a><span>2026년 12월 7일 (월) · 생활소식</span></li></ul>
+        </div>
+        <div class="post-foot">
+          <p class="post-foot-note">이 글은 2026년 12월 5일 (토) 기준으로 공개된 자료를 확인해 정리했습니다. 일정·영업시간은 사정으로 바뀔 수 있으니 방문 전에 확인하세요.</p>
+          <div class="post-tags"><span class="tag">#인천공항부산</span><span class="tag">#인천공항부산버스</span><span class="tag">#공항철도KTX</span><span class="tag">#부산KTX</span><span class="tag">#인천공항고속버스</span><span class="tag">#클룩부산</span><span class="tag">#환승전용내항기</span><span class="tag">#인천발KTX</span></div>
+        </div>
+        <aside class="related">
+          <h2 class="side-title">함께 읽으면 좋은 글</h2>
+          <ul><li><a href="../posts/2026-12-08-incheon-airport-t2-duty-free-pickup-location.html">인천공항 T2 면세품 인도장, 3층이 아니라 2층입니다 — 274·225번 게이트 에스컬레이터 내려가는 길</a><span>2026년 12월 8일 (화) · 교통·공고</span></li><li><a href="../posts/2026-12-07-strong-wind-flight-cancellation-compensation.html">강풍 비행기 결항 보상, 항공사 0원일 때 돈 받는 3곳</a><span>2026년 12월 7일 (월) · 교통·공고</span></li><li><a href="../posts/2026-12-07-seoul-kpop-demon-hunters-photo-route.html">케이팝 데몬 헌터스 서울 성지, 인천공항에서 세계 1위 종로3가·남산까지 하루 코스</a><span>2026년 12월 7일 (월) · 문화·행사</span></li><li><a href="../posts/2026-12-07-incheon-airport-coat-storage-fee.html">인천공항 외투보관 T1·T2 3박4일 1만원, KE 탑승권이면 0원</a><span>2026년 12월 7일 (월) · 교통·공고</span></li></ul>
+        </aside>
+        <nav class="prev-next" aria-label="이전·다음 글"><a class="pn-prev" href="../posts/2026-12-05-incheon-airport-to-gangneung-sokcho-ktx-bus.html"><span>최신 글</span>인천공항 강릉 속초 가는 법 KTX 버스 비교·설악산 투어</a><a class="pn-next" href="../posts/2026-12-05-incheon-airport-t2-arex-timetable-guide.html"><span>이전 글</span>인천공항 T2 공항철도 시간표·직통열차 예매 할인 총정리</a></nav>
+      </article>
+      <aside class="post-rail">
+        <nav class="toc" data-toc aria-label="글 목차">
+          <p class="toc-h">이 글에서</p>
+          <ol><li><a href="#sec-1">1. 세 가지 길을 숫자로만 비교했습니다</a></li><li><a href="#sec-2">2. KTX로 갈 때 — 공항철도 51분 + 서울역 환승</a></li><li class="toc-sub"><a href="#sec-3">실제로 계산해 봤습니다</a></li><li><a href="#sec-4">3. 광명역으로 우회하는 길 — 서울역을 건너뛰는 방법</a></li><li><a href="#sec-5">4. 직통버스 — T2에서 하루 18회, 짐은 한 번만</a></li><li class="toc-sub"><a href="#sec-6">등급과 요금을 헷갈리지 않으려면</a></li><li><a href="#sec-7">5. 표는 어디서 사나 — T2 지하 1층 버스매표소</a></li><li><a href="#sec-8">6. 비행기로 가는 두 가지 — 하나는 아예 탈 수 없습니다</a></li><li class="toc-sub"><a href="#sec-9">① 인천~김해 환승전용 내항기 — 부산 여행자는 못 탑니다</a></li><li class="toc-sub"><a href="#sec-10">② 김포공항 경유 국내선 — 되지만 권하지 않습니다</a></li><li><a href="#sec-11">7. 부산 인기 티켓 — 클룩에서 미리 사면 얼마인가</a></li><li class="toc-sub"><a href="#sec-12">① AREX 인천공항 공항철도 (서울역 이동용)</a></li><li class="toc-sub"><a href="#sec-13">② 해운대 블루라인파크 — 스카이캡슐·해변열차</a></li><li class="toc-sub"><a href="#sec-14">③ 센텀시티 스파랜드 — 비 오는 날 대안</a></li><li class="toc-sub"><a href="#sec-15">④ 해운대 요트 투어 (더베이 101)</a></li><li><a href="#sec-16">8. 정리 — 오늘 결정할 세 가지</a></li><li class="toc-sub"><a href="#sec-17">함께 보면 좋은 글</a></li><li><a href="#sec-18">출처</a></li></ol>
+        </nav>
+        <div class="rail-cta">
+          <h4>주차요금, 미리 계산해 두세요</h4>
+          <p>출차 시각만 넣으면 인천공항·운서역 요금과 감면액이 바로 나옵니다.</p>
+          <a class="btn-pri" href="../parking-calculator.html">주차요금 계산하기</a>
+          <a class="rail-link" href="../deadline.html">마감 캘린더 보기 →</a>
+        </div>
       </aside>
-      <nav class="prev-next" aria-label="이전·다음 글"><a class="pn-prev" href="../posts/2026-12-05-incheon-airport-to-gangneung-sokcho-ktx-bus.html"><span>최신 글</span>인천공항 강릉 속초 가는 법 KTX 버스 비교·설악산 투어</a><a class="pn-next" href="../posts/2026-12-05-incheon-airport-t2-arex-timetable-guide.html"><span>이전 글</span>인천공항 T2 공항철도 시간표·직통열차 예매 할인 총정리</a></nav>
-    </article>
+    </div>
   </div>
   </main>
 
@@ -393,6 +420,34 @@
         }
       });
     });
+
+    // 글 상세 목차: 모바일 접기/펴기 + 읽는 위치 표시
+    document.querySelectorAll('[data-toc-toggle]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var box = document.getElementById(btn.getAttribute('aria-controls'));
+        if (!box) { return; }
+        var open = box.hasAttribute('hidden');
+        if (open) { box.removeAttribute('hidden'); } else { box.setAttribute('hidden', ''); }
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    });
+
+    var tocLinks = Array.prototype.slice.call(document.querySelectorAll('[data-toc] a[href^="#"]'));
+    var headings = tocLinks.map(function (a) {
+      return document.getElementById(a.getAttribute('href').slice(1));
+    });
+    if (tocLinks.length && 'IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) { return; }
+          var id = entry.target.id;
+          tocLinks.forEach(function (a) {
+            a.classList.toggle('on', a.getAttribute('href') === '#' + id);
+          });
+        });
+      }, { rootMargin: '-96px 0px -70% 0px', threshold: 0 });
+      headings.forEach(function (h) { if (h) { io.observe(h); } });
+    }
   })();
   </script>
 </body>

@@ -27,17 +27,19 @@
   <meta name="twitter:title" content="케이팝 데몬 헌터스 서울 성지, 인천공항에서 세계 1위 종로3가·남산까지 하루 코스 — 영종인포">
   <meta name="twitter:description" content="인천공항 T2에서 서울역까지 직통열차 51분·13,000원입니다. 2026년 타임아웃이 뽑은 &#x27;세계에서 가장 쿨한 동네&#x27; 1위는 종로3가로, 돈화문로 11길 포차 거리가 매일 17시부터 열립니다. 서울역에서 4호선 8분이면 국립중앙박물관, 1호선 3정거장이면 종로3가, 4호선 6정거장이면 혜화(낙산공원)입니다. 케이팝 데몬 헌터스 배경지와 종로3가·낙원상가·탑골공원을 하루에 도는 동선, 출구·운영시간·요금, 2027년 1~3월 N서울타워 전망대 휴장까지 정리했습니다.">
   <meta name="twitter:image" content="https://yeongjonginfo.com/static/og/v2/culture.png">
-  <meta name="theme-color" content="#090B0E">
+  <meta name="theme-color" content="#ffffff">
 
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/static/icon-512.png" sizes="512x512" type="image/png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/static/apple-touch-icon.png">
-  <link rel="stylesheet" href="../static/style.css">
+  <link rel="apple-touch-icon" sizes="180x180" href="/static/apple-touch-icon.png?v=2">
+  <link rel="stylesheet" href="../static/style.css?v=3">
   <link rel="alternate" type="application/atom+xml" title="영종인포 새 글 피드" href="../feed.xml">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&family=Noto+Sans+KR:wght@400;500;700;800;900&family=Noto+Serif+KR:wght@600;700;900&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- 애드센스 사이트 소유 확인용 메타 태그가 필요하면 이 아래에 넣으세요. -->
     <meta property="article:published_time" content="2026-12-07T07:45:06+09:00">
@@ -58,6 +60,7 @@
   <div class="topbar">
     <div class="wrap topbar-inner">
       <span class="tb-date" data-today>—</span>
+      <span class="tb-sep" aria-hidden="true"></span>
       <div class="tb-ticker"><b>마감 임박</b><span class="tb-item" data-until="2026-12-15"><a href="../posts/2026-12-02-drt-naming-christmas-lights.html">영종구 DRT 이름 공모 12월 15일까지…</a></span><i>·</i><span class="tb-item" data-until="2026-12-16"><a href="../posts/2026-12-02-yeongjong-legal-tax-counseling-culture.html">영종구 무료 법률·세무상담 12월 16일…</a></span><i>·</i><span class="tb-item" data-until="2026-12-31"><a href="../posts/2026-12-02-yeongjong-winter-sea-fishing-guide.html">영종도 겨울 바다낚시 12월 가이드…</a></span></div>
       <div class="tb-right">
         <span class="tb-weather" data-today-weather hidden></span>
@@ -69,10 +72,17 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="../index.html" aria-label="영종인포 홈">
-        <span class="brand-mark" aria-hidden="true">YJ</span>
+        <svg class="brand-mark" viewBox="0 0 512 512" aria-hidden="true" focusable="false">
+          <rect width="512" height="512" rx="104" fill="#090B0E"/>
+          <circle cx="256" cy="256" r="190" fill="none" stroke="#14B8A6" stroke-width="15"/>
+          <circle cx="388" cy="119.3" r="17" fill="#14B8A6"/>
+          <g fill="#FFFFFF">
+            <g transform="translate(142.34 320.00) scale(0.085938 -0.085938)"><path d="M601 0L601 518L46 1490L521 1490L736 1040Q756 999 772 957Q789 915 804 868Q833 963 868 1040L1069 1490L1542 1490L1003 518L1003 0Z"/></g>
+            <g transform="translate(271.81 320.00) scale(0.085938 -0.085938)"><path d="M586 -20Q324 -20 182 106Q40 232 40 466L40 559L444 559L444 458Q444 294 586 294Q726 294 726 460L726 1490L1124 1490L1124 468Q1124 233 984 106Q845 -20 586 -20Z"/></g>
+          </g>
+        </svg>
         <span class="brand-text">
           <strong>영종인포</strong>
-          <small>영종구·인천 생활소식과 지원금을 한곳에</small>
         </span>
       </a>
       <nav class="nav" id="site-nav" aria-label="주요 메뉴">
@@ -84,7 +94,7 @@
           <a href="../deadline.html">마감</a>
       </nav>
       <div class="header-tools">
-        <a class="btn-search" href="../search.html"><span aria-hidden="true">🔍</span>검색</a><a class="btn-calc" href="../parking-calculator.html"><span aria-hidden="true">🧮</span>주차 계산기</a>
+        <a class="tool-btn" href="../search.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.6"/><path d="M16 16l4.6 4.6"/></svg><span>검색</span></a><a class="tool-btn tool-btn-calc" href="../parking-calculator.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="4.5" y="2.8" width="15" height="18.4" rx="2.4"/><rect x="7.6" y="5.8" width="8.8" height="3.4" rx="1"/><path d="M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01M16 17h.01"/></svg><span>주차 계산기</span></a>
         <div class="lang-switch" role="group" aria-label="언어 선택"><a href="2026-12-07-seoul-kpop-demon-hunters-photo-route.html" lang="ko" hreflang="ko" aria-current="true">KR</a><a href="../en/posts/2026-12-07-seoul-kpop-demon-hunters-photo-route.html" lang="en" hreflang="en">EN</a></div>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="메뉴 열기">
           <i aria-hidden="true"></i>
@@ -94,45 +104,49 @@
   </header>
 
   <main id="main">
+  <section class="post-hero">
+    <div class="wrap">
+      <nav class="crumb" aria-label="위치">
+        <a href="../index.html">홈</a>
+        <span class="sep" aria-hidden="true">›</span>
+        <a href="../category/culture.html">문화·행사</a>
+        <span class="sep" aria-hidden="true">›</span>
+        <span class="cur">케이팝 데몬 헌터스 서울 성지…</span>
+      </nav>
+      <h1>케이팝 데몬 헌터스 서울 성지, 인천공항에서 세계 1위 종로3가·남산까지 하루 코스</h1>
+      <p class="lead">인천공항 T2에서 서울역까지 직통열차 51분·13,000원입니다. 2026년 타임아웃이 뽑은 &#x27;세계에서 가장 쿨한 동네&#x27; 1위는 종로3가로, 돈화문로 11길 포차 거리가 매일 17시부터 열립니다. 서울역에서 4호선 8분이면 국립중앙박물관, 1호선 3정거장이면 종로3가, 4호선 6정거장이면 혜화(낙산공원)입니다. 케이팝 데몬 헌터스 배경지와 종로3가·낙원상가·탑골공원을 하루에 도는 동선, 출구·운영시간·요금, 2027년 1~3월 N서울타워 전망대 휴장까지 정리했습니다.</p>
+      <div class="badges"><span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.2 18 20 6.5"/></svg>확인일 2026.12.07</span><span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 7v5l3.2 2"/><circle cx="12" cy="12" r="9"/></svg>32분 읽기</span></div>
+      <div class="byline"><span class="av" aria-hidden="true">영</span><b>영종인포 편집부</b><span class="dot" aria-hidden="true"></span><span>2026년 12월 7일 (월) 기준 확인</span></div>
+    </div>
+  </section>
   <div class="wrap">
-    <nav class="breadcrumb" aria-label="위치">
-      <a href="../index.html">홈</a>
-      <span aria-hidden="true">›</span>
-      <a href="../category/culture.html">문화·행사</a>
-    </nav>
-    <article class="post">
-      <header class="post-head">
-        <div class="card-cats"><a class="chip chip-culture" href="../category/culture.html">문화·행사</a><a class="chip chip-traffic" href="../category/traffic.html">교통·공고</a></div>
-        <h1>케이팝 데몬 헌터스 서울 성지, 인천공항에서 세계 1위 종로3가·남산까지 하루 코스</h1>
-        <p class="post-summary">인천공항 T2에서 서울역까지 직통열차 51분·13,000원입니다. 2026년 타임아웃이 뽑은 &#x27;세계에서 가장 쿨한 동네&#x27; 1위는 종로3가로, 돈화문로 11길 포차 거리가 매일 17시부터 열립니다. 서울역에서 4호선 8분이면 국립중앙박물관, 1호선 3정거장이면 종로3가, 4호선 6정거장이면 혜화(낙산공원)입니다. 케이팝 데몬 헌터스 배경지와 종로3가·낙원상가·탑골공원을 하루에 도는 동선, 출구·운영시간·요금, 2027년 1~3월 N서울타워 전망대 휴장까지 정리했습니다.</p>
-        <div class="post-meta">
-          <time datetime="2026-12-07">2026년 12월 7일 (월)</time>
-          <span>읽기 약 32분</span>
-          <span>확인일 2026-12-07</span>
-        </div>
-        <dl class="fact-card">
-          <div><dt>분야</dt><dd>문화·행사</dd></div><div><dt>최초 발행</dt><dd><time datetime="2026-12-07">2026.12.07</time></dd></div><div><dt>최종 확인</dt><dd><time datetime="2026-12-07">2026.12.07</time></dd></div><div><dt>분량</dt><dd>약 32분</dd></div>
-          
-        </dl>
+    <div class="post-layout">
+      <article class="post">
         <section class="key-summary" aria-label="3줄 핵심 요약">
           <div class="key-summary-head">
-            <p class="key-summary-title">3줄 핵심 요약</p>
-            <button type="button" class="copy-btn" data-copy="key-summary">요약 복사</button>
+            <p class="key-summary-title">요약</p>
+            <button type="button" class="copy-btn" data-copy="key-summary">복사</button>
           </div>
+          <h2 class="key-summary-h">3줄 핵심 요약</h2>
           <ul><li>인천공항2터미널에서 서울역까지 공항철도 직통열차는 51분·13,000원(클룩 11,500원), 일반열차는 66분·5,350원입니다. 서울역에서 4호선으로 4정거장(8분) 이촌역 2번 출구로 내리면 박물관 나들길을 통해 국립중앙박물관까지 도보 5~10분입니다</li><li>N서울타워 전망대는 평일 10:00~22:30, 주말 10:00~23:00이고 성인 29,000원입니다. 다만 2027년 1월 1일부터 3월 31일까지 리뉴얼 공사로 전망대가 문을 닫고, 사랑의 자물쇠도 철거됩니다(2026년 12월 3일 YTN 발표)</li><li>북촌한옥마을 북촌로11길 일대(레드존)는 관광 목적 방문이 10:00~17:00로 제한되고, 시간 밖에 관광하면 과태료 10만원입니다. 안국역 3번 출구에서 516m이고, 2025년 3월 1일부터 과태료가 실제로 부과되고 있습니다</li><li>영국 타임아웃은 2026년 9월 16일 &#x27;2026년 세계에서 가장 쿨한 동네 40곳&#x27; 1위로 서울 종로3가를 선정했습니다. 2021년 3위에서 두 계단 오른 것으로, 타임아웃은 돈화문로 11길 포차 거리(매일 17시부터 손님이 모임)와 종묘 담장 옆 서순라길의 공방·보석 스튜디오·바를 이유로 꼽았습니다</li><li>넷플릭스 〈오징어 게임〉 시즌2 1화 오프닝은 인천공항 제1여객터미널(T1)에서 촬영됐습니다. 성기훈이 비행기에 오르지 않고 돌아서는 장면이고, 1화 &#x27;빵과 복권&#x27;에서 딱지맨이 빵과 복권을 고르게 하던 곳은 종로3가역 1번 출구 249m의 탑골공원입니다</li></ul>
         </section>
-      </header>
+        <dl class="fact-card"><div><dt>분야</dt><dd>문화·행사</dd></div><div><dt>발행</dt><dd><time datetime="2026-12-07">2026.12.07</time></dd></div><div><dt>확인</dt><dd><time datetime="2026-12-07">2026.12.07</time></dd></div><div><dt>분량</dt><dd>약 32분</dd></div></dl>
+      <div class="toc-mobile">
+        <button class="toc-toggle" type="button" data-toc-toggle aria-expanded="false" aria-controls="toc-box">
+          <span>목차</span><b>35개</b>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="toc-box" id="toc-box" hidden>
+          <ol><li><a href="#sec-1">1. 세 권역을 지도 위에 펼치면</a></li><li class="toc-sub"><a href="#sec-2">지도에서 바로 열기</a></li><li><a href="#sec-3">2. 공항에서 서울까지 — 15분에 7,650원</a></li><li><a href="#sec-4">3. 용산 — 국립중앙박물관, 반가사유상 두 점과 뮷즈샵</a></li><li class="toc-sub"><a href="#sec-5">이촌역 2번 출구, 박물관 나들길</a></li><li class="toc-sub"><a href="#sec-6">관람시간과 휴실일 — 2026년 12월 7일은 닫았습니다</a></li><li class="toc-sub"><a href="#sec-7">사유의 방 — 예약 없이, 무료로</a></li><li class="toc-sub"><a href="#sec-8">K-굿즈는 1층과 3층, 매장이 세 곳입니다</a></li><li class="toc-sub"><a href="#sec-9">사진은 거울못과 바깥 계단에서</a></li><li><a href="#sec-10">4. 남산 — N서울타워와 케이블카, 그리고 2027년 1월</a></li><li class="toc-sub"><a href="#sec-11">올라가는 세 가지 방법</a></li><li class="toc-sub"><a href="#sec-12">전망대는 유료, 광장과 공원은 무료</a></li><li class="toc-sub"><a href="#sec-13">2027년 1월 1일~3월 31일, 전망대가 닫습니다</a></li><li class="toc-sub"><a href="#sec-14">영화 속 최종 무대, 실제로는 공연장이 없습니다</a></li><li><a href="#sec-15">5. 종로 — 세계 1위 종로3가, 북촌·낙산·익선동·서순라길</a></li><li class="toc-sub"><a href="#sec-16">세계 1위 동네, 종로3가 — 가장 먼저 꼽힌 것은 밤</a></li><li class="toc-sub"><a href="#sec-17">북촌한옥마을 — 10시부터 17시까지만</a></li><li class="toc-sub"><a href="#sec-18">낙산공원 성곽길 — 24시간 열린 성곽</a></li><li class="toc-sub"><a href="#sec-19">이화벽화마을 — 성곽 아래 골목</a></li><li class="toc-sub"><a href="#sec-20">익선동 한옥거리 — 4번 출구에서 123m</a></li><li class="toc-sub"><a href="#sec-21">서순라길 — 종묘 돌담을 따라</a></li><li class="toc-sub"><a href="#sec-22">경복궁과 서촌 — 시간이 남으면</a></li><li class="toc-sub"><a href="#sec-23">해방촌 신흥시장 — 빌라골목의 감성</a></li><li><a href="#sec-24">6. 영화에 나온 나머지 네 곳 — 강남·한강</a></li><li><a href="#sec-25">7. 클룩에서 미리 사면 얼마인가 — 2026년 12월 7일 확인</a></li><li class="toc-sub"><a href="#sec-26">① AREX 공항철도 직통열차 — 11,500원</a></li><li class="toc-sub"><a href="#sec-27">② N서울타워 전망대 — 25,400원</a></li><li class="toc-sub"><a href="#sec-28">③ 서울 시티투어 버스 도심고궁남산 코스 — 26,500원</a></li><li class="toc-sub"><a href="#sec-29">④ 북촌 한복남 한복 대여 &amp; 사진 촬영 — 17,500원부터</a></li><li><a href="#sec-30">8. 하루 동선 예시 — 08:47 공항 출발, 19:00 남산 야경</a></li><li><a href="#sec-31">9. 사진 찍기 전에 알아야 할 세 가지</a></li><li><a href="#sec-32">10. 정리 — 오늘 정할 네 가지</a></li><li><a href="#sec-33">11. 여러분의 서울 사진을 영종인포에 실어 드립니다</a></li><li class="toc-sub"><a href="#sec-34">함께 보면 좋은 글</a></li><li><a href="#sec-35">출처</a></li></ol>
+        </div>
+      </div>
         <!-- ===== 애드센스 광고 슬롯: 본문 상단 =====
              애드센스 승인 후 아래 주석 안에 광고 단위 코드를 붙여넣으세요.
              <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
                   data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
              <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
         ===== 애드센스 광고 슬롯 끝 ===== -->
-        <nav class="toc" aria-label="글 목차">
-          <p class="toc-title">목차</p>
-          <ol><li><a href="#sec-1">1. 세 권역을 지도 위에 펼치면</a></li><li class="toc-sub"><a href="#sec-2">지도에서 바로 열기</a></li><li><a href="#sec-3">2. 공항에서 서울까지 — 15분에 7,650원</a></li><li><a href="#sec-4">3. 용산 — 국립중앙박물관, 반가사유상 두 점과 뮷즈샵</a></li><li class="toc-sub"><a href="#sec-5">이촌역 2번 출구, 박물관 나들길</a></li><li class="toc-sub"><a href="#sec-6">관람시간과 휴실일 — 2026년 12월 7일은 닫았습니다</a></li><li class="toc-sub"><a href="#sec-7">사유의 방 — 예약 없이, 무료로</a></li><li class="toc-sub"><a href="#sec-8">K-굿즈는 1층과 3층, 매장이 세 곳입니다</a></li><li class="toc-sub"><a href="#sec-9">사진은 거울못과 바깥 계단에서</a></li><li><a href="#sec-10">4. 남산 — N서울타워와 케이블카, 그리고 2027년 1월</a></li><li class="toc-sub"><a href="#sec-11">올라가는 세 가지 방법</a></li><li class="toc-sub"><a href="#sec-12">전망대는 유료, 광장과 공원은 무료</a></li><li class="toc-sub"><a href="#sec-13">2027년 1월 1일~3월 31일, 전망대가 닫습니다</a></li><li class="toc-sub"><a href="#sec-14">영화 속 최종 무대, 실제로는 공연장이 없습니다</a></li><li><a href="#sec-15">5. 종로 — 세계 1위 종로3가, 북촌·낙산·익선동·서순라길</a></li><li class="toc-sub"><a href="#sec-16">세계 1위 동네, 종로3가 — 가장 먼저 꼽힌 것은 밤</a></li><li class="toc-sub"><a href="#sec-17">북촌한옥마을 — 10시부터 17시까지만</a></li><li class="toc-sub"><a href="#sec-18">낙산공원 성곽길 — 24시간 열린 성곽</a></li><li class="toc-sub"><a href="#sec-19">이화벽화마을 — 성곽 아래 골목</a></li><li class="toc-sub"><a href="#sec-20">익선동 한옥거리 — 4번 출구에서 123m</a></li><li class="toc-sub"><a href="#sec-21">서순라길 — 종묘 돌담을 따라</a></li><li class="toc-sub"><a href="#sec-22">경복궁과 서촌 — 시간이 남으면</a></li><li class="toc-sub"><a href="#sec-23">해방촌 신흥시장 — 빌라골목의 감성</a></li><li><a href="#sec-24">6. 영화에 나온 나머지 네 곳 — 강남·한강</a></li><li><a href="#sec-25">7. 클룩에서 미리 사면 얼마인가 — 2026년 12월 7일 확인</a></li><li class="toc-sub"><a href="#sec-26">① AREX 공항철도 직통열차 — 11,500원</a></li><li class="toc-sub"><a href="#sec-27">② N서울타워 전망대 — 25,400원</a></li><li class="toc-sub"><a href="#sec-28">③ 서울 시티투어 버스 도심고궁남산 코스 — 26,500원</a></li><li class="toc-sub"><a href="#sec-29">④ 북촌 한복남 한복 대여 &amp; 사진 촬영 — 17,500원부터</a></li><li><a href="#sec-30">8. 하루 동선 예시 — 08:47 공항 출발, 19:00 남산 야경</a></li><li><a href="#sec-31">9. 사진 찍기 전에 알아야 할 세 가지</a></li><li><a href="#sec-32">10. 정리 — 오늘 정할 네 가지</a></li><li><a href="#sec-33">11. 여러분의 서울 사진을 영종인포에 실어 드립니다</a></li><li class="toc-sub"><a href="#sec-34">함께 보면 좋은 글</a></li><li><a href="#sec-35">출처</a></li></ol>
-        </nav>
-      <div class="post-body">
+        <div class="post-body">
 <p>인천공항에 내렸는데 서울까지 하루가 비었습니다. 남산도, 북촌도, 국립중앙박물관도 가고 싶은데 지하철 노선도를 펴면 어디서부터 손대야 할지 막막합니다. 짐을 숙소나 역 보관소에 맡기고 오후 비행기를 탄다면, 남는 시간은 여섯 시간 남짓입니다.</p>
 <p>그런데 이 공항은 그냥 지나가기 아깝습니다. <strong>넷플릭스 〈오징어 게임〉 시즌2 1화의 오프닝 무대가 바로 인천공항 제1여객터미널(T1)</strong>입니다. 성기훈이 비행기에 오르지 않고 돌아서는 그 장면이 T1에서 찍혔습니다. 오징어 게임 촬영지 8곳은 다음 편에서 따로 다루고, 이 글에서는 공항에서 서울로 들어가는 길을 잡습니다.</p>
 <p>답부터 정리합니다. <strong>인천공항2터미널에서 서울역까지 직통열차로 51분</strong>입니다. 서울역에서 <strong>4호선으로 8분, 이촌역 2번 출구에서 나들길로 5~10분이면 국립중앙박물관</strong>, <strong>1호선으로 3정거장이면 종로3가</strong>, <strong>4호선으로 6정거장이면 혜화(낙산공원)</strong>입니다. 이 세 갈래가 각각 한 권역이라, 하루에 두 권역은 넉넉히 돌 수 있습니다.</p>
@@ -141,7 +155,7 @@
 <div class="callout callout-note"><p class="callout-title">한눈에 보기</p><ul><li><strong>가는 법</strong>: T2 → 서울역 직통열차 51분·13,000원 / 일반열차 66분·5,350원 → 서울 시내 지하철</li><li><strong>세 권역</strong>: 용산(국중박) · 남산(N서울타워) · 종로(북촌·낙산·익선동·종로3가)</li><li><strong>2026년의 종로3가</strong>: 타임아웃 &#x27;세계에서 가장 쿨한 동네&#x27; 1위. 돈화문로 11길 포차는 매일 17시부터</li><li><strong>공항에서 한 장면</strong>: 〈오징어 게임〉 시즌2 1화 오프닝은 인천공항 T1</li><li><strong>12월의 제약</strong>: 북촌 레드존은 10:00~17:00만, 해는 17시 13분에 짐, 국중박은 3·6·9·12월 첫째 월요일 휴실</li><li><strong>꼭 알아둘 소식</strong>: N서울타워 전망대는 2027년 1월 1일~3월 31일 휴장, 사랑의 자물쇠 철거</li><li><strong>표값</strong>: 남산타워 전망대 29,000원, 케이블카 왕복 15,000원, 경복궁 3,000원, 국중박·탑골공원 무료</li></ul></div>
 <h2 id="sec-1">1. 세 권역을 지도 위에 펼치면</h2>
 <p>먼저 위치를 정리합니다. 서울 도심은 한강을 기준으로 위아래가 갈리고, 관광지는 대부분 강북 도심과 용산에 몰려 있습니다.</p>
-<div class="table-wrap"><table><thead><tr><th>권역</th><th>대표 스폿</th><th>가장 가까운 역·출구</th><th>영화 속 장면</th><th>머무는 시간</th></tr></thead><tbody><tr><td>용산</td><td>국립중앙박물관</td><td>4호선·경의중앙선 이촌역 2번 출구</td><td>(박물관 자체는 배경지 아님)</td><td>2시간~반나절</td></tr><tr><td>남산</td><td>N서울타워·남산케이블카</td><td>4호선 회현역 3번 출구 → 케이블카</td><td>사자보이즈 &quot;Your Idol&quot; 최종 무대</td><td>2~3시간</td></tr><tr><td>남산 아래</td><td>명동거리·명동예술극장</td><td>4호선 명동역 6번 출구</td><td>사자보이즈 &quot;Soda Pop&quot; 거리 공연</td><td>1시간</td></tr><tr><td>종로</td><td>북촌한옥마을</td><td>3호선 안국역 3번 출구</td><td>루미와 진우의 첫 만남, &quot;Free&quot;</td><td>1~1시간 30분</td></tr><tr><td>종로</td><td>낙산공원 성곽길</td><td>4호선 혜화역 2번 출구</td><td>루미와 진우의 성곽 대화</td><td>1시간</td></tr><tr><td>종로</td><td>이화벽화마을</td><td>4호선 혜화역 2번 출구</td><td>(낙산 성곽 아래 골목)</td><td>40분</td></tr><tr><td>종로</td><td>익선동 한옥거리</td><td>1·3·5호선 종로3가역 4번 출구</td><td>—</td><td>1시간(식사 포함 2시간)</td></tr><tr><td>종로</td><td>돈화문로 11길 포차 거리</td><td>1·3·5호선 종로3가역 4번 출구 (123m)</td><td>타임아웃이 꼽은 &#x27;세계 1위 동네&#x27;의 밤</td><td>1~2시간(저녁)</td></tr><tr><td>종로</td><td>낙원상가(악기상가·지하시장)</td><td>1·3·5호선 종로3가역 5번 출구 (114m)</td><td>—</td><td>40분~1시간</td></tr><tr><td>종로</td><td>탑골공원</td><td>1·3·5호선 종로3가역 1번 출구 (249m)</td><td>〈오징어 게임〉 시즌2 1화 &#x27;빵과 복권&#x27;</td><td>20~30분</td></tr><tr><td>종로</td><td>서순라길</td><td>1·3·5호선 종로3가역 7번 출구</td><td>—</td><td>30~40분</td></tr><tr><td>종로</td><td>경복궁</td><td>3호선 경복궁역</td><td>진우의 기억 속 궁궐</td><td>1시간 30분</td></tr><tr><td>용산</td><td>해방촌 신흥시장</td><td>6호선 녹사평역 2번 출구</td><td>—</td><td>1시간</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="is-wide"><thead><tr><th>권역</th><th>대표 스폿</th><th>가장 가까운 역·출구</th><th>영화 속 장면</th><th>머무는 시간</th></tr></thead><tbody><tr><td data-label="권역">용산</td><td data-label="대표 스폿">국립중앙박물관</td><td data-label="가장 가까운 역·출구">4호선·경의중앙선 이촌역 2번 출구</td><td data-label="영화 속 장면">(박물관 자체는 배경지 아님)</td><td data-label="머무는 시간">2시간~반나절</td></tr><tr><td data-label="권역">남산</td><td data-label="대표 스폿">N서울타워·남산케이블카</td><td data-label="가장 가까운 역·출구">4호선 회현역 3번 출구 → 케이블카</td><td data-label="영화 속 장면">사자보이즈 &quot;Your Idol&quot; 최종 무대</td><td data-label="머무는 시간">2~3시간</td></tr><tr><td data-label="권역">남산 아래</td><td data-label="대표 스폿">명동거리·명동예술극장</td><td data-label="가장 가까운 역·출구">4호선 명동역 6번 출구</td><td data-label="영화 속 장면">사자보이즈 &quot;Soda Pop&quot; 거리 공연</td><td data-label="머무는 시간">1시간</td></tr><tr><td data-label="권역">종로</td><td data-label="대표 스폿">북촌한옥마을</td><td data-label="가장 가까운 역·출구">3호선 안국역 3번 출구</td><td data-label="영화 속 장면">루미와 진우의 첫 만남, &quot;Free&quot;</td><td data-label="머무는 시간">1~1시간 30분</td></tr><tr><td data-label="권역">종로</td><td data-label="대표 스폿">낙산공원 성곽길</td><td data-label="가장 가까운 역·출구">4호선 혜화역 2번 출구</td><td data-label="영화 속 장면">루미와 진우의 성곽 대화</td><td data-label="머무는 시간">1시간</td></tr><tr><td data-label="권역">종로</td><td data-label="대표 스폿">이화벽화마을</td><td data-label="가장 가까운 역·출구">4호선 혜화역 2번 출구</td><td data-label="영화 속 장면">(낙산 성곽 아래 골목)</td><td data-label="머무는 시간">40분</td></tr><tr><td data-label="권역">종로</td><td data-label="대표 스폿">익선동 한옥거리</td><td data-label="가장 가까운 역·출구">1·3·5호선 종로3가역 4번 출구</td><td data-label="영화 속 장면">—</td><td data-label="머무는 시간">1시간(식사 포함 2시간)</td></tr><tr><td data-label="권역">종로</td><td data-label="대표 스폿">돈화문로 11길 포차 거리</td><td data-label="가장 가까운 역·출구">1·3·5호선 종로3가역 4번 출구 (123m)</td><td data-label="영화 속 장면">타임아웃이 꼽은 &#x27;세계 1위 동네&#x27;의 밤</td><td data-label="머무는 시간">1~2시간(저녁)</td></tr><tr><td data-label="권역">종로</td><td data-label="대표 스폿">낙원상가(악기상가·지하시장)</td><td data-label="가장 가까운 역·출구">1·3·5호선 종로3가역 5번 출구 (114m)</td><td data-label="영화 속 장면">—</td><td data-label="머무는 시간">40분~1시간</td></tr><tr><td data-label="권역">종로</td><td data-label="대표 스폿">탑골공원</td><td data-label="가장 가까운 역·출구">1·3·5호선 종로3가역 1번 출구 (249m)</td><td data-label="영화 속 장면">〈오징어 게임〉 시즌2 1화 &#x27;빵과 복권&#x27;</td><td data-label="머무는 시간">20~30분</td></tr><tr><td data-label="권역">종로</td><td data-label="대표 스폿">서순라길</td><td data-label="가장 가까운 역·출구">1·3·5호선 종로3가역 7번 출구</td><td data-label="영화 속 장면">—</td><td data-label="머무는 시간">30~40분</td></tr><tr><td data-label="권역">종로</td><td data-label="대표 스폿">경복궁</td><td data-label="가장 가까운 역·출구">3호선 경복궁역</td><td data-label="영화 속 장면">진우의 기억 속 궁궐</td><td data-label="머무는 시간">1시간 30분</td></tr><tr><td data-label="권역">용산</td><td data-label="대표 스폿">해방촌 신흥시장</td><td data-label="가장 가까운 역·출구">6호선 녹사평역 2번 출구</td><td data-label="영화 속 장면">—</td><td data-label="머무는 시간">1시간</td></tr></tbody></table></div>
 <p>여기서 헷갈리기 쉬운 게 <strong>경복궁역 출구</strong>입니다. 서촌은 경복궁역 2번 출구(617m)지만, 경복궁 정문은 반대편 출구에서 가깝습니다. 지하철 안내판의 출구 번호를 눈으로 확인하고 나오세요.</p>
 <h3 id="sec-2">지도에서 바로 열기</h3>
 <p>스폿마다 구글 지도 링크를 붙였습니다. 현장에서 길을 잃으면 이 링크를 여는 게 가장 빠릅니다.</p>
@@ -149,7 +163,7 @@
 <blockquote><p><strong>👉 지금 할 일:</strong> 세 권역 중 두 개만 고르기. 박물관+남산이면 용산·남산, 사진이 목적이면 남산·종로입니다.</p></blockquote>
 <h2 id="sec-3">2. 공항에서 서울까지 — 15분에 7,650원</h2>
 <p>인천공항에는 기차역이 두 개 있습니다. 1터미널역과 2터미널역이고, 직통열차는 2터미널을 먼저 떠나 1터미널을 거쳐 서울역으로 갑니다. <strong>1터미널 승차 시각은 2터미널보다 8분 늦습니다.</strong></p>
-<div class="table-wrap"><table><thead><tr><th>구분</th><th>T2→서울역</th><th>요금(어른)</th><th>정차역</th></tr></thead><tbody><tr><td>직통열차</td><td>51분</td><td>13,000원 (클룩 11,500원)</td><td>서울역만</td></tr><tr><td>일반열차</td><td>66분</td><td>5,350원 (교통카드)</td><td>김포공항·홍대입구·공덕 등 중간역 정차</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>구분</th><th>T2→서울역</th><th>요금(어른)</th><th>정차역</th></tr></thead><tbody><tr><td data-label="구분">직통열차</td><td data-label="T2→서울역">51분</td><td data-label="요금(어른)">13,000원 (클룩 11,500원)</td><td data-label="정차역">서울역만</td></tr><tr><td data-label="구분">일반열차</td><td data-label="T2→서울역">66분</td><td data-label="요금(어른)">5,350원 (교통카드)</td><td data-label="정차역">김포공항·홍대입구·공덕 등 중간역 정차</td></tr></tbody></table></div>
 <p>두 열차의 차이는 <strong>15분과 7,650원</strong>입니다. 네 식구가 왕복하면 61,200원 차이이고, 클룩에서 11,500원에 사면 49,200원으로 줄어듭니다. 짐이 많지 않다면 일반열차가 낫습니다. 반대로 캐리어 두 개에 유모차까지 있다면 15분과 좌석은 값을 합니다.</p>
 <p>표는 <strong>T2 지하 1층 교통센터</strong>에서 삽니다. 직통열차는 고객안내센터와 무인발권기, 일반열차는 교통카드 태그입니다. 클룩에서 미리 사면 직통열차가 11,500원이라 1,500원 쌉니다. 다만 6~12세 어린이는 클룩도 11,500원이라, <strong>어린이는 현장에서 9,500원에 사는 게 쌉니다.</strong></p>
 <p>서울역에 내리면 두 가지 길이 있습니다. 4호선·1호선으로 갈아타거나, 서울역 지하 2층 직통열차 고객안내센터에서 도심공항터미널 수속을 하는 길입니다. 관광만 한다면 지하철로 바로 내려가면 됩니다. <strong>서울 시내 지하철 기본운임은 교통카드 기준 1,550원</strong>이고, 직통열차는 별도 승차권이라 이 요금이 따로 붙습니다.</p>
@@ -162,7 +176,7 @@
 <p>서울역에서 오면 4호선으로 <strong>4정거장(8분)</strong> 입니다. 숙대입구·삼각지·신용산을 지나 이촌에서 내리면 됩니다.</p>
 <h3 id="sec-6">관람시간과 휴실일 — 2026년 12월 7일은 닫았습니다</h3>
 <p>2026년 3월 16일부터 개관 시간이 30분 앞당겨졌습니다.</p>
-<div class="table-wrap"><table><thead><tr><th>요일</th><th>관람시간</th><th>입장 마감</th></tr></thead><tbody><tr><td>월·화·목·금·일</td><td>09:30~17:30</td><td>17:00</td></tr><tr><td>수·토</td><td>09:30~21:00</td><td>20:30</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>요일</th><th>관람시간</th><th>입장 마감</th></tr></thead><tbody><tr><td data-label="요일">월·화·목·금·일</td><td data-label="관람시간">09:30~17:30</td><td data-label="입장 마감">17:00</td></tr><tr><td data-label="요일">수·토</td><td data-label="관람시간">09:30~21:00</td><td data-label="입장 마감">20:30</td></tr></tbody></table></div>
 <p>휴관일은 <strong>1월 1일, 설날·추석 당일</strong>입니다. 대신 <strong>3·6·9·12월 첫째 월요일</strong>에는 상설전시관과 특별전시실 1·2를 닫습니다. 2026년 해당일은 6월 1일, 9월 7일, <strong>12월 7일</strong>이었고, 휴실일에도 야외 정원은 열었습니다.</p>
 <p>상설전시는 <strong>무료</strong>입니다. 유료는 특별전뿐입니다.</p>
 <div class="callout callout-warn"><p class="callout-title">2027년 휴실일은 아직 공지 전</p><p>박물관은 2027년 휴관·휴실 일정을 아직 내놓지 않았습니다. 겨울 여행을 계획한다면 방문 전 공식 홈페이지에서 해당 월 첫째 월요일을 확인하세요.</p></div>
@@ -172,7 +186,7 @@
 <p>박물관 로비에서 오른쪽 계단이나 엘리베이터로 2층에 오르면 검은 벽의 전시실이 보입니다. 안내 표지가 잘 되어 있어 헤매지는 않습니다.</p>
 <h3 id="sec-8">K-굿즈는 1층과 3층, 매장이 세 곳입니다</h3>
 <p>굿즈를 사려면 매장 위치를 먼저 알아야 합니다. 같은 박물관 안에서도 파는 곳이 다릅니다.</p>
-<div class="table-wrap"><table><thead><tr><th>매장</th><th>위치</th><th>운영시간</th></tr></thead><tbody><tr><td>상품관 1</td><td>서관 1층 으뜸홀 옆 (02-2077-9769)</td><td>월·화·목·금·일 09:30~17:30, 수·토 09:30~21:00</td></tr><tr><td>상품관 2</td><td>상설전시관 1층 중앙 (02-2077-9771)</td><td>매일 09:30~17:30</td></tr><tr><td>뮷즈 브랜드 홍보관</td><td>상설전시관 3층 중앙</td><td>매일 09:30~17:30 (12:00~13:00 휴점)</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>매장</th><th>위치</th><th>운영시간</th></tr></thead><tbody><tr><td data-label="매장">상품관 1</td><td data-label="위치">서관 1층 으뜸홀 옆 (02-2077-9769)</td><td data-label="운영시간">월·화·목·금·일 09:30~17:30, 수·토 09:30~21:00</td></tr><tr><td data-label="매장">상품관 2</td><td data-label="위치">상설전시관 1층 중앙 (02-2077-9771)</td><td data-label="운영시간">매일 09:30~17:30</td></tr><tr><td data-label="매장">뮷즈 브랜드 홍보관</td><td data-label="위치">상설전시관 3층 중앙</td><td data-label="운영시간">매일 09:30~17:30 (12:00~13:00 휴점)</td></tr></tbody></table></div>
 <p>세 매장 모두 <strong>1월 1일, 설날·추석 당일, 3·6·9·12월 첫째 월요일</strong>에 쉽니다. 12월 7일은 매장도 닫은 날입니다.</p>
 <p>값은 공식 온라인 뮤지엄샵 표시 기준으로, <strong>반가사유상 미니어처 ver.3 65,000원</strong>, <strong>반가사유상 스마트톡 18,000원</strong>, <strong>반가사유상 스프링 수첩 3,000원</strong>입니다. 3,000원짜리 수첩이 가장 가벼운 기념품입니다.</p>
 <div class="callout callout-note"><p class="callout-title">더피를 닮은 까치호랑이, 공식 콜라보는 아닙니다</p><p>영화 속 호랑이 &#x27;더피&#x27;를 닮아 2025년 여름 품절 대란이 났던 상품이 뮷즈의 <strong>까치호랑이 배지</strong>입니다. 다만 박물관은 &quot;K콘텐츠 기반 굿즈 제작을 논의 중이나 확정된 바 없다&quot;고 밝혔습니다(2025년 7월 30일 뉴스핌). 공식 협업 상품으로 오해하지 마세요.</p></div>
@@ -182,11 +196,11 @@
 <blockquote><p><strong>👉 지금 할 일:</strong> 방문 요일의 휴실 여부부터 확인. 월요일이면 그날이 3·6·9·12월 첫째 주인지 보고, 맞으면 국중박을 다른 권역으로 바꾸기.</p></blockquote>
 <h2 id="sec-10">4. 남산 — N서울타워와 케이블카, 그리고 2027년 1월</h2>
 <h3 id="sec-11">올라가는 세 가지 방법</h3>
-<div class="table-wrap"><table><thead><tr><th>방법</th><th>요금(2026년)</th><th>시간·위치</th><th>비고</th></tr></thead><tbody><tr><td>남산케이블카</td><td>왕복 대인 15,000원·소인 11,500원 / 편도 대인 12,000원·소인 9,000원</td><td>10:00~23:00, 하부승강장 서울 중구 소파로 83</td><td>현장 발권, 막차 상부승강장 23:00 출발</td></tr><tr><td>순환버스 01A·01B</td><td>시내버스 요금</td><td>충무로역(3·4호선)·동대입구역(3호선)에서 탑승, 06:30~23:00</td><td>6~9분 간격</td></tr><tr><td>도보</td><td>무료</td><td>남산공원 산책로</td><td>경사·계단 있음</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>방법</th><th>요금(2026년)</th><th>시간·위치</th><th>비고</th></tr></thead><tbody><tr><td data-label="방법">남산케이블카</td><td data-label="요금(2026년)">왕복 대인 15,000원·소인 11,500원 / 편도 대인 12,000원·소인 9,000원</td><td data-label="시간·위치">10:00~23:00, 하부승강장 서울 중구 소파로 83</td><td data-label="비고">현장 발권, 막차 상부승강장 23:00 출발</td></tr><tr><td data-label="방법">순환버스 01A·01B</td><td data-label="요금(2026년)">시내버스 요금</td><td data-label="시간·위치">충무로역(3·4호선)·동대입구역(3호선)에서 탑승, 06:30~23:00</td><td data-label="비고">6~9분 간격</td></tr><tr><td data-label="방법">도보</td><td data-label="요금(2026년)">무료</td><td data-label="시간·위치">남산공원 산책로</td><td data-label="비고">경사·계단 있음</td></tr></tbody></table></div>
 <p>지하철만으로 오면 <strong>4호선 회현역 3번 출구</strong>에서 케이블카 승강장까지 도보 약 9분(554m)입니다. 오르막이라 캐리어가 있으면 힘듭니다. 짐은 서울역 물품보관함이나 숙소에 두고 오세요.</p>
 <h3 id="sec-12">전망대는 유료, 광장과 공원은 무료</h3>
 <p>N서울타워 주소는 <strong>서울 용산구 남산공원길 105</strong>입니다. 타워 광장과 남산공원은 입장권 없이 오갈 수 있고, <strong>전망대만 표를 삽니다.</strong></p>
-<div class="table-wrap"><table><thead><tr><th>구분</th><th>내용</th></tr></thead><tbody><tr><td>전망대 운영</td><td>평일 10:00~22:30, 주말 10:00~23:00 (마감 30분 전 입장 마감)</td></tr><tr><td>전망대 요금</td><td>대인(만 13세 이상) 29,000원, 소인(만 3~12세)·경로(만 65세 이상) 23,000원</td></tr><tr><td>휴무</td><td>연중무휴 (2027년 1~3월 공사 휴장 제외)</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>구분</th><th>내용</th></tr></thead><tbody><tr><td data-label="구분">전망대 운영</td><td data-label="내용">평일 10:00~22:30, 주말 10:00~23:00 (마감 30분 전 입장 마감)</td></tr><tr><td data-label="구분">전망대 요금</td><td data-label="내용">대인(만 13세 이상) 29,000원, 소인(만 3~12세)·경로(만 65세 이상) 23,000원</td></tr><tr><td data-label="구분">휴무</td><td data-label="내용">연중무휴 (2027년 1~3월 공사 휴장 제외)</td></tr></tbody></table></div>
 <h3 id="sec-13">2027년 1월 1일~3월 31일, 전망대가 닫습니다</h3>
 <p>2026년 12월 3일 YTN은 남산서울타워를 <strong>2027년 1월부터 3월까지 약 3개월간 휴장</strong>한다고 발표했습니다. 준공 50여 년 만의 리뉴얼로, 노후 설비를 전면 교체하고 내부 동선을 고칩니다.</p>
 <ul><li><strong>휴장 대상</strong>: 타워 전망대 (약 3개월)</li><li><strong>정상 운영</strong>: 타워 하단 본관동 서울타워플라자의 식당·커피숍</li><li><strong>함께 사라지는 것</strong>: 남산의 명물 <strong>&#x27;사랑의 자물쇠&#x27;</strong> — 이번 공사에 전면 철거</li><li><strong>재개장</strong>: &quot;2027년 봄&quot;이라는 발표만 있고 정확한 날짜는 미정</li></ul>
@@ -232,7 +246,7 @@
 <blockquote><p><strong>👉 지금 할 일:</strong> 종로 권역은 &quot;익선동 점심 → 서순라길 → 안국역 → 북촌 → (해 지기 전) 낙산&quot; 순서로 시간표를 짜기. 북촌이 17시에 닫히므로 순서를 바꾸면 안 됩니다. 밤을 종로에서 보낸다면 낙산 대신 17시에 돈화문로 11길 포차로 돌아오세요.</p></blockquote>
 <h2 id="sec-24">6. 영화에 나온 나머지 네 곳 — 강남·한강</h2>
 <p>하루에 다 돌 수는 없지만, 숙소가 강남 쪽이거나 시간이 하루 더 있다면 이어 볼 만합니다.</p>
-<div class="table-wrap"><table><thead><tr><th>장소</th><th>영화 속 장면</th><th>주소</th><th>가까운 역</th></tr></thead><tbody><tr><td>코엑스 K-POP스퀘어</td><td>헌트릭스 &quot;Golden&quot; 공개, 사자보이즈 초대 영상이 걸린 3D 전광판</td><td>서울 강남구 영동대로 513</td><td>2호선 삼성역 6번 출구, 9호선 봉은사역 7번 출구</td></tr><tr><td>서울올림픽주경기장</td><td>헌트릭스 &quot;How It&#x27;s Done&quot; 오프닝 무대</td><td>서울 송파구 올림픽로 25</td><td>2·9호선 종합운동장역</td></tr><tr><td>롯데월드타워(서울스카이)</td><td>헌트릭스 숙소 펜트하우스의 모티브</td><td>서울 송파구 올림픽로 300, 117~123층</td><td>2·8호선 잠실역 2번 출구</td></tr><tr><td>청담대교·자양역</td><td>한강 위 지하철에서 벌어지는 전투, 영화 속 &#x27;섬유원지역&#x27;</td><td>서울 광진구 능동로 10(자양역) / 청담대교</td><td>7호선 자양역 2번 출구</td></tr><tr><td>명동거리</td><td>사자보이즈 &quot;Soda Pop&quot; 거리 공연</td><td>서울 중구 명동길 35 명동예술극장 일대</td><td>4호선 명동역 6번 출구, 2호선 을지로입구역 6번 출구</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>장소</th><th>영화 속 장면</th><th>주소</th><th>가까운 역</th></tr></thead><tbody><tr><td data-label="장소">코엑스 K-POP스퀘어</td><td data-label="영화 속 장면">헌트릭스 &quot;Golden&quot; 공개, 사자보이즈 초대 영상이 걸린 3D 전광판</td><td data-label="주소">서울 강남구 영동대로 513</td><td data-label="가까운 역">2호선 삼성역 6번 출구, 9호선 봉은사역 7번 출구</td></tr><tr><td data-label="장소">서울올림픽주경기장</td><td data-label="영화 속 장면">헌트릭스 &quot;How It&#x27;s Done&quot; 오프닝 무대</td><td data-label="주소">서울 송파구 올림픽로 25</td><td data-label="가까운 역">2·9호선 종합운동장역</td></tr><tr><td data-label="장소">롯데월드타워(서울스카이)</td><td data-label="영화 속 장면">헌트릭스 숙소 펜트하우스의 모티브</td><td data-label="주소">서울 송파구 올림픽로 300, 117~123층</td><td data-label="가까운 역">2·8호선 잠실역 2번 출구</td></tr><tr><td data-label="장소">청담대교·자양역</td><td data-label="영화 속 장면">한강 위 지하철에서 벌어지는 전투, 영화 속 &#x27;섬유원지역&#x27;</td><td data-label="주소">서울 광진구 능동로 10(자양역) / 청담대교</td><td data-label="가까운 역">7호선 자양역 2번 출구</td></tr><tr><td data-label="장소">명동거리</td><td data-label="영화 속 장면">사자보이즈 &quot;Soda Pop&quot; 거리 공연</td><td data-label="주소">서울 중구 명동길 35 명동예술극장 일대</td><td data-label="가까운 역">4호선 명동역 6번 출구, 2호선 을지로입구역 6번 출구</td></tr></tbody></table></div>
 <p>두 가지는 미리 알아야 헛걸음하지 않습니다.</p>
 <p><strong>서울올림픽주경기장은 리모델링 공사 중입니다.</strong> 2023년 11월 시작된 공사가 <strong>2026년 12월 30일까지</strong> 예정돼 있습니다. 외관과 주변 공원은 볼 수 있지만, 경기장 안으로 들어가는 관람은 기대하기 어렵습니다.</p>
 <p><strong>청담대교는 다리 위를 걸어서 건너는 관광지가 아닙니다.</strong> 영화의 전투 장면은 7호선 자양역~청담역 구간과 청담대교를 그린 것이고, 실제로는 자양역 인근이나 뚝섬한강공원에서 다리와 한강을 바라보는 쪽이 현실적입니다.</p>
@@ -256,7 +270,7 @@
 <blockquote><p><strong>👉 지금 할 일:</strong> 날짜가 정해졌으면 ②(전망대)는 12월 사용으로 사기. 날짜가 흔들리면 취소 불가 조건을 보고 현장 구매로 돌리기.</p></blockquote>
 <h2 id="sec-30">8. 하루 동선 예시 — 08:47 공항 출발, 19:00 남산 야경</h2>
 <p>환승 대기와 식사 시간을 넣은 예시입니다. 열차 시각은 2026년 10월 23일 개정 시간표 기준입니다.</p>
-<div class="table-wrap"><table><thead><tr><th>시각</th><th>장소</th><th>할 일</th></tr></thead><tbody><tr><td>08:47</td><td>인천공항2터미널역</td><td>직통열차 탑승 (클룩 11,500원)</td></tr><tr><td>09:38</td><td>서울역</td><td>4호선 환승, 이촌역 2번 출구</td></tr><tr><td>10:00</td><td>국립중앙박물관</td><td>사유의 방(2층) → 상품관 1</td></tr><tr><td>12:10</td><td>이촌역</td><td>4호선 → 서울역 → 1호선 종로3가</td></tr><tr><td>12:50</td><td>익선동</td><td>점심, 골목 사진</td></tr><tr><td>14:00</td><td>서순라길</td><td>종묘 돌담 산책 (7번 출구 방향)</td></tr><tr><td>14:40</td><td>종로3가역</td><td>3호선 → 안국역</td></tr><tr><td>14:50</td><td>북촌한옥마을</td><td>17시 제한 전 관람 (3번 출구 516m)</td></tr><tr><td>16:00</td><td>안국역</td><td>3호선 충무로 → 4호선 회현역</td></tr><tr><td>16:30</td><td>남산케이블카 승강장</td><td>왕복 15,000원, 일몰 17:13</td></tr><tr><td>17:30</td><td>N서울타워 광장</td><td>야경 촬영 (전망대는 29,000원 별도)</td></tr><tr><td>19:00</td><td>회현역</td><td>명동에서 저녁</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>시각</th><th>장소</th><th>할 일</th></tr></thead><tbody><tr><td data-label="시각">08:47</td><td data-label="장소">인천공항2터미널역</td><td data-label="할 일">직통열차 탑승 (클룩 11,500원)</td></tr><tr><td data-label="시각">09:38</td><td data-label="장소">서울역</td><td data-label="할 일">4호선 환승, 이촌역 2번 출구</td></tr><tr><td data-label="시각">10:00</td><td data-label="장소">국립중앙박물관</td><td data-label="할 일">사유의 방(2층) → 상품관 1</td></tr><tr><td data-label="시각">12:10</td><td data-label="장소">이촌역</td><td data-label="할 일">4호선 → 서울역 → 1호선 종로3가</td></tr><tr><td data-label="시각">12:50</td><td data-label="장소">익선동</td><td data-label="할 일">점심, 골목 사진</td></tr><tr><td data-label="시각">14:00</td><td data-label="장소">서순라길</td><td data-label="할 일">종묘 돌담 산책 (7번 출구 방향)</td></tr><tr><td data-label="시각">14:40</td><td data-label="장소">종로3가역</td><td data-label="할 일">3호선 → 안국역</td></tr><tr><td data-label="시각">14:50</td><td data-label="장소">북촌한옥마을</td><td data-label="할 일">17시 제한 전 관람 (3번 출구 516m)</td></tr><tr><td data-label="시각">16:00</td><td data-label="장소">안국역</td><td data-label="할 일">3호선 충무로 → 4호선 회현역</td></tr><tr><td data-label="시각">16:30</td><td data-label="장소">남산케이블카 승강장</td><td data-label="할 일">왕복 15,000원, 일몰 17:13</td></tr><tr><td data-label="시각">17:30</td><td data-label="장소">N서울타워 광장</td><td data-label="할 일">야경 촬영 (전망대는 29,000원 별도)</td></tr><tr><td data-label="시각">19:00</td><td data-label="장소">회현역</td><td data-label="할 일">명동에서 저녁</td></tr></tbody></table></div>
 <p>이 코스는 <strong>국중박 1시간 40분, 종로 3시간, 남산 2시간 30분</strong>입니다. 박물관을 제대로 보려면 하루를 다 써야 하니, 그때는 종로를 빼고 <strong>국중박+남산</strong>으로 두 권역만 도세요.</p>
 <p>반대로 사진이 목적이라면 <strong>북촌(낮) → 익선동(점심) → 낙산(일몰)</strong> 으로 종로에 몰고, 남산은 다음 날로 미루는 편이 낫습니다.</p>
 <p>종로에서 밤까지 보려면 표의 16:00 줄을 이렇게 바꿉니다. 안국역에서 3호선으로 종로3가역에 내려 <strong>17:00 돈화문로 11길 포차</strong>, 18:30 <strong>낙원상가 지하시장</strong>에서 막걸리 한 잔, 20:00 <strong>탑골공원</strong> 담장 산책, 21:00 종로3가역. 남산 야경은 포기하고 다음 날 아침으로 옮기는 선택입니다.</p>
@@ -290,17 +304,30 @@
 <h2 id="sec-35">출처</h2>
 <ul><li>넷플릭스 투둠(Netflix Tudum), 「Explore Seoul with This Guide to the Real Locations of KPop Demon Hunters」(2025-12-05): <a href="https://www.netflix.com/tudum/articles/kpop-demon-hunters-locations-guide">https://www.netflix.com/tudum/articles/kpop-demon-hunters-locations-guide</a></li><li>서울시 공식블로그, 「케이팝 데몬 헌터스 속 서울 명소 모음」(2025-07-11) — 장소별 주소·지하철 출구</li><li>서울사랑, 「〈케데헌〉 성지를 순례하며」(2025년 9월) — 도심·강남 두 루트: <a href="https://love.seoul.go.kr/articles/10401">https://love.seoul.go.kr/articles/10401</a></li><li>Time Out, 「The 40 Coolest Neighbourhoods in the World in 2026」(2026-09-16) — 1위 종로3가, 돈화문로 11길 포차·서순라길: <a href="https://www.timeout.com/travel/coolest-neighbourhoods-in-the-world-2026">https://www.timeout.com/travel/coolest-neighbourhoods-in-the-world-2026</a></li><li>Time Out, 「Seoul&#x27;s Jongno 3-ga named the coolest neighbourhood in the world by Time Out」(2026-09-15): <a href="https://www.timeout.com/about/latest-news/seouls-jongno-3-ga-named-the-coolest-neighbourhood-in-the-world-by-time-out-091526">https://www.timeout.com/about/latest-news/seouls-jongno-3-ga-named-the-coolest-neighbourhood-in-the-world-by-time-out-091526</a></li><li>Time Out, 「Jongno 3-ga: Why this Seoul neighbourhood is the coolest in the world in 2026」(2026-09-17) — 포차 17시, 익선동·서순라길: <a href="https://www.timeout.com/news/jongno-3-ga-why-this-seoul-neighbourhood-is-the-coolest-in-the-world-in-2026-091726">https://www.timeout.com/news/jongno-3-ga-why-this-seoul-neighbourhood-is-the-coolest-in-the-world-in-2026-091726</a></li><li>연합뉴스, 「세계가 주목한 서울 골목은…종로3가, 英 타임아웃 &#x27;최고동네&#x27; 1위」(2026-09-23): <a href="https://www.yna.co.kr/view/AKR20260923170800004">https://www.yna.co.kr/view/AKR20260923170800004</a></li><li>Visit Seoul, 낙원악기상가(삼일대로 428, 종로3가역 5번 출구 114m, 평일·토 10:00~19:30, 일요일 일부 매장): <a href="https://korean.visitseoul.net/shopping/낙원악기상가/KOP009721">https://korean.visitseoul.net/shopping/낙원악기상가/KOP009721</a></li><li>Visit Seoul, 탑골공원(종로 99, 종로3가역 1번 출구 249m, 24시간·무료, 원각사지 10층석탑): <a href="https://korean.visitseoul.net/attractions/탑골공원/KOP001577">https://korean.visitseoul.net/attractions/탑골공원/KOP001577</a></li><li>서울시 미디어허브 〈내 손안에 서울〉, 「장안의 화제 &#x27;케이팝 데몬 헌터스&#x27; 따라 떠나는 서울 여행」(2025-08-08) — 〈오징어 게임〉 시즌2 1화 탑골공원 &#x27;빵과 복권&#x27;</li><li>NOL World, 「Squid Game 2 Filming Locations in Korea」(2025-01-03) — 1화 오프닝 인천공항 제1여객터미널(T1)</li><li>Elite Daily, 「Where Was &#x27;Squid Game&#x27; Filmed? Season 2 Was All Over South Korea」(2025-01-07) — 시즌2 1화 T1 촬영</li><li>Visit Seoul, 익선동 한옥거리(돈화문로11가길 17, 종로3가역 4번 출구 123m): <a href="https://korean.visitseoul.net/area/익선동한옥거리/KOP037008">https://korean.visitseoul.net/area/익선동한옥거리/KOP037008</a></li><li>Visit Seoul, 서순라길(서순라길 75, 종로3가역 7번 출구 250m): <a href="https://korean.visitseoul.net/area/서순라길/KOP036973">https://korean.visitseoul.net/area/서순라길/KOP036973</a></li><li>Visit Seoul, 북촌한옥마을(계동길 37, 안국역 3번 출구 516m, 관람 10:00~17:00): <a href="https://korean.visitseoul.net/area/북촌한옥마을/KOP000261">https://korean.visitseoul.net/area/북촌한옥마을/KOP000261</a></li><li>종로문화플랫폼, 북촌 특별관리지역 레드존 안내(북촌로11길 일대 34,000㎡, 과태료 10만원, 2025-03-01 시행): <a href="https://culture.jongno.go.kr/media/ko/conts/111/web.do">https://culture.jongno.go.kr/media/ko/conts/111/web.do</a></li><li>Visit Seoul, 낙산공원(낙산길 41, 24시간, 혜화역 2번 출구 도보 9분): <a href="https://korean.visitseoul.net/tours/서울-도보관광-소개-낙산공원-걷기/KON031917">https://korean.visitseoul.net/tours/서울-도보관광-소개-낙산공원-걷기/KON031917</a></li><li>Visit Seoul, 이화벽화마을(이화장길 70-11, 혜화역 2번 출구 764m): <a href="https://korean.visitseoul.net/nature/IhwaMuralVillage/KOPz90c1l">https://korean.visitseoul.net/nature/IhwaMuralVillage/KOPz90c1l</a></li><li>Visit Seoul, 서촌한옥마을(필운대로 45, 경복궁역 2번 출구 617m): <a href="https://korean.visitseoul.net/attractions/SeochonHanokVillage/KOPhyd9ee">https://korean.visitseoul.net/attractions/SeochonHanokVillage/KOPhyd9ee</a></li><li>Visit Seoul, 해방촌 신흥시장(신흥로 95-9, 녹사평역 2번 출구 1.1km): <a href="https://korean.visitseoul.net/shopping/해방촌-신흥시장/KOP037951">https://korean.visitseoul.net/shopping/해방촌-신흥시장/KOP037951</a></li><li>Visit Seoul, 남산서울타워(남산공원길 105, 전망대 29,000원, 케이블카 2026년 요금): <a href="https://korean.visitseoul.net/citycenter/남산서울타워/KOP000036">https://korean.visitseoul.net/citycenter/남산서울타워/KOP000036</a></li><li>Visit Seoul, 서울올림픽주경기장(올림픽로 25, 리모델링 2026년 12월 준공 예정): <a href="https://korean.visitseoul.net/entertainment/SeoulOlympicStadium/KOP67o3xb">https://korean.visitseoul.net/entertainment/SeoulOlympicStadium/KOP67o3xb</a></li><li>국립중앙박물관, 운영시간 변경 안내(2026-03-16부터 09:30 개관, 3·6·9·12월 첫째 월요일 휴실): <a href="https://www.museum.go.kr">https://www.museum.go.kr</a></li><li>연합뉴스, 「국중박, 다음 달부터 30분 일찍 문 연다」(2026-02-03): <a href="https://www.yna.co.kr/view/AKR20260203046351005">https://www.yna.co.kr/view/AKR20260203046351005</a></li><li>국립박물관문화재단, 박물관상품관 이용안내(상품관 1·2, 뮷즈 홍보관 위치·운영시간): <a href="https://www.nmf.or.kr/user/sub/20181019151938138100_contents.do">https://www.nmf.or.kr/user/sub/20181019151938138100_contents.do</a></li><li>국립박물관문화재단 공식 온라인 뮤지엄샵, 반가사유상 미니어처 ver.3 65,000원·스마트톡 18,000원·스프링 수첩 3,000원: <a href="https://www.museumshop.or.kr">https://www.museumshop.or.kr</a></li><li>뉴스핌, 「&#x27;까치호랑이 배지&#x27; 등에 핫플된 국립중앙박물관」(2025-07-30) — 공식 협업 논의 중, 확정된 바 없음</li><li>남산케이블카 공식, 운행시간·막차 안내: <a href="http://www.cablecar.co.kr">http://www.cablecar.co.kr</a></li><li>연합뉴스, 「남산서울타워 내년 1∼3월 문 닫는다」(2026-12-03): <a href="https://www.yna.co.kr/view/AKR20261203072900005">https://www.yna.co.kr/view/AKR20261203072900005</a></li><li>궁능유적본부, 경복궁 관람시간·요금(화요일 휴궁, 2026년 12월 09:00~17:00, 3,000원): <a href="https://royal.khs.go.kr/ROYAL/contents/R702000000.do?schGroupCode=gbg">https://royal.khs.go.kr/ROYAL/contents/R702000000.do?schGroupCode=gbg</a></li><li>공항철도(AREX), 직통열차 소개·시각표(51분, 13,000원): <a href="https://www.airportrailroad.com/train/express/introduce">https://www.airportrailroad.com/train/express/introduce</a></li><li>서울시 물가정보, 지하철 기본요금 1,550원(교통카드): <a href="https://sftc.seoul.go.kr/seoul/mulga/main/contents.do?menuNo=200021">https://sftc.seoul.go.kr/seoul/mulga/main/contents.do?menuNo=200021</a></li><li>서울시 체육시설관리사업소, 잠실종합운동장 대관안내(올림픽주경기장 리모델링 공사): <a href="https://stadium.seoul.go.kr/reserve/jamsil/reserv-info">https://stadium.seoul.go.kr/reserve/jamsil/reserv-info</a></li><li>클룩, AREX 직통열차(11,500원)·N서울타워 전망대(25,400원)·시티투어 버스(26,500원)·북촌 한복남(17,500원부터) — 2026년 12월 7일 상품 페이지 확인(제휴 링크)</li><li>서울 일몰 2026년 12월 8일 17:13: <a href="https://sunrise.vallis.info/en/cm/seoul-12.html">https://sunrise.vallis.info/en/cm/seoul-12.html</a></li></ul>
 <p><strong>확인일: 2026년 12월 7일.</strong> 주소·출구는 서울시 공식 관광 안내와 지도에서, 운영시간·요금은 각 시설 공식 홈페이지에서 확인했습니다. 타임아웃 순위는 2026년 9월 발표 내용을 그대로 적었고, 포차 거리 운영은 매장·노점별로 달라 현장에서 확인해야 합니다. 클룩 금액은 같은 날 상품 페이지에 표시된 값이고, 공사·휴장 일정은 발표 내용을 그대로 적었습니다. 방문 전날에는 시설 공지에서 한 번 더 확인하세요.</p>
-      </div>
-      <div class="post-foot">
-        <p class="post-foot-note">이 글은 2026년 12월 7일 (월) 기준으로 공개된 자료를 확인해 정리했습니다. 일정·영업시간은 사정으로 바뀔 수 있으니 방문 전에 확인하세요.</p>
-        <div class="post-tags"><span class="tag">#케이팝데몬헌터스</span><span class="tag">#서울성지</span><span class="tag">#종로3가</span><span class="tag">#타임아웃세계1위</span><span class="tag">#돈화문로11길포차</span><span class="tag">#낙원상가</span><span class="tag">#탑골공원</span><span class="tag">#국립중앙박물관</span><span class="tag">#N서울타워</span><span class="tag">#북촌한옥마을</span><span class="tag">#익선동</span><span class="tag">#서순라길</span><span class="tag">#낙산공원</span><span class="tag">#오징어게임2인천공항</span><span class="tag">#인천공항서울</span><span class="tag">#공항철도</span><span class="tag">#클룩서울</span></div>
-      </div>
-      <aside class="related">
-        <h2 class="side-title">함께 읽으면 좋은 글</h2>
-        <ul><li><a href="../posts/2026-12-02-drt-naming-christmas-lights.html">영종구 DRT 이름 공모 12월 15일까지, 크리스마스 조명 9곳</a><span>2026년 12월 2일 (수) · 교통·공고</span></li><li><a href="../posts/2026-12-08-incheon-airport-t2-duty-free-pickup-location.html">인천공항 T2 면세품 인도장, 3층이 아니라 2층입니다 — 274·225번 게이트 에스컬레이터 내려가는 길</a><span>2026년 12월 8일 (화) · 교통·공고</span></li><li><a href="../posts/2026-12-07-strong-wind-flight-cancellation-compensation.html">강풍 비행기 결항 보상, 항공사 0원일 때 돈 받는 3곳</a><span>2026년 12월 7일 (월) · 교통·공고</span></li><li><a href="../posts/2026-12-07-incheon-airport-coat-storage-fee.html">인천공항 외투보관 T1·T2 3박4일 1만원, KE 탑승권이면 0원</a><span>2026년 12월 7일 (월) · 교통·공고</span></li><li><a href="../posts/2026-12-07-car-fine-check-20-percent-discount.html">자동차 과태료 조회 이파인·위택스 3곳, 안 내면 4만원이 7만원</a><span>2026년 12월 7일 (월) · 생활소식</span></li></ul>
+        </div>
+        <div class="post-foot">
+          <p class="post-foot-note">이 글은 2026년 12월 7일 (월) 기준으로 공개된 자료를 확인해 정리했습니다. 일정·영업시간은 사정으로 바뀔 수 있으니 방문 전에 확인하세요.</p>
+          <div class="post-tags"><span class="tag">#케이팝데몬헌터스</span><span class="tag">#서울성지</span><span class="tag">#종로3가</span><span class="tag">#타임아웃세계1위</span><span class="tag">#돈화문로11길포차</span><span class="tag">#낙원상가</span><span class="tag">#탑골공원</span><span class="tag">#국립중앙박물관</span><span class="tag">#N서울타워</span><span class="tag">#북촌한옥마을</span><span class="tag">#익선동</span><span class="tag">#서순라길</span><span class="tag">#낙산공원</span><span class="tag">#오징어게임2인천공항</span><span class="tag">#인천공항서울</span><span class="tag">#공항철도</span><span class="tag">#클룩서울</span></div>
+        </div>
+        <aside class="related">
+          <h2 class="side-title">함께 읽으면 좋은 글</h2>
+          <ul><li><a href="../posts/2026-12-02-drt-naming-christmas-lights.html">영종구 DRT 이름 공모 12월 15일까지, 크리스마스 조명 9곳</a><span>2026년 12월 2일 (수) · 교통·공고</span></li><li><a href="../posts/2026-12-08-incheon-airport-t2-duty-free-pickup-location.html">인천공항 T2 면세품 인도장, 3층이 아니라 2층입니다 — 274·225번 게이트 에스컬레이터 내려가는 길</a><span>2026년 12월 8일 (화) · 교통·공고</span></li><li><a href="../posts/2026-12-07-strong-wind-flight-cancellation-compensation.html">강풍 비행기 결항 보상, 항공사 0원일 때 돈 받는 3곳</a><span>2026년 12월 7일 (월) · 교통·공고</span></li><li><a href="../posts/2026-12-07-incheon-airport-coat-storage-fee.html">인천공항 외투보관 T1·T2 3박4일 1만원, KE 탑승권이면 0원</a><span>2026년 12월 7일 (월) · 교통·공고</span></li></ul>
+        </aside>
+        <nav class="prev-next" aria-label="이전·다음 글"><a class="pn-prev" href="../posts/2026-12-07-strong-wind-flight-cancellation-compensation.html"><span>최신 글</span>강풍 비행기 결항 보상, 항공사 0원일 때 돈 받는 3곳</a><a class="pn-next" href="../posts/2026-12-07-incheon-airport-coat-storage-fee.html"><span>이전 글</span>인천공항 외투보관 T1·T2 3박4일 1만원, KE 탑승권이면 0원</a></nav>
+      </article>
+      <aside class="post-rail">
+        <nav class="toc" data-toc aria-label="글 목차">
+          <p class="toc-h">이 글에서</p>
+          <ol><li><a href="#sec-1">1. 세 권역을 지도 위에 펼치면</a></li><li class="toc-sub"><a href="#sec-2">지도에서 바로 열기</a></li><li><a href="#sec-3">2. 공항에서 서울까지 — 15분에 7,650원</a></li><li><a href="#sec-4">3. 용산 — 국립중앙박물관, 반가사유상 두 점과 뮷즈샵</a></li><li class="toc-sub"><a href="#sec-5">이촌역 2번 출구, 박물관 나들길</a></li><li class="toc-sub"><a href="#sec-6">관람시간과 휴실일 — 2026년 12월 7일은 닫았습니다</a></li><li class="toc-sub"><a href="#sec-7">사유의 방 — 예약 없이, 무료로</a></li><li class="toc-sub"><a href="#sec-8">K-굿즈는 1층과 3층, 매장이 세 곳입니다</a></li><li class="toc-sub"><a href="#sec-9">사진은 거울못과 바깥 계단에서</a></li><li><a href="#sec-10">4. 남산 — N서울타워와 케이블카, 그리고 2027년 1월</a></li><li class="toc-sub"><a href="#sec-11">올라가는 세 가지 방법</a></li><li class="toc-sub"><a href="#sec-12">전망대는 유료, 광장과 공원은 무료</a></li><li class="toc-sub"><a href="#sec-13">2027년 1월 1일~3월 31일, 전망대가 닫습니다</a></li><li class="toc-sub"><a href="#sec-14">영화 속 최종 무대, 실제로는 공연장이 없습니다</a></li><li><a href="#sec-15">5. 종로 — 세계 1위 종로3가, 북촌·낙산·익선동·서순라길</a></li><li class="toc-sub"><a href="#sec-16">세계 1위 동네, 종로3가 — 가장 먼저 꼽힌 것은 밤</a></li><li class="toc-sub"><a href="#sec-17">북촌한옥마을 — 10시부터 17시까지만</a></li><li class="toc-sub"><a href="#sec-18">낙산공원 성곽길 — 24시간 열린 성곽</a></li><li class="toc-sub"><a href="#sec-19">이화벽화마을 — 성곽 아래 골목</a></li><li class="toc-sub"><a href="#sec-20">익선동 한옥거리 — 4번 출구에서 123m</a></li><li class="toc-sub"><a href="#sec-21">서순라길 — 종묘 돌담을 따라</a></li><li class="toc-sub"><a href="#sec-22">경복궁과 서촌 — 시간이 남으면</a></li><li class="toc-sub"><a href="#sec-23">해방촌 신흥시장 — 빌라골목의 감성</a></li><li><a href="#sec-24">6. 영화에 나온 나머지 네 곳 — 강남·한강</a></li><li><a href="#sec-25">7. 클룩에서 미리 사면 얼마인가 — 2026년 12월 7일 확인</a></li><li class="toc-sub"><a href="#sec-26">① AREX 공항철도 직통열차 — 11,500원</a></li><li class="toc-sub"><a href="#sec-27">② N서울타워 전망대 — 25,400원</a></li><li class="toc-sub"><a href="#sec-28">③ 서울 시티투어 버스 도심고궁남산 코스 — 26,500원</a></li><li class="toc-sub"><a href="#sec-29">④ 북촌 한복남 한복 대여 &amp; 사진 촬영 — 17,500원부터</a></li><li><a href="#sec-30">8. 하루 동선 예시 — 08:47 공항 출발, 19:00 남산 야경</a></li><li><a href="#sec-31">9. 사진 찍기 전에 알아야 할 세 가지</a></li><li><a href="#sec-32">10. 정리 — 오늘 정할 네 가지</a></li><li><a href="#sec-33">11. 여러분의 서울 사진을 영종인포에 실어 드립니다</a></li><li class="toc-sub"><a href="#sec-34">함께 보면 좋은 글</a></li><li><a href="#sec-35">출처</a></li></ol>
+        </nav>
+        <div class="rail-cta">
+          <h4>주차요금, 미리 계산해 두세요</h4>
+          <p>출차 시각만 넣으면 인천공항·운서역 요금과 감면액이 바로 나옵니다.</p>
+          <a class="btn-pri" href="../parking-calculator.html">주차요금 계산하기</a>
+          <a class="rail-link" href="../deadline.html">마감 캘린더 보기 →</a>
+        </div>
       </aside>
-      <nav class="prev-next" aria-label="이전·다음 글"><a class="pn-prev" href="../posts/2026-12-07-strong-wind-flight-cancellation-compensation.html"><span>최신 글</span>강풍 비행기 결항 보상, 항공사 0원일 때 돈 받는 3곳</a><a class="pn-next" href="../posts/2026-12-07-incheon-airport-coat-storage-fee.html"><span>이전 글</span>인천공항 외투보관 T1·T2 3박4일 1만원, KE 탑승권이면 0원</a></nav>
-    </article>
+    </div>
   </div>
   </main>
 
@@ -456,6 +483,34 @@
         }
       });
     });
+
+    // 글 상세 목차: 모바일 접기/펴기 + 읽는 위치 표시
+    document.querySelectorAll('[data-toc-toggle]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var box = document.getElementById(btn.getAttribute('aria-controls'));
+        if (!box) { return; }
+        var open = box.hasAttribute('hidden');
+        if (open) { box.removeAttribute('hidden'); } else { box.setAttribute('hidden', ''); }
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    });
+
+    var tocLinks = Array.prototype.slice.call(document.querySelectorAll('[data-toc] a[href^="#"]'));
+    var headings = tocLinks.map(function (a) {
+      return document.getElementById(a.getAttribute('href').slice(1));
+    });
+    if (tocLinks.length && 'IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) { return; }
+          var id = entry.target.id;
+          tocLinks.forEach(function (a) {
+            a.classList.toggle('on', a.getAttribute('href') === '#' + id);
+          });
+        });
+      }, { rootMargin: '-96px 0px -70% 0px', threshold: 0 });
+      headings.forEach(function (h) { if (h) { io.observe(h); } });
+    }
   })();
   </script>
 </body>

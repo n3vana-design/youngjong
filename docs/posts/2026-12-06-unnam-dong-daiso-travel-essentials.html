@@ -25,17 +25,19 @@
   <meta name="twitter:title" content="출국 전 인천공항 다이소, TSA 자물쇠 2,000원에 끝내는 준비물 20 — 영종인포">
   <meta name="twitter:description" content="인천 영종구 운남동 다이소(e에브리데이인천영종점, 흰바위로 284·운서역 푸르지오 더 스카이 아파트 앞 디딤돌프라자)는 10:00~23:00 운영하고 T2에서 차로 20분입니다. TSA 3다이얼 자물쇠 2,000원, 여권케이스 1,000원, 방수팩 2,000원, 압축팩 2,000원으로 출국 준비물을 공항에 가기 전에 끝낼 수 있습니다.">
   <meta name="twitter:image" content="https://yeongjonginfo.com/static/assets/images/2026-12-06-daiso-travel/01-tsa-locks-adapters.jpg">
-  <meta name="theme-color" content="#090B0E">
+  <meta name="theme-color" content="#ffffff">
 
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/static/icon-512.png" sizes="512x512" type="image/png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/static/apple-touch-icon.png">
-  <link rel="stylesheet" href="../static/style.css">
+  <link rel="apple-touch-icon" sizes="180x180" href="/static/apple-touch-icon.png?v=2">
+  <link rel="stylesheet" href="../static/style.css?v=3">
   <link rel="alternate" type="application/atom+xml" title="영종인포 새 글 피드" href="../feed.xml">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&family=Noto+Sans+KR:wght@400;500;700;800;900&family=Noto+Serif+KR:wght@600;700;900&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- 애드센스 사이트 소유 확인용 메타 태그가 필요하면 이 아래에 넣으세요. -->
     <meta property="article:published_time" content="2026-12-06T09:00:00+09:00">
@@ -56,6 +58,7 @@
   <div class="topbar">
     <div class="wrap topbar-inner">
       <span class="tb-date" data-today>—</span>
+      <span class="tb-sep" aria-hidden="true"></span>
       <div class="tb-ticker"><b>마감 임박</b><span class="tb-item" data-until="2026-12-15"><a href="../posts/2026-12-02-drt-naming-christmas-lights.html">영종구 DRT 이름 공모 12월 15일까지…</a></span><i>·</i><span class="tb-item" data-until="2026-12-16"><a href="../posts/2026-12-02-yeongjong-legal-tax-counseling-culture.html">영종구 무료 법률·세무상담 12월 16일…</a></span><i>·</i><span class="tb-item" data-until="2026-12-31"><a href="../posts/2026-12-02-yeongjong-winter-sea-fishing-guide.html">영종도 겨울 바다낚시 12월 가이드…</a></span></div>
       <div class="tb-right">
         <span class="tb-weather" data-today-weather hidden></span>
@@ -67,10 +70,17 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="../index.html" aria-label="영종인포 홈">
-        <span class="brand-mark" aria-hidden="true">YJ</span>
+        <svg class="brand-mark" viewBox="0 0 512 512" aria-hidden="true" focusable="false">
+          <rect width="512" height="512" rx="104" fill="#090B0E"/>
+          <circle cx="256" cy="256" r="190" fill="none" stroke="#14B8A6" stroke-width="15"/>
+          <circle cx="388" cy="119.3" r="17" fill="#14B8A6"/>
+          <g fill="#FFFFFF">
+            <g transform="translate(142.34 320.00) scale(0.085938 -0.085938)"><path d="M601 0L601 518L46 1490L521 1490L736 1040Q756 999 772 957Q789 915 804 868Q833 963 868 1040L1069 1490L1542 1490L1003 518L1003 0Z"/></g>
+            <g transform="translate(271.81 320.00) scale(0.085938 -0.085938)"><path d="M586 -20Q324 -20 182 106Q40 232 40 466L40 559L444 559L444 458Q444 294 586 294Q726 294 726 460L726 1490L1124 1490L1124 468Q1124 233 984 106Q845 -20 586 -20Z"/></g>
+          </g>
+        </svg>
         <span class="brand-text">
           <strong>영종인포</strong>
-          <small>영종구·인천 생활소식과 지원금을 한곳에</small>
         </span>
       </a>
       <nav class="nav" id="site-nav" aria-label="주요 메뉴">
@@ -82,7 +92,7 @@
           <a href="../deadline.html">마감</a>
       </nav>
       <div class="header-tools">
-        <a class="btn-search" href="../search.html"><span aria-hidden="true">🔍</span>검색</a><a class="btn-calc" href="../parking-calculator.html"><span aria-hidden="true">🧮</span>주차 계산기</a>
+        <a class="tool-btn" href="../search.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.6"/><path d="M16 16l4.6 4.6"/></svg><span>검색</span></a><a class="tool-btn tool-btn-calc" href="../parking-calculator.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="4.5" y="2.8" width="15" height="18.4" rx="2.4"/><rect x="7.6" y="5.8" width="8.8" height="3.4" rx="1"/><path d="M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01M16 17h.01"/></svg><span>주차 계산기</span></a>
         <div class="lang-switch" role="group" aria-label="언어 선택"><a href="2026-12-06-unnam-dong-daiso-travel-essentials.html" lang="ko" hreflang="ko" aria-current="true">KR</a><a href="../en/index.html" lang="en" hreflang="en">EN</a></div>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="메뉴 열기">
           <i aria-hidden="true"></i>
@@ -92,68 +102,72 @@
   </header>
 
   <main id="main">
+  <section class="post-hero">
+    <div class="wrap">
+      <nav class="crumb" aria-label="위치">
+        <a href="../index.html">홈</a>
+        <span class="sep" aria-hidden="true">›</span>
+        <a href="../category/traffic.html">교통·공고</a>
+        <span class="sep" aria-hidden="true">›</span>
+        <span class="cur">출국 전 인천공항 다이소, TSA…</span>
+      </nav>
+      <h1>출국 전 인천공항 다이소, TSA 자물쇠 2,000원에 끝내는 준비물 20</h1>
+      <p class="lead">인천 영종구 운남동 다이소(e에브리데이인천영종점, 흰바위로 284·운서역 푸르지오 더 스카이 아파트 앞 디딤돌프라자)는 10:00~23:00 운영하고 T2에서 차로 20분입니다. TSA 3다이얼 자물쇠 2,000원, 여권케이스 1,000원, 방수팩 2,000원, 압축팩 2,000원으로 출국 준비물을 공항에 가기 전에 끝낼 수 있습니다.</p>
+      <div class="badges"><span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.2 18 20 6.5"/></svg>확인일 2026.12.07</span><span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 7v5l3.2 2"/><circle cx="12" cy="12" r="9"/></svg>13분 읽기</span><span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 7v5l3.2 2"/><circle cx="12" cy="12" r="9"/></svg>2026.12.06 발행</span></div>
+      <div class="byline"><span class="av" aria-hidden="true">영</span><b>영종인포 편집부</b><span class="dot" aria-hidden="true"></span><span>2026년 12월 7일 (월) 기준 확인</span></div>
+    </div>
+  </section>
   <div class="wrap">
-    <nav class="breadcrumb" aria-label="위치">
-      <a href="../index.html">홈</a>
-      <span aria-hidden="true">›</span>
-      <a href="../category/traffic.html">교통·공고</a>
-    </nav>
-    <article class="post">
-      <header class="post-head">
-        <div class="card-cats"><a class="chip chip-traffic" href="../category/traffic.html">교통·공고</a></div>
-        <h1>출국 전 인천공항 다이소, TSA 자물쇠 2,000원에 끝내는 준비물 20</h1>
-        <p class="post-summary">인천 영종구 운남동 다이소(e에브리데이인천영종점, 흰바위로 284·운서역 푸르지오 더 스카이 아파트 앞 디딤돌프라자)는 10:00~23:00 운영하고 T2에서 차로 20분입니다. TSA 3다이얼 자물쇠 2,000원, 여권케이스 1,000원, 방수팩 2,000원, 압축팩 2,000원으로 출국 준비물을 공항에 가기 전에 끝낼 수 있습니다.</p>
-        <div class="post-meta">
-          <time datetime="2026-12-06">2026년 12월 6일 (일)</time>
-          <span>읽기 약 13분</span>
-          <span>확인일 2026-12-07</span>
-        </div>
-        <dl class="fact-card">
-          <div><dt>분야</dt><dd>교통·공고</dd></div><div><dt>최초 발행</dt><dd><time datetime="2026-12-06">2026.12.06</time></dd></div><div><dt>최종 확인</dt><dd><time datetime="2026-12-07">2026.12.07</time></dd></div><div><dt>분량</dt><dd>약 13분</dd></div>
-          
-        </dl>
+    <div class="post-layout">
+      <article class="post">
         <section class="key-summary" aria-label="3줄 핵심 요약">
           <div class="key-summary-head">
-            <p class="key-summary-title">3줄 핵심 요약</p>
-            <button type="button" class="copy-btn" data-copy="key-summary">요약 복사</button>
+            <p class="key-summary-title">요약</p>
+            <button type="button" class="copy-btn" data-copy="key-summary">복사</button>
           </div>
+          <h2 class="key-summary-h">3줄 핵심 요약</h2>
           <ul><li>인천 영종구 운남동 다이소는 정식 이름이 &#x27;e에브리데이인천영종점&#x27;이고 주소는 영종구 흰바위로 284(운남동, 디딤돌프라자)입니다. 흰바위로 건너 운서역 푸르지오 더 스카이 아파트 바로 앞 상가라 아파트를 기준으로 찾으면 헤매지 않습니다. 영업시간은 10:00~23:00으로 영종구 다이소 4곳 가운데 가장 늦게 닫고, 주차장과 매장픽업을 운영합니다. 문의는 1522-4400입니다</li><li>제2여객터미널에서 차로 약 20분(13.0km), 제1여객터미널에서 21분(13.3km)입니다. 공항철도로 T2에서 운서역까지 14분, 역에서 도보 12분(698m)이면 총 27분이라 짐이 없으면 전철이 빠릅니다</li><li>현장 가격표 기준 TSA 3다이얼 자물쇠 2,000원, 3키 자물쇠 3,000원, 여권케이스 1,000원, 방수팩 2,000원, 압축팩 2,000원, 24인치 캐리어커버 5,000원입니다. 기내 100ml 액체류 규정에 맞춘 소분 용기도 같은 매장에서 살 수 있습니다</li></ul>
         </section>
-      </header>
+        <dl class="fact-card"><div><dt>분야</dt><dd>교통·공고</dd></div><div><dt>발행</dt><dd><time datetime="2026-12-06">2026.12.06</time></dd></div><div><dt>확인</dt><dd><time datetime="2026-12-07">2026.12.07</time></dd></div><div><dt>분량</dt><dd>약 13분</dd></div></dl>
+      <div class="toc-mobile">
+        <button class="toc-toggle" type="button" data-toc-toggle aria-expanded="false" aria-controls="toc-box">
+          <span>목차</span><b>12개</b>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="toc-box" id="toc-box" hidden>
+          <ol><li><a href="#sec-1">1. 영종구 다이소 4곳, 왜 운남동인가</a></li><li><a href="#sec-2">2. 출국 준비물 20가지 — 현장 가격표로 확인</a></li><li><a href="#sec-3">3. TSA 자물쇠, 아무거나 사면 안 되는 이유</a></li><li><a href="#sec-4">4. 기내 100ml 규정, 소분 용기로 맞추기</a></li><li><a href="#sec-5">5. 방수팩·여권케이스·캐리어커버 — 돌아올 때 쓰는 물건</a></li><li><a href="#sec-6">6. 스킨케어와 마스크팩 — 면세점 대신 여기서</a></li><li><a href="#sec-7">7. 공항에서 사야 하는 것 — 유심·eSIM·환전</a></li><li><a href="#sec-8">8. 공항 가는 길 — 택시·전철·버스 비교</a></li><li><a href="#sec-9">9. 30분 안에 끝내는 동선</a></li><li><a href="#sec-10">10. 정리 — 오늘 결정할 세 가지</a></li><li class="toc-sub"><a href="#sec-11">함께 보면 좋은 글</a></li><li><a href="#sec-12">출처</a></li></ol>
+        </div>
+      </div>
         <!-- ===== 애드센스 광고 슬롯: 본문 상단 =====
              애드센스 승인 후 아래 주석 안에 광고 단위 코드를 붙여넣으세요.
              <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
                   data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
              <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
         ===== 애드센스 광고 슬롯 끝 ===== -->
-        <nav class="toc" aria-label="글 목차">
-          <p class="toc-title">목차</p>
-          <ol><li><a href="#sec-1">1. 영종구 다이소 4곳, 왜 운남동인가</a></li><li><a href="#sec-2">2. 출국 준비물 20가지 — 현장 가격표로 확인</a></li><li><a href="#sec-3">3. TSA 자물쇠, 아무거나 사면 안 되는 이유</a></li><li><a href="#sec-4">4. 기내 100ml 규정, 소분 용기로 맞추기</a></li><li><a href="#sec-5">5. 방수팩·여권케이스·캐리어커버 — 돌아올 때 쓰는 물건</a></li><li><a href="#sec-6">6. 스킨케어와 마스크팩 — 면세점 대신 여기서</a></li><li><a href="#sec-7">7. 공항에서 사야 하는 것 — 유심·eSIM·환전</a></li><li><a href="#sec-8">8. 공항 가는 길 — 택시·전철·버스 비교</a></li><li><a href="#sec-9">9. 30분 안에 끝내는 동선</a></li><li><a href="#sec-10">10. 정리 — 오늘 결정할 세 가지</a></li><li class="toc-sub"><a href="#sec-11">함께 보면 좋은 글</a></li><li><a href="#sec-12">출처</a></li></ol>
-        </nav>
-      <div class="post-body">
+        <div class="post-body">
 <p>밤 11시 비행기인데 캐리어 자물쇠가 없다는 걸 공항 리무진에서 알았습니다. 공항 편의점에 들러 보니 자물쇠 하나에 만 원이 넘습니다. 이때 차로 20분 거리에 <strong>23시까지 여는 다이소</strong>가 있다는 걸 알면 이야기가 달라집니다.</p>
 <p>답부터 적습니다. <strong>인천 영종구 운남동 다이소(e에브리데이인천영종점, 흰바위로 284)</strong> 는 운서역 푸르지오 더 스카이 아파트 바로 앞 디딤돌프라자 상가에 있고, <strong>10:00~23:00</strong> 운영하며 <strong>T2에서 차로 20분(13.0km)</strong> 입니다. <strong>TSA 3다이얼 자물쇠 2,000원, 여권케이스 1,000원, 방수팩 2,000원, 압축팩 2,000원</strong> — 출국 준비물 대부분이 5,000원을 넘지 않습니다.</p>
 <ul><li><strong>밤 비행기</strong> — 영종구 다이소 4곳 중 유일하게 23시까지 엽니다.</li><li><strong>짐이 많다</strong> — 택시 20분. 짐이 없으면 공항철도+도보 27분.</li><li><strong>돈을 아끼려면</strong> — 공항 안에서 사는 자물쇠·어댑터·방수팩을 여기서 먼저 사 두세요.</li></ul>
 <div class="callout callout-note"><p class="callout-title">한눈에 보기</p><ul><li><strong>매장</strong>: 다이소 e에브리데이인천영종점</li><li><strong>주소</strong>: 인천광역시 영종구 흰바위로 284 (운남동, 디딤돌프라자)</li><li><strong>위치</strong>: 운서역 푸르지오 더 스카이 아파트 앞 — 흰바위로 건너편 상가</li><li><strong>영업</strong>: 10:00~23:00 (연중, 명절 당일 변동)</li><li><strong>전화</strong>: 1522-4400</li><li><strong>주차</strong>: 가능 / <strong>매장픽업</strong>: 운영</li><li><strong>T2에서</strong>: 차로 20분(13.0km) · 공항철도+도보 27분</li><li><strong>T1에서</strong>: 차로 21분(13.3km)</li><li><strong>결제</strong>: 카드·현금, 균일가 1,000~5,000원</li></ul></div>
 <h2 id="sec-1">1. 영종구 다이소 4곳, 왜 운남동인가</h2>
 <p>영종구에는 다이소가 네 곳 있습니다. 다이소몰 매장 위치 찾기(2026년 12월 6일 확인)에 나온 그대로입니다.</p>
-<div class="table-wrap"><table><thead><tr><th>매장</th><th>주소</th><th>영업시간</th><th>주차</th></tr></thead><tbody><tr><td><strong>e에브리데이인천영종점</strong></td><td>영종구 흰바위로 284 (운남동, 디딤돌프라자)</td><td><strong>10:00~23:00</strong></td><td>가능</td></tr><tr><td>롯데마트영종도점</td><td>영종구 흰바위로 51 (운서동)</td><td>10:00~22:30</td><td>—</td></tr><tr><td>영종하늘도시점</td><td>영종구 운중로 158 (중산동)</td><td>10:00~22:00</td><td>가능</td></tr><tr><td>인천운서동점</td><td>영종구 영종대로 124 (운서동)</td><td>10:00~22:00</td><td>가능</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>매장</th><th>주소</th><th>영업시간</th><th>주차</th></tr></thead><tbody><tr><td data-label="매장"><strong>e에브리데이인천영종점</strong></td><td data-label="주소">영종구 흰바위로 284 (운남동, 디딤돌프라자)</td><td data-label="영업시간"><strong>10:00~23:00</strong></td><td data-label="주차">가능</td></tr><tr><td data-label="매장">롯데마트영종도점</td><td data-label="주소">영종구 흰바위로 51 (운서동)</td><td data-label="영업시간">10:00~22:30</td><td data-label="주차">—</td></tr><tr><td data-label="매장">영종하늘도시점</td><td data-label="주소">영종구 운중로 158 (중산동)</td><td data-label="영업시간">10:00~22:00</td><td data-label="주차">가능</td></tr><tr><td data-label="매장">인천운서동점</td><td data-label="주소">영종구 영종대로 124 (운서동)</td><td data-label="영업시간">10:00~22:00</td><td data-label="주차">가능</td></tr></tbody></table></div>
 <p>세 곳은 22시나 22시 30분에 닫습니다. <strong>운남동점만 23시</strong>입니다. 심야 출발이나 자정 넘은 도착 뒤 준비물을 사야 한다면 선택지가 하나로 줄어듭니다.</p>
 <p>운남동점이 있는 곳은 <strong>디딤돌프라자</strong>로, 흰바위로 건너 <strong>운서역 푸르지오 더 스카이 아파트 바로 앞</strong> 상가입니다. 아파트 쪽에서 흰바위로를 건너면 되고, 같은 건물 1층에 이마트에브리데이 인천영종점이 있어 장보기와 준비물 사기를 한 번에 끝낼 수 있습니다. 지도에서 &#x27;흰바위로 284&#x27;보다 &#x27;운서역 푸르지오 더 스카이&#x27;를 기준으로 잡으면 위치가 바로 잡힙니다.</p>
 <figure class="post-figure">
-<img src="../static/assets/images/2026-12-06-daiso-travel/01-tsa-locks-adapters.jpg" alt="여행용품 매대. TSA 자물쇠, 여권케이스, 어댑터, 네임택이 한 벽에 걸려 있고 각 제품에 가격표가 붙어 있습니다" loading="lazy" decoding="async">
+<img src="../static/assets/images/2026-12-06-daiso-travel/01-tsa-locks-adapters.jpg" alt="여행용품 매대. TSA 자물쇠, 여권케이스, 어댑터, 네임택이 한 벽에 걸려 있고 각 제품에 가격표가 붙어 있습니다" width="1200" height="1600" loading="lazy" decoding="async">
 <figcaption>여행용품 매대. TSA 자물쇠, 여권케이스, 어댑터, 네임택이 한 벽에 걸려 있고 각 제품에 가격표가 붙어 있습니다</figcaption>
 </figure>
 <p>그리고 공항과의 거리입니다. T2에서 13.0km, T1에서 13.3km로 두 터미널이 거의 같습니다.</p>
-<div class="table-wrap"><table><thead><tr><th>출발</th><th>방법</th><th>시간</th><th>거리</th></tr></thead><tbody><tr><td>T2</td><td>자차·택시</td><td>20분</td><td>13.0km</td></tr><tr><td>T1</td><td>자차·택시</td><td>21분</td><td>13.3km</td></tr><tr><td>T2</td><td>공항철도(3정류장)+도보</td><td>27분</td><td>운서역에서 698m</td></tr><tr><td>운서역</td><td>도보</td><td>12분</td><td>698m</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>출발</th><th>방법</th><th>시간</th><th>거리</th></tr></thead><tbody><tr><td data-label="출발">T2</td><td data-label="방법">자차·택시</td><td data-label="시간">20분</td><td data-label="거리">13.0km</td></tr><tr><td data-label="출발">T1</td><td data-label="방법">자차·택시</td><td data-label="시간">21분</td><td data-label="거리">13.3km</td></tr><tr><td data-label="출발">T2</td><td data-label="방법">공항철도(3정류장)+도보</td><td data-label="시간">27분</td><td data-label="거리">운서역에서 698m</td></tr><tr><td data-label="출발">운서역</td><td data-label="방법">도보</td><td data-label="시간">12분</td><td data-label="거리">698m</td></tr></tbody></table></div>
 <p>전철은 T2에서 운서역까지 14분, 내려서 2번 출구로 나와 12분 걸으면 됩니다. 흰바위로를 따라 걷다 보면 운서역 푸르지오 더 스카이 아파트가 나오고, 그 앞 흰바위로 건너편 디딤돌프라자에 다이소가 있습니다. <strong>캐리어를 끌고는 무리</strong>이고, 배낭 하나라면 전철이 택시보다 쌀 뿐 아니라 시간도 크게 밀리지 않습니다.</p>
 <blockquote><p><strong>👉 지금 할 일:</strong> 출발 시각이 22시 이후라면 운남동점만 열려 있습니다. 택시 기사에게 &quot;흰바위로 284, 운서역 푸르지오 더 스카이 아파트 앞 디딤돌프라자 다이소&quot;라고 말하면 됩니다.</p></blockquote>
 <h2 id="sec-2">2. 출국 준비물 20가지 — 현장 가격표로 확인</h2>
 <p>매장에서 직접 찍은 가격표 기준입니다. 다이소는 균일가 매장이라 아래 가격이 오래 유지되는 편이지만, 시즌 상품은 입고가 바뀝니다.</p>
-<div class="table-wrap"><table><thead><tr><th>#</th><th>준비물</th><th>가격</th><th>왜 필요한가</th></tr></thead><tbody><tr><td>1</td><td>TSA 3다이얼 자물쇠</td><td>2,000원</td><td>미국·유럽 경유 수하물 검색 시 파손 없이 열림</td></tr><tr><td>2</td><td>TSA 3키 자물쇠</td><td>3,000원</td><td>열쇠형을 선호하면 이쪽</td></tr><tr><td>3</td><td>TSA 4다이얼 자물쇠</td><td>5,000원</td><td>숫자 4자리, 두꺼운 지퍼용</td></tr><tr><td>4</td><td>여행용 멀티어댑터</td><td>2,000~5,000원</td><td>영국·유럽·호주형까지 한 몸에</td></tr><tr><td>5</td><td>110V 변환 어댑터 2개입</td><td>1,000원</td><td>미국·일본 콘센트 모양 변환</td></tr><tr><td>6</td><td>투명 여권케이스</td><td>1,000원</td><td>여권·탑승권·유심을 한곳에</td></tr><tr><td>7</td><td>지갑형 여권케이스</td><td>2,000원</td><td>카드·현금까지 같이</td></tr><tr><td>8</td><td>여행용 네임택</td><td>1,000원</td><td>위탁 수하물 분실 예방</td></tr><tr><td>9</td><td>3중 롤업 방수팩</td><td>2,000원</td><td>IPX8, 물놀이·우천</td></tr><tr><td>10</td><td>2중 잠금 방수팩</td><td>3,000원</td><td>목걸이형, 물놀이용</td></tr><tr><td>11</td><td>압축팩</td><td>2,000원</td><td>겨울 옷 부피 절반</td></tr><tr><td>12</td><td>분리수납 메쉬 파우치</td><td>2,000원</td><td>캐리어 안 세분류</td></tr><tr><td>13</td><td>미니 크로스백</td><td>2,000원</td><td>현지에서 여권·폰만 들고 다닐 때</td></tr><tr><td>14</td><td>접이식 수면안대</td><td>1,000원</td><td>장거리 비행</td></tr><tr><td>15</td><td>에어 목쿠션</td><td>2,000원</td><td>바람 넣어 쓰고 접어서 보관</td></tr><tr><td>16</td><td>24인치 캐리어커버</td><td>5,000원</td><td>수하물 벨트 스크래치 방지</td></tr><tr><td>17</td><td>캐리어 바퀴 커버</td><td>2,000원</td><td>바퀴 마모·소음</td></tr><tr><td>18</td><td>스프링줄 카라비너</td><td>2,000원</td><td>가방 걸이, 60cm</td></tr><tr><td>19</td><td>실리콘 여행용기 세트</td><td>5,000원</td><td>30ml 2개+60ml, 100ml 규정 대응</td></tr><tr><td>20</td><td>부직포 더스트백 4매</td><td>1,000원</td><td>신발·세탁물 분리</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>준비물</th><th>가격</th><th>왜 필요한가</th></tr></thead><tbody><tr><td data-label="#">1</td><td data-label="준비물">TSA 3다이얼 자물쇠</td><td data-label="가격">2,000원</td><td data-label="왜 필요한가">미국·유럽 경유 수하물 검색 시 파손 없이 열림</td></tr><tr><td data-label="#">2</td><td data-label="준비물">TSA 3키 자물쇠</td><td data-label="가격">3,000원</td><td data-label="왜 필요한가">열쇠형을 선호하면 이쪽</td></tr><tr><td data-label="#">3</td><td data-label="준비물">TSA 4다이얼 자물쇠</td><td data-label="가격">5,000원</td><td data-label="왜 필요한가">숫자 4자리, 두꺼운 지퍼용</td></tr><tr><td data-label="#">4</td><td data-label="준비물">여행용 멀티어댑터</td><td data-label="가격">2,000~5,000원</td><td data-label="왜 필요한가">영국·유럽·호주형까지 한 몸에</td></tr><tr><td data-label="#">5</td><td data-label="준비물">110V 변환 어댑터 2개입</td><td data-label="가격">1,000원</td><td data-label="왜 필요한가">미국·일본 콘센트 모양 변환</td></tr><tr><td data-label="#">6</td><td data-label="준비물">투명 여권케이스</td><td data-label="가격">1,000원</td><td data-label="왜 필요한가">여권·탑승권·유심을 한곳에</td></tr><tr><td data-label="#">7</td><td data-label="준비물">지갑형 여권케이스</td><td data-label="가격">2,000원</td><td data-label="왜 필요한가">카드·현금까지 같이</td></tr><tr><td data-label="#">8</td><td data-label="준비물">여행용 네임택</td><td data-label="가격">1,000원</td><td data-label="왜 필요한가">위탁 수하물 분실 예방</td></tr><tr><td data-label="#">9</td><td data-label="준비물">3중 롤업 방수팩</td><td data-label="가격">2,000원</td><td data-label="왜 필요한가">IPX8, 물놀이·우천</td></tr><tr><td data-label="#">10</td><td data-label="준비물">2중 잠금 방수팩</td><td data-label="가격">3,000원</td><td data-label="왜 필요한가">목걸이형, 물놀이용</td></tr><tr><td data-label="#">11</td><td data-label="준비물">압축팩</td><td data-label="가격">2,000원</td><td data-label="왜 필요한가">겨울 옷 부피 절반</td></tr><tr><td data-label="#">12</td><td data-label="준비물">분리수납 메쉬 파우치</td><td data-label="가격">2,000원</td><td data-label="왜 필요한가">캐리어 안 세분류</td></tr><tr><td data-label="#">13</td><td data-label="준비물">미니 크로스백</td><td data-label="가격">2,000원</td><td data-label="왜 필요한가">현지에서 여권·폰만 들고 다닐 때</td></tr><tr><td data-label="#">14</td><td data-label="준비물">접이식 수면안대</td><td data-label="가격">1,000원</td><td data-label="왜 필요한가">장거리 비행</td></tr><tr><td data-label="#">15</td><td data-label="준비물">에어 목쿠션</td><td data-label="가격">2,000원</td><td data-label="왜 필요한가">바람 넣어 쓰고 접어서 보관</td></tr><tr><td data-label="#">16</td><td data-label="준비물">24인치 캐리어커버</td><td data-label="가격">5,000원</td><td data-label="왜 필요한가">수하물 벨트 스크래치 방지</td></tr><tr><td data-label="#">17</td><td data-label="준비물">캐리어 바퀴 커버</td><td data-label="가격">2,000원</td><td data-label="왜 필요한가">바퀴 마모·소음</td></tr><tr><td data-label="#">18</td><td data-label="준비물">스프링줄 카라비너</td><td data-label="가격">2,000원</td><td data-label="왜 필요한가">가방 걸이, 60cm</td></tr><tr><td data-label="#">19</td><td data-label="준비물">실리콘 여행용기 세트</td><td data-label="가격">5,000원</td><td data-label="왜 필요한가">30ml 2개+60ml, 100ml 규정 대응</td></tr><tr><td data-label="#">20</td><td data-label="준비물">부직포 더스트백 4매</td><td data-label="가격">1,000원</td><td data-label="왜 필요한가">신발·세탁물 분리</td></tr></tbody></table></div>
 <p>여기에 손수건 1,000원, 선글라스 1,000~2,000원, 마스크팩 2,000원대까지 더하면 20가지가 넘습니다.</p>
 <figure class="post-figure">
-<img src="../static/assets/images/2026-12-06-daiso-travel/03-sleep-mask-luggage-cover.jpg" alt="여행용 소품 매대. 접이식 수면안대 1,000원, 에어 목쿠션 2,000원, 24인치 캐리어커버 5,000원 가격표가 보입니다" loading="lazy" decoding="async">
+<img src="../static/assets/images/2026-12-06-daiso-travel/03-sleep-mask-luggage-cover.jpg" alt="여행용 소품 매대. 접이식 수면안대 1,000원, 에어 목쿠션 2,000원, 24인치 캐리어커버 5,000원 가격표가 보입니다" width="1200" height="1600" loading="lazy" decoding="async">
 <figcaption>여행용 소품 매대. 접이식 수면안대 1,000원, 에어 목쿠션 2,000원, 24인치 캐리어커버 5,000원 가격표가 보입니다</figcaption>
 </figure>
 <p><strong>합계를 내 보면</strong> 20가지를 다 사도 4만 원 안쪽입니다. 같은 목록을 공항 면세점이나 편의점에서 채우면 자물쇠·어댑터·목쿠션만으로도 2만 원을 넘기 쉽습니다. 공항 안 매장은 임대료가 붙어 같은 물건을 더 비싸게 팔 수밖에 없는 구조입니다.</p>
@@ -161,7 +175,7 @@
 <h2 id="sec-3">3. TSA 자물쇠, 아무거나 사면 안 되는 이유</h2>
 <p>TSA 자물쇠는 미국 교통안전청(TSA)이 인정한 규격으로, 공항 보안요원이 <strong>마스터키로 열 수 있게</strong> 만든 자물쇠입니다. 미국을 경유하거나 미국행 비행기를 타는데 일반 자물쇠를 채우면, 검색이 필요할 때 <strong>가위로 자물쇠를 끊습니다</strong>. 잠금장치는 사라지고 짐만 헤집히는 셈입니다.</p>
 <p>매장에서 본 TSA 제품은 세 종류로 갈립니다.</p>
-<div class="table-wrap"><table><thead><tr><th>종류</th><th>가격</th><th>특징</th></tr></thead><tbody><tr><td>3다이얼</td><td>2,000원</td><td>가장 가벼움, 숫자 3자리</td></tr><tr><td>3키</td><td>3,000원</td><td>열쇠형, 다이얼을 잊는 사람에게</td></tr><tr><td>4다이얼</td><td>5,000원</td><td>숫자 4자리, 지퍼 두 개를 함께 잠금</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>종류</th><th>가격</th><th>특징</th></tr></thead><tbody><tr><td data-label="종류">3다이얼</td><td data-label="가격">2,000원</td><td data-label="특징">가장 가벼움, 숫자 3자리</td></tr><tr><td data-label="종류">3키</td><td data-label="가격">3,000원</td><td data-label="특징">열쇠형, 다이얼을 잊는 사람에게</td></tr><tr><td data-label="종류">4다이얼</td><td data-label="가격">5,000원</td><td data-label="특징">숫자 4자리, 지퍼 두 개를 함께 잠금</td></tr></tbody></table></div>
 <p>주의할 점은 <strong>TSA 표시가 있는지</strong>입니다. 빨간 마름모 TSA 마크가 없는 자물쇠는 2,000원짜리와 생김새가 같아도 일반 자물쇠입니다. 가격표 옆 패키지에 적힌 &#x27;TSA 인증&#x27; 문구를 확인하세요.</p>
 <blockquote><p><strong>👉 지금 할 일:</strong> 미국·캐나다·유럽 경유 항공권이면 TSA 자물쇠를, 국내선·아시아 단거리만 탄다면 일반 자물쇠로 충분합니다.</p></blockquote>
 <h2 id="sec-4">4. 기내 100ml 규정, 소분 용기로 맞추기</h2>
@@ -169,7 +183,7 @@
 <p>그래서 다이소의 30ml·60ml 소분 용기가 실용적입니다. 매장에서 본 실리콘 여행용기 세트는 <strong>5,000원(30ml 2개+60ml)</strong> 이었고, 압축 튜브형은 1,000~2,000원대도 있습니다.</p>
 <ul><li><strong>샴푸·로션</strong> — 60ml에 3일치가 들어갑니다.</li><li><strong>선크림</strong> — 30ml면 일주일은 충분합니다.</li><li><strong>지퍼백</strong> — 다이소 여행용품 코너에 1L 규격이 따로 있습니다.</li></ul>
 <figure class="post-figure">
-<img src="../static/assets/images/2026-12-06-daiso-travel/04-compression-bags-pouches.jpg" alt="여행용품 매대 아래쪽. 압축팩 2,000원, 분리수납 메쉬 파우치 2,000원, 실리콘 용기 5,000원이 진열돼 있습니다" loading="lazy" decoding="async">
+<img src="../static/assets/images/2026-12-06-daiso-travel/04-compression-bags-pouches.jpg" alt="여행용품 매대 아래쪽. 압축팩 2,000원, 분리수납 메쉬 파우치 2,000원, 실리콘 용기 5,000원이 진열돼 있습니다" width="1200" height="1600" loading="lazy" decoding="async">
 <figcaption>여행용품 매대 아래쪽. 압축팩 2,000원, 분리수납 메쉬 파우치 2,000원, 실리콘 용기 5,000원이 진열돼 있습니다</figcaption>
 </figure>
 <blockquote><p><strong>👉 지금 할 일:</strong> 100ml가 넘는 화장품은 아예 두고 가거나 소분하세요. 공항 검색대에서 버리는 화장품이 가장 아까운 지출입니다.</p></blockquote>
@@ -177,7 +191,7 @@
 <p>출국할 때는 잘 안 보이지만 <strong>여행 중반에 반드시 필요한</strong> 물건이 있습니다.</p>
 <p>방수팩은 3중 롤업(2,000원)과 2중 잠금 목걸이형(3,000원)이 있었습니다. 표기된 방수 등급은 <strong>IPX8</strong>, 10m 수심 기준입니다. 해변이나 수영장, 우천 시 야외 활동에서 휴대폰을 지킵니다.</p>
 <figure class="post-figure">
-<img src="../static/assets/images/2026-12-06-daiso-travel/02-waterproof-pouch.jpg" alt="방수팩 매대. 3중 롤업 방수팩 2,000원과 2중 잠금 방수팩 3,000원이 걸려 있습니다" loading="lazy" decoding="async">
+<img src="../static/assets/images/2026-12-06-daiso-travel/02-waterproof-pouch.jpg" alt="방수팩 매대. 3중 롤업 방수팩 2,000원과 2중 잠금 방수팩 3,000원이 걸려 있습니다" width="1200" height="1600" loading="lazy" decoding="async">
 <figcaption>방수팩 매대. 3중 롤업 방수팩 2,000원과 2중 잠금 방수팩 3,000원이 걸려 있습니다</figcaption>
 </figure>
 <p>여권케이스는 투명 1,000원, 지갑형 2,000원입니다. <strong>여권·탑승권·유심·현금</strong>을 한 곳에 모으면 검색대와 탑승구에서 꺼내는 횟수가 줄어듭니다.</p>
@@ -186,25 +200,25 @@
 <h2 id="sec-6">6. 스킨케어와 마스크팩 — 면세점 대신 여기서</h2>
 <p>다이소 화장품 코너는 여행 준비물과 별개로 볼 만합니다. 매장에서 본 마스크팩은 2,000원대, 스킨케어 세트는 5,000원 안쪽이 많았습니다.</p>
 <figure class="post-figure">
-<img src="../static/assets/images/2026-12-06-daiso-travel/05-skincare-shelf.jpg" alt="스킨케어 매대. 마스크팩과 토너, 앰플이 진열돼 있고 개당 2,000~5,000원 가격표가 붙어 있습니다" loading="lazy" decoding="async">
+<img src="../static/assets/images/2026-12-06-daiso-travel/05-skincare-shelf.jpg" alt="스킨케어 매대. 마스크팩과 토너, 앰플이 진열돼 있고 개당 2,000~5,000원 가격표가 붙어 있습니다" width="1200" height="1600" loading="lazy" decoding="async">
 <figcaption>스킨케어 매대. 마스크팩과 토너, 앰플이 진열돼 있고 개당 2,000~5,000원 가격표가 붙어 있습니다</figcaption>
 </figure>
 <p>장거리 비행에서 피부가 건조해지는 걸 막으려면 <strong>기내용 마스크팩 1~2장</strong>이면 충분합니다. 액체류 규정에 걸리지 않는 시트형이라 검색대에서 문제가 되지 않습니다.</p>
 <figure class="post-figure">
-<img src="../static/assets/images/2026-12-06-daiso-travel/06-skincare-tubes.jpg" alt="스킨케어 튜브 제품. 메디필 등 브랜드 제품이 5,000원 이하로 진열돼 있습니다" loading="lazy" decoding="async">
+<img src="../static/assets/images/2026-12-06-daiso-travel/06-skincare-tubes.jpg" alt="스킨케어 튜브 제품. 메디필 등 브랜드 제품이 5,000원 이하로 진열돼 있습니다" width="1200" height="900" loading="lazy" decoding="async">
 <figcaption>스킨케어 튜브 제품. 메디필 등 브랜드 제품이 5,000원 이하로 진열돼 있습니다</figcaption>
 </figure>
 <p>다만 <strong>피부 타입</strong>은 확인하세요. 여행지에서 처음 쓰는 제품으로 트러블이 나면 여행 전체가 불편해집니다. 평소 써 본 브랜드가 있으면 그쪽으로 고르는 게 안전합니다.</p>
 <blockquote><p><strong>👉 지금 할 일:</strong> 기내에 들고 탈 마스크팩 1~2장과 립밤을 장바구니에 넣으세요.</p></blockquote>
 <h2 id="sec-7">7. 공항에서 사야 하는 것 — 유심·eSIM·환전</h2>
 <p>다이소에서 다 해결되지 않는 것도 분명히 있습니다.</p>
-<div class="table-wrap"><table><thead><tr><th>품목</th><th>다이소</th><th>공항·온라인</th></tr></thead><tbody><tr><td>유심·eSIM</td><td>없음</td><td>공항 통신사 카운터, 온라인 사전 구매</td></tr><tr><td>환전</td><td>없음</td><td>공항 환전소, 트래블카드</td></tr><tr><td>여행자보험</td><td>없음</td><td>온라인 가입</td></tr><tr><td>캐리어·가방</td><td>소형 파우치만</td><td>백화점·온라인</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>품목</th><th>다이소</th><th>공항·온라인</th></tr></thead><tbody><tr><td data-label="품목">유심·eSIM</td><td data-label="다이소">없음</td><td data-label="공항·온라인">공항 통신사 카운터, 온라인 사전 구매</td></tr><tr><td data-label="품목">환전</td><td data-label="다이소">없음</td><td data-label="공항·온라인">공항 환전소, 트래블카드</td></tr><tr><td data-label="품목">여행자보험</td><td data-label="다이소">없음</td><td data-label="공항·온라인">온라인 가입</td></tr><tr><td data-label="품목">캐리어·가방</td><td data-label="다이소">소형 파우치만</td><td data-label="공항·온라인">백화점·온라인</td></tr></tbody></table></div>
 <p>유심과 eSIM은 <strong>개통 확인</strong>이 필요합니다. 공항 로밍센터에서 직원이 개통을 도와주거나, 미리 온라인으로 사서 QR을 받아 두는 쪽이 안전합니다. 해외에서 오는 가족·지인을 맞는다면 공항에서 바로 받는 유심을 미리 예약해 두면 도착 당일 줄을 서지 않아도 됩니다.</p>
 <p>환전은 <a href="2026-12-04-yen-820-incheon-airport-exchange-guide.html">인천공항 환전 손해 안 보는 법</a>에 정리해 두었습니다. 2026년 12월 현재 엔화가 820원대라 공항 현장 환전과 앱 환전의 차이가 커졌습니다.</p>
 <div class="callout callout-warn"><p class="callout-title">이 글에는 제휴 링크가 있습니다</p><p>이 글에 포함된 제휴 링크를 통해 예약·결제가 이루어지면 영종인포가 일정액의 수수료를 제공받습니다. 그 수수료는 이용자가 내는 금액에 더해지지 않습니다. 요금·할인율은 판매처 사정에 따라 바뀌므로 결제 화면에서 최종 금액을 확인하세요.</p></div>
 <h2 id="sec-8">8. 공항 가는 길 — 택시·전철·버스 비교</h2>
 <p>준비물을 다 샀다면 공항으로 갈 차례입니다. T2 기준입니다.</p>
-<div class="table-wrap"><table><thead><tr><th>수단</th><th>시간</th><th>비용</th><th>짐</th></tr></thead><tbody><tr><td>택시</td><td>20분</td><td>2만 원 안팎</td><td>편함</td></tr><tr><td>공항철도 일반열차</td><td>14분(운서역까지)</td><td>1,800원대</td><td>계단 있음</td></tr><tr><td>공항철도 직통열차</td><td>51분(서울역까지)</td><td>13,000원</td><td>좌석 지정</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>수단</th><th>시간</th><th>비용</th><th>짐</th></tr></thead><tbody><tr><td data-label="수단">택시</td><td data-label="시간">20분</td><td data-label="비용">2만 원 안팎</td><td data-label="짐">편함</td></tr><tr><td data-label="수단">공항철도 일반열차</td><td data-label="시간">14분(운서역까지)</td><td data-label="비용">1,800원대</td><td data-label="짐">계단 있음</td></tr><tr><td data-label="수단">공항철도 직통열차</td><td data-label="시간">51분(서울역까지)</td><td data-label="비용">13,000원</td><td data-label="짐">좌석 지정</td></tr></tbody></table></div>
 <p>공항철도 일반열차 요금과 시간표는 <a href="2026-12-05-incheon-airport-t2-arex-timetable-guide.html">T2 공항철도 시간표·직통열차 할인 정리</a>에 자세히 있습니다. 직통열차는 클룩에서 편도 11,500원으로 미리 살 수 있어 현장 구매보다 1,500원 쌉니다.</p>
 <p><a href="https://www.klook.com/ko/activity/1163-airport-to-seoul-city-center-arex-train-incheon/?aid=146616">T2 직통열차 1,500원 할인권 바로 확인하기</a></p>
 <p>차를 가져온다면 주차비가 준비물 값보다 클 수 있습니다. 3박 4일 기준 공항 장기주차는 36,000원, 운서역 공영주차장은 40,000원입니다. 계산은 <a href="../parking-calculator.html">인천공항·운서역 주차요금 계산기</a>에서 출국·귀국 시각만 넣으면 됩니다.</p>
@@ -229,17 +243,30 @@
 <h2 id="sec-12">출처</h2>
 <ul><li>다이소몰, 매장 위치 찾기(2026년 12월 6일 확인) — e에브리데이인천영종점 인천광역시 영종구 흰바위로 284(운남동)·10:00~23:00·주차·매장픽업, 영종하늘도시점 운중로 158(중산동)·10:00~22:00, 롯데마트영종도점 흰바위로 51(운서동)·10:00~22:30, 인천운서동점 영종대로 124(운서동)·10:00~22:00·텍스리펀드: <a href="https://www.daisomall.co.kr/ms/msg/SCR_MSG_0019">https://www.daisomall.co.kr/ms/msg/SCR_MSG_0019</a></li><li>인천공항공사, 국제선 기내 반입 액체류 안내(100ml 이하 용기, 1L 이하 투명 지퍼백 1개): <a href="https://www.airport.kr/ap/ko/dep/process/passInfo.do">https://www.airport.kr/ap/ko/dep/process/passInfo.do</a></li><li>TSA, Travel Tips — TSA-recognized locks: <a href="https://www.tsa.gov/travel/security-screening/whatcanibring">https://www.tsa.gov/travel/security-screening/whatcanibring</a></li><li>클룩, AREX 인천공항 공항철도 바우처(제휴 링크, 2026-12-06 확인): <a href="https://www.klook.com/ko/activity/1163-airport-to-seoul-city-center-arex-train-incheon/?aid=146616">https://www.klook.com/ko/activity/1163-airport-to-seoul-city-center-arex-train-incheon/?aid=146616</a></li><li>T2·T1에서 운남동 다이소까지 자동차 경로와 시간(TMAP, 2026년 12월 6일 밤 심야 교통 기준), T2→운서역 공항철도 14분·도보 12분(698m) 경로(Google Maps)</li><li>다이소 운남동 매장 매대 직접 촬영(2026년 12월 5일) — 가격표는 촬영 시점 기준</li><li>위치 기준 확인(2026년 12월 7일) — 도로명주소 흰바위로 284는 건물명 디딤돌프라자(운남동 1599-11), 맞은편 흰바위로 277은 운서역푸르지오더스카이 아파트. 두 지점 도보 약 400m</li></ul>
 <p><strong>확인일: 2026년 12월 7일.</strong> 매장 주소·영업시간은 다이소몰 공식 매장 안내를 기준으로 했고, 가격은 2026년 12월 5일 매장 촬영분입니다. 균일가 상품이라도 시즌 상품은 입고가 바뀌므로 결제 전 가격표를 한 번 더 확인하세요.</p>
-      </div>
-      <div class="post-foot">
-        <p class="post-foot-note">이 글은 2026년 12월 7일 (월) 기준으로 공개된 자료를 확인해 정리했습니다. 일정·영업시간은 사정으로 바뀔 수 있으니 방문 전에 확인하세요.</p>
-        <div class="post-tags"><span class="tag">#인천공항다이소</span><span class="tag">#영종도다이소</span><span class="tag">#운남동다이소</span><span class="tag">#출국준비물</span><span class="tag">#TSA자물쇠</span><span class="tag">#여행용멀티어댑터</span><span class="tag">#다이소여행용품</span></div>
-      </div>
-      <aside class="related">
-        <h2 class="side-title">함께 읽으면 좋은 글</h2>
-        <ul><li><a href="../posts/2026-12-08-incheon-airport-t2-duty-free-pickup-location.html">인천공항 T2 면세품 인도장, 3층이 아니라 2층입니다 — 274·225번 게이트 에스컬레이터 내려가는 길</a><span>2026년 12월 8일 (화) · 교통·공고</span></li><li><a href="../posts/2026-12-07-strong-wind-flight-cancellation-compensation.html">강풍 비행기 결항 보상, 항공사 0원일 때 돈 받는 3곳</a><span>2026년 12월 7일 (월) · 교통·공고</span></li><li><a href="../posts/2026-12-07-seoul-kpop-demon-hunters-photo-route.html">케이팝 데몬 헌터스 서울 성지, 인천공항에서 세계 1위 종로3가·남산까지 하루 코스</a><span>2026년 12월 7일 (월) · 문화·행사</span></li><li><a href="../posts/2026-12-07-incheon-airport-coat-storage-fee.html">인천공항 외투보관 T1·T2 3박4일 1만원, KE 탑승권이면 0원</a><span>2026년 12월 7일 (월) · 교통·공고</span></li><li><a href="../posts/2026-12-07-car-fine-check-20-percent-discount.html">자동차 과태료 조회 이파인·위택스 3곳, 안 내면 4만원이 7만원</a><span>2026년 12월 7일 (월) · 생활소식</span></li></ul>
+        </div>
+        <div class="post-foot">
+          <p class="post-foot-note">이 글은 2026년 12월 7일 (월) 기준으로 공개된 자료를 확인해 정리했습니다. 일정·영업시간은 사정으로 바뀔 수 있으니 방문 전에 확인하세요.</p>
+          <div class="post-tags"><span class="tag">#인천공항다이소</span><span class="tag">#영종도다이소</span><span class="tag">#운남동다이소</span><span class="tag">#출국준비물</span><span class="tag">#TSA자물쇠</span><span class="tag">#여행용멀티어댑터</span><span class="tag">#다이소여행용품</span></div>
+        </div>
+        <aside class="related">
+          <h2 class="side-title">함께 읽으면 좋은 글</h2>
+          <ul><li><a href="../posts/2026-12-08-incheon-airport-t2-duty-free-pickup-location.html">인천공항 T2 면세품 인도장, 3층이 아니라 2층입니다 — 274·225번 게이트 에스컬레이터 내려가는 길</a><span>2026년 12월 8일 (화) · 교통·공고</span></li><li><a href="../posts/2026-12-07-strong-wind-flight-cancellation-compensation.html">강풍 비행기 결항 보상, 항공사 0원일 때 돈 받는 3곳</a><span>2026년 12월 7일 (월) · 교통·공고</span></li><li><a href="../posts/2026-12-07-seoul-kpop-demon-hunters-photo-route.html">케이팝 데몬 헌터스 서울 성지, 인천공항에서 세계 1위 종로3가·남산까지 하루 코스</a><span>2026년 12월 7일 (월) · 문화·행사</span></li><li><a href="../posts/2026-12-07-incheon-airport-coat-storage-fee.html">인천공항 외투보관 T1·T2 3박4일 1만원, KE 탑승권이면 0원</a><span>2026년 12월 7일 (월) · 교통·공고</span></li></ul>
+        </aside>
+        <nav class="prev-next" aria-label="이전·다음 글"><a class="pn-prev" href="../posts/2026-12-06-unseo-station-public-parking-fee.html"><span>최신 글</span>운서역 공영주차장 2일 20,000원, 공항 장기주차보다 비싸다</a><a class="pn-next" href="../posts/2026-12-06-inspire-resort-dining-guide.html"><span>이전 글</span>인스파이어 식당 13곳 동선·영업시간, 4만원 결제하면 주차비 0원</a></nav>
+      </article>
+      <aside class="post-rail">
+        <nav class="toc" data-toc aria-label="글 목차">
+          <p class="toc-h">이 글에서</p>
+          <ol><li><a href="#sec-1">1. 영종구 다이소 4곳, 왜 운남동인가</a></li><li><a href="#sec-2">2. 출국 준비물 20가지 — 현장 가격표로 확인</a></li><li><a href="#sec-3">3. TSA 자물쇠, 아무거나 사면 안 되는 이유</a></li><li><a href="#sec-4">4. 기내 100ml 규정, 소분 용기로 맞추기</a></li><li><a href="#sec-5">5. 방수팩·여권케이스·캐리어커버 — 돌아올 때 쓰는 물건</a></li><li><a href="#sec-6">6. 스킨케어와 마스크팩 — 면세점 대신 여기서</a></li><li><a href="#sec-7">7. 공항에서 사야 하는 것 — 유심·eSIM·환전</a></li><li><a href="#sec-8">8. 공항 가는 길 — 택시·전철·버스 비교</a></li><li><a href="#sec-9">9. 30분 안에 끝내는 동선</a></li><li><a href="#sec-10">10. 정리 — 오늘 결정할 세 가지</a></li><li class="toc-sub"><a href="#sec-11">함께 보면 좋은 글</a></li><li><a href="#sec-12">출처</a></li></ol>
+        </nav>
+        <div class="rail-cta">
+          <h4>주차요금, 미리 계산해 두세요</h4>
+          <p>출차 시각만 넣으면 인천공항·운서역 요금과 감면액이 바로 나옵니다.</p>
+          <a class="btn-pri" href="../parking-calculator.html">주차요금 계산하기</a>
+          <a class="rail-link" href="../deadline.html">마감 캘린더 보기 →</a>
+        </div>
       </aside>
-      <nav class="prev-next" aria-label="이전·다음 글"><a class="pn-prev" href="../posts/2026-12-06-unseo-station-public-parking-fee.html"><span>최신 글</span>운서역 공영주차장 2일 20,000원, 공항 장기주차보다 비싸다</a><a class="pn-next" href="../posts/2026-12-06-inspire-resort-dining-guide.html"><span>이전 글</span>인스파이어 식당 13곳 동선·영업시간, 4만원 결제하면 주차비 0원</a></nav>
-    </article>
+    </div>
   </div>
   </main>
 
@@ -395,6 +422,34 @@
         }
       });
     });
+
+    // 글 상세 목차: 모바일 접기/펴기 + 읽는 위치 표시
+    document.querySelectorAll('[data-toc-toggle]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var box = document.getElementById(btn.getAttribute('aria-controls'));
+        if (!box) { return; }
+        var open = box.hasAttribute('hidden');
+        if (open) { box.removeAttribute('hidden'); } else { box.setAttribute('hidden', ''); }
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    });
+
+    var tocLinks = Array.prototype.slice.call(document.querySelectorAll('[data-toc] a[href^="#"]'));
+    var headings = tocLinks.map(function (a) {
+      return document.getElementById(a.getAttribute('href').slice(1));
+    });
+    if (tocLinks.length && 'IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) { return; }
+          var id = entry.target.id;
+          tocLinks.forEach(function (a) {
+            a.classList.toggle('on', a.getAttribute('href') === '#' + id);
+          });
+        });
+      }, { rootMargin: '-96px 0px -70% 0px', threshold: 0 });
+      headings.forEach(function (h) { if (h) { io.observe(h); } });
+    }
   })();
   </script>
 </body>

@@ -27,17 +27,19 @@
   <meta name="twitter:title" content="Haerugil and Shore Fishing on Yeongjongdo and… — Yeongjong Info">
   <meta name="twitter:description" content="On the west coast the wrong tide cuts you off and the wrong season makes what you catch illegal. How to read the Somuido tide table, the closed seasons and minimum sizes that apply in Incheon, the gear non-commercial gatherers may use, parking and toilets at the main spots, and the safety record that makes the mudflats here worth taking seriously.">
   <meta name="twitter:image" content="https://yeongjonginfo.com/static/og/v2/en/life.png">
-  <meta name="theme-color" content="#090B0E">
+  <meta name="theme-color" content="#ffffff">
 
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/static/icon-512.png" sizes="512x512" type="image/png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/static/apple-touch-icon.png">
-  <link rel="stylesheet" href="../../static/style.css">
+  <link rel="apple-touch-icon" sizes="180x180" href="/static/apple-touch-icon.png?v=2">
+  <link rel="stylesheet" href="../../static/style.css?v=3">
   <link rel="alternate" type="application/atom+xml" title="Yeongjong Info feed" href="../feed.xml">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&family=Noto+Sans+KR:wght@400;500;700;800;900&family=Noto+Serif+KR:wght@600;700;900&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- 애드센스 사이트 소유 확인용 메타 태그가 필요하면 이 아래에 넣으세요. -->
     <meta property="article:published_time" content="2026-12-02T09:00:00+09:00">
@@ -58,6 +60,7 @@
   <div class="topbar">
     <div class="wrap topbar-inner">
       <span class="tb-date" data-today>—</span>
+      <span class="tb-sep" aria-hidden="true"></span>
       <div class="tb-ticker"><b>Deadlines</b><span class="tb-item" data-until="2027-01-31"><a href="../posts/2026-12-02-yeongjong-haerugil-fishing-guide.html">Haerugil and Shore…</a></span></div>
       <div class="tb-right">
         <span class="tb-weather" data-today-weather hidden></span>
@@ -69,10 +72,17 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="../index.html" aria-label="Yeongjong Info home">
-        <span class="brand-mark" aria-hidden="true">YJ</span>
+        <svg class="brand-mark" viewBox="0 0 512 512" aria-hidden="true" focusable="false">
+          <rect width="512" height="512" rx="104" fill="#090B0E"/>
+          <circle cx="256" cy="256" r="190" fill="none" stroke="#14B8A6" stroke-width="15"/>
+          <circle cx="388" cy="119.3" r="17" fill="#14B8A6"/>
+          <g fill="#FFFFFF">
+            <g transform="translate(142.34 320.00) scale(0.085938 -0.085938)"><path d="M601 0L601 518L46 1490L521 1490L736 1040Q756 999 772 957Q789 915 804 868Q833 963 868 1040L1069 1490L1542 1490L1003 518L1003 0Z"/></g>
+            <g transform="translate(271.81 320.00) scale(0.085938 -0.085938)"><path d="M586 -20Q324 -20 182 106Q40 232 40 466L40 559L444 559L444 458Q444 294 586 294Q726 294 726 460L726 1490L1124 1490L1124 468Q1124 233 984 106Q845 -20 586 -20Z"/></g>
+          </g>
+        </svg>
         <span class="brand-text">
           <strong>Yeongjong Info</strong>
-          <small>Yeongjong Island and Incheon, in plain English</small>
         </span>
       </a>
       <nav class="nav" id="site-nav" aria-label="Main menu">
@@ -84,7 +94,7 @@
           <a href="../deadline.html">Deadlines</a>
       </nav>
       <div class="header-tools">
-        <a class="btn-search" href="../search.html"><span aria-hidden="true">🔍</span>Search</a><a class="btn-calc" href="../../parking-calculator.html"><span aria-hidden="true">🧮</span>Parking fee</a>
+        <a class="tool-btn" href="../search.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.6"/><path d="M16 16l4.6 4.6"/></svg><span>Search</span></a><a class="tool-btn tool-btn-calc" href="../../parking-calculator.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="4.5" y="2.8" width="15" height="18.4" rx="2.4"/><rect x="7.6" y="5.8" width="8.8" height="3.4" rx="1"/><path d="M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01M16 17h.01"/></svg><span>Parking fee</span></a>
         <div class="lang-switch" role="group" aria-label="Language"><a href="../../posts/2026-12-02-yeongjong-haerugil-fishing-guide.html" lang="ko" hreflang="ko">KR</a><a href="2026-12-02-yeongjong-haerugil-fishing-guide.html" lang="en" hreflang="en" aria-current="true">EN</a></div>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
           <i aria-hidden="true"></i>
@@ -94,45 +104,49 @@
   </header>
 
   <main id="main">
+  <section class="post-hero">
+    <div class="wrap">
+      <nav class="crumb" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep" aria-hidden="true">›</span>
+        <a href="../category/life.html">Life in Yeongjong</a>
+        <span class="sep" aria-hidden="true">›</span>
+        <span class="cur">Haerugil and Shore…</span>
+      </nav>
+      <h1>Haerugil and Shore Fishing on Yeongjongdo and Somuido: Tides, Closed Seasons, Parking and Safety</h1>
+      <p class="lead">On the west coast the wrong tide cuts you off and the wrong season makes what you catch illegal. How to read the Somuido tide table, the closed seasons and minimum sizes that apply in Incheon, the gear non-commercial gatherers may use, parking and toilets at the main spots, and the safety record that makes the mudflats here worth taking seriously.</p>
+      <div class="badges"><span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.2 18 20 6.5"/></svg>Checked 2026.12.02</span><span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 7v5l3.2 2"/><circle cx="12" cy="12" r="9"/></svg>9 min read</span></div>
+      <div class="byline"><span class="av" aria-hidden="true">Y</span><b>Yeongjong Info editorial desk</b><span class="dot" aria-hidden="true"></span><span>Checked 2 December 2026</span></div>
+    </div>
+  </section>
   <div class="wrap">
-    <nav class="breadcrumb" aria-label="Breadcrumb">
-      <a href="../index.html">Home</a>
-      <span aria-hidden="true">›</span>
-      <a href="../category/life.html">Life in Yeongjong</a>
-    </nav>
-    <article class="post">
-      <header class="post-head">
-        <div class="card-cats"><a class="chip chip-life" href="../category/life.html">Life in Yeongjong</a></div>
-        <h1>Haerugil and Shore Fishing on Yeongjongdo and Somuido: Tides, Closed Seasons, Parking and Safety</h1>
-        <p class="post-summary">On the west coast the wrong tide cuts you off and the wrong season makes what you catch illegal. How to read the Somuido tide table, the closed seasons and minimum sizes that apply in Incheon, the gear non-commercial gatherers may use, parking and toilets at the main spots, and the safety record that makes the mudflats here worth taking seriously.</p>
-        <div class="post-meta">
-          <time datetime="2026-12-02">2 December 2026</time>
-          <span>9 min read</span>
-          <span>Sources checked 2026-12-02</span>
-        </div>
-        <dl class="fact-card">
-          <div><dt>Section</dt><dd>Life in Yeongjong</dd></div><div><dt>Published</dt><dd><time datetime="2026-12-02">2026.12.02</time></dd></div><div><dt>Checked</dt><dd><time datetime="2026-12-02">2026.12.02</time></dd></div><div><dt>Length</dt><dd>9 min read</dd></div>
-          <div class="fact-period"><dt>Flounder closed season ends</dt><dd><span class="dday" data-until="2027-01-31"><time datetime="2027-01-31">2027.01.31</time></span><span class="fact-dates">1 Dec 2026 – 31 Jan 2027</span></dd></div>
-        </dl>
-        <section class="key-summary" aria-label="In short">
+    <div class="post-layout">
+      <article class="post">
+        <section class="key-summary" aria-label="The short version">
           <div class="key-summary-head">
-            <p class="key-summary-title">In short</p>
+            <p class="key-summary-title">Summary</p>
             <button type="button" class="copy-btn" data-copy="key-summary">Copy</button>
           </div>
+          <h2 class="key-summary-h">The short version</h2>
           <ul><li>Read the tide at the Somuido point in the KHOA smart tide forecast; low tide shifts about 50 minutes later each day</li><li>December closed seasons: marbled flounder 1 December–31 January and fat greenling 1 November–31 December, at any size</li><li>Hanaegae, Eurwangni, Wangsan and Seonnyeobawi public car parks are unmanned 24 hours: 400 won for 30 minutes, 4,000 won a day</li></ul>
         </section>
-      </header>
+        <dl class="fact-card"><div><dt>Section</dt><dd>Life in Yeongjong</dd></div><div><dt>Published</dt><dd><time datetime="2026-12-02">2026.12.02</time></dd></div><div><dt>Checked</dt><dd><time datetime="2026-12-02">2026.12.02</time></dd></div><div><dt>Length</dt><dd>9 min read</dd></div><div class="fact-period"><dt>Flounder closed season ends</dt><dd><span class="dday" data-until="2027-01-31"><time datetime="2027-01-31">2027.01.31</time></span><span class="fact-dates">1 Dec 2026 – 31 Jan 2027</span></dd></div></dl>
+      <div class="toc-mobile">
+        <button class="toc-toggle" type="button" data-toc-toggle aria-expanded="false" aria-controls="toc-box">
+          <span>Contents</span><b>8 sections</b>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="toc-box" id="toc-box" hidden>
+          <ol><li><a href="#sec-1">1. Start with the tide</a></li><li class="toc-sub"><a href="#sec-2">Reading the Somuido tide table</a></li><li><a href="#sec-3">2. Closed seasons and minimum sizes</a></li><li class="toc-sub"><a href="#sec-4">Incheon waters</a></li><li><a href="#sec-5">3. Gear and quantity rules that apply to haerugil</a></li><li><a href="#sec-6">4. Parking and toilets at each spot</a></li><li><a href="#sec-7">5. Safety: this is where people get cut off</a></li><li><a href="#sec-8">Sources</a></li></ol>
+        </div>
+      </div>
         <!-- ===== 애드센스 광고 슬롯: 본문 상단 =====
              애드센스 승인 후 아래 주석 안에 광고 단위 코드를 붙여넣으세요.
              <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
                   data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
              <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
         ===== 애드센스 광고 슬롯 끝 ===== -->
-        <nav class="toc" aria-label="Table of contents">
-          <p class="toc-title">Contents</p>
-          <ol><li><a href="#sec-1">1. Start with the tide</a></li><li class="toc-sub"><a href="#sec-2">Reading the Somuido tide table</a></li><li><a href="#sec-3">2. Closed seasons and minimum sizes</a></li><li class="toc-sub"><a href="#sec-4">Incheon waters</a></li><li><a href="#sec-5">3. Gear and quantity rules that apply to haerugil</a></li><li><a href="#sec-6">4. Parking and toilets at each spot</a></li><li><a href="#sec-7">5. Safety: this is where people get cut off</a></li><li><a href="#sec-8">Sources</a></li></ol>
-        </nav>
-      <div class="post-body">
+        <div class="post-body">
 <p>In December the low tides on this coast shift about fifty minutes later each day, swinging between the evening and the small hours. That suits anyone who finishes work and drives out after dark — but a flat that is dark is a flat where you cannot see how fast the water comes back. The first thing to check before a night on the mud is not your gear. It is the tide and the closed season. Get the tide wrong and you are cut off; get the season wrong and what you carry home is evidence.</p>
 <p>&quot;Haerugil&quot; (해루질) is gathering shellfish, octopus and crabs from a tidal flat exposed at low tide, by hand and with simple tools, as a private individual rather than a commercial fisher. It is popular on this coast and it is regulated.</p>
 <div class="callout callout-note"><p class="callout-title">At a glance</p><ul><li><strong>Tide</strong>: use the Korea Hydrographic and Oceanographic Agency&#x27;s Smart Tide Forecast and choose the Somuido station. High and low tides come about 50 minutes later each day</li><li><strong>Closed seasons in December</strong>: marbled flounder (1 December–31 January) and fat greenling (1 November–31 December). Incheon&#x27;s long-arm octopus season is 21 June–20 July</li><li><strong>Parking</strong>: Hanaegae, Eurwangni, Wangsan and Seonnyeobawi public car parks are unmanned and open 24 hours — 400 won for the first 30 minutes, 200 won each 15 minutes after, 4,000 won a day</li><li><strong>Somuido</strong>: leave the car at Gwangmyeong Port and cross the footbridge to Somuido. No vehicles on the island</li></ul></div>
@@ -141,22 +155,22 @@
 <ol><li><strong>Pick the date.</strong> There are two high and two low tides a day and they arrive about 50 minutes later each day. Go at the same clock time as last week and the water may already be out, or already coming back.</li><li><strong>Read the low tide time and the level in centimetres.</strong> The figure is the water height above that station&#x27;s datum. Even at the same low tide, a bigger difference from the high tide (a bigger tidal range) means more flat is exposed and the water returns faster.</li><li><strong>Use the tide name to judge the day&#x27;s strength.</strong> Spring tides fall around the 15th and 30th of the lunar month; neap tides around the 8th and 23rd. The site lets you switch between the seven-tide and eight-tide naming systems: the west coast uses the seven-tide system, the south and east coasts the eight-tide system, so the same day carries a different number depending on which you pick.</li></ol>
 <h3 id="sec-2">Reading the Somuido tide table</h3>
 <p>The Somuido forecast as published on 2 December 2026.</p>
-<div class="table-wrap"><table><thead><tr><th>Date</th><th>Lunar date</th><th>Low tide</th><th>High tide</th></tr></thead><tbody><tr><td>2 December (Wed)</td><td>10.24</td><td>04:46, 220 cm · 16:57, 221 cm</td><td>10:46, 614 cm · 23:17, 661 cm</td></tr><tr><td>3 December (Thu)</td><td>10.25</td><td>05:54, 222 cm · 18:16, 247 cm</td><td>12:07, 620 cm</td></tr><tr><td>4 December (Fri)</td><td>10.26</td><td>07:02, 203 cm · 19:33, 243 cm</td><td>00:29, 641 cm · 13:22, 652 cm</td></tr><tr><td>5 December (Sat)</td><td>10.27</td><td>08:00, 170 cm · 20:38, 220 cm</td><td>01:35, 643 cm · 14:23, 697 cm</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Date</th><th>Lunar date</th><th>Low tide</th><th>High tide</th></tr></thead><tbody><tr><td data-label="Date">2 December (Wed)</td><td data-label="Lunar date">10.24</td><td data-label="Low tide">04:46, 220 cm · 16:57, 221 cm</td><td data-label="High tide">10:46, 614 cm · 23:17, 661 cm</td></tr><tr><td data-label="Date">3 December (Thu)</td><td data-label="Lunar date">10.25</td><td data-label="Low tide">05:54, 222 cm · 18:16, 247 cm</td><td data-label="High tide">12:07, 620 cm</td></tr><tr><td data-label="Date">4 December (Fri)</td><td data-label="Lunar date">10.26</td><td data-label="Low tide">07:02, 203 cm · 19:33, 243 cm</td><td data-label="High tide">00:29, 641 cm · 13:22, 652 cm</td></tr><tr><td data-label="Date">5 December (Sat)</td><td data-label="Lunar date">10.27</td><td data-label="Low tide">08:00, 170 cm · 20:38, 220 cm</td><td data-label="High tide">01:35, 643 cm · 14:23, 697 cm</td></tr></tbody></table></div>
 <p>This week runs from neap towards spring. Spring tides continue from 7 to 11 December (lunar 10.29 to 11.03), with low water falling from 105 cm to 68 cm, and 10 to 13 December sit at 68–90 cm. Spring tides open the widest flat of the month — and move the most water in and out while it is open.</p>
 <div class="callout callout-warn"><p class="callout-title">The one thing to get right about a tide table</p><p>The low tide time is not the time it is safe to walk out. It is the moment the water <strong>starts coming back</strong>. The flat begins filling as soon as low water passes, and in a gully the water moves faster than it looks. The Ministry of Oceans and Fisheries&#x27; marine environment portal gives the same advice: go out on the falling water after high tide rather than rushing in to meet low tide, and decide your return time before you start.</p></div>
 <h2 id="sec-3">2. Closed seasons and minimum sizes</h2>
 <p>A closed season is a <strong>period</strong> in which a species may not be taken at all. A minimum size is a <strong>length</strong> below which it must be released. The two are separate, and mixing them up produces the common mistake of thinking a small fish is legal because the season is open. During a closed season, size does not matter.</p>
 <h3 id="sec-4">Incheon waters</h3>
-<div class="table-wrap"><table><thead><tr><th>Species</th><th>Closed season</th><th>Release if smaller than</th></tr></thead><tbody><tr><td>Marbled flounder (dodari)</td><td>1 December–31 January</td><td>20 cm</td></tr><tr><td>Fat greenling (jwinoraemi)</td><td>1 November–31 December (Baengnyeong and Daecheong waters 15 November–14 December)</td><td>20 cm</td></tr><tr><td>Long-arm octopus (nakji)</td><td>21 June–20 July (Incheon Metropolitan City Notice No. 2016-109)</td><td>no size limit</td></tr><tr><td>Webfoot octopus (jkkumi)</td><td>11 May–31 August</td><td>no size limit</td></tr><tr><td>Common octopus</td><td>16 May–30 June</td><td>no size limit</td></tr><tr><td>Swimming crab (kkotge)</td><td>21 June–20 August (Yeonpyeong grounds 1 July–31 August; Baengnyeong, Daecheong and Socheong 16 July–15 September)</td><td>6.4 cm carapace length</td></tr><tr><td>Fleshy prawn (daeha)</td><td>1 May–30 June</td><td>no size limit</td></tr><tr><td>Sea cucumber</td><td>1 July–31 July</td><td>no size limit</td></tr><tr><td>Abalone</td><td>1 September–31 October</td><td>7 cm shell length</td></tr><tr><td>Turban shell</td><td>Set by region; Incheon has no separate season</td><td>5 cm shell height</td></tr><tr><td>Korean rockfish (ureok)</td><td>none</td><td>23 cm</td></tr><tr><td>Olive flounder (gwang-eo)</td><td>none</td><td>35 cm</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Species</th><th>Closed season</th><th>Release if smaller than</th></tr></thead><tbody><tr><td data-label="Species">Marbled flounder (dodari)</td><td data-label="Closed season">1 December–31 January</td><td data-label="Release if smaller than">20 cm</td></tr><tr><td data-label="Species">Fat greenling (jwinoraemi)</td><td data-label="Closed season">1 November–31 December (Baengnyeong and Daecheong waters 15 November–14 December)</td><td data-label="Release if smaller than">20 cm</td></tr><tr><td data-label="Species">Long-arm octopus (nakji)</td><td data-label="Closed season">21 June–20 July (Incheon Metropolitan City Notice No. 2016-109)</td><td data-label="Release if smaller than">no size limit</td></tr><tr><td data-label="Species">Webfoot octopus (jkkumi)</td><td data-label="Closed season">11 May–31 August</td><td data-label="Release if smaller than">no size limit</td></tr><tr><td data-label="Species">Common octopus</td><td data-label="Closed season">16 May–30 June</td><td data-label="Release if smaller than">no size limit</td></tr><tr><td data-label="Species">Swimming crab (kkotge)</td><td data-label="Closed season">21 June–20 August (Yeonpyeong grounds 1 July–31 August; Baengnyeong, Daecheong and Socheong 16 July–15 September)</td><td data-label="Release if smaller than">6.4 cm carapace length</td></tr><tr><td data-label="Species">Fleshy prawn (daeha)</td><td data-label="Closed season">1 May–30 June</td><td data-label="Release if smaller than">no size limit</td></tr><tr><td data-label="Species">Sea cucumber</td><td data-label="Closed season">1 July–31 July</td><td data-label="Release if smaller than">no size limit</td></tr><tr><td data-label="Species">Abalone</td><td data-label="Closed season">1 September–31 October</td><td data-label="Release if smaller than">7 cm shell length</td></tr><tr><td data-label="Species">Turban shell</td><td data-label="Closed season">Set by region; Incheon has no separate season</td><td data-label="Release if smaller than">5 cm shell height</td></tr><tr><td data-label="Species">Korean rockfish (ureok)</td><td data-label="Closed season">none</td><td data-label="Release if smaller than">23 cm</td></tr><tr><td data-label="Species">Olive flounder (gwang-eo)</td><td data-label="Closed season">none</td><td data-label="Release if smaller than">35 cm</td></tr></tbody></table></div>
 <ul><li>A city or province may set its own octopus season between 1 April and 30 September. Incheon uses 21 June to 20 July rather than the national 1–30 June.</li><li>The swimming crab season is notified by the Ministry of Oceans and Fisheries each year, for no more than two months. For the west coast in 2026 it is 21 June to 20 August.</li><li>Egg-bearing female swimming crabs and snow crabs may not be taken at any time of year and at any size, and neither may egg masses left in the water.</li></ul>
 <div class="callout callout-warn"><p class="callout-title">What that means in December</p><p>Marbled flounder and fat greenling are <strong>closed</strong> right now. A big one is still illegal. Long-arm octopus and webfoot octopus are open, but village fishing grounds and fishing associations manage their own areas and may restrict entry or harvesting — read the signs on site before you start.</p></div>
 <h2 id="sec-5">3. Gear and quantity rules that apply to haerugil</h2>
 <p>Because haerugil is gathering by someone who is not a commercial fisher, Article 18 of the Fisheries Resources Management Act and Article 7-2 of its Enforcement Decree apply. They set out the tools you may use, their size, and how many.</p>
-<div class="table-wrap"><table><thead><tr><th>Item</th><th>Rule</th></tr></thead><tbody><tr><td>Permitted tools</td><td>Cast net with a lower circumference of 25 m or less; scoop net, drag net or hand net; a single handline; weir or pot no larger than 80 cm in each dimension; tongs, hook, hoe or shovel; bare hands; household tools under 1 m long</td></tr><tr><td>Number</td><td>One of each kind of tool per person at a time. No more than one pot</td></tr><tr><td>Prohibited</td><td>Powered equipment such as electricity or compressed air; lights used to attract fish. A handheld torch for seeing where you are walking is allowed</td></tr><tr><td>Selling</td><td>Taking catch to sell, or keeping, transporting or displaying it for sale, is prohibited</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Item</th><th>Rule</th></tr></thead><tbody><tr><td data-label="Item">Permitted tools</td><td data-label="Rule">Cast net with a lower circumference of 25 m or less; scoop net, drag net or hand net; a single handline; weir or pot no larger than 80 cm in each dimension; tongs, hook, hoe or shovel; bare hands; household tools under 1 m long</td></tr><tr><td data-label="Item">Number</td><td data-label="Rule">One of each kind of tool per person at a time. No more than one pot</td></tr><tr><td data-label="Item">Prohibited</td><td data-label="Rule">Powered equipment such as electricity or compressed air; lights used to attract fish. A handheld torch for seeing where you are walking is allowed</td></tr><tr><td data-label="Item">Selling</td><td data-label="Rule">Taking catch to sell, or keeping, transporting or displaying it for sale, is prohibited</td></tr></tbody></table></div>
 <p>For a non-fisher, breaking these rules carries a fine of up to 10 million won; catch taken by angling carries a separate fine of up to 3 million won under the Fishing Management and Promotion Act. From 1 April 2027 the same article gains time and place criteria for what may be gathered, so the Enforcement Decree is worth watching before then.</p>
 <h2 id="sec-6">4. Parking and toilets at each spot</h2>
 <p>Where you leave the car, and whether there is somewhere to wash your hands, decides more of a night out than the forecast does. Only spots confirmed by official notices are listed.</p>
-<div class="table-wrap"><table><thead><tr><th>Spot</th><th>Parking</th><th>Toilets and facilities</th></tr></thead><tbody><tr><td>Hanaegae Beach (150, Hanaegae-ro, Muui-dong)</td><td>Hanaegae public car park (129, Hanaegae-ro), unmanned, 24 hours, 400 won for 30 minutes, 200 won each 15 minutes after, 4,000 won a day</td><td>Toilets at the beach and on the first floor of the car park. Showers are paid</td></tr><tr><td>Somuido (Gwangmyeong Port, then the footbridge)</td><td>Park near Gwangmyeong Port. Vehicles cannot go onto the island</td><td>Toilets at Gwangmyeong Port, Ttemuri pier and Mongyeo beach. Water is limited — bring bottled water and wet wipes</td></tr><tr><td>Eurwangni Beach</td><td>Eurwangni public car park (714, Eurwang-dong), unmanned, 24 hours, same rates</td><td>Beach toilets</td></tr><tr><td>Wangsan Beach</td><td>Wangsan public car park (776-14, Eurwang-dong), unmanned, 24 hours, same rates</td><td>Beach toilets</td></tr><tr><td>Seonnyeobawi shore</td><td>Seonnyeobawi public car park (678-180, Eurwang-dong), unmanned, 24 hours, same rates</td><td>Beach toilets</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Spot</th><th>Parking</th><th>Toilets and facilities</th></tr></thead><tbody><tr><td data-label="Spot">Hanaegae Beach (150, Hanaegae-ro, Muui-dong)</td><td data-label="Parking">Hanaegae public car park (129, Hanaegae-ro), unmanned, 24 hours, 400 won for 30 minutes, 200 won each 15 minutes after, 4,000 won a day</td><td data-label="Toilets and facilities">Toilets at the beach and on the first floor of the car park. Showers are paid</td></tr><tr><td data-label="Spot">Somuido (Gwangmyeong Port, then the footbridge)</td><td data-label="Parking">Park near Gwangmyeong Port. Vehicles cannot go onto the island</td><td data-label="Toilets and facilities">Toilets at Gwangmyeong Port, Ttemuri pier and Mongyeo beach. Water is limited — bring bottled water and wet wipes</td></tr><tr><td data-label="Spot">Eurwangni Beach</td><td data-label="Parking">Eurwangni public car park (714, Eurwang-dong), unmanned, 24 hours, same rates</td><td data-label="Toilets and facilities">Beach toilets</td></tr><tr><td data-label="Spot">Wangsan Beach</td><td data-label="Parking">Wangsan public car park (776-14, Eurwang-dong), unmanned, 24 hours, same rates</td><td data-label="Toilets and facilities">Beach toilets</td></tr><tr><td data-label="Spot">Seonnyeobawi shore</td><td data-label="Parking">Seonnyeobawi public car park (678-180, Eurwang-dong), unmanned, 24 hours, same rates</td><td data-label="Toilets and facilities">Beach toilets</td></tr></tbody></table></div>
 <ul><li>At Hanaegae Beach the Pona fishing village runs a shell-gathering experience on the flat, from March to November by the village&#x27;s own calendar, by reservation. Adults 10,000 won, children 9,000 won, pre-school children 5,000 won, with a rake and net provided. Call 032-752-5422.</li><li>Somuido is reached on foot, so a small wagon helps. The footbridge is for pedestrians and bicycles, but maintenance vehicles use it too — look both ways while you cross.</li></ul>
 <h2 id="sec-7">5. Safety: this is where people get cut off</h2>
 <p>Incheon Coast Guard figures show 211 tidal-flat isolation incidents on the Incheon coast over three years, of which 71 were at Yeongjongdo and 29 at Yeongheungdo — together about 94% of the total. Between 2021 and 2025, 11 people died or went missing while haerugil. On 28 November 2026 a teenager was cut off by the incoming tide on rocks in front of a hotel in Yeongjong-gu and rescued within ten minutes.</p>
@@ -173,17 +187,30 @@
 <h2 id="sec-8">Sources</h2>
 <ul><li>Korea Hydrographic and Oceanographic Agency, Smart Tide Forecast: <a href="https://khoa.go.kr/swtc/main.do">https://khoa.go.kr/swtc/main.do</a></li><li>Marine Environment Information Portal, tides and tidal-flat safety: <a href="https://www.meis.go.kr/mes/mudFlat/learn/view5.do">https://www.meis.go.kr/mes/mudFlat/learn/view5.do</a></li><li>Korean Law Information Centre, Enforcement Decree of the Fisheries Resources Management Act, Schedule 1 (closed periods, areas and depths, amended 23 June 2026): <a href="https://www.law.go.kr/LSW/flDownload.do?flSeq=165990377">https://www.law.go.kr/LSW/flDownload.do?flSeq=165990377</a></li><li>Korean Law Information Centre, Fisheries Resources Management Act and its Enforcement Decree: <a href="https://www.law.go.kr/법령/수산자원관리법">https://www.law.go.kr/법령/수산자원관리법</a></li><li>Incheon Metropolitan City, closed seasons and minimum sizes (last updated 21 February 2025): <a href="https://www.incheon.go.kr/ocean/OC020701">https://www.incheon.go.kr/ocean/OC020701</a></li><li>Ministry of Oceans and Fisheries, closed seasons and minimum sizes as of 1 January 2026: <a href="https://www.mof.go.kr/doc/ko/selectDoc.do?bbsSeq=22&amp;docSeq=64389&amp;menuSeq=1009">https://www.mof.go.kr/doc/ko/selectDoc.do?bbsSeq=22&amp;docSeq=64389&amp;menuSeq=1009</a></li><li>Yeongjong-gu Office, public beach car parks at Hanaegae, Eurwangni, Wangsan and Seonnyeobawi: <a href="https://www.yeongjong.go.kr/tour/content/view.do?sn=893">https://www.yeongjong.go.kr/tour/content/view.do?sn=893</a></li><li>Incheon Tourism, Hanaegae Beach on Muuido: <a href="https://itour.incheon.go.kr/ssst/ssst/detail.do?cotId=ITD21122709262044776">https://itour.incheon.go.kr/ssst/ssst/detail.do?cotId=ITD21122709262044776</a></li><li>Incheon Tourism, Muui sea trail (Somuido): <a href="https://itour.incheon.go.kr/ssst/ssst/detail.do?cotId=ITD21122814190216582">https://itour.incheon.go.kr/ssst/ssst/detail.do?cotId=ITD21122814190216582</a></li><li>Incheon Tourism, Muuido: <a href="https://itour.incheon.go.kr/ssst/ssst/detail.do?cotId=ITD21121517160097316">https://itour.incheon.go.kr/ssst/ssst/detail.do?cotId=ITD21121517160097316</a></li><li>Pona fishing village experience, shell-gathering reservations: <a href="https://cms.seantour.com/ponae/experience-reservation.do?articleNo=5671&amp;mode=view&amp;title=조개캐기체험">https://cms.seantour.com/ponae/experience-reservation.do?articleNo=5671&amp;mode=view&amp;title=조개캐기체험</a></li><li>Incheon Ilbo, 26 October 2026, on 211 isolation incidents at Yeongjong and Yeongheung over three years: <a href="https://www.incheonilbo.com/news/articleView.html?idxno=1335072">https://www.incheonilbo.com/news/articleView.html?idxno=1335072</a></li><li>Incheon Ilbo, 26 November 2026, on the Hanaegae rescue team and Yeongheungdo&#x27;s 9 December launch: <a href="https://www.incheonilbo.com/news/articleView.html?idxno=1337931">https://www.incheonilbo.com/news/articleView.html?idxno=1337931</a></li><li>Incheon Coast Guard press release, 16 November 2026: <a href="https://kcg.go.kr/inchoncgs/na/ntt/selectNttInfo.do?mi=2084&amp;nttSn=73597">https://kcg.go.kr/inchoncgs/na/ntt/selectNttInfo.do?mi=2084&amp;nttSn=73597</a></li><li>Newsis, 28 November 2026, on a teenager rescued from rocks in Yeongjong-gu: <a href="https://www.newsis.com/view/NISX20261128_0003887198">https://www.newsis.com/view/NISX20261128_0003887198</a></li></ul>
 <p><strong>Checked 2 December 2026.</strong> A tide forecast is a prediction: wind and air pressure change the actual water level. Closed seasons and gear rules change with amendments, so check the Korean Law Information Centre and Incheon&#x27;s notices before you set out.</p>
-      </div>
-      <div class="post-foot">
-        <p class="post-foot-note">This guide reflects public notices and reports available on 2 December 2026. Schedules, prices and opening hours are set by the organisations named here and can change, so confirm before you travel or set out.</p>
-        <div class="post-tags"><span class="tag">#haerugil</span><span class="tag">#Somuido</span><span class="tag">#Hanaegae beach</span><span class="tag">#closed season</span><span class="tag">#tide table</span><span class="tag">#tidal flat safety</span></div>
-      </div>
-      <aside class="related">
-        <h2 class="side-title">Read next</h2>
-        <ul><li><a href="../posts/2026-12-08-incheon-airport-t2-duty-free-pickup-location.html">Incheon Airport T2 Duty Free Pickup Is on Level 2, Not Level 3 — Down the Escalator by Gate 274 or 225</a><span>8 December 2026 · Transport &amp; Notices</span></li><li><a href="../posts/2026-12-06-goodwill-yeongjong-store-guide.html">Goodwill Store on Yeongjong Island: Hours, Address and Secondhand Clothes Near Incheon Airport</a><span>6 December 2026 · Life in Yeongjong</span></li><li><a href="../posts/2026-12-02-yeongjong-night-weekend-clinic-pharmacy.html">Night and Weekend Care in Yeongjongdo: the 24-Hour Clinic, the Children&#x27;s Night Clinic and Late-Night Pharmacies</a><span>2 December 2026 · Life in Yeongjong</span></li><li><a href="../posts/2026-12-02-unseo-badahoejip-sashimi.html">Bada Hoejip in Unseo-dong: a sashimi house 10 minutes on foot from Unseo Station</a><span>2 December 2026 · Life in Yeongjong</span></li><li><a href="../posts/2026-12-02-incheon-airport-parking-guide.html">Incheon Airport Parking: Rates, Reserved Parking and the Free Shuttles at Terminals 1 and 2</a><span>2 December 2026 · Transport &amp; Notices</span></li></ul>
+        </div>
+        <div class="post-foot">
+          <p class="post-foot-note">This guide reflects public notices and reports available on 2 December 2026. Schedules, prices and opening hours are set by the organisations named here and can change, so confirm before you travel or set out.</p>
+          <div class="post-tags"><span class="tag">#haerugil</span><span class="tag">#Somuido</span><span class="tag">#Hanaegae beach</span><span class="tag">#closed season</span><span class="tag">#tide table</span><span class="tag">#tidal flat safety</span></div>
+        </div>
+        <aside class="related">
+          <h2 class="side-title">Read next</h2>
+          <ul><li><a href="../posts/2026-12-08-incheon-airport-t2-duty-free-pickup-location.html">Incheon Airport T2 Duty Free Pickup Is on Level 2, Not Level 3 — Down the Escalator by Gate 274 or 225</a><span>8 December 2026 · Transport &amp; Notices</span></li><li><a href="../posts/2026-12-06-goodwill-yeongjong-store-guide.html">Goodwill Store on Yeongjong Island: Hours, Address and Secondhand Clothes Near Incheon Airport</a><span>6 December 2026 · Life in Yeongjong</span></li><li><a href="../posts/2026-12-02-yeongjong-night-weekend-clinic-pharmacy.html">Night and Weekend Care in Yeongjongdo: the 24-Hour Clinic, the Children&#x27;s Night Clinic and Late-Night Pharmacies</a><span>2 December 2026 · Life in Yeongjong</span></li><li><a href="../posts/2026-12-02-unseo-badahoejip-sashimi.html">Bada Hoejip in Unseo-dong: a sashimi house 10 minutes on foot from Unseo Station</a><span>2 December 2026 · Life in Yeongjong</span></li></ul>
+        </aside>
+        <nav class="prev-next" aria-label="More guides"><a class="pn-prev" href="../posts/2026-12-02-yeongjong-night-weekend-clinic-pharmacy.html"><span>Newer guide</span>Night and Weekend Care in Yeongjongdo: the 24-Hour Clinic, the Children&#x27;s Night Clinic and Late-Night Pharmacies</a><a class="pn-next" href="../posts/2026-12-02-unseo-badahoejip-sashimi.html"><span>Older guide</span>Bada Hoejip in Unseo-dong: a sashimi house 10 minutes on foot from Unseo Station</a></nav>
+      </article>
+      <aside class="post-rail">
+        <nav class="toc" data-toc aria-label="Table of contents">
+          <p class="toc-h">In this article</p>
+          <ol><li><a href="#sec-1">1. Start with the tide</a></li><li class="toc-sub"><a href="#sec-2">Reading the Somuido tide table</a></li><li><a href="#sec-3">2. Closed seasons and minimum sizes</a></li><li class="toc-sub"><a href="#sec-4">Incheon waters</a></li><li><a href="#sec-5">3. Gear and quantity rules that apply to haerugil</a></li><li><a href="#sec-6">4. Parking and toilets at each spot</a></li><li><a href="#sec-7">5. Safety: this is where people get cut off</a></li><li><a href="#sec-8">Sources</a></li></ol>
+        </nav>
+        <div class="rail-cta">
+          <h4>Price your parking first</h4>
+          <p>Enter the exit time to see ICN and Unseo fees with discounts applied.</p>
+          <a class="btn-pri" href="../../parking-calculator.html">Open the calculator</a>
+          <a class="rail-link" href="../deadline.html">All deadlines →</a>
+        </div>
       </aside>
-      <nav class="prev-next" aria-label="More guides"><a class="pn-prev" href="../posts/2026-12-02-yeongjong-night-weekend-clinic-pharmacy.html"><span>Newer guide</span>Night and Weekend Care in Yeongjongdo: the 24-Hour Clinic, the Children&#x27;s Night Clinic and Late-Night Pharmacies</a><a class="pn-next" href="../posts/2026-12-02-unseo-badahoejip-sashimi.html"><span>Older guide</span>Bada Hoejip in Unseo-dong: a sashimi house 10 minutes on foot from Unseo Station</a></nav>
-    </article>
+    </div>
   </div>
   </main>
 
@@ -339,6 +366,34 @@
         }
       });
     });
+
+    // 글 상세 목차: 모바일 접기/펴기 + 읽는 위치 표시
+    document.querySelectorAll('[data-toc-toggle]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var box = document.getElementById(btn.getAttribute('aria-controls'));
+        if (!box) { return; }
+        var open = box.hasAttribute('hidden');
+        if (open) { box.removeAttribute('hidden'); } else { box.setAttribute('hidden', ''); }
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    });
+
+    var tocLinks = Array.prototype.slice.call(document.querySelectorAll('[data-toc] a[href^="#"]'));
+    var headings = tocLinks.map(function (a) {
+      return document.getElementById(a.getAttribute('href').slice(1));
+    });
+    if (tocLinks.length && 'IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) { return; }
+          var id = entry.target.id;
+          tocLinks.forEach(function (a) {
+            a.classList.toggle('on', a.getAttribute('href') === '#' + id);
+          });
+        });
+      }, { rootMargin: '-96px 0px -70% 0px', threshold: 0 });
+      headings.forEach(function (h) { if (h) { io.observe(h); } });
+    }
   })();
   </script>
 </body>

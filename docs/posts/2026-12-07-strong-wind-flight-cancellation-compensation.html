@@ -25,17 +25,19 @@
   <meta name="twitter:title" content="강풍 비행기 결항 보상, 항공사 0원일 때 돈 받는 3곳 — 영종인포">
   <meta name="twitter:description" content="강풍·폭설 결항은 불가항력이라 항공사의 배상금·숙박비 의무가 없습니다. 수수료 없는 전액 환불과 대체편은 받을 수 있고, 실제 비용은 여행자보험 지연·결항 특약(2시간부터 10만~20만원), 항공권을 결제한 카드 부가보험, EU·미국 규정에서 보전받습니다.">
   <meta name="twitter:image" content="https://yeongjonginfo.com/static/og/v2/traffic.png">
-  <meta name="theme-color" content="#090B0E">
+  <meta name="theme-color" content="#ffffff">
 
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/static/icon-512.png" sizes="512x512" type="image/png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/static/apple-touch-icon.png">
-  <link rel="stylesheet" href="../static/style.css">
+  <link rel="apple-touch-icon" sizes="180x180" href="/static/apple-touch-icon.png?v=2">
+  <link rel="stylesheet" href="../static/style.css?v=3">
   <link rel="alternate" type="application/atom+xml" title="영종인포 새 글 피드" href="../feed.xml">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&family=Noto+Sans+KR:wght@400;500;700;800;900&family=Noto+Serif+KR:wght@600;700;900&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- 애드센스 사이트 소유 확인용 메타 태그가 필요하면 이 아래에 넣으세요. -->
     <meta property="article:published_time" content="2026-12-07T11:05:29+09:00">
@@ -56,6 +58,7 @@
   <div class="topbar">
     <div class="wrap topbar-inner">
       <span class="tb-date" data-today>—</span>
+      <span class="tb-sep" aria-hidden="true"></span>
       <div class="tb-ticker"><b>마감 임박</b><span class="tb-item" data-until="2026-12-15"><a href="../posts/2026-12-02-drt-naming-christmas-lights.html">영종구 DRT 이름 공모 12월 15일까지…</a></span><i>·</i><span class="tb-item" data-until="2026-12-16"><a href="../posts/2026-12-02-yeongjong-legal-tax-counseling-culture.html">영종구 무료 법률·세무상담 12월 16일…</a></span><i>·</i><span class="tb-item" data-until="2026-12-31"><a href="../posts/2026-12-02-yeongjong-winter-sea-fishing-guide.html">영종도 겨울 바다낚시 12월 가이드…</a></span></div>
       <div class="tb-right">
         <span class="tb-weather" data-today-weather hidden></span>
@@ -67,10 +70,17 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="../index.html" aria-label="영종인포 홈">
-        <span class="brand-mark" aria-hidden="true">YJ</span>
+        <svg class="brand-mark" viewBox="0 0 512 512" aria-hidden="true" focusable="false">
+          <rect width="512" height="512" rx="104" fill="#090B0E"/>
+          <circle cx="256" cy="256" r="190" fill="none" stroke="#14B8A6" stroke-width="15"/>
+          <circle cx="388" cy="119.3" r="17" fill="#14B8A6"/>
+          <g fill="#FFFFFF">
+            <g transform="translate(142.34 320.00) scale(0.085938 -0.085938)"><path d="M601 0L601 518L46 1490L521 1490L736 1040Q756 999 772 957Q789 915 804 868Q833 963 868 1040L1069 1490L1542 1490L1003 518L1003 0Z"/></g>
+            <g transform="translate(271.81 320.00) scale(0.085938 -0.085938)"><path d="M586 -20Q324 -20 182 106Q40 232 40 466L40 559L444 559L444 458Q444 294 586 294Q726 294 726 460L726 1490L1124 1490L1124 468Q1124 233 984 106Q845 -20 586 -20Z"/></g>
+          </g>
+        </svg>
         <span class="brand-text">
           <strong>영종인포</strong>
-          <small>영종구·인천 생활소식과 지원금을 한곳에</small>
         </span>
       </a>
       <nav class="nav" id="site-nav" aria-label="주요 메뉴">
@@ -82,7 +92,7 @@
           <a href="../deadline.html">마감</a>
       </nav>
       <div class="header-tools">
-        <a class="btn-search" href="../search.html"><span aria-hidden="true">🔍</span>검색</a><a class="btn-calc" href="../parking-calculator.html"><span aria-hidden="true">🧮</span>주차 계산기</a>
+        <a class="tool-btn" href="../search.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.6"/><path d="M16 16l4.6 4.6"/></svg><span>검색</span></a><a class="tool-btn tool-btn-calc" href="../parking-calculator.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="4.5" y="2.8" width="15" height="18.4" rx="2.4"/><rect x="7.6" y="5.8" width="8.8" height="3.4" rx="1"/><path d="M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01M16 17h.01"/></svg><span>주차 계산기</span></a>
         <div class="lang-switch" role="group" aria-label="언어 선택"><a href="2026-12-07-strong-wind-flight-cancellation-compensation.html" lang="ko" hreflang="ko" aria-current="true">KR</a><a href="../en/index.html" lang="en" hreflang="en">EN</a></div>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="메뉴 열기">
           <i aria-hidden="true"></i>
@@ -92,45 +102,49 @@
   </header>
 
   <main id="main">
+  <section class="post-hero">
+    <div class="wrap">
+      <nav class="crumb" aria-label="위치">
+        <a href="../index.html">홈</a>
+        <span class="sep" aria-hidden="true">›</span>
+        <a href="../category/traffic.html">교통·공고</a>
+        <span class="sep" aria-hidden="true">›</span>
+        <span class="cur">강풍 비행기 결항 보상, 항공사…</span>
+      </nav>
+      <h1>강풍 비행기 결항 보상, 항공사 0원일 때 돈 받는 3곳</h1>
+      <p class="lead">강풍·폭설 결항은 불가항력이라 항공사의 배상금·숙박비 의무가 없습니다. 수수료 없는 전액 환불과 대체편은 받을 수 있고, 실제 비용은 여행자보험 지연·결항 특약(2시간부터 10만~20만원), 항공권을 결제한 카드 부가보험, EU·미국 규정에서 보전받습니다.</p>
+      <div class="badges"><span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.2 18 20 6.5"/></svg>확인일 2026.12.07</span><span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 7v5l3.2 2"/><circle cx="12" cy="12" r="9"/></svg>23분 읽기</span></div>
+      <div class="byline"><span class="av" aria-hidden="true">영</span><b>영종인포 편집부</b><span class="dot" aria-hidden="true"></span><span>2026년 12월 7일 (월) 기준 확인</span></div>
+    </div>
+  </section>
   <div class="wrap">
-    <nav class="breadcrumb" aria-label="위치">
-      <a href="../index.html">홈</a>
-      <span aria-hidden="true">›</span>
-      <a href="../category/traffic.html">교통·공고</a>
-    </nav>
-    <article class="post">
-      <header class="post-head">
-        <div class="card-cats"><a class="chip chip-traffic" href="../category/traffic.html">교통·공고</a><a class="chip chip-life" href="../category/life.html">생활소식</a></div>
-        <h1>강풍 비행기 결항 보상, 항공사 0원일 때 돈 받는 3곳</h1>
-        <p class="post-summary">강풍·폭설 결항은 불가항력이라 항공사의 배상금·숙박비 의무가 없습니다. 수수료 없는 전액 환불과 대체편은 받을 수 있고, 실제 비용은 여행자보험 지연·결항 특약(2시간부터 10만~20만원), 항공권을 결제한 카드 부가보험, EU·미국 규정에서 보전받습니다.</p>
-        <div class="post-meta">
-          <time datetime="2026-12-07">2026년 12월 7일 (월)</time>
-          <span>읽기 약 23분</span>
-          <span>확인일 2026-12-07</span>
-        </div>
-        <dl class="fact-card">
-          <div><dt>분야</dt><dd>교통·공고</dd></div><div><dt>최초 발행</dt><dd><time datetime="2026-12-07">2026.12.07</time></dd></div><div><dt>최종 확인</dt><dd><time datetime="2026-12-07">2026.12.07</time></dd></div><div><dt>분량</dt><dd>약 23분</dd></div>
-          
-        </dl>
+    <div class="post-layout">
+      <article class="post">
         <section class="key-summary" aria-label="3줄 핵심 요약">
           <div class="key-summary-head">
-            <p class="key-summary-title">3줄 핵심 요약</p>
-            <button type="button" class="copy-btn" data-copy="key-summary">요약 복사</button>
+            <p class="key-summary-title">요약</p>
+            <button type="button" class="copy-btn" data-copy="key-summary">복사</button>
           </div>
+          <h2 class="key-summary-h">3줄 핵심 요약</h2>
           <ul><li>강풍·폭설 같은 기상 악화로 항공편이 결항되면 항공사는 전액 환불이나 대체편만 제공하면 되고, 숙박비와 현금 배상 의무는 없습니다. 공정거래위원회 소비자분쟁해결기준(2025년 12월 18일 개정)이 기상사정·공항사정을 항공사가 증명하면 배상에서 제외한다고 정하고, 항공사업법 제61조도 불가항력 피해는 피해구제 의무에서 빼기 때문입니다</li><li>실제 비용은 세 곳에서 받습니다. ① 여행자보험 &#x27;항공기 지연·결항&#x27; 특약은 항공사 귀책을 따지지 않고 지연 시간만 보므로 기상 결항도 보상합니다(삼성화재 2시간 이상·최대 20만원, 카카오페이손해보험 2시간부터 최대 10만원·결항 10만원 정액) ② 항공권을 결제한 신용카드의 부가 여행자보험 ③ EU261(기상이어도 식사·숙박 제공)과 미국 교통부 환불 규정입니다</li><li>환불은 사유와 상관없이 받습니다. 대한항공 국제여객운송약관은 항공편 취소를 &#x27;회사 사정에 의한 환불&#x27;로 보고 미사용 운임 전액을 돌려줍니다. 다만 결항이 확정되기 전에 본인이 먼저 취소하면 &#x27;여객 사정&#x27;이 되어 취소수수료가 붙고, 환불 신청이 항공권 유효기간 만료 후 30일을 넘기면 거절될 수 있습니다</li></ul>
         </section>
-      </header>
+        <dl class="fact-card"><div><dt>분야</dt><dd>교통·공고</dd></div><div><dt>발행</dt><dd><time datetime="2026-12-07">2026.12.07</time></dd></div><div><dt>확인</dt><dd><time datetime="2026-12-07">2026.12.07</time></dd></div><div><dt>분량</dt><dd>약 23분</dd></div></dl>
+      <div class="toc-mobile">
+        <button class="toc-toggle" type="button" data-toc-toggle aria-expanded="false" aria-controls="toc-box">
+          <span>목차</span><b>11개</b>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="toc-box" id="toc-box" hidden>
+          <ol><li><a href="#sec-1">1. 기상 결항이면 항공사가 주는 건 두 가지뿐입니다</a></li><li><a href="#sec-2">2. 전액 환불은 받습니다 — 단, 신청해야 하고 먼저 취소하면 안 됩니다</a></li><li><a href="#sec-3">3. 첫 번째 창구 — 여행자보험 &#x27;지연·결항&#x27; 특약</a></li><li><a href="#sec-4">4. 두 번째 창구 — 항공권을 결제한 카드의 부가보험</a></li><li><a href="#sec-5">5. 세 번째 창구 — EU는 기상이어도 숙식을 주고, 미국은 사유를 안 봅니다</a></li><li><a href="#sec-6">6. 인천공항에서 발이 묶이면 30분 안에 할 네 가지</a></li><li><a href="#sec-7">7. 2인 가족 강풍 결항, 실제로 얼마가 오가나 (예시)</a></li><li><a href="#sec-8">8. 그래도 막히면 — 항공사 피해구제는 14일 안에 답이 옵니다</a></li><li><a href="#sec-9">9. 정리 — 오늘 10분이면 끝납니다</a></li><li class="toc-sub"><a href="#sec-10">함께 보면 좋은 글</a></li><li><a href="#sec-11">출처</a></li></ol>
+        </div>
+      </div>
         <!-- ===== 애드센스 광고 슬롯: 본문 상단 =====
              애드센스 승인 후 아래 주석 안에 광고 단위 코드를 붙여넣으세요.
              <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
                   data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
              <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
         ===== 애드센스 광고 슬롯 끝 ===== -->
-        <nav class="toc" aria-label="글 목차">
-          <p class="toc-title">목차</p>
-          <ol><li><a href="#sec-1">1. 기상 결항이면 항공사가 주는 건 두 가지뿐입니다</a></li><li><a href="#sec-2">2. 전액 환불은 받습니다 — 단, 신청해야 하고 먼저 취소하면 안 됩니다</a></li><li><a href="#sec-3">3. 첫 번째 창구 — 여행자보험 &#x27;지연·결항&#x27; 특약</a></li><li><a href="#sec-4">4. 두 번째 창구 — 항공권을 결제한 카드의 부가보험</a></li><li><a href="#sec-5">5. 세 번째 창구 — EU는 기상이어도 숙식을 주고, 미국은 사유를 안 봅니다</a></li><li><a href="#sec-6">6. 인천공항에서 발이 묶이면 30분 안에 할 네 가지</a></li><li><a href="#sec-7">7. 2인 가족 강풍 결항, 실제로 얼마가 오가나 (예시)</a></li><li><a href="#sec-8">8. 그래도 막히면 — 항공사 피해구제는 14일 안에 답이 옵니다</a></li><li><a href="#sec-9">9. 정리 — 오늘 10분이면 끝납니다</a></li><li class="toc-sub"><a href="#sec-10">함께 보면 좋은 글</a></li><li><a href="#sec-11">출처</a></li></ol>
-        </nav>
-      <div class="post-body">
+        <div class="post-body">
 <p>12월 첫 주말, 인천공항에 강한 바람이 불었습니다. 2026년 12월 5일 저녁 6시 기준 인천국제공항에서 6편, 김포공항 20편, 제주공항 26편이 결항했습니다(SBS 보도). 다음 날인 12월 6일 저녁 6시까지 전국 공항에서는 회항 4편, 결항 49편, 지연 209건이 나왔습니다(한국공항공사 집계).</p>
 <p>비행기가 취소되면 대부분 &quot;항공사가 호텔비는 주겠지&quot;라고 생각합니다. 그런데 공항 카운터에서 돌아오는 답은 &quot;기상이라 저희가 드릴 게 없습니다&quot;입니다.</p>
 <p>답부터 정리합니다. <strong>강풍·폭설 같은 기상 악화는 불가항력이라 항공사의 배상금·숙박비 의무가 면제됩니다.</strong> 대신 <strong>수수료 없는 전액 환불이나 대체편</strong>은 받을 수 있고, 실제로 나간 돈은 ① 여행자보험 지연·결항 특약 ② 항공권을 결제한 카드의 부가보험 ③ EU·미국 노선 규정에서 보전합니다.</p>
@@ -138,11 +152,11 @@
 <div class="callout callout-note"><p class="callout-title">한눈에 보기</p><ul><li><strong>항공사 의무</strong>: 기상 결항이면 전액 환불 또는 대체편까지. 숙박·현금 배상은 없음</li><li><strong>근거</strong>: 공정위 소비자분쟁해결기준(2025. 12. 18. 개정) — 기상사정·공항사정 등을 항공사가 증명하면 배상에서 제외</li><li><strong>전액 환불</strong>: 대한항공 약관상 &#x27;항공편 취소&#x27;는 회사 사정 환불, 미사용 운임 전액. 유효기간 만료 후 30일이 지나면 거절될 수 있음</li><li><strong>보험(지수형)</strong>: 삼성화재 2시간 이상·6시간 이상이면 최대 20만원 / 카카오페이손보 2시간부터 최대 10만원, 결항 10만원 정액</li><li><strong>카드 부가보험</strong>: 국제선 왕복 항공요금을 그 카드로 전액 결제했을 때만 자동 가입</li><li><strong>EU261</strong>: 배상금 250~600유로는 기상이면 제외, 식사·숙박·공항↔숙소 교통은 제공 의무</li><li><strong>인천공항</strong>: 다락휴(24시간, 3시간 32,000원부터) · T2 냅존 24시간 · 공항철도 T2 막차 22:40</li></ul></div>
 <h2 id="sec-1">1. 기상 결항이면 항공사가 주는 건 두 가지뿐입니다</h2>
 <p>결항 사유에 따라 항공사의 의무가 완전히 갈립니다. 같은 결항이라도 <strong>정비 문제로 항공사가 취소했는지, 태풍·강풍 때문에 못 떴는지</strong>에 따라 받는 돈이 달라집니다.</p>
-<div class="table-wrap"><table><thead><tr><th>결항 사유</th><th>항공사가 해야 하는 것</th><th>받을 수 없는 것</th></tr></thead><tbody><tr><td>기상·공항사정·항공로 혼잡 등 불가항력</td><td>전액 환불 또는 대체편</td><td>숙박비, 현금 배상</td></tr><tr><td>정비·승무원·초과판매 등 항공사 귀책</td><td>환불 또는 대체편 + 숙식비 + 배상금</td><td>없음(기준표대로)</td></tr><tr><td>여객이 먼저 취소</td><td>환불(취소수수료 공제)</td><td>배상, 숙식비</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>결항 사유</th><th>항공사가 해야 하는 것</th><th>받을 수 없는 것</th></tr></thead><tbody><tr><td data-label="결항 사유">기상·공항사정·항공로 혼잡 등 불가항력</td><td data-label="항공사가 해야 하는 것">전액 환불 또는 대체편</td><td data-label="받을 수 없는 것">숙박비, 현금 배상</td></tr><tr><td data-label="결항 사유">정비·승무원·초과판매 등 항공사 귀책</td><td data-label="항공사가 해야 하는 것">환불 또는 대체편 + 숙식비 + 배상금</td><td data-label="받을 수 없는 것">없음(기준표대로)</td></tr><tr><td data-label="결항 사유">여객이 먼저 취소</td><td data-label="항공사가 해야 하는 것">환불(취소수수료 공제)</td><td data-label="받을 수 없는 것">배상, 숙식비</td></tr></tbody></table></div>
 <p>근거는 두 개입니다. <strong>항공사업법 제61조 제1항</strong>은 항공사가 피해구제 계획을 세우고 이행해야 한다고 하면서, 기상·공항사정 같은 사유로 <strong>불가항력적 피해임을 증명하고 보호기준을 지킨 경우에는 그 의무를 면제</strong>합니다. 여기에 맞춰 <strong>공정거래위원회 소비자분쟁해결기준(개정 2025. 12. 18.)</strong> 의 항공(국제여객)·항공(국내여객) 항목도 &quot;기상사정, 공항사정, 항공기 접속관계, 안전운항을 위한 예견하지 못한 조치 등을 증명한 경우에는 제외&quot;라는 단서를 붙여 두었습니다.</p>
 <p>그래서 강풍 결항에서 항공사에 요구할 수 있는 것은 <strong>환불과 대체편</strong>까지입니다.</p>
 <p>그러면 &quot;항공사 귀책이면 얼마&quot;인지도 알아야 비교가 됩니다. 아래가 소비자분쟁해결기준에 적힌 금액입니다(최고 한도, 숙식비 별도).</p>
-<div class="table-wrap"><table><thead><tr><th>구분</th><th>상황</th><th>기준</th></tr></thead><tbody><tr><td>국제선 결항</td><td>대체편 없음</td><td>불이행 구간 운임 환급 + USD 600</td></tr><tr><td>국제선 결항</td><td>2~4시간 내 대체편(4시간 이하 노선)</td><td>USD 200</td></tr><tr><td>국제선 결항</td><td>4시간 초과 대체편(4시간 초과 노선)</td><td>USD 600</td></tr><tr><td>국제선 지연</td><td>2~4시간 / 4~12시간 / 12시간 초과</td><td>운임의 10% / 20% / 30%</td></tr><tr><td>국내선 결항</td><td>1~3시간 내 대체편 / 3시간 이후</td><td>운임의 20% / 30%</td></tr><tr><td>국내선 지연</td><td>1~2시간 / 2~3시간 / 3시간 이상</td><td>운임의 10% / 20% / 30%</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>구분</th><th>상황</th><th>기준</th></tr></thead><tbody><tr><td data-label="구분">국제선 결항</td><td data-label="상황">대체편 없음</td><td data-label="기준">불이행 구간 운임 환급 + USD 600</td></tr><tr><td data-label="구분">국제선 결항</td><td data-label="상황">2~4시간 내 대체편(4시간 이하 노선)</td><td data-label="기준">USD 200</td></tr><tr><td data-label="구분">국제선 결항</td><td data-label="상황">4시간 초과 대체편(4시간 초과 노선)</td><td data-label="기준">USD 600</td></tr><tr><td data-label="구분">국제선 지연</td><td data-label="상황">2~4시간 / 4~12시간 / 12시간 초과</td><td data-label="기준">운임의 10% / 20% / 30%</td></tr><tr><td data-label="구분">국내선 결항</td><td data-label="상황">1~3시간 내 대체편 / 3시간 이후</td><td data-label="기준">운임의 20% / 30%</td></tr><tr><td data-label="구분">국내선 지연</td><td data-label="상황">1~2시간 / 2~3시간 / 3시간 이상</td><td data-label="기준">운임의 10% / 20% / 30%</td></tr></tbody></table></div>
 <p>여기서 두 가지를 짚어야 합니다. 첫째, <strong>이 기준은 법적 강제력이 있는 규정이 아니라 분쟁 해결을 위한 가이드라인</strong>입니다. 공정거래위원회 상담사례(2025년 4월 28일)도 &quot;계약이나 약관이 있으면 그 약관이 우선&quot;이라고 답합니다. 둘째, <strong>국내선 기준에서 &#x27;운임&#x27;은 유류할증료·공항이용료·수수료를 뺀 소매가(구입가)</strong> 로 정의됩니다. 90만원에 산 왕복표라도 운임 부분이 60만원이면 배상은 60만원의 10~30%에서 계산됩니다.</p>
 <blockquote><p><strong>👉 지금 할 일:</strong> 내 항공편이 결항됐다면 카운터에서 &quot;결항 사유가 기상인가요, 정비인가요&quot;를 먼저 물으세요. 답에 따라 받을 수 있는 게 완전히 달라집니다.</p></blockquote>
 <h2 id="sec-2">2. 전액 환불은 받습니다 — 단, 신청해야 하고 먼저 취소하면 안 됩니다</h2>
@@ -154,14 +168,14 @@
 <blockquote><p><strong>👉 지금 할 일:</strong> 결항 문자가 왔다면 ① 앱에서 내 예약 상태가 &#x27;결항&#x27;으로 바뀌었는지 확인 ② 환불과 대체편 중 무엇을 고를지 정하기 ③ 환불이면 결항 환불 메뉴로 신청. 세 단계를 30분 안에 끝내세요.</p></blockquote>
 <h2 id="sec-3">3. 첫 번째 창구 — 여행자보험 &#x27;지연·결항&#x27; 특약</h2>
 <p>여행자보험은 항공사 귀책을 따지지 않습니다. <strong>지연 시간과 결항 사실만 봅니다.</strong> 그래서 기상 결항에서 유일하게 현금이 나오는 창구입니다.</p>
-<div class="table-wrap"><table><thead><tr><th>상품</th><th>지급 기준</th><th>금액</th></tr></thead><tbody><tr><td>삼성화재 다이렉트 해외여행보험 &#x27;항공기 지연·결항 보상(지수형)&#x27;</td><td>실제 출발이 계획보다 2시간 이상 지연되거나 결항</td><td>6시간 이상 지연·결항 시 가입금액 한도 내 <strong>최대 20만원</strong></td></tr><tr><td>카카오페이손해보험 &#x27;한국 출발 항공기 지연 손해(지수형)&#x27;</td><td>국내 공항 출발 국제선이 2시간 이상 지연 또는 결항</td><td>2시간에 4만원, 이후 2시간마다 2만원, <strong>최대 10만원</strong>. 결항은 10만원 정액</td></tr><tr><td>카카오페이손해보험 &#x27;해외여행 중 항공기·수하물 지연비용&#x27;</td><td>해외 출발·경유 편이 4시간 이상 지연·결항, 4시간 내 대체수단 없음</td><td>식사·숙박·교통비 <strong>실비 최대 50만원</strong></td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>상품</th><th>지급 기준</th><th>금액</th></tr></thead><tbody><tr><td data-label="상품">삼성화재 다이렉트 해외여행보험 &#x27;항공기 지연·결항 보상(지수형)&#x27;</td><td data-label="지급 기준">실제 출발이 계획보다 2시간 이상 지연되거나 결항</td><td data-label="금액">6시간 이상 지연·결항 시 가입금액 한도 내 <strong>최대 20만원</strong></td></tr><tr><td data-label="상품">카카오페이손해보험 &#x27;한국 출발 항공기 지연 손해(지수형)&#x27;</td><td data-label="지급 기준">국내 공항 출발 국제선이 2시간 이상 지연 또는 결항</td><td data-label="금액">2시간에 4만원, 이후 2시간마다 2만원, <strong>최대 10만원</strong>. 결항은 10만원 정액</td></tr><tr><td data-label="상품">카카오페이손해보험 &#x27;해외여행 중 항공기·수하물 지연비용&#x27;</td><td data-label="지급 기준">해외 출발·경유 편이 4시간 이상 지연·결항, 4시간 내 대체수단 없음</td><td data-label="금액">식사·숙박·교통비 <strong>실비 최대 50만원</strong></td></tr></tbody></table></div>
 <p>지수형은 영수증 없이 지연 시간만으로 정액을 주는 방식입니다. 카카오페이손해보험 공식 안내 기준으로 한국 출발 항공기 지연 담보의 보장금액은 10만원, 보험료는 680원 수준입니다. 커피 두 잔 값으로 결항 리스크를 10만원짜리로 바꾸는 셈입니다. 결항 시 10만원 정액 지급은 2025년 9월 개정 내용이므로, 가입 화면의 약관·상품설명서에서 한 번 더 확인하세요.</p>
 <ul><li><strong>삼성화재</strong>: 국내 출국편은 여행 한 번에 1회만 적용됩니다. 같은 여정의 다른 편은 &#x27;국내 출국 제외&#x27; 특약으로 봐야 합니다.</li><li><strong>카카오페이손해보험</strong>: 탑승 항공편을 미리 등록해 두면 인천공항공사·한국공항공사 운항 정보로 지연을 확인해 알림톡을 보내 줍니다. 이 경우 지연 확인서 없이도 청구됩니다.</li><li><strong>청구 서류</strong>: 지수형은 <strong>탑승권 사본 + 항공기 지연·결항 확인서</strong>(또는 운항정보확인서), 실손형은 여기에 <strong>영수증</strong>이 더해집니다. 카카오페이손해보험 약관은 사고 발생 후 30일 안에 청구하도록 정합니다.</li></ul>
 <div class="callout callout-warn"><p class="callout-title">가입하지 않았으면 소용없습니다 — 그리고 이 두 경우는 빠집니다</p><p>항공기 지연·결항은 기본 담보가 아니라 <strong>선택 특약</strong>입니다. 출발 전에 가입해야 합니다. 또 국내 출발편이 <strong>출발 24시간 이전에 결항 확정</strong>된 경우와, 항공권을 직접 취소하고 다른 편을 새로 산 경우는 지수형 특약에서 빠집니다. 여행자보험은 &#x27;출발 직전 결항&#x27;을 위한 장치라고 생각하면 정확합니다.</p></div>
 <blockquote><p><strong>👉 지금 할 일:</strong> 이번 겨울 해외여행 계획이 있다면 예약 직후 여행자보험 특약 목록에서 &#x27;항공기 지연·결항&#x27;이 들어 있는지 확인하세요. 없으면 붙이고, 있으면 지급 기준 시간(2시간인지 4시간인지)을 적어 두세요.</p></blockquote>
 <h2 id="sec-4">4. 두 번째 창구 — 항공권을 결제한 카드의 부가보험</h2>
 <p>많이들 모르는 창구입니다. <strong>비싼 카드로 국제선 왕복 항공권을 전액 결제했다면, 별도 가입 없이 여행자보험이 자동으로 붙습니다.</strong> 여기에 항공편 결항·지연 보상이 들어 있는 경우가 있습니다.</p>
-<div class="table-wrap"><table><thead><tr><th>카드사 안내 기준</th><th>보장 내용</th></tr></thead><tbody><tr><td>BC카드(플래티넘·다이아몬드·시그니처 등)</td><td>여행불편보상 — 항공기 결항 또는 4시간 이상 지연으로 인한 식사·간식·전화·숙박비, <strong>한도 100만원</strong></td></tr><tr><td>현대카드 플래티넘</td><td>해외여행 중 불편 보상 — 결항·지연 등으로 인한 손해 <strong>최고 50만원</strong></td></tr><tr><td>삼성카드(법인 CTA)</td><td>6시간 이내 대체 항공편 탑승 불가 시 호텔 숙박비·식음료비 보상</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>카드사 안내 기준</th><th>보장 내용</th></tr></thead><tbody><tr><td data-label="카드사 안내 기준">BC카드(플래티넘·다이아몬드·시그니처 등)</td><td data-label="보장 내용">여행불편보상 — 항공기 결항 또는 4시간 이상 지연으로 인한 식사·간식·전화·숙박비, <strong>한도 100만원</strong></td></tr><tr><td data-label="카드사 안내 기준">현대카드 플래티넘</td><td data-label="보장 내용">해외여행 중 불편 보상 — 결항·지연 등으로 인한 손해 <strong>최고 50만원</strong></td></tr><tr><td data-label="카드사 안내 기준">삼성카드(법인 CTA)</td><td data-label="보장 내용">6시간 이내 대체 항공편 탑승 불가 시 호텔 숙박비·식음료비 보상</td></tr></tbody></table></div>
 <p>조건이 분명합니다. <strong>국제선 왕복 항공요금을 그 카드로 전액 결제</strong>해야 하고(패키지는 여행비의 50% 이상), 마일리지로 끊은 표는 대상이 아닙니다. 자동 가입이라 증권은 오지 않습니다.</p>
 <p>주의할 점도 있습니다.</p>
 <ul><li><strong>사고 후 30일 안에 카드사에 알려야</strong> 합니다. 현대카드는 고객센터(1577-6000) 통보를 기준으로 접수합니다.</li><li><strong>카드 여러 장으로 나눠 결제하면</strong> 어느 카드의 조건도 못 채울 수 있습니다. 항공권은 한 장으로 결제하는 편이 안전합니다.</li><li><strong>24시간 전 사전 통보 조항</strong>이 있습니다. 카드사 부가보험 약관에는 항공사가 결항을 24시간 전에 미리 알린 경우 보상하지 않는 조항이 흔합니다. 갑작스러운 강풍 결항이 오히려 보상에 유리한 이유입니다.</li><li><strong>중복 보상은 안 됩니다.</strong> 같은 손해를 카드 보험과 여행자보험에서 두 번 받을 수 없고, 실손 담보끼리는 비례해서 나눠 받습니다.</li></ul>
@@ -169,7 +183,7 @@
 <h2 id="sec-5">5. 세 번째 창구 — EU는 기상이어도 숙식을 주고, 미국은 사유를 안 봅니다</h2>
 <p>해외 규정은 노선에 따라 갈립니다. 한국에서 출발하는 편이라고 다 해당되는 건 아닙니다.</p>
 <p><strong>EU261(EC 261/2004)</strong> 은 ① EU를 출발하는 모든 항공편 ② EU로 도착하는 편 가운데 <strong>EU 항공사가 운항하는 편</strong>에 적용됩니다. 인천→프랑크푸르트를 대한항공이 운항하면 적용 대상이 아니고, 같은 구간을 루프트한자 등 EU 항공사가 운항하면 대상입니다.</p>
-<div class="table-wrap"><table><thead><tr><th>구분</th><th>내용</th></tr></thead><tbody><tr><td>배상금</td><td>1,500km 이하 250유로 / 1,500~3,500km 400유로 / 3,500km 초과 600유로</td></tr><tr><td>배상 제외</td><td>출발 14일 전에 결항을 통보받은 경우, 기상 등 &#x27;특별한 사정(extraordinary circumstances)&#x27;</td></tr><tr><td>그래도 남는 것</td><td>식사·음료와 연락 2회는 항상, 재예약 편이 다음 날 이후면 호텔·공항↔숙소 교통</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>구분</th><th>내용</th></tr></thead><tbody><tr><td data-label="구분">배상금</td><td data-label="내용">1,500km 이하 250유로 / 1,500~3,500km 400유로 / 3,500km 초과 600유로</td></tr><tr><td data-label="구분">배상 제외</td><td data-label="내용">출발 14일 전에 결항을 통보받은 경우, 기상 등 &#x27;특별한 사정(extraordinary circumstances)&#x27;</td></tr><tr><td data-label="구분">그래도 남는 것</td><td data-label="내용">식사·음료와 연락 2회는 항상, 재예약 편이 다음 날 이후면 호텔·공항↔숙소 교통</td></tr></tbody></table></div>
 <p>마지막 줄이 핵심입니다. 규정 제5조 제1항은 결항 시 제9조의 지원을 받을 권리를 남겨 두고, 제5조 제3항은 <strong>배상금(제7조)만</strong> 특별한 사정을 이유로 면제합니다. 그래서 강풍으로 결항돼도 <strong>식사와 숙박, 호텔까지의 교통은 항공사가 제공해야 합니다.</strong> 재예약 편이 다음 날 출발이라면 호텔과 교통이 붙습니다. 이 권리는 항공사가 먼저 알려 줘야 하는데, 현장에서 말이 없으면 카운터에서 규정을 들고 요구해야 합니다.</p>
 <p><strong>미국</strong>은 더 단순합니다. 미국 교통부(DOT)는 &quot;항공사가 항공편을 취소했다면 <strong>이유와 관계없이</strong> 승객이 대체편을 거절할 경우 환불받을 권리가 있다&quot;고 안내합니다. 기상 때문이라는 이유로 환불을 거부하면 위반이라는 입장입니다.</p>
 <blockquote><p><strong>👉 지금 할 일:</strong> 내 노선이 EU261 대상인지 30초만 확인하세요. 유럽 출발이거나, 인천→유럽을 EU 항공사가 운항한다면 대상입니다. 대상이면 결항 즉시 &quot;식사와 호텔을 제공해 달라&quot;고 요구하세요.</p></blockquote>
@@ -181,14 +195,14 @@
 <p>대한항공처럼 앱·홈페이지에서 결항편 환불과 대체편 변경이 되는 항공사는 카운터 줄보다 앱이 빠릅니다. 다만 여행사에서 산 표는 구입처를 거쳐야 하니, 카운터에서 &quot;여기서 변경 가능한가요&quot;를 먼저 물으세요.</p>
 <p><strong>③ 오늘 밤 어디서 잘지 정하기</strong></p>
 <p>출국심사를 통과했는지에 따라 갈 수 있는 곳이 다릅니다.</p>
-<div class="table-wrap"><table><thead><tr><th>시설</th><th>위치</th><th>시간·요금</th></tr></thead><tbody><tr><td>다락휴 T1</td><td>제1여객터미널 교통센터 1층(심사 전)</td><td>24시간, 낮 3시간 싱글 32,000원, 밤 12시간 69,000원</td></tr><tr><td>다락휴 T2</td><td>제2여객터미널 교통센터 지하 1층(심사 전)</td><td>24시간, 위와 같은 요금 체계, 032-743-5008</td></tr><tr><td>냅존(수면실) T2</td><td>4층 면세지역 231·268번 게이트 부근(심사 후)</td><td>24시간</td></tr><tr><td>유료 샤워실</td><td>T1 25·29번 / T2 231·268번 게이트 부근(심사 후)</td><td>05:00~23:00</td></tr><tr><td>공항철도</td><td>교통센터 지하</td><td>T2 직통열차 막차 22:40, 서울역행 일반열차 23:32</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>시설</th><th>위치</th><th>시간·요금</th></tr></thead><tbody><tr><td data-label="시설">다락휴 T1</td><td data-label="위치">제1여객터미널 교통센터 1층(심사 전)</td><td data-label="시간·요금">24시간, 낮 3시간 싱글 32,000원, 밤 12시간 69,000원</td></tr><tr><td data-label="시설">다락휴 T2</td><td data-label="위치">제2여객터미널 교통센터 지하 1층(심사 전)</td><td data-label="시간·요금">24시간, 위와 같은 요금 체계, 032-743-5008</td></tr><tr><td data-label="시설">냅존(수면실) T2</td><td data-label="위치">4층 면세지역 231·268번 게이트 부근(심사 후)</td><td data-label="시간·요금">24시간</td></tr><tr><td data-label="시설">유료 샤워실</td><td data-label="위치">T1 25·29번 / T2 231·268번 게이트 부근(심사 후)</td><td data-label="시간·요금">05:00~23:00</td></tr><tr><td data-label="시설">공항철도</td><td data-label="위치">교통센터 지하</td><td data-label="시간·요금">T2 직통열차 막차 22:40, 서울역행 일반열차 23:32</td></tr></tbody></table></div>
 <p>다락휴는 <strong>입실 시각부터 12시간</strong>이 기준입니다(밤 상품). 요금은 평일 기준이고 주말·공휴일에는 달라질 수 있습니다. 냅존과 샤워실은 <strong>출국심사를 통과한 면세지역</strong>에 있어서, 아직 심사 전이라면 다락휴 쪽을 봐야 합니다.</p>
 <p><strong>④ 짐부터 챙기기</strong></p>
 <p>위탁수하물을 부쳤는데 결항되면 <strong>수하물 반환</strong>을 요청해야 합니다. 짐이 실린 채로 다음 날 편에 배정되면 밤새 쓸 물건이 없습니다. 결항 직후 항공사 카운터에서 수하물 반환을 함께 요청하세요.</p>
 <blockquote><p><strong>👉 지금 할 일:</strong> 결항 문자가 오면 ① 운항정보확인서 받기 ② 오늘 밤 잘 곳 하나만 정하기 ③ 공항철도 막차 시각 확인. 이 세 가지가 끝나기 전에는 카운터 줄에 서지 마세요.</p></blockquote>
 <h2 id="sec-7">7. 2인 가족 강풍 결항, 실제로 얼마가 오가나 (예시)</h2>
 <p>인천→방콕 왕복을 1인 45만원(2인 90만원)에 사고, 출발일에 강풍으로 결항된 경우를 계산해 봤습니다. 항공권은 4시간 이상 지연·결항을 보상하는 카드로 결제했고, 여행자보험 지수형 특약에 가입한 상태입니다.</p>
-<div class="table-wrap"><table><thead><tr><th>항목</th><th>금액</th><th>누가 주나</th></tr></thead><tbody><tr><td>항공권 2장</td><td>90만원 환불(수수료 0원)</td><td>항공사</td></tr><tr><td>공항 근처 호텔 1박</td><td>12만원</td><td>원칙적으로 본인(기상 결항)</td></tr><tr><td>식비</td><td>4만원</td><td>원칙적으로 본인</td></tr><tr><td>여행자보험 지수형</td><td>2인 최대 40만원</td><td>보험사</td></tr><tr><td>카드 부가보험</td><td>숙박·식비 실비(한도 내)</td><td>카드사</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>항목</th><th>금액</th><th>누가 주나</th></tr></thead><tbody><tr><td data-label="항목">항공권 2장</td><td data-label="금액">90만원 환불(수수료 0원)</td><td data-label="누가 주나">항공사</td></tr><tr><td data-label="항목">공항 근처 호텔 1박</td><td data-label="금액">12만원</td><td data-label="누가 주나">원칙적으로 본인(기상 결항)</td></tr><tr><td data-label="항목">식비</td><td data-label="금액">4만원</td><td data-label="누가 주나">원칙적으로 본인</td></tr><tr><td data-label="항목">여행자보험 지수형</td><td data-label="금액">2인 최대 40만원</td><td data-label="누가 주나">보험사</td></tr><tr><td data-label="항목">카드 부가보험</td><td data-label="금액">숙박·식비 실비(한도 내)</td><td data-label="누가 주나">카드사</td></tr></tbody></table></div>
 <p>항공사에서 나오는 돈은 <strong>환불 90만원</strong>이 전부입니다. 호텔비 12만원과 식비 4만원은 항공사가 주지 않습니다. 이 16만원을 메우는 게 여행자보험과 카드 부가보험입니다. 다만 실손 담보끼리는 같은 손해를 두 번 받을 수 없어, 카드 보험으로 숙박비를 받으면 여행자보험 실손 청구에서는 빠집니다. 정액형(지수형)은 실비와 별개로 계산됩니다.</p>
 <p>보험에 안 들었고 카드도 일반 카드였다면, 이 16만원은 그대로 본인 부담입니다. 왕복 90만원 여행에서 16만원은 작지 않습니다.</p>
 <blockquote><p><strong>👉 지금 할 일:</strong> 왕복 2인 여행이라면 여행자보험 특약에 들어가는 1,400원 안팎이 결항 하루를 20만~40만원짜리로 바꿔 줍니다. 예약과 함께 가입하세요.</p></blockquote>
@@ -213,17 +227,30 @@
 <h2 id="sec-11">출처</h2>
 <ul><li>한국소비자원 소비자상담센터, 소비자분쟁해결기준(개정 2025. 12. 18.) 31.6 운수업 – 항공(국제여객) — 운송 불이행 USD 200·400·300·600, 대체편 없을 때 운임 환급 + USD 600, 지연 10·20·30%, 기상사정 등 증명 시 제외: <a href="https://www.ccn.go.kr/board2/board.ccn?boardCode=372&amp;boardSeq=449&amp;gMenuCode=5&amp;gSiteCode=2&amp;mode=view&amp;nMenuCode=63">https://www.ccn.go.kr/board2/board.ccn?boardCode=372&amp;boardSeq=449&amp;gMenuCode=5&amp;gSiteCode=2&amp;mode=view&amp;nMenuCode=63</a></li><li>한국소비자원 소비자상담센터, 소비자분쟁해결기준 31.5 운수업 – 항공(국내여객) — 결항 20·30%, 지연 10·20·30%, 면책 사유 정의: <a href="https://www.ccn.go.kr/board2/board.ccn?boardCode=372&amp;boardSeq=450&amp;gMenuCode=5&amp;gSiteCode=2&amp;mode=view&amp;nMenuCode=63">https://www.ccn.go.kr/board2/board.ccn?boardCode=372&amp;boardSeq=450&amp;gMenuCode=5&amp;gSiteCode=2&amp;mode=view&amp;nMenuCode=63</a></li><li>공정거래위원회, 주요상담사례(2025-04-28) — 소비자분쟁해결기준은 법적 강제력 없는 가이드라인, 계약·약관 우선, 불가항력 면책은 항공사업법 준용: <a href="https://www.ftc.go.kr/www/selectExmplView.do?dscsnExmplSn=914&amp;key=330">https://www.ftc.go.kr/www/selectExmplView.do?dscsnExmplSn=914&amp;key=330</a></li><li>국가법령정보센터, 항공사업법(시행 2026. 6. 3.) 제61조(항공교통이용자 보호 등) — 불가항력 증명 시 피해구제계획 의무 면제, 피해구제 신청 14일(60일) 내 통지, 소비자원 이송: <a href="https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1030280551">https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1030280551</a></li><li>국가법령정보센터, 항공교통이용자 보호기준(국토교통부고시 제2026-116호, 시행 2026. 3. 18.) 제6조(취소·환불 안내), 제8조(운항계획 변경 안내): <a href="https://www.law.go.kr/LSW/flDownload.do?flSeq=162224963">https://www.law.go.kr/LSW/flDownload.do?flSeq=162224963</a></li><li>대한항공 국제여객운송약관(2025. 6. 30. 발행) 제6조 제2항, 제13조(환불) 제1항·제3항 — 항공편 취소 시 회사 사정 환불로 미사용 운임 전액, 유효기간 만료 후 30일 경과 시 거절 가능: <a href="https://www.malaysiaairlines.com/content/dam/mh/kr/en/korean-customer-protection/updated-files/KE_Conditions_of_Carriage.pdf">https://www.malaysiaairlines.com/content/dam/mh/kr/en/korean-customer-protection/updated-files/KE_Conditions_of_Carriage.pdf</a></li><li>제주항공, 항공교통이용자 피해구제 안내(법적근거 항공사업법 제61조·시행규칙 제64조) — 기상악화·천재지변 등 불가항력적 피해는 구제 대상 제외: <a href="https://static.jejuair.net/cms/images/file_upload/20230804155945599.pdf">https://static.jejuair.net/cms/images/file_upload/20230804155945599.pdf</a></li><li>삼성화재, 해외여행보험 비행기 지연·결항 보상 안내(2026. 9. 30.) — 지수형 2시간 이상 지연·결항, 6시간 이상/결항 시 가입금액 한도, 청구 서류(탑승권 사본·항공기 지연 확인서), 24시간 이전 결항 확정 제외: <a href="https://direct.samsungfire.com/mall/blog/travel/travel_insurance_info_02.html">https://direct.samsungfire.com/mall/blog/travel/travel_insurance_info_02.html</a></li><li>머니투데이(2026. 3. 16.), 삼성화재 지수형 보장 귀국·경유 확대 — 2시간 이상 지연·결항, 6시간 이상·결항 시 최대 20만원: <a href="https://www.mt.co.kr/finance/2026/03/16/2026031608451935227">https://www.mt.co.kr/finance/2026/03/16/2026031608451935227</a></li><li>카카오페이손해보험 공식 블로그(2026. 11. 24.), 해외여행보험 담보 예시 — 한국 출발 항공기 지연 손해(지수형) 10만원·보험료 680원, 지급 사유 2시간 이상 지연·결항: <a href="https://kakaopayinscorp.co.kr/blog/overseas-travel-insurance-guide">https://kakaopayinscorp.co.kr/blog/overseas-travel-insurance-guide</a></li><li>카카오페이손해보험 공식 블로그(2026. 6. 25.), 항공기 지연 식비·숙박비 청구 기준 — 4시간 이상 지연·결항, 4시간 내 대체편 없음: <a href="https://kakaopayinscorp.co.kr/blog/air-flight-delay-cancel-travel-expense-claim">https://kakaopayinscorp.co.kr/blog/air-flight-delay-cancel-travel-expense-claim</a></li><li>카카오페이손해보험, 해외여행보험 보험약관 — 특약별 청구 서류(탑승권 사본·결항 세부자료·영수증), 사고 후 30일 내 청구: <a href="https://kakaopayinscorp.co.kr/20230525_%ED%95%B4%EC%99%B8%EC%97%AC%ED%96%89%EB%B3%B4%ED%97%98%20%EB%B3%B4%ED%97%98%EC%95%BD%EA%B4%80.pdf">https://kakaopayinscorp.co.kr/20230525_%ED%95%B4%EC%99%B8%EC%97%AC%ED%96%89%EB%B3%B4%ED%97%98%20%EB%B3%B4%ED%97%98%EC%95%BD%EA%B4%80.pdf</a></li><li>한국보험신문(2025. 9. 25.), 카카오페이손보 지수형 항공기 지연·결항 특약 — 국내 출발 2시간 이상 지연 4만원+2시간마다 2만원(최대 10만원), 결항 10만원 정액, 해외 4시간 이상 실손 최대 50만원: <a href="https://www.insnews.co.kr/news/articleView.html?idxno=86294">https://www.insnews.co.kr/news/articleView.html?idxno=86294</a></li><li>BC카드, 무료보험 서비스 안내 — 여행불편보상(항공기 결항·4시간 이상 지연, 식사·숙박비 등, 100만원 한도), 왕복 항공요금 전액 결제 시 자동 가입: <a href="https://bccard.com/app/card/ContentsLinkActn.do?pgm_id=ind0738">https://bccard.com/app/card/ContentsLinkActn.do?pgm_id=ind0738</a></li><li>BC카드, 하이카드회원여행보험 담보내용(항공여행취소/지연보상비용보장) — 인천공항발 국제선 기상악화 출국 불가·6시간 이상 지연 시 10만원 한도, 결항 24시간 전 사전 통보 시 보상 제외: <a href="https://bccard.com/html/individual/pop_up/pop_hicard_travel_insurance.html">https://bccard.com/html/individual/pop_up/pop_hicard_travel_insurance.html</a></li><li>현대카드, 플래티넘카드 무료 해외여행자보험 안내(2026년 기준) — 해외여행 중 불편 보상 최고 50만원, 국제선 왕복 항공요금 전액 결제 시 자동 가입, 사고 후 30일 내 고객센터 통보: <a href="https://www.hyundaicard.com/cpb/ev/CPBEV0101_06.hc?bnftWebEvntCd=196954">https://www.hyundaicard.com/cpb/ev/CPBEV0101_06.hc?bnftWebEvntCd=196954</a></li><li>유럽연합 규정(EC) No 261/2004 제5조(결항), 제7조(배상 250·400·600유로), 제8조(환급·재예약), 제9조(식사·숙박·공항↔숙소 교통·연락 2회): <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32004R0261">https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32004R0261</a></li><li>EU Your Europe, Air passenger rights — 적용 범위, 특별한 사정 시 배상 제외, 14일 전 통보 시 배상 없음: <a href="https://europa.eu/youreurope/citizens/travel/passenger-rights/air/index_en.htm">https://europa.eu/youreurope/citizens/travel/passenger-rights/air/index_en.htm</a></li><li>미국 교통부(DOT), 항공사 환불 집행 안내 — 항공사가 취소한 항공편은 사유와 무관하게 환불 의무: <a href="https://www.transportation.gov/sites/dot.gov/files/2021-09/Enforcement%20Notice%20Final%20April%203%202020_0.pdf">https://www.transportation.gov/sites/dot.gov/files/2021-09/Enforcement%20Notice%20Final%20April%203%202020_0.pdf</a></li><li>아시아나항공, 운항정보확인서 발급 안내 — 도착 30분 이상 지연·결항 편, 조회 D-30~D+2: <a href="https://flyasiana.com/C/KR/KO/customer/form-download/list">https://flyasiana.com/C/KR/KO/customer/form-download/list</a></li><li>워커힐 다락휴, 객실 요금표(T1·T2) — Day Use 08~20시 기본 3시간 싱글 32,000원, Overnight 입실부터 12시간 싱글 69,000원, 032-743-5000·5008: <a href="https://www.walkerhill.com/darakhyu/hub/kr/">https://www.walkerhill.com/darakhyu/hub/kr/</a></li><li>인천국제공항공사, 편의·공공시설 안내 — T2 냅존·퍼블릭 라운지 24시간(4층 면세지역 231·268번 게이트), 유료 샤워실 05:00~23:00(T1 25·29번 / T2 231·268번 게이트): <a href="https://www.airport.kr/ap_ko/1008/subview.do">https://www.airport.kr/ap_ko/1008/subview.do</a></li><li>SBS(2026. 12. 5.), 강풍에 항공편·배편 결항 — 12월 5일 저녁 6시 기준 인천국제공항 6편·김포 20편·제주 26편 결항: <a href="https://news.sbs.co.kr/news/endPage.do?news_id=N1008879158">https://news.sbs.co.kr/news/endPage.do?news_id=N1008879158</a></li><li>SBS(2026. 12. 7.), 강풍 피해·여객기 착륙 포기 — 12월 6일 저녁 6시 기준 전국 회항 4편·결항 49편·지연 209건(한국공항공사): <a href="https://news.sbs.co.kr/news/endPage.do?news_id=N1008880137">https://news.sbs.co.kr/news/endPage.do?news_id=N1008880137</a></li></ul>
 <p><strong>확인일: 2026년 12월 7일.</strong> 배상 기준은 공정거래위원회 소비자분쟁해결기준(개정 2025. 12. 18.)과 항공사업법 현행본을, 보험 금액은 각 보험사 공식 안내와 약관을 기준으로 했습니다. 실제 지급 여부와 금액은 가입한 상품의 약관과 항공사 운송약관이 우선합니다.</p>
-      </div>
-      <div class="post-foot">
-        <p class="post-foot-note">이 글은 2026년 12월 7일 (월) 기준으로 공개된 자료를 확인해 정리했습니다. 일정·영업시간은 사정으로 바뀔 수 있으니 방문 전에 확인하세요.</p>
-        <div class="post-tags"><span class="tag">#강풍결항</span><span class="tag">#비행기결항보상</span><span class="tag">#항공기지연보험</span><span class="tag">#결항확인서</span><span class="tag">#운항정보확인서</span><span class="tag">#여행자보험항공기지연</span><span class="tag">#카드부가보험</span><span class="tag">#EU261</span><span class="tag">#소비자분쟁해결기준</span><span class="tag">#인천공항결항</span><span class="tag">#다락휴</span><span class="tag">#공항철도막차</span></div>
-      </div>
-      <aside class="related">
-        <h2 class="side-title">함께 읽으면 좋은 글</h2>
-        <ul><li><a href="../posts/2026-12-08-incheon-airport-t2-duty-free-pickup-location.html">인천공항 T2 면세품 인도장, 3층이 아니라 2층입니다 — 274·225번 게이트 에스컬레이터 내려가는 길</a><span>2026년 12월 8일 (화) · 교통·공고</span></li><li><a href="../posts/2026-12-07-incheon-airport-coat-storage-fee.html">인천공항 외투보관 T1·T2 3박4일 1만원, KE 탑승권이면 0원</a><span>2026년 12월 7일 (월) · 교통·공고</span></li><li><a href="../posts/2026-12-07-car-fine-check-20-percent-discount.html">자동차 과태료 조회 이파인·위택스 3곳, 안 내면 4만원이 7만원</a><span>2026년 12월 7일 (월) · 생활소식</span></li><li><a href="../posts/2026-12-02-incheon-airport-parking-guide.html">인천공항 주차요금 2026 — 장기주차 9,000원·예약주차·무료 셔틀</a><span>2026년 12월 2일 (수) · 교통·공고</span></li><li><a href="../posts/2026-12-07-seoul-kpop-demon-hunters-photo-route.html">케이팝 데몬 헌터스 서울 성지, 인천공항에서 세계 1위 종로3가·남산까지 하루 코스</a><span>2026년 12월 7일 (월) · 문화·행사</span></li></ul>
+        </div>
+        <div class="post-foot">
+          <p class="post-foot-note">이 글은 2026년 12월 7일 (월) 기준으로 공개된 자료를 확인해 정리했습니다. 일정·영업시간은 사정으로 바뀔 수 있으니 방문 전에 확인하세요.</p>
+          <div class="post-tags"><span class="tag">#강풍결항</span><span class="tag">#비행기결항보상</span><span class="tag">#항공기지연보험</span><span class="tag">#결항확인서</span><span class="tag">#운항정보확인서</span><span class="tag">#여행자보험항공기지연</span><span class="tag">#카드부가보험</span><span class="tag">#EU261</span><span class="tag">#소비자분쟁해결기준</span><span class="tag">#인천공항결항</span><span class="tag">#다락휴</span><span class="tag">#공항철도막차</span></div>
+        </div>
+        <aside class="related">
+          <h2 class="side-title">함께 읽으면 좋은 글</h2>
+          <ul><li><a href="../posts/2026-12-08-incheon-airport-t2-duty-free-pickup-location.html">인천공항 T2 면세품 인도장, 3층이 아니라 2층입니다 — 274·225번 게이트 에스컬레이터 내려가는 길</a><span>2026년 12월 8일 (화) · 교통·공고</span></li><li><a href="../posts/2026-12-07-incheon-airport-coat-storage-fee.html">인천공항 외투보관 T1·T2 3박4일 1만원, KE 탑승권이면 0원</a><span>2026년 12월 7일 (월) · 교통·공고</span></li><li><a href="../posts/2026-12-07-car-fine-check-20-percent-discount.html">자동차 과태료 조회 이파인·위택스 3곳, 안 내면 4만원이 7만원</a><span>2026년 12월 7일 (월) · 생활소식</span></li><li><a href="../posts/2026-12-02-incheon-airport-parking-guide.html">인천공항 주차요금 2026 — 장기주차 9,000원·예약주차·무료 셔틀</a><span>2026년 12월 2일 (수) · 교통·공고</span></li></ul>
+        </aside>
+        <nav class="prev-next" aria-label="이전·다음 글"><a class="pn-prev" href="../posts/2026-12-08-incheon-airport-t2-duty-free-pickup-location.html"><span>최신 글</span>인천공항 T2 면세품 인도장, 3층이 아니라 2층입니다 — 274·225번 게이트 에스컬레이터 내려가는 길</a><a class="pn-next" href="../posts/2026-12-07-seoul-kpop-demon-hunters-photo-route.html"><span>이전 글</span>케이팝 데몬 헌터스 서울 성지, 인천공항에서 세계 1위 종로3가·남산까지 하루 코스</a></nav>
+      </article>
+      <aside class="post-rail">
+        <nav class="toc" data-toc aria-label="글 목차">
+          <p class="toc-h">이 글에서</p>
+          <ol><li><a href="#sec-1">1. 기상 결항이면 항공사가 주는 건 두 가지뿐입니다</a></li><li><a href="#sec-2">2. 전액 환불은 받습니다 — 단, 신청해야 하고 먼저 취소하면 안 됩니다</a></li><li><a href="#sec-3">3. 첫 번째 창구 — 여행자보험 &#x27;지연·결항&#x27; 특약</a></li><li><a href="#sec-4">4. 두 번째 창구 — 항공권을 결제한 카드의 부가보험</a></li><li><a href="#sec-5">5. 세 번째 창구 — EU는 기상이어도 숙식을 주고, 미국은 사유를 안 봅니다</a></li><li><a href="#sec-6">6. 인천공항에서 발이 묶이면 30분 안에 할 네 가지</a></li><li><a href="#sec-7">7. 2인 가족 강풍 결항, 실제로 얼마가 오가나 (예시)</a></li><li><a href="#sec-8">8. 그래도 막히면 — 항공사 피해구제는 14일 안에 답이 옵니다</a></li><li><a href="#sec-9">9. 정리 — 오늘 10분이면 끝납니다</a></li><li class="toc-sub"><a href="#sec-10">함께 보면 좋은 글</a></li><li><a href="#sec-11">출처</a></li></ol>
+        </nav>
+        <div class="rail-cta">
+          <h4>주차요금, 미리 계산해 두세요</h4>
+          <p>출차 시각만 넣으면 인천공항·운서역 요금과 감면액이 바로 나옵니다.</p>
+          <a class="btn-pri" href="../parking-calculator.html">주차요금 계산하기</a>
+          <a class="rail-link" href="../deadline.html">마감 캘린더 보기 →</a>
+        </div>
       </aside>
-      <nav class="prev-next" aria-label="이전·다음 글"><a class="pn-prev" href="../posts/2026-12-08-incheon-airport-t2-duty-free-pickup-location.html"><span>최신 글</span>인천공항 T2 면세품 인도장, 3층이 아니라 2층입니다 — 274·225번 게이트 에스컬레이터 내려가는 길</a><a class="pn-next" href="../posts/2026-12-07-seoul-kpop-demon-hunters-photo-route.html"><span>이전 글</span>케이팝 데몬 헌터스 서울 성지, 인천공항에서 세계 1위 종로3가·남산까지 하루 코스</a></nav>
-    </article>
+    </div>
   </div>
   </main>
 
@@ -379,6 +406,34 @@
         }
       });
     });
+
+    // 글 상세 목차: 모바일 접기/펴기 + 읽는 위치 표시
+    document.querySelectorAll('[data-toc-toggle]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var box = document.getElementById(btn.getAttribute('aria-controls'));
+        if (!box) { return; }
+        var open = box.hasAttribute('hidden');
+        if (open) { box.removeAttribute('hidden'); } else { box.setAttribute('hidden', ''); }
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    });
+
+    var tocLinks = Array.prototype.slice.call(document.querySelectorAll('[data-toc] a[href^="#"]'));
+    var headings = tocLinks.map(function (a) {
+      return document.getElementById(a.getAttribute('href').slice(1));
+    });
+    if (tocLinks.length && 'IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) { return; }
+          var id = entry.target.id;
+          tocLinks.forEach(function (a) {
+            a.classList.toggle('on', a.getAttribute('href') === '#' + id);
+          });
+        });
+      }, { rootMargin: '-96px 0px -70% 0px', threshold: 0 });
+      headings.forEach(function (h) { if (h) { io.observe(h); } });
+    }
   })();
   </script>
 </body>

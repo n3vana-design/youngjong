@@ -27,17 +27,19 @@
   <meta name="twitter:title" content="영종도 야간·주말 진료 병원, 심야약국 2곳 (2026년 12월 기준) — 영종인포">
   <meta name="twitter:description" content="영종도에서 밤이나 주말에 아플 때 갈 곳은 24시간 응급의료시설 영종국제병원과 달빛어린이병원 영종이엠365의원입니다. 공공심야약국 두 곳의 운영 요일과 전화번호, 상황별로 어디로 가야 하는지 영종인포가 정리했습니다.">
   <meta name="twitter:image" content="https://yeongjonginfo.com/static/og/v2/life.png">
-  <meta name="theme-color" content="#090B0E">
+  <meta name="theme-color" content="#ffffff">
 
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/static/icon-512.png" sizes="512x512" type="image/png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/static/apple-touch-icon.png">
-  <link rel="stylesheet" href="../static/style.css">
+  <link rel="apple-touch-icon" sizes="180x180" href="/static/apple-touch-icon.png?v=2">
+  <link rel="stylesheet" href="../static/style.css?v=3">
   <link rel="alternate" type="application/atom+xml" title="영종인포 새 글 피드" href="../feed.xml">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&family=Noto+Sans+KR:wght@400;500;700;800;900&family=Noto+Serif+KR:wght@600;700;900&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- 애드센스 사이트 소유 확인용 메타 태그가 필요하면 이 아래에 넣으세요. -->
     <meta property="article:published_time" content="2026-12-02T09:00:00+09:00">
@@ -58,6 +60,7 @@
   <div class="topbar">
     <div class="wrap topbar-inner">
       <span class="tb-date" data-today>—</span>
+      <span class="tb-sep" aria-hidden="true"></span>
       <div class="tb-ticker"><b>마감 임박</b><span class="tb-item" data-until="2026-12-15"><a href="../posts/2026-12-02-drt-naming-christmas-lights.html">영종구 DRT 이름 공모 12월 15일까지…</a></span><i>·</i><span class="tb-item" data-until="2026-12-16"><a href="../posts/2026-12-02-yeongjong-legal-tax-counseling-culture.html">영종구 무료 법률·세무상담 12월 16일…</a></span><i>·</i><span class="tb-item" data-until="2026-12-31"><a href="../posts/2026-12-02-yeongjong-winter-sea-fishing-guide.html">영종도 겨울 바다낚시 12월 가이드…</a></span></div>
       <div class="tb-right">
         <span class="tb-weather" data-today-weather hidden></span>
@@ -69,10 +72,17 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="../index.html" aria-label="영종인포 홈">
-        <span class="brand-mark" aria-hidden="true">YJ</span>
+        <svg class="brand-mark" viewBox="0 0 512 512" aria-hidden="true" focusable="false">
+          <rect width="512" height="512" rx="104" fill="#090B0E"/>
+          <circle cx="256" cy="256" r="190" fill="none" stroke="#14B8A6" stroke-width="15"/>
+          <circle cx="388" cy="119.3" r="17" fill="#14B8A6"/>
+          <g fill="#FFFFFF">
+            <g transform="translate(142.34 320.00) scale(0.085938 -0.085938)"><path d="M601 0L601 518L46 1490L521 1490L736 1040Q756 999 772 957Q789 915 804 868Q833 963 868 1040L1069 1490L1542 1490L1003 518L1003 0Z"/></g>
+            <g transform="translate(271.81 320.00) scale(0.085938 -0.085938)"><path d="M586 -20Q324 -20 182 106Q40 232 40 466L40 559L444 559L444 458Q444 294 586 294Q726 294 726 460L726 1490L1124 1490L1124 468Q1124 233 984 106Q845 -20 586 -20Z"/></g>
+          </g>
+        </svg>
         <span class="brand-text">
           <strong>영종인포</strong>
-          <small>영종구·인천 생활소식과 지원금을 한곳에</small>
         </span>
       </a>
       <nav class="nav" id="site-nav" aria-label="주요 메뉴">
@@ -84,7 +94,7 @@
           <a href="../deadline.html">마감</a>
       </nav>
       <div class="header-tools">
-        <a class="btn-search" href="../search.html"><span aria-hidden="true">🔍</span>검색</a><a class="btn-calc" href="../parking-calculator.html"><span aria-hidden="true">🧮</span>주차 계산기</a>
+        <a class="tool-btn" href="../search.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.6"/><path d="M16 16l4.6 4.6"/></svg><span>검색</span></a><a class="tool-btn tool-btn-calc" href="../parking-calculator.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="4.5" y="2.8" width="15" height="18.4" rx="2.4"/><rect x="7.6" y="5.8" width="8.8" height="3.4" rx="1"/><path d="M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01M16 17h.01"/></svg><span>주차 계산기</span></a>
         <div class="lang-switch" role="group" aria-label="언어 선택"><a href="2026-12-02-yeongjong-night-weekend-clinic-pharmacy.html" lang="ko" hreflang="ko" aria-current="true">KR</a><a href="../en/posts/2026-12-02-yeongjong-night-weekend-clinic-pharmacy.html" lang="en" hreflang="en">EN</a></div>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="메뉴 열기">
           <i aria-hidden="true"></i>
@@ -94,52 +104,56 @@
   </header>
 
   <main id="main">
+  <section class="post-hero">
+    <div class="wrap">
+      <nav class="crumb" aria-label="위치">
+        <a href="../index.html">홈</a>
+        <span class="sep" aria-hidden="true">›</span>
+        <a href="../category/life.html">생활소식</a>
+        <span class="sep" aria-hidden="true">›</span>
+        <span class="cur">영종도 야간·주말 진료 병원…</span>
+      </nav>
+      <h1>영종도 야간·주말 진료 병원, 심야약국 2곳 (2026년 12월 기준)</h1>
+      <p class="lead">영종도에서 밤이나 주말에 아플 때 갈 곳은 24시간 응급의료시설 영종국제병원과 달빛어린이병원 영종이엠365의원입니다. 공공심야약국 두 곳의 운영 요일과 전화번호, 상황별로 어디로 가야 하는지 영종인포가 정리했습니다.</p>
+      <div class="badges"><span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.2 18 20 6.5"/></svg>확인일 2026.12.02</span><span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 7v5l3.2 2"/><circle cx="12" cy="12" r="9"/></svg>8분 읽기</span></div>
+      <div class="byline"><span class="av" aria-hidden="true">영</span><b>영종인포 편집부</b><span class="dot" aria-hidden="true"></span><span>2026년 12월 2일 (수) 기준 확인</span></div>
+    </div>
+  </section>
   <div class="wrap">
-    <nav class="breadcrumb" aria-label="위치">
-      <a href="../index.html">홈</a>
-      <span aria-hidden="true">›</span>
-      <a href="../category/life.html">생활소식</a>
-    </nav>
-    <article class="post">
-      <header class="post-head">
-        <div class="card-cats"><a class="chip chip-life" href="../category/life.html">생활소식</a></div>
-        <h1>영종도 야간·주말 진료 병원, 심야약국 2곳 (2026년 12월 기준)</h1>
-        <p class="post-summary">영종도에서 밤이나 주말에 아플 때 갈 곳은 24시간 응급의료시설 영종국제병원과 달빛어린이병원 영종이엠365의원입니다. 공공심야약국 두 곳의 운영 요일과 전화번호, 상황별로 어디로 가야 하는지 영종인포가 정리했습니다.</p>
-        <div class="post-meta">
-          <time datetime="2026-12-02">2026년 12월 2일 (수)</time>
-          <span>읽기 약 8분</span>
-          <span>확인일 2026-12-02</span>
-        </div>
-        <dl class="fact-card">
-          <div><dt>분야</dt><dd>생활소식</dd></div><div><dt>최초 발행</dt><dd><time datetime="2026-12-02">2026.12.02</time></dd></div><div><dt>최종 확인</dt><dd><time datetime="2026-12-02">2026.12.02</time></dd></div><div><dt>분량</dt><dd>약 8분</dd></div>
-          
-        </dl>
+    <div class="post-layout">
+      <article class="post">
         <section class="key-summary" aria-label="3줄 핵심 요약">
           <div class="key-summary-head">
-            <p class="key-summary-title">3줄 핵심 요약</p>
-            <button type="button" class="copy-btn" data-copy="key-summary">요약 복사</button>
+            <p class="key-summary-title">요약</p>
+            <button type="button" class="copy-btn" data-copy="key-summary">복사</button>
           </div>
+          <h2 class="key-summary-h">3줄 핵심 요약</h2>
           <ul><li>24시간 경증 응급은 영종국제병원(중산동) 032-721-3003, 연중무휴예요. 다만 응급실이 아닌 응급의료시설입니다</li><li>소아 야간·휴일은 영종이엠365의원(중산동) 평일 09~24시, 토·일·공휴일 09~22시. 032-752-1190</li><li>공공심야약국은 튼튼약국(중산동, 365일)과 하늘그린약국(운서동, 화·금), 22시~새벽 1시예요</li></ul>
         </section>
-      </header>
+        <dl class="fact-card"><div><dt>분야</dt><dd>생활소식</dd></div><div><dt>발행</dt><dd><time datetime="2026-12-02">2026.12.02</time></dd></div><div><dt>확인</dt><dd><time datetime="2026-12-02">2026.12.02</time></dd></div><div><dt>분량</dt><dd>약 8분</dd></div></dl>
+      <div class="toc-mobile">
+        <button class="toc-toggle" type="button" data-toc-toggle aria-expanded="false" aria-controls="toc-box">
+          <span>목차</span><b>9개</b>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="toc-box" id="toc-box" hidden>
+          <ol><li><a href="#sec-1">상황별로 어디로 가야 하나요?</a></li><li class="toc-sub"><a href="#sec-2">예: 세 가지 상황으로 보는 판단</a></li><li><a href="#sec-3">24시간 문을 여는 곳 — 영종국제병원</a></li><li><a href="#sec-4">소아 야간·휴일 — 달빛어린이병원 영종이엠365의원</a></li><li class="toc-sub"><a href="#sec-5">토요일 오후 10시라면 어디로?</a></li><li><a href="#sec-6">공공심야약국 — 밤 10시부터 새벽 1시</a></li><li><a href="#sec-7">그 밖의 병원·약국을 찾는 방법</a></li><li><a href="#sec-8">함께 보면 좋은 글</a></li><li><a href="#sec-9">출처</a></li></ol>
+        </div>
+      </div>
         <!-- ===== 애드센스 광고 슬롯: 본문 상단 =====
              애드센스 승인 후 아래 주석 안에 광고 단위 코드를 붙여넣으세요.
              <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
                   data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
              <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
         ===== 애드센스 광고 슬롯 끝 ===== -->
-        <nav class="toc" aria-label="글 목차">
-          <p class="toc-title">목차</p>
-          <ol><li><a href="#sec-1">상황별로 어디로 가야 하나요?</a></li><li class="toc-sub"><a href="#sec-2">예: 세 가지 상황으로 보는 판단</a></li><li><a href="#sec-3">24시간 문을 여는 곳 — 영종국제병원</a></li><li><a href="#sec-4">소아 야간·휴일 — 달빛어린이병원 영종이엠365의원</a></li><li class="toc-sub"><a href="#sec-5">토요일 오후 10시라면 어디로?</a></li><li><a href="#sec-6">공공심야약국 — 밤 10시부터 새벽 1시</a></li><li><a href="#sec-7">그 밖의 병원·약국을 찾는 방법</a></li><li><a href="#sec-8">함께 보면 좋은 글</a></li><li><a href="#sec-9">출처</a></li></ol>
-        </nav>
-      <div class="post-body">
+        <div class="post-body">
 <p>밤 11시, 아이가 갑자기 열이 오릅니다. 영종도에는 종합병원이 없는데, 어디로 가야 하죠?</p>
 <p>답은 증상과 나이에 따라 갈립니다.</p>
 <p><strong>아이</strong>라면 중산동 영종이엠365의원(평일 09~24시). <strong>성인의 감기·장염</strong>이라면 영종국제병원(24시간). <strong>약</strong>은 튼튼약국(365일)이 밤 10시부터 새벽 1시까지 문을 엽니다.</p>
 <p>가슴 통증이나 호흡 곤란처럼 위급하면 병원을 찾지 말고 119에 신고하세요.</p>
 <div class="callout callout-note"><p class="callout-title">한눈에 보기</p><ul><li><strong>24시간</strong>: (의)성세의료재단 영종국제병원(중산동). 경증 응급 진료, 연중무휴. 032-721-3003</li><li><strong>소아 야간·휴일</strong>: 영종이엠365의원(중산동), 달빛어린이병원. 평일 09~24시, 토·일·공휴일 09~22시. 032-752-1190</li><li><strong>심야 약국</strong>: 튼튼약국(중산동, 365일), 하늘그린약국(운서동, 화·금). 22시~새벽 1시</li><li><strong>응급 상담</strong>: 119(구급), 1339(응급의료 상담)</li></ul></div>
 <h2 id="sec-1">상황별로 어디로 가야 하나요?</h2>
-<div class="table-wrap"><table><thead><tr><th>상황</th><th>갈 곳</th><th>운영 시간</th></tr></thead><tbody><tr><td>아이가 밤에 열이 나고 기침·구토가 있다</td><td>영종이엠365의원(달빛어린이병원)</td><td>평일 09~24시, 토·일·공휴일 09~22시</td></tr><tr><td>성인이 밤이나 주말에 감기·장염·설사·가벼운 상처로 진료가 필요하다</td><td>영종국제병원(응급의료시설)</td><td>24시간 연중무휴</td></tr><tr><td>토요일 오전에 외래 진료를 받고 싶다</td><td>영종국제병원 외래</td><td>토요일 09~13시</td></tr><tr><td>밤 10시 이후 약이 필요하다</td><td>튼튼약국(365일) / 하늘그린약국(화·금)</td><td>22시~새벽 1시</td></tr><tr><td>가슴 통증, 호흡 곤란, 의식 저하, 경련</td><td>즉시 119 신고</td><td>권역응급의료센터로 이송</td></tr><tr><td>어디로 갈지 모르겠다</td><td>1339 응급의료 상담</td><td>24시간</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>상황</th><th>갈 곳</th><th>운영 시간</th></tr></thead><tbody><tr><td data-label="상황">아이가 밤에 열이 나고 기침·구토가 있다</td><td data-label="갈 곳">영종이엠365의원(달빛어린이병원)</td><td data-label="운영 시간">평일 09~24시, 토·일·공휴일 09~22시</td></tr><tr><td data-label="상황">성인이 밤이나 주말에 감기·장염·설사·가벼운 상처로 진료가 필요하다</td><td data-label="갈 곳">영종국제병원(응급의료시설)</td><td data-label="운영 시간">24시간 연중무휴</td></tr><tr><td data-label="상황">토요일 오전에 외래 진료를 받고 싶다</td><td data-label="갈 곳">영종국제병원 외래</td><td data-label="운영 시간">토요일 09~13시</td></tr><tr><td data-label="상황">밤 10시 이후 약이 필요하다</td><td data-label="갈 곳">튼튼약국(365일) / 하늘그린약국(화·금)</td><td data-label="운영 시간">22시~새벽 1시</td></tr><tr><td data-label="상황">가슴 통증, 호흡 곤란, 의식 저하, 경련</td><td data-label="갈 곳">즉시 119 신고</td><td data-label="운영 시간">권역응급의료센터로 이송</td></tr><tr><td data-label="상황">어디로 갈지 모르겠다</td><td data-label="갈 곳">1339 응급의료 상담</td><td data-label="운영 시간">24시간</td></tr></tbody></table></div>
 <h3 id="sec-2">예: 세 가지 상황으로 보는 판단</h3>
 <p><strong>금요일 밤 10시 30분, 초등학생이 38.5도.</strong> 영종이엠365의원은 평일 09~24시라 아직 문이 열려 있습니다. 응급실 대신 이곳으로 가면 됩니다.</p>
 <p><strong>토요일 오후 3시, 성인이 장염으로 설사.</strong> 이 시간에는 외래(토요일 09~13시)가 끝났습니다. 영종국제병원 응급의료시설로 가면 경증 응급으로 진료받을 수 있습니다.</p>
@@ -148,7 +162,7 @@
 <ul><li>가족 휴대폰 연락처에 영종이엠365의원(032-752-1190)과 영종국제병원(032-721-3003)을 저장하세요.</li><li>집에서 가장 가까운 심야약국이 튼튼약국인지 하늘그린약국인지 미리 확인해 두세요.</li></ul>
 <h2 id="sec-3">24시간 문을 여는 곳 — 영종국제병원</h2>
 <p>(의)성세의료재단 영종국제병원은 중산동 하늘별빛로65번길 7-9, 스카이타워 3·4층에 있습니다. 영종구가 안내하는 <strong>응급의료시설</strong>로, 24시간 연중무휴로 경증 응급환자를 진료합니다.</p>
-<div class="table-wrap"><table><thead><tr><th>구분</th><th>내용</th></tr></thead><tbody><tr><td>주소</td><td>인천광역시 영종구 하늘별빛로65번길 7-9, 3·4층(중산동)</td></tr><tr><td>전화</td><td>032-721-3003~3004 (대표 032-721-3000)</td></tr><tr><td>응급 진료</td><td>24시간 연중무휴</td></tr><tr><td>외래 진료</td><td>평일 09:00~18:00, 토요일 09:00~13:00 (평일 점심 12:30~13:30)</td></tr><tr><td>진료 대상</td><td>한국형 응급환자 분류 도구 4~5단계 경증 응급환자</td></tr><tr><td>비용</td><td>야간·휴일 가산금 적용</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>구분</th><th>내용</th></tr></thead><tbody><tr><td data-label="구분">주소</td><td data-label="내용">인천광역시 영종구 하늘별빛로65번길 7-9, 3·4층(중산동)</td></tr><tr><td data-label="구분">전화</td><td data-label="내용">032-721-3003~3004 (대표 032-721-3000)</td></tr><tr><td data-label="구분">응급 진료</td><td data-label="내용">24시간 연중무휴</td></tr><tr><td data-label="구분">외래 진료</td><td data-label="내용">평일 09:00~18:00, 토요일 09:00~13:00 (평일 점심 12:30~13:30)</td></tr><tr><td data-label="구분">진료 대상</td><td data-label="내용">한국형 응급환자 분류 도구 4~5단계 경증 응급환자</td></tr><tr><td data-label="구분">비용</td><td data-label="내용">야간·휴일 가산금 적용</td></tr></tbody></table></div>
 <p>4단계는 38℃ 이상의 발열을 동반한 장염, 복통을 동반한 요로 감염 등이고, 5단계는 감기·장염·설사·열상(상처) 같은 증상입니다. 즉 감기나 장염처럼 동네 의원에서 볼 법한 증상을 밤에도 처리하는 곳입니다.</p>
 <div class="callout callout-warn"><p class="callout-title">응급실이 아닙니다</p><p>영종국제병원은 응급의료기관이 아니라 <strong>응급의료시설</strong>입니다. 중증 환자를 최종 치료하는 응급실이 아니고, 의료진 판단에 따라 일부 소아 환자 진료가 제한될 수 있습니다. 가슴 통증, 호흡 곤란, 의식 저하, 경련, 큰 외상처럼 위급한 상황이라면 병원으로 직접 가지 말고 119에 신고하세요. 인천의 권역응급의료센터는 인하대병원입니다.</p></div>
 <p>야간과 휴일에는 가산금이 붙습니다. 같은 진료라도 낮에 가는 것보다 비용이 올라가니, 낮에 갈 수 있는 상황이라면 낮을 택하는 편이 낫습니다.</p>
@@ -156,7 +170,7 @@
 <ul><li>성인의 밤·주말 감기와 장염은 영종국제병원, 위급한 증상은 119입니다.</li></ul>
 <h2 id="sec-4">소아 야간·휴일 — 달빛어린이병원 영종이엠365의원</h2>
 <p>달빛어린이병원은 보건복지부가 소아 야간·휴일 진료를 위해 지정한 의원입니다. 영종구에서는 <strong>영종이엠365의원</strong>이 맡고 있고, 지정 기간은 2026년 1월 1일부터 2027년 12월 31일까지 2년입니다.</p>
-<div class="table-wrap"><table><thead><tr><th>구분</th><th>내용</th></tr></thead><tbody><tr><td>주소</td><td>인천광역시 영종구 하늘달빛로 84, 4층(중산동)</td></tr><tr><td>전화</td><td>032-752-1190</td></tr><tr><td>운영 시간</td><td>평일 09:00~24:00, 토·일·공휴일 09:00~22:00</td></tr><tr><td>진료 내용</td><td>소아 경증환자 진료와 응급처치</td></tr><tr><td>비용</td><td>야간진료관리료, 야간조제관리료 적용</td></tr><tr><td>협력 약국</td><td>하늘365약국 (하늘달빛로 84, 105호) 032-751-0365</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>구분</th><th>내용</th></tr></thead><tbody><tr><td data-label="구분">주소</td><td data-label="내용">인천광역시 영종구 하늘달빛로 84, 4층(중산동)</td></tr><tr><td data-label="구분">전화</td><td data-label="내용">032-752-1190</td></tr><tr><td data-label="구분">운영 시간</td><td data-label="내용">평일 09:00~24:00, 토·일·공휴일 09:00~22:00</td></tr><tr><td data-label="구분">진료 내용</td><td data-label="내용">소아 경증환자 진료와 응급처치</td></tr><tr><td data-label="구분">비용</td><td data-label="내용">야간진료관리료, 야간조제관리료 적용</td></tr><tr><td data-label="구분">협력 약국</td><td data-label="내용">하늘365약국 (하늘달빛로 84, 105호) 032-751-0365</td></tr></tbody></table></div>
 <p>아이의 발열·감기·구토·설사·중이염처럼 응급실까지 갈 필요는 없는 증상은 응급실보다 이곳이 빠르고 비용 부담도 적습니다.</p>
 <p>야간과 휴일에 진료하는 대신 야간진료관리료가 붙습니다. 협력 약국인 하늘365약국도 같은 건물에 있어 진료 후 바로 약을 받을 수 있습니다.</p>
 <p>영종이엠365의원은 소아청소년과뿐 아니라 내과·외과·정형외과·응급의학과 진료도 함께 운영합니다. 낮 시간대에는 성인 외래로도 이용할 수 있습니다.</p>
@@ -171,7 +185,7 @@
         ===== 애드센스 광고 슬롯 끝 ===== -->
 <h2 id="sec-6">공공심야약국 — 밤 10시부터 새벽 1시</h2>
 <p>공공심야약국은 심야시간대에 전문 약사의 복약지도를 받을 수 있도록 인천시가 지정한 약국입니다. 인천에는 모두 35곳(365일 운영 20곳, 요일제 15곳)이 있고, 운영 시간은 밤 10시부터 새벽 1시까지입니다. 영종구에는 두 곳이 있습니다.</p>
-<div class="table-wrap"><table><thead><tr><th>약국</th><th>주소</th><th>전화</th><th>운영일</th></tr></thead><tbody><tr><td>튼튼약국</td><td>인천 영종구 하늘중앙로195번길 11(중산동)</td><td>032-752-8576</td><td>365일</td></tr><tr><td>하늘그린약국</td><td>인천 영종구 신도시남로 137(운서동)</td><td>032-752-3122</td><td>화·금 (주 2일)</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>약국</th><th>주소</th><th>전화</th><th>운영일</th></tr></thead><tbody><tr><td data-label="약국">튼튼약국</td><td data-label="주소">인천 영종구 하늘중앙로195번길 11(중산동)</td><td data-label="전화">032-752-8576</td><td data-label="운영일">365일</td></tr><tr><td data-label="약국">하늘그린약국</td><td data-label="주소">인천 영종구 신도시남로 137(운서동)</td><td data-label="전화">032-752-3122</td><td data-label="운영일">화·금 (주 2일)</td></tr></tbody></table></div>
 <ul><li>매일 밤 약이 필요할 가능성이 있으면 365일 운영하는 <strong>튼튼약국</strong>을 기억해 두세요. 중산동 하늘도시 중심에 있습니다.</li><li>하늘그린약국은 화요일과 금요일만 심야 운영을 합니다. 운서동 쪽에 살아도 다른 요일에는 튼튼약국으로 가야 합니다.</li><li>하늘그린약국 전화번호는 영종구청 안내가 032-752-3122, 인천시 공공심야약국 안내가 032-752-3112로 다르게 적혀 있습니다. 방문 전에 확인하세요.</li></ul>
 <p>운서동에서 수요일 밤에 약이 급하다면, 하늘그린약국이 아니라 중산동 튼튼약국까지 차로 이동해야 합니다. 밤에 헤매지 않으려면 미리 동선을 생각해 두세요.</p>
 <p>💡 한 줄 정리</p>
@@ -194,17 +208,30 @@
 <h2 id="sec-9">출처</h2>
 <ul><li>인천광역시 영종구청, 응급의료시설 안내(최종업데이트 2026년 9월 22일): <a href="https://www.yeongjong.go.kr/health/content/view.do?sn=583">https://www.yeongjong.go.kr/health/content/view.do?sn=583</a></li><li>인천광역시 영종구청, 공공심야약국 안내(최종업데이트 2026년 7월 16일): <a href="https://www.yeongjong.go.kr/health/content/view.do?sn=584">https://www.yeongjong.go.kr/health/content/view.do?sn=584</a></li><li>인천광역시, 2026년 인천시 공공심야약국 운영 현황: <a href="https://www.incheon.go.kr/IC010101/view?nttNo=2043826">https://www.incheon.go.kr/IC010101/view?nttNo=2043826</a></li><li>영종국제병원, 진료시간 안내: <a href="http://www.yjih.co.kr/page/?pid=medical_hours">http://www.yjih.co.kr/page/?pid=medical_hours</a></li><li>영종이엠365의원: <a href="https://yeongjongem365.co.kr/">https://yeongjongem365.co.kr/</a></li><li>응급의료포털 E-Gen: <a href="https://www.e-gen.or.kr">https://www.e-gen.or.kr</a></li><li>인천광역시, 응급실 찾기·응급의료기관 현황: <a href="https://www.incheon.go.kr/infohub/HUB030301">https://www.incheon.go.kr/infohub/HUB030301</a></li><li>인하대병원 권역응급의료센터: <a href="https://inha.com/page/department/center/dept/em_center">https://inha.com/page/department/center/dept/em_center</a></li><li>영종뉴스, 2025년 12월 16일 「영종국제병원, 인천 중구 &#x27;24시간 문(Moon)여는 의료기관&#x27; 지정」: <a href="http://www.yeongjong.co.kr/news/articleView.html?idxno=19256">http://www.yeongjong.co.kr/news/articleView.html?idxno=19256</a></li></ul>
 <p><strong>확인일: 2026년 12월 2일.</strong> 진료 시간과 운영 여부는 기관 사정으로 바뀔 수 있습니다. 방문 전에 해당 기관에 전화로 확인하세요. 영종인포는 영종구청·인천시 안내와 병원 홈페이지를 대조해 정리합니다.</p>
-      </div>
-      <div class="post-foot">
-        <p class="post-foot-note">이 글은 2026년 12월 2일 (수) 기준으로 공개된 자료를 확인해 정리했습니다. 일정·영업시간은 사정으로 바뀔 수 있으니 방문 전에 확인하세요.</p>
-        <div class="post-tags"><span class="tag">#영종야간진료</span><span class="tag">#달빛어린이병원</span><span class="tag">#공공심야약국</span><span class="tag">#영종국제병원</span><span class="tag">#응급의료</span></div>
-      </div>
-      <aside class="related">
-        <h2 class="side-title">함께 읽으면 좋은 글</h2>
-        <ul><li><a href="../posts/2026-12-08-incheon-airport-t2-duty-free-pickup-location.html">인천공항 T2 면세품 인도장, 3층이 아니라 2층입니다 — 274·225번 게이트 에스컬레이터 내려가는 길</a><span>2026년 12월 8일 (화) · 교통·공고</span></li><li><a href="../posts/2026-12-07-strong-wind-flight-cancellation-compensation.html">강풍 비행기 결항 보상, 항공사 0원일 때 돈 받는 3곳</a><span>2026년 12월 7일 (월) · 교통·공고</span></li><li><a href="../posts/2026-12-07-incheon-airport-coat-storage-fee.html">인천공항 외투보관 T1·T2 3박4일 1만원, KE 탑승권이면 0원</a><span>2026년 12월 7일 (월) · 교통·공고</span></li><li><a href="../posts/2026-12-07-car-fine-check-20-percent-discount.html">자동차 과태료 조회 이파인·위택스 3곳, 안 내면 4만원이 7만원</a><span>2026년 12월 7일 (월) · 생활소식</span></li><li><a href="../posts/2026-12-06-unseo-station-public-parking-fee.html">운서역 공영주차장 2일 20,000원, 공항 장기주차보다 비싸다</a><span>2026년 12월 6일 (일) · 생활소식</span></li></ul>
+        </div>
+        <div class="post-foot">
+          <p class="post-foot-note">이 글은 2026년 12월 2일 (수) 기준으로 공개된 자료를 확인해 정리했습니다. 일정·영업시간은 사정으로 바뀔 수 있으니 방문 전에 확인하세요.</p>
+          <div class="post-tags"><span class="tag">#영종야간진료</span><span class="tag">#달빛어린이병원</span><span class="tag">#공공심야약국</span><span class="tag">#영종국제병원</span><span class="tag">#응급의료</span></div>
+        </div>
+        <aside class="related">
+          <h2 class="side-title">함께 읽으면 좋은 글</h2>
+          <ul><li><a href="../posts/2026-12-08-incheon-airport-t2-duty-free-pickup-location.html">인천공항 T2 면세품 인도장, 3층이 아니라 2층입니다 — 274·225번 게이트 에스컬레이터 내려가는 길</a><span>2026년 12월 8일 (화) · 교통·공고</span></li><li><a href="../posts/2026-12-07-strong-wind-flight-cancellation-compensation.html">강풍 비행기 결항 보상, 항공사 0원일 때 돈 받는 3곳</a><span>2026년 12월 7일 (월) · 교통·공고</span></li><li><a href="../posts/2026-12-07-incheon-airport-coat-storage-fee.html">인천공항 외투보관 T1·T2 3박4일 1만원, KE 탑승권이면 0원</a><span>2026년 12월 7일 (월) · 교통·공고</span></li><li><a href="../posts/2026-12-07-car-fine-check-20-percent-discount.html">자동차 과태료 조회 이파인·위택스 3곳, 안 내면 4만원이 7만원</a><span>2026년 12월 7일 (월) · 생활소식</span></li></ul>
+        </aside>
+        <nav class="prev-next" aria-label="이전·다음 글"><a class="pn-prev" href="../posts/2026-12-02-yeongjong-winter-sea-fishing-guide.html"><span>최신 글</span>영종도 겨울 바다낚시 12월 가이드 — 무의도·연안부두 물때·금어기·주차</a><a class="pn-next" href="../posts/2026-12-02-yeongjong-legal-tax-counseling-culture.html"><span>이전 글</span>영종구 무료 법률·세무상담 12월 16일, 도서관·청년내일기지 행사</a></nav>
+      </article>
+      <aside class="post-rail">
+        <nav class="toc" data-toc aria-label="글 목차">
+          <p class="toc-h">이 글에서</p>
+          <ol><li><a href="#sec-1">상황별로 어디로 가야 하나요?</a></li><li class="toc-sub"><a href="#sec-2">예: 세 가지 상황으로 보는 판단</a></li><li><a href="#sec-3">24시간 문을 여는 곳 — 영종국제병원</a></li><li><a href="#sec-4">소아 야간·휴일 — 달빛어린이병원 영종이엠365의원</a></li><li class="toc-sub"><a href="#sec-5">토요일 오후 10시라면 어디로?</a></li><li><a href="#sec-6">공공심야약국 — 밤 10시부터 새벽 1시</a></li><li><a href="#sec-7">그 밖의 병원·약국을 찾는 방법</a></li><li><a href="#sec-8">함께 보면 좋은 글</a></li><li><a href="#sec-9">출처</a></li></ol>
+        </nav>
+        <div class="rail-cta">
+          <h4>주차요금, 미리 계산해 두세요</h4>
+          <p>출차 시각만 넣으면 인천공항·운서역 요금과 감면액이 바로 나옵니다.</p>
+          <a class="btn-pri" href="../parking-calculator.html">주차요금 계산하기</a>
+          <a class="rail-link" href="../deadline.html">마감 캘린더 보기 →</a>
+        </div>
       </aside>
-      <nav class="prev-next" aria-label="이전·다음 글"><a class="pn-prev" href="../posts/2026-12-02-yeongjong-winter-sea-fishing-guide.html"><span>최신 글</span>영종도 겨울 바다낚시 12월 가이드 — 무의도·연안부두 물때·금어기·주차</a><a class="pn-next" href="../posts/2026-12-02-yeongjong-legal-tax-counseling-culture.html"><span>이전 글</span>영종구 무료 법률·세무상담 12월 16일, 도서관·청년내일기지 행사</a></nav>
-    </article>
+    </div>
   </div>
   </main>
 
@@ -360,6 +387,34 @@
         }
       });
     });
+
+    // 글 상세 목차: 모바일 접기/펴기 + 읽는 위치 표시
+    document.querySelectorAll('[data-toc-toggle]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var box = document.getElementById(btn.getAttribute('aria-controls'));
+        if (!box) { return; }
+        var open = box.hasAttribute('hidden');
+        if (open) { box.removeAttribute('hidden'); } else { box.setAttribute('hidden', ''); }
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    });
+
+    var tocLinks = Array.prototype.slice.call(document.querySelectorAll('[data-toc] a[href^="#"]'));
+    var headings = tocLinks.map(function (a) {
+      return document.getElementById(a.getAttribute('href').slice(1));
+    });
+    if (tocLinks.length && 'IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) { return; }
+          var id = entry.target.id;
+          tocLinks.forEach(function (a) {
+            a.classList.toggle('on', a.getAttribute('href') === '#' + id);
+          });
+        });
+      }, { rootMargin: '-96px 0px -70% 0px', threshold: 0 });
+      headings.forEach(function (h) { if (h) { io.observe(h); } });
+    }
   })();
   </script>
 </body>

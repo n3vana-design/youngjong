@@ -27,17 +27,19 @@
   <meta name="twitter:title" content="Incheon Airport T2 to Seoul by AREX — Yeongjong Info">
   <meta name="twitter:description" content="The AREX express train runs from Incheon Airport Terminal 2 between 05:16 and 22:40, 28 times a day, and takes 51 minutes to Seoul Station for 13,000 won. The all-stop train takes 66 minutes for 5,350 won. Tickets bought online through Klook cost 11,500 won, 1,500 won less than the counter.">
   <meta name="twitter:image" content="https://yeongjonginfo.com/static/assets/images/2026-12-05-icn-t2-arex/01-t2-station-timetable-2026-10-23.jpg">
-  <meta name="theme-color" content="#090B0E">
+  <meta name="theme-color" content="#ffffff">
 
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/static/icon-512.png" sizes="512x512" type="image/png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/static/apple-touch-icon.png">
-  <link rel="stylesheet" href="../../static/style.css">
+  <link rel="apple-touch-icon" sizes="180x180" href="/static/apple-touch-icon.png?v=2">
+  <link rel="stylesheet" href="../../static/style.css?v=3">
   <link rel="alternate" type="application/atom+xml" title="Yeongjong Info feed" href="../feed.xml">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&family=Noto+Sans+KR:wght@400;500;700;800;900&family=Noto+Serif+KR:wght@600;700;900&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- 애드센스 사이트 소유 확인용 메타 태그가 필요하면 이 아래에 넣으세요. -->
     <meta property="article:published_time" content="2026-12-05T09:00:00+09:00">
@@ -58,6 +60,7 @@
   <div class="topbar">
     <div class="wrap topbar-inner">
       <span class="tb-date" data-today>—</span>
+      <span class="tb-sep" aria-hidden="true"></span>
       <div class="tb-ticker"><b>Deadlines</b><span class="tb-item" data-until="2027-01-31"><a href="../posts/2026-12-02-yeongjong-haerugil-fishing-guide.html">Haerugil and Shore…</a></span></div>
       <div class="tb-right">
         <span class="tb-weather" data-today-weather hidden></span>
@@ -69,10 +72,17 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="../index.html" aria-label="Yeongjong Info home">
-        <span class="brand-mark" aria-hidden="true">YJ</span>
+        <svg class="brand-mark" viewBox="0 0 512 512" aria-hidden="true" focusable="false">
+          <rect width="512" height="512" rx="104" fill="#090B0E"/>
+          <circle cx="256" cy="256" r="190" fill="none" stroke="#14B8A6" stroke-width="15"/>
+          <circle cx="388" cy="119.3" r="17" fill="#14B8A6"/>
+          <g fill="#FFFFFF">
+            <g transform="translate(142.34 320.00) scale(0.085938 -0.085938)"><path d="M601 0L601 518L46 1490L521 1490L736 1040Q756 999 772 957Q789 915 804 868Q833 963 868 1040L1069 1490L1542 1490L1003 518L1003 0Z"/></g>
+            <g transform="translate(271.81 320.00) scale(0.085938 -0.085938)"><path d="M586 -20Q324 -20 182 106Q40 232 40 466L40 559L444 559L444 458Q444 294 586 294Q726 294 726 460L726 1490L1124 1490L1124 468Q1124 233 984 106Q845 -20 586 -20Z"/></g>
+          </g>
+        </svg>
         <span class="brand-text">
           <strong>Yeongjong Info</strong>
-          <small>Yeongjong Island and Incheon, in plain English</small>
         </span>
       </a>
       <nav class="nav" id="site-nav" aria-label="Main menu">
@@ -84,7 +94,7 @@
           <a href="../deadline.html">Deadlines</a>
       </nav>
       <div class="header-tools">
-        <a class="btn-search" href="../search.html"><span aria-hidden="true">🔍</span>Search</a><a class="btn-calc" href="../../parking-calculator.html"><span aria-hidden="true">🧮</span>Parking fee</a>
+        <a class="tool-btn" href="../search.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.6"/><path d="M16 16l4.6 4.6"/></svg><span>Search</span></a><a class="tool-btn tool-btn-calc" href="../../parking-calculator.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="4.5" y="2.8" width="15" height="18.4" rx="2.4"/><rect x="7.6" y="5.8" width="8.8" height="3.4" rx="1"/><path d="M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01M16 17h.01"/></svg><span>Parking fee</span></a>
         <div class="lang-switch" role="group" aria-label="Language"><a href="../../posts/2026-12-05-incheon-airport-t2-arex-timetable-guide.html" lang="ko" hreflang="ko">KR</a><a href="2026-12-05-incheon-airport-t2-arex-timetable-guide.html" lang="en" hreflang="en" aria-current="true">EN</a></div>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
           <i aria-hidden="true"></i>
@@ -94,60 +104,64 @@
   </header>
 
   <main id="main">
+  <section class="post-hero">
+    <div class="wrap">
+      <nav class="crumb" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep" aria-hidden="true">›</span>
+        <a href="../category/traffic.html">Transport &amp; Notices</a>
+        <span class="sep" aria-hidden="true">›</span>
+        <span class="cur">Incheon Airport T2…</span>
+      </nav>
+      <h1>Incheon Airport T2 to Seoul by AREX: Timetable, Fares and the 1,500 Won Discount</h1>
+      <p class="lead">The AREX express train runs from Incheon Airport Terminal 2 between 05:16 and 22:40, 28 times a day, and takes 51 minutes to Seoul Station for 13,000 won. The all-stop train takes 66 minutes for 5,350 won. Tickets bought online through Klook cost 11,500 won, 1,500 won less than the counter.</p>
+      <div class="badges"><span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.2 18 20 6.5"/></svg>Checked 2026.12.06</span><span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 7v5l3.2 2"/><circle cx="12" cy="12" r="9"/></svg>6 min read</span><span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 7v5l3.2 2"/><circle cx="12" cy="12" r="9"/></svg>Published 2026.12.05</span></div>
+      <div class="byline"><span class="av" aria-hidden="true">Y</span><b>Yeongjong Info editorial desk</b><span class="dot" aria-hidden="true"></span><span>Checked 6 December 2026</span></div>
+    </div>
+  </section>
   <div class="wrap">
-    <nav class="breadcrumb" aria-label="Breadcrumb">
-      <a href="../index.html">Home</a>
-      <span aria-hidden="true">›</span>
-      <a href="../category/traffic.html">Transport &amp; Notices</a>
-    </nav>
-    <article class="post">
-      <header class="post-head">
-        <div class="card-cats"><a class="chip chip-traffic" href="../category/traffic.html">Transport &amp; Notices</a></div>
-        <h1>Incheon Airport T2 to Seoul by AREX: Timetable, Fares and the 1,500 Won Discount</h1>
-        <p class="post-summary">The AREX express train runs from Incheon Airport Terminal 2 between 05:16 and 22:40, 28 times a day, and takes 51 minutes to Seoul Station for 13,000 won. The all-stop train takes 66 minutes for 5,350 won. Tickets bought online through Klook cost 11,500 won, 1,500 won less than the counter.</p>
-        <div class="post-meta">
-          <time datetime="2026-12-05">5 December 2026</time>
-          <span>6 min read</span>
-          <span>Sources checked 2026-12-06</span>
-        </div>
-        <dl class="fact-card">
-          <div><dt>Section</dt><dd>Transport &amp; Notices</dd></div><div><dt>Published</dt><dd><time datetime="2026-12-05">2026.12.05</time></dd></div><div><dt>Checked</dt><dd><time datetime="2026-12-06">2026.12.06</time></dd></div><div><dt>Length</dt><dd>6 min read</dd></div>
-          
-        </dl>
-        <section class="key-summary" aria-label="In short">
+    <div class="post-layout">
+      <article class="post">
+        <section class="key-summary" aria-label="The short version">
           <div class="key-summary-head">
-            <p class="key-summary-title">In short</p>
+            <p class="key-summary-title">Summary</p>
             <button type="button" class="copy-btn" data-copy="key-summary">Copy</button>
           </div>
+          <h2 class="key-summary-h">The short version</h2>
           <ul><li>From Incheon Airport Terminal 2 the AREX express train runs 05:16 to 22:40, 28 departures a day in each direction, and reaches Seoul Station in 51 minutes. The adult fare is 13,000 won and the timetable is the same on weekdays and weekends (revised 23 October 2026)</li><li>The all-stop train starts at 05:08 and the last Seoul-bound service leaves T2 at 23:32, with a 23:50 train terminating at Digital Media City. It takes 66 minutes to Seoul Station and costs 5,350 won with a T-money card</li><li>On Klook an express ticket is 11,500 won against 13,000 won at the counter, a saving of 1,500 won. Children aged 6 to 12 pay 9,500 won at the counter but the same 11,500 won on Klook, so buy child tickets on site</li></ul>
         </section>
-      </header>
+        <dl class="fact-card"><div><dt>Section</dt><dd>Transport &amp; Notices</dd></div><div><dt>Published</dt><dd><time datetime="2026-12-05">2026.12.05</time></dd></div><div><dt>Checked</dt><dd><time datetime="2026-12-06">2026.12.06</time></dd></div><div><dt>Length</dt><dd>6 min read</dd></div></dl>
+      <div class="toc-mobile">
+        <button class="toc-toggle" type="button" data-toc-toggle aria-expanded="false" aria-controls="toc-box">
+          <span>Contents</span><b>9 sections</b>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="toc-box" id="toc-box" hidden>
+          <ol><li><a href="#sec-1">1. Express or all-stop: 15 minutes for 7,650 won</a></li><li><a href="#sec-2">2. Terminal 2 to Seoul Station — express timetable</a></li><li><a href="#sec-3">3. Seoul Station to Terminal 2 — the direction that matters for departure</a></li><li><a href="#sec-4">4. Fares and where to buy</a></li><li><a href="#sec-5">5. All-stop train fares to the main stations</a></li><li><a href="#sec-6">6. Last trains and late arrivals</a></li><li><a href="#sec-7">7. In short</a></li><li class="toc-sub"><a href="#sec-8">Related reading</a></li><li><a href="#sec-9">Sources</a></li></ol>
+        </div>
+      </div>
         <!-- ===== 애드센스 광고 슬롯: 본문 상단 =====
              애드센스 승인 후 아래 주석 안에 광고 단위 코드를 붙여넣으세요.
              <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
                   data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
              <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
         ===== 애드센스 광고 슬롯 끝 ===== -->
-        <nav class="toc" aria-label="Table of contents">
-          <p class="toc-title">Contents</p>
-          <ol><li><a href="#sec-1">1. Express or all-stop: 15 minutes for 7,650 won</a></li><li><a href="#sec-2">2. Terminal 2 to Seoul Station — express timetable</a></li><li><a href="#sec-3">3. Seoul Station to Terminal 2 — the direction that matters for departure</a></li><li><a href="#sec-4">4. Fares and where to buy</a></li><li><a href="#sec-5">5. All-stop train fares to the main stations</a></li><li><a href="#sec-6">6. Last trains and late arrivals</a></li><li><a href="#sec-7">7. In short</a></li><li class="toc-sub"><a href="#sec-8">Related reading</a></li><li><a href="#sec-9">Sources</a></li></ol>
-        </nav>
-      <div class="post-body">
+        <div class="post-body">
 <p>You land at Incheon Airport at 10 pm with two suitcases, walk down to B1 and find a timetable you cannot read. Or you queue at the express counter, see 13,000 won on the board and wonder whether the slower train is good enough. Both questions have a short answer.</p>
 <p>Here it is. <strong>The AREX express train from Terminal 2 runs 05:16 to 22:40, 28 times a day, and reaches Seoul Station in 51 minutes for 13,000 won.</strong> The all-stop train takes <strong>66 minutes for 5,350 won</strong>. Booking the express online through Klook brings it to <strong>11,500 won</strong>, a saving of 1,500 won.</p>
 <ul><li><strong>Fastest</strong> — express, 51 minutes, Seoul Station only, 13,000 won.</li><li><strong>Cheapest</strong> — all-stop, 66 minutes, 5,350 won with T-money.</li><li><strong>Late arrival</strong> — 22:40 is the last express, 23:32 the last all-stop to Seoul.</li></ul>
 <div class="callout callout-note"><p class="callout-title">At a glance</p><ul><li><strong>Express</strong>: T2 05:16–22:40, 28 trains a day / 51 min to Seoul Station / 13,000 won adult, 9,500 won child 6–12</li><li><strong>All-stop</strong>: T2 05:08–23:50 / 66 min to Seoul Station / 5,350 won with T-money</li><li><strong>Timetable revised</strong>: 23 October 2026, four more trains a day, average midday gap 39 → 35 minutes</li><li><strong>Buy</strong>: B1 transport centre at T2, Seoul Station B2, or online</li><li><strong>Online</strong>: Klook 11,500 won (adult); children stay 9,500 won at the counter</li></ul></div>
 <h2 id="sec-1">1. Express or all-stop: 15 minutes for 7,650 won</h2>
 <p>Both trains use the same track. The difference is where they stop and whether you get a seat.</p>
-<div class="table-wrap"><table><thead><tr><th></th><th>Express</th><th>All-stop</th></tr></thead><tbody><tr><td>T2 to Seoul Station</td><td>51 min</td><td>66 min</td></tr><tr><td>Adult fare</td><td>13,000 won</td><td>5,350 won (T-money)</td></tr><tr><td>Stops</td><td>Terminal 1, then Seoul Station</td><td>13 stations</td></tr><tr><td>Seating</td><td>Reserved seat</td><td>Unreserved, metro-style</td></tr><tr><td>Where to buy</td><td>Ticket desk, machines, online</td><td>T-money tap-in</td></tr><tr><td>On board</td><td>Wi-Fi, bottled water on request, staff</td><td>—</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th></th><th>Express</th><th>All-stop</th></tr></thead><tbody><tr><td>T2 to Seoul Station</td><td data-label="Express">51 min</td><td data-label="All-stop">66 min</td></tr><tr><td>Adult fare</td><td data-label="Express">13,000 won</td><td data-label="All-stop">5,350 won (T-money)</td></tr><tr><td>Stops</td><td data-label="Express">Terminal 1, then Seoul Station</td><td data-label="All-stop">13 stations</td></tr><tr><td>Seating</td><td data-label="Express">Reserved seat</td><td data-label="All-stop">Unreserved, metro-style</td></tr><tr><td>Where to buy</td><td data-label="Express">Ticket desk, machines, online</td><td data-label="All-stop">T-money tap-in</td></tr><tr><td>On board</td><td data-label="Express">Wi-Fi, bottled water on request, staff</td><td data-label="All-stop">—</td></tr></tbody></table></div>
 <p>The gap is 7,650 won per adult for 15 minutes saved. One person travelling alone usually takes the all-stop. A family of four with three suitcases is a different calculation: express return tickets cost 104,000 won at the counter or 92,000 won on Klook, against 42,800 won on the all-stop, a difference of 49,200 won for one hour saved across the family.</p>
 <p>The rule that works: <strong>luggage and children, take the express; a backpack and time to spare, take the all-stop.</strong> If your hotel is in Hongik or Gongdeok, the all-stop drops you closer anyway.</p>
 <blockquote><p><strong>👉 What to do now:</strong> Count your bags and people. Two or more suitcases plus children means the express; otherwise the all-stop and the fare table below.</p></blockquote>
 <h2 id="sec-2">2. Terminal 2 to Seoul Station — express timetable</h2>
 <p>This is the board at the B1 transport centre, revised 23 October 2026. The express leaves T2 first and calls at Terminal 1 eight minutes later.</p>
-<div class="table-wrap"><table><thead><tr><th>T2 depart</th><th>T1 depart</th><th>Seoul Station arrive</th></tr></thead><tbody><tr><td>05:16</td><td>05:24</td><td>06:07</td></tr><tr><td>06:00</td><td>06:08</td><td>06:51</td></tr><tr><td>06:30</td><td>06:38</td><td>07:21</td></tr><tr><td>07:05</td><td>07:13</td><td>07:56</td></tr><tr><td>08:10</td><td>08:18</td><td>09:01</td></tr><tr><td>08:47</td><td>08:55</td><td>09:38</td></tr><tr><td>09:20</td><td>09:28</td><td>10:11</td></tr><tr><td>10:00</td><td>10:08</td><td>10:51</td></tr><tr><td>10:30</td><td>10:38</td><td>11:21</td></tr><tr><td>11:05</td><td>11:13</td><td>11:56</td></tr><tr><td>11:40</td><td>11:48</td><td>12:31</td></tr><tr><td>12:20</td><td>12:28</td><td>13:11</td></tr><tr><td>12:50</td><td>12:58</td><td>13:41</td></tr><tr><td>13:25</td><td>13:33</td><td>14:16</td></tr><tr><td>14:00</td><td>14:08</td><td>14:51</td></tr><tr><td>14:40</td><td>14:48</td><td>15:31</td></tr><tr><td>15:15</td><td>15:23</td><td>16:06</td></tr><tr><td>15:45</td><td>15:53</td><td>16:36</td></tr><tr><td>16:20</td><td>16:28</td><td>17:11</td></tr><tr><td>17:00</td><td>17:08</td><td>17:51</td></tr><tr><td>17:36</td><td>17:44</td><td>18:27</td></tr><tr><td>18:10</td><td>18:18</td><td>19:01</td></tr><tr><td>18:49</td><td>18:57</td><td>19:40</td></tr><tr><td>19:25</td><td>19:33</td><td>20:16</td></tr><tr><td>20:11</td><td>20:19</td><td>21:02</td></tr><tr><td>20:55</td><td>21:03</td><td>21:46</td></tr><tr><td>21:50</td><td>21:58</td><td>22:41</td></tr><tr><td>22:40</td><td>22:48</td><td>23:31</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>T2 depart</th><th>T1 depart</th><th>Seoul Station arrive</th></tr></thead><tbody><tr><td data-label="T2 depart">05:16</td><td data-label="T1 depart">05:24</td><td data-label="Seoul Station arrive">06:07</td></tr><tr><td data-label="T2 depart">06:00</td><td data-label="T1 depart">06:08</td><td data-label="Seoul Station arrive">06:51</td></tr><tr><td data-label="T2 depart">06:30</td><td data-label="T1 depart">06:38</td><td data-label="Seoul Station arrive">07:21</td></tr><tr><td data-label="T2 depart">07:05</td><td data-label="T1 depart">07:13</td><td data-label="Seoul Station arrive">07:56</td></tr><tr><td data-label="T2 depart">08:10</td><td data-label="T1 depart">08:18</td><td data-label="Seoul Station arrive">09:01</td></tr><tr><td data-label="T2 depart">08:47</td><td data-label="T1 depart">08:55</td><td data-label="Seoul Station arrive">09:38</td></tr><tr><td data-label="T2 depart">09:20</td><td data-label="T1 depart">09:28</td><td data-label="Seoul Station arrive">10:11</td></tr><tr><td data-label="T2 depart">10:00</td><td data-label="T1 depart">10:08</td><td data-label="Seoul Station arrive">10:51</td></tr><tr><td data-label="T2 depart">10:30</td><td data-label="T1 depart">10:38</td><td data-label="Seoul Station arrive">11:21</td></tr><tr><td data-label="T2 depart">11:05</td><td data-label="T1 depart">11:13</td><td data-label="Seoul Station arrive">11:56</td></tr><tr><td data-label="T2 depart">11:40</td><td data-label="T1 depart">11:48</td><td data-label="Seoul Station arrive">12:31</td></tr><tr><td data-label="T2 depart">12:20</td><td data-label="T1 depart">12:28</td><td data-label="Seoul Station arrive">13:11</td></tr><tr><td data-label="T2 depart">12:50</td><td data-label="T1 depart">12:58</td><td data-label="Seoul Station arrive">13:41</td></tr><tr><td data-label="T2 depart">13:25</td><td data-label="T1 depart">13:33</td><td data-label="Seoul Station arrive">14:16</td></tr><tr><td data-label="T2 depart">14:00</td><td data-label="T1 depart">14:08</td><td data-label="Seoul Station arrive">14:51</td></tr><tr><td data-label="T2 depart">14:40</td><td data-label="T1 depart">14:48</td><td data-label="Seoul Station arrive">15:31</td></tr><tr><td data-label="T2 depart">15:15</td><td data-label="T1 depart">15:23</td><td data-label="Seoul Station arrive">16:06</td></tr><tr><td data-label="T2 depart">15:45</td><td data-label="T1 depart">15:53</td><td data-label="Seoul Station arrive">16:36</td></tr><tr><td data-label="T2 depart">16:20</td><td data-label="T1 depart">16:28</td><td data-label="Seoul Station arrive">17:11</td></tr><tr><td data-label="T2 depart">17:00</td><td data-label="T1 depart">17:08</td><td data-label="Seoul Station arrive">17:51</td></tr><tr><td data-label="T2 depart">17:36</td><td data-label="T1 depart">17:44</td><td data-label="Seoul Station arrive">18:27</td></tr><tr><td data-label="T2 depart">18:10</td><td data-label="T1 depart">18:18</td><td data-label="Seoul Station arrive">19:01</td></tr><tr><td data-label="T2 depart">18:49</td><td data-label="T1 depart">18:57</td><td data-label="Seoul Station arrive">19:40</td></tr><tr><td data-label="T2 depart">19:25</td><td data-label="T1 depart">19:33</td><td data-label="Seoul Station arrive">20:16</td></tr><tr><td data-label="T2 depart">20:11</td><td data-label="T1 depart">20:19</td><td data-label="Seoul Station arrive">21:02</td></tr><tr><td data-label="T2 depart">20:55</td><td data-label="T1 depart">21:03</td><td data-label="Seoul Station arrive">21:46</td></tr><tr><td data-label="T2 depart">21:50</td><td data-label="T1 depart">21:58</td><td data-label="Seoul Station arrive">22:41</td></tr><tr><td data-label="T2 depart">22:40</td><td data-label="T1 depart">22:48</td><td data-label="Seoul Station arrive">23:31</td></tr></tbody></table></div>
 <figure class="post-figure">
-<img src="../../static/assets/images/2026-12-05-icn-t2-arex/01-t2-station-timetable-2026-10-23.jpg" alt="The train timetable at Incheon Airport Terminal 2 station, B1. Orange on the left is the Seoul-bound express, blue on the right the all-stop service, revised 23 October 2026" loading="lazy" decoding="async">
+<img src="../../static/assets/images/2026-12-05-icn-t2-arex/01-t2-station-timetable-2026-10-23.jpg" alt="The train timetable at Incheon Airport Terminal 2 station, B1. Orange on the left is the Seoul-bound express, blue on the right the all-stop service, revised 23 October 2026" width="1200" height="900" loading="lazy" decoding="async">
 <figcaption>The train timetable at Incheon Airport Terminal 2 station, B1. Orange on the left is the Seoul-bound express, blue on the right the all-stop service, revised 23 October 2026</figcaption>
 </figure>
 <p>The gaps range from 30 to 65 minutes, so look at the train before and after your arrival time rather than assuming a fixed interval. Departures between 11:00 and 18:00 average 35 minutes.</p>
@@ -155,21 +169,21 @@
 <blockquote><p><strong>👉 What to do now:</strong> Add 40 to 60 minutes to your landing time for immigration, baggage and the walk to B1, then find the first express after that in the table.</p></blockquote>
 <h2 id="sec-3">3. Seoul Station to Terminal 2 — the direction that matters for departure</h2>
 <p>Going back to the airport is where people get caught, because the flight will not wait. The first express leaves Seoul Station at 06:00 and the last at 23:00.</p>
-<div class="table-wrap"><table><thead><tr><th>Seoul Station depart</th><th>T1 arrive</th><th>T2 arrive</th></tr></thead><tbody><tr><td>06:00</td><td>06:43</td><td>06:51</td></tr><tr><td>06:45</td><td>07:28</td><td>07:36</td></tr><tr><td>07:20</td><td>08:03</td><td>08:11</td></tr><tr><td>08:06</td><td>08:49</td><td>08:57</td></tr><tr><td>08:51</td><td>09:34</td><td>09:42</td></tr><tr><td>09:25</td><td>10:08</td><td>10:16</td></tr><tr><td>10:00</td><td>10:43</td><td>10:51</td></tr><tr><td>10:35</td><td>11:18</td><td>11:26</td></tr><tr><td>11:15</td><td>11:58</td><td>12:06</td></tr><tr><td>11:45</td><td>12:28</td><td>12:36</td></tr><tr><td>12:20</td><td>13:03</td><td>13:11</td></tr><tr><td>12:55</td><td>13:38</td><td>13:46</td></tr><tr><td>13:35</td><td>14:18</td><td>14:26</td></tr><tr><td>14:05</td><td>14:48</td><td>14:56</td></tr><tr><td>14:40</td><td>15:23</td><td>15:31</td></tr><tr><td>15:14</td><td>15:57</td><td>16:05</td></tr><tr><td>15:54</td><td>16:37</td><td>16:45</td></tr><tr><td>16:30</td><td>17:13</td><td>17:21</td></tr><tr><td>17:00</td><td>17:43</td><td>17:51</td></tr><tr><td>17:38</td><td>18:21</td><td>18:29</td></tr><tr><td>18:15</td><td>18:58</td><td>19:06</td></tr><tr><td>18:58</td><td>19:41</td><td>19:49</td></tr><tr><td>19:32</td><td>20:15</td><td>20:23</td></tr><tr><td>20:10</td><td>20:53</td><td>21:01</td></tr><tr><td>20:40</td><td>21:23</td><td>21:31</td></tr><tr><td>21:30</td><td>22:13</td><td>22:21</td></tr><tr><td>22:20</td><td>23:03</td><td>23:11</td></tr><tr><td>23:00</td><td>23:43</td><td>23:51</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Seoul Station depart</th><th>T1 arrive</th><th>T2 arrive</th></tr></thead><tbody><tr><td data-label="Seoul Station depart">06:00</td><td data-label="T1 arrive">06:43</td><td data-label="T2 arrive">06:51</td></tr><tr><td data-label="Seoul Station depart">06:45</td><td data-label="T1 arrive">07:28</td><td data-label="T2 arrive">07:36</td></tr><tr><td data-label="Seoul Station depart">07:20</td><td data-label="T1 arrive">08:03</td><td data-label="T2 arrive">08:11</td></tr><tr><td data-label="Seoul Station depart">08:06</td><td data-label="T1 arrive">08:49</td><td data-label="T2 arrive">08:57</td></tr><tr><td data-label="Seoul Station depart">08:51</td><td data-label="T1 arrive">09:34</td><td data-label="T2 arrive">09:42</td></tr><tr><td data-label="Seoul Station depart">09:25</td><td data-label="T1 arrive">10:08</td><td data-label="T2 arrive">10:16</td></tr><tr><td data-label="Seoul Station depart">10:00</td><td data-label="T1 arrive">10:43</td><td data-label="T2 arrive">10:51</td></tr><tr><td data-label="Seoul Station depart">10:35</td><td data-label="T1 arrive">11:18</td><td data-label="T2 arrive">11:26</td></tr><tr><td data-label="Seoul Station depart">11:15</td><td data-label="T1 arrive">11:58</td><td data-label="T2 arrive">12:06</td></tr><tr><td data-label="Seoul Station depart">11:45</td><td data-label="T1 arrive">12:28</td><td data-label="T2 arrive">12:36</td></tr><tr><td data-label="Seoul Station depart">12:20</td><td data-label="T1 arrive">13:03</td><td data-label="T2 arrive">13:11</td></tr><tr><td data-label="Seoul Station depart">12:55</td><td data-label="T1 arrive">13:38</td><td data-label="T2 arrive">13:46</td></tr><tr><td data-label="Seoul Station depart">13:35</td><td data-label="T1 arrive">14:18</td><td data-label="T2 arrive">14:26</td></tr><tr><td data-label="Seoul Station depart">14:05</td><td data-label="T1 arrive">14:48</td><td data-label="T2 arrive">14:56</td></tr><tr><td data-label="Seoul Station depart">14:40</td><td data-label="T1 arrive">15:23</td><td data-label="T2 arrive">15:31</td></tr><tr><td data-label="Seoul Station depart">15:14</td><td data-label="T1 arrive">15:57</td><td data-label="T2 arrive">16:05</td></tr><tr><td data-label="Seoul Station depart">15:54</td><td data-label="T1 arrive">16:37</td><td data-label="T2 arrive">16:45</td></tr><tr><td data-label="Seoul Station depart">16:30</td><td data-label="T1 arrive">17:13</td><td data-label="T2 arrive">17:21</td></tr><tr><td data-label="Seoul Station depart">17:00</td><td data-label="T1 arrive">17:43</td><td data-label="T2 arrive">17:51</td></tr><tr><td data-label="Seoul Station depart">17:38</td><td data-label="T1 arrive">18:21</td><td data-label="T2 arrive">18:29</td></tr><tr><td data-label="Seoul Station depart">18:15</td><td data-label="T1 arrive">18:58</td><td data-label="T2 arrive">19:06</td></tr><tr><td data-label="Seoul Station depart">18:58</td><td data-label="T1 arrive">19:41</td><td data-label="T2 arrive">19:49</td></tr><tr><td data-label="Seoul Station depart">19:32</td><td data-label="T1 arrive">20:15</td><td data-label="T2 arrive">20:23</td></tr><tr><td data-label="Seoul Station depart">20:10</td><td data-label="T1 arrive">20:53</td><td data-label="T2 arrive">21:01</td></tr><tr><td data-label="Seoul Station depart">20:40</td><td data-label="T1 arrive">21:23</td><td data-label="T2 arrive">21:31</td></tr><tr><td data-label="Seoul Station depart">21:30</td><td data-label="T1 arrive">22:13</td><td data-label="T2 arrive">22:21</td></tr><tr><td data-label="Seoul Station depart">22:20</td><td data-label="T1 arrive">23:03</td><td data-label="T2 arrive">23:11</td></tr><tr><td data-label="Seoul Station depart">23:00</td><td data-label="T1 arrive">23:43</td><td data-label="T2 arrive">23:51</td></tr></tbody></table></div>
 <p>For a flight from Terminal 2, arrive at the station at least three hours 20 minutes before departure — the airport recommends three hours for check-in, security and the terminal train.</p>
 <blockquote><p><strong>👉 What to do now:</strong> Take your flight time, subtract three hours 20 minutes, and pick the express that lands you at T2 before that.</p></blockquote>
 <h2 id="sec-4">4. Fares and where to buy</h2>
-<div class="table-wrap"><table><thead><tr><th>Seller</th><th>Adult</th><th>Child 6–12</th></tr></thead><tbody><tr><td>T2 desk and machines</td><td>13,000 won</td><td>9,500 won</td></tr><tr><td>AREX official online</td><td>13,000 won</td><td>9,500 won</td></tr><tr><td>Klook (affiliate)</td><td><strong>11,500 won</strong></td><td>11,500 won</td></tr><tr><td>Under 6</td><td>Free</td><td>Free</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Seller</th><th>Adult</th><th>Child 6–12</th></tr></thead><tbody><tr><td data-label="Seller">T2 desk and machines</td><td data-label="Adult">13,000 won</td><td data-label="Child 6–12">9,500 won</td></tr><tr><td data-label="Seller">AREX official online</td><td data-label="Adult">13,000 won</td><td data-label="Child 6–12">9,500 won</td></tr><tr><td data-label="Seller">Klook (affiliate)</td><td data-label="Adult"><strong>11,500 won</strong></td><td data-label="Child 6–12">11,500 won</td></tr><tr><td data-label="Seller">Under 6</td><td data-label="Adult">Free</td><td data-label="Child 6–12">Free</td></tr></tbody></table></div>
 <p>Children are the trap. Klook charges the adult price of 11,500 won for a child ticket, so a 6 to 12 year old is 2,000 won cheaper at the counter. Buy adults online and children on site.</p>
 <p><a href="https://www.klook.com/en-US/activity/1163-airport-to-seoul-city-center-arex-train-incheon/?aid=146616">Check the 11,500 won AREX express ticket on Klook</a></p>
 <div class="callout callout-warn"><p class="callout-title">Affiliate links in this article</p><p>If you book through the Klook links in this article, Yeongjong Info receives a small commission. It is not added to the price you pay. Fares and discounts change, so check the final amount on the payment screen.</p></div>
 <h2 id="sec-5">5. All-stop train fares to the main stations</h2>
 <p>A T-money card is all you need. Tap in, tap out, no ticket.</p>
-<div class="table-wrap"><table><thead><tr><th>From T2</th><th>Time</th><th>Fare (T-money)</th></tr></thead><tbody><tr><td>Terminal 1</td><td>6 min</td><td>1,200 won</td></tr><tr><td>Unseo</td><td>14 min</td><td>1,800 won</td></tr><tr><td>Yeongjong</td><td>18 min</td><td>1,900 won</td></tr><tr><td>Cheongna International City</td><td>27 min</td><td>3,200 won</td></tr><tr><td>Geomam</td><td>31 min</td><td>3,800 won</td></tr><tr><td>Gyeyang</td><td>37 min</td><td>4,450 won</td></tr><tr><td>Gimpo Airport</td><td>44 min</td><td>4,950 won</td></tr><tr><td>Digital Media City</td><td>54 min</td><td>5,150 won</td></tr><tr><td>Hongik University</td><td>58 min</td><td>5,250 won</td></tr><tr><td>Gongdeok</td><td>62 min</td><td>5,250 won</td></tr><tr><td>Seoul Station</td><td>66 min</td><td>5,350 won</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>From T2</th><th>Time</th><th>Fare (T-money)</th></tr></thead><tbody><tr><td data-label="From T2">Terminal 1</td><td data-label="Time">6 min</td><td data-label="Fare (T-money)">1,200 won</td></tr><tr><td data-label="From T2">Unseo</td><td data-label="Time">14 min</td><td data-label="Fare (T-money)">1,800 won</td></tr><tr><td data-label="From T2">Yeongjong</td><td data-label="Time">18 min</td><td data-label="Fare (T-money)">1,900 won</td></tr><tr><td data-label="From T2">Cheongna International City</td><td data-label="Time">27 min</td><td data-label="Fare (T-money)">3,200 won</td></tr><tr><td data-label="From T2">Geomam</td><td data-label="Time">31 min</td><td data-label="Fare (T-money)">3,800 won</td></tr><tr><td data-label="From T2">Gyeyang</td><td data-label="Time">37 min</td><td data-label="Fare (T-money)">4,450 won</td></tr><tr><td data-label="From T2">Gimpo Airport</td><td data-label="Time">44 min</td><td data-label="Fare (T-money)">4,950 won</td></tr><tr><td data-label="From T2">Digital Media City</td><td data-label="Time">54 min</td><td data-label="Fare (T-money)">5,150 won</td></tr><tr><td data-label="From T2">Hongik University</td><td data-label="Time">58 min</td><td data-label="Fare (T-money)">5,250 won</td></tr><tr><td data-label="From T2">Gongdeok</td><td data-label="Time">62 min</td><td data-label="Fare (T-money)">5,250 won</td></tr><tr><td data-label="From T2">Seoul Station</td><td data-label="Time">66 min</td><td data-label="Fare (T-money)">5,350 won</td></tr></tbody></table></div>
 <p>Yeongjong Island residents use the same line: Unseo is 14 minutes and 1,800 won from T2, which is why the public car park by Unseo Station fills up on weekdays. Parking there costs 4,000 won for up to 24 hours but jumps to 10,000 won a day once you pass 24 hours — <a href="/posts/2026-12-06-unseo-station-public-parking-fee.html">the Unseo Station parking guide in Korean</a> has the detail.</p>
 <blockquote><p><strong>👉 What to do now:</strong> If your hotel is west of Seoul Station, get off at Hongik University or Gongdeok instead and save both time and fare.</p></blockquote>
 <h2 id="sec-6">6. Last trains and late arrivals</h2>
-<div class="table-wrap"><table><thead><tr><th>Situation</th><th>Last option</th><th>Time</th></tr></thead><tbody><tr><td>T2 to Seoul Station, express</td><td>Last train</td><td>22:40 (arrives 23:31)</td></tr><tr><td>T2 to Seoul Station, all-stop</td><td>Last Seoul-bound</td><td>23:32</td></tr><tr><td>T2 to Seoul, all-stop</td><td>Last train (Digital Media City)</td><td>23:50</td></tr><tr><td>Seoul Station to T2, express</td><td>Last train</td><td>23:00 (arrives 23:51)</td></tr><tr><td>T2 to Seoul Station, express</td><td>First train</td><td>05:16 (arrives 06:07)</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Situation</th><th>Last option</th><th>Time</th></tr></thead><tbody><tr><td data-label="Situation">T2 to Seoul Station, express</td><td data-label="Last option">Last train</td><td data-label="Time">22:40 (arrives 23:31)</td></tr><tr><td data-label="Situation">T2 to Seoul Station, all-stop</td><td data-label="Last option">Last Seoul-bound</td><td data-label="Time">23:32</td></tr><tr><td data-label="Situation">T2 to Seoul, all-stop</td><td data-label="Last option">Last train (Digital Media City)</td><td data-label="Time">23:50</td></tr><tr><td data-label="Situation">Seoul Station to T2, express</td><td data-label="Last option">Last train</td><td data-label="Time">23:00 (arrives 23:51)</td></tr><tr><td data-label="Situation">T2 to Seoul Station, express</td><td data-label="Last option">First train</td><td data-label="Time">05:16 (arrives 06:07)</td></tr></tbody></table></div>
 <p>If you land after 22:00, do the arithmetic before choosing the train. Immigration and bags take 40 to 60 minutes, so a 21:45 landing is the practical limit for the 23:32 all-stop. After that, night buses and taxis are the only way into Seoul.</p>
 <blockquote><p><strong>👉 What to do now:</strong> If your flight lands after 21:30, book a hotel near the airport or check the night bus before you fly.</p></blockquote>
 <h2 id="sec-7">7. In short</h2>
@@ -187,17 +201,30 @@
 <h2 id="sec-9">Sources</h2>
 <ul><li>Airport Railroad (AREX), T2 station timetable revised 23 October 2026 — 28 express trains a day, 05:16–22:40, 51 minutes to Seoul Station: <a href="https://www.airportrailroad.com/">https://www.airportrailroad.com/</a></li><li>Incheon Airport, terminal directions and recommended arrival times (three hours before departure): <a href="https://www.airport.kr/ap/en/dep/process/passInfo.do">https://www.airport.kr/ap/en/dep/process/passInfo.do</a></li><li>Klook, AREX Incheon Airport Express Voucher — 11,500 won displayed against 13,000 won retail, child tickets at the adult price (checked 6 December 2026, affiliate link): <a href="https://www.klook.com/en-US/activity/1163-airport-to-seoul-city-center-arex-train-incheon/?aid=146616">https://www.klook.com/en-US/activity/1163-airport-to-seoul-city-center-arex-train-incheon/?aid=146616</a></li><li>Photographs taken at Terminal 2 station, B1 transport centre (December 2026)</li></ul>
 <p><strong>Checked 6 December 2026.</strong> Timetables and fares are those published for the 23 October 2026 revision. Services can be adjusted, so confirm at the station or on airportrailroad.com on the day you travel.</p>
-      </div>
-      <div class="post-foot">
-        <p class="post-foot-note">This guide reflects public notices and reports available on 6 December 2026. Schedules, prices and opening hours are set by the organisations named here and can change, so confirm before you travel or set out.</p>
-        <div class="post-tags"><span class="tag">#AREX</span><span class="tag">#Incheon Airport train</span><span class="tag">#Seoul Station</span><span class="tag">#airport railroad timetable</span><span class="tag">#Korea travel</span><span class="tag">#Klook AREX</span><span class="tag">#airport transfer</span></div>
-      </div>
-      <aside class="related">
-        <h2 class="side-title">Read next</h2>
-        <ul><li><a href="../posts/2026-12-07-seoul-kpop-demon-hunters-photo-route.html">KPop Demon Hunters Seoul Spots: Incheon Airport to Jongno 3-ga, the World&#x27;s Coolest Neighbourhood</a><span>7 December 2026 · Culture &amp; Events</span></li><li><a href="../posts/2026-12-05-incheon-airport-to-busan-transport-klook.html">Incheon Airport to Busan: 18 Daily Buses or KTX via Seoul Station</a><span>5 December 2026 · Transport &amp; Notices</span></li><li><a href="../posts/2026-12-08-incheon-airport-t2-duty-free-pickup-location.html">Incheon Airport T2 Duty Free Pickup Is on Level 2, Not Level 3 — Down the Escalator by Gate 274 or 225</a><span>8 December 2026 · Transport &amp; Notices</span></li><li><a href="../posts/2026-12-05-incheon-airport-to-gangneung-sokcho-ktx-bus.html">Incheon Airport to Gangneung and Sokcho: Bus Times, KTX and the 15:10 Trap</a><span>5 December 2026 · Transport &amp; Notices</span></li><li><a href="../posts/2026-12-02-incheon-airport-parking-guide.html">Incheon Airport Parking: Rates, Reserved Parking and the Free Shuttles at Terminals 1 and 2</a><span>2 December 2026 · Transport &amp; Notices</span></li></ul>
+        </div>
+        <div class="post-foot">
+          <p class="post-foot-note">This guide reflects public notices and reports available on 6 December 2026. Schedules, prices and opening hours are set by the organisations named here and can change, so confirm before you travel or set out.</p>
+          <div class="post-tags"><span class="tag">#AREX</span><span class="tag">#Incheon Airport train</span><span class="tag">#Seoul Station</span><span class="tag">#airport railroad timetable</span><span class="tag">#Korea travel</span><span class="tag">#Klook AREX</span><span class="tag">#airport transfer</span></div>
+        </div>
+        <aside class="related">
+          <h2 class="side-title">Read next</h2>
+          <ul><li><a href="../posts/2026-12-07-seoul-kpop-demon-hunters-photo-route.html">KPop Demon Hunters Seoul Spots: Incheon Airport to Jongno 3-ga, the World&#x27;s Coolest Neighbourhood</a><span>7 December 2026 · Culture &amp; Events</span></li><li><a href="../posts/2026-12-05-incheon-airport-to-busan-transport-klook.html">Incheon Airport to Busan: 18 Daily Buses or KTX via Seoul Station</a><span>5 December 2026 · Transport &amp; Notices</span></li><li><a href="../posts/2026-12-08-incheon-airport-t2-duty-free-pickup-location.html">Incheon Airport T2 Duty Free Pickup Is on Level 2, Not Level 3 — Down the Escalator by Gate 274 or 225</a><span>8 December 2026 · Transport &amp; Notices</span></li><li><a href="../posts/2026-12-05-incheon-airport-to-gangneung-sokcho-ktx-bus.html">Incheon Airport to Gangneung and Sokcho: Bus Times, KTX and the 15:10 Trap</a><span>5 December 2026 · Transport &amp; Notices</span></li></ul>
+        </aside>
+        <nav class="prev-next" aria-label="More guides"><a class="pn-prev" href="../posts/2026-12-05-incheon-airport-to-busan-transport-klook.html"><span>Newer guide</span>Incheon Airport to Busan: 18 Daily Buses or KTX via Seoul Station</a><a class="pn-next" href="../posts/2026-12-03-yeongjong-local-things-to-do.html"><span>Older guide</span>What Locals Actually Do on Yeongjong Island: Beyond the Airport &amp; Convenience Stores</a></nav>
+      </article>
+      <aside class="post-rail">
+        <nav class="toc" data-toc aria-label="Table of contents">
+          <p class="toc-h">In this article</p>
+          <ol><li><a href="#sec-1">1. Express or all-stop: 15 minutes for 7,650 won</a></li><li><a href="#sec-2">2. Terminal 2 to Seoul Station — express timetable</a></li><li><a href="#sec-3">3. Seoul Station to Terminal 2 — the direction that matters for departure</a></li><li><a href="#sec-4">4. Fares and where to buy</a></li><li><a href="#sec-5">5. All-stop train fares to the main stations</a></li><li><a href="#sec-6">6. Last trains and late arrivals</a></li><li><a href="#sec-7">7. In short</a></li><li class="toc-sub"><a href="#sec-8">Related reading</a></li><li><a href="#sec-9">Sources</a></li></ol>
+        </nav>
+        <div class="rail-cta">
+          <h4>Price your parking first</h4>
+          <p>Enter the exit time to see ICN and Unseo fees with discounts applied.</p>
+          <a class="btn-pri" href="../../parking-calculator.html">Open the calculator</a>
+          <a class="rail-link" href="../deadline.html">All deadlines →</a>
+        </div>
       </aside>
-      <nav class="prev-next" aria-label="More guides"><a class="pn-prev" href="../posts/2026-12-05-incheon-airport-to-busan-transport-klook.html"><span>Newer guide</span>Incheon Airport to Busan: 18 Daily Buses or KTX via Seoul Station</a><a class="pn-next" href="../posts/2026-12-03-yeongjong-local-things-to-do.html"><span>Older guide</span>What Locals Actually Do on Yeongjong Island: Beyond the Airport &amp; Convenience Stores</a></nav>
-    </article>
+    </div>
   </div>
   </main>
 
@@ -353,6 +380,34 @@
         }
       });
     });
+
+    // 글 상세 목차: 모바일 접기/펴기 + 읽는 위치 표시
+    document.querySelectorAll('[data-toc-toggle]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var box = document.getElementById(btn.getAttribute('aria-controls'));
+        if (!box) { return; }
+        var open = box.hasAttribute('hidden');
+        if (open) { box.removeAttribute('hidden'); } else { box.setAttribute('hidden', ''); }
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    });
+
+    var tocLinks = Array.prototype.slice.call(document.querySelectorAll('[data-toc] a[href^="#"]'));
+    var headings = tocLinks.map(function (a) {
+      return document.getElementById(a.getAttribute('href').slice(1));
+    });
+    if (tocLinks.length && 'IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) { return; }
+          var id = entry.target.id;
+          tocLinks.forEach(function (a) {
+            a.classList.toggle('on', a.getAttribute('href') === '#' + id);
+          });
+        });
+      }, { rootMargin: '-96px 0px -70% 0px', threshold: 0 });
+      headings.forEach(function (h) { if (h) { io.observe(h); } });
+    }
   })();
   </script>
 </body>

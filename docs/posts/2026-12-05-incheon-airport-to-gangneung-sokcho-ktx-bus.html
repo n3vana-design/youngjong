@@ -27,17 +27,19 @@
   <meta name="twitter:title" content="인천공항 강릉 속초 가는 법 KTX 버스 비교·설악산 투어 — 영종인포">
   <meta name="twitter:description" content="인천공항에서 강릉·속초로 가는 길을 공식 자료로 비교했습니다. T2에서 강릉행 시외버스가 하루 9회(07:20~21:10), 우등 41,000원·약 3시간 50분입니다. 공항철도 51분+서울역 KTX 27,600원은 합계 40,600원·약 3시간으로 더 빠릅니다. 속초는 하루 4회·39,600원이고 막차가 15:10이라, 저녁 도착이면 강릉 KTX와 강릉발 버스를 이어 타야 합니다. 설악산 케이블카는 온라인 예매가 없어 당일 현장 발권(왕복 16,000원)입니다.">
   <meta name="twitter:image" content="https://yeongjonginfo.com/static/assets/images/2026-12-05-icn-gangneung/01-t2-b1-arex-direction-sign.jpg">
-  <meta name="theme-color" content="#090B0E">
+  <meta name="theme-color" content="#ffffff">
 
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/static/icon-512.png" sizes="512x512" type="image/png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/static/apple-touch-icon.png">
-  <link rel="stylesheet" href="../static/style.css">
+  <link rel="apple-touch-icon" sizes="180x180" href="/static/apple-touch-icon.png?v=2">
+  <link rel="stylesheet" href="../static/style.css?v=3">
   <link rel="alternate" type="application/atom+xml" title="영종인포 새 글 피드" href="../feed.xml">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&family=Noto+Sans+KR:wght@400;500;700;800;900&family=Noto+Serif+KR:wght@600;700;900&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- 애드센스 사이트 소유 확인용 메타 태그가 필요하면 이 아래에 넣으세요. -->
     <meta property="article:published_time" content="2026-12-05T09:00:00+09:00">
@@ -58,6 +60,7 @@
   <div class="topbar">
     <div class="wrap topbar-inner">
       <span class="tb-date" data-today>—</span>
+      <span class="tb-sep" aria-hidden="true"></span>
       <div class="tb-ticker"><b>마감 임박</b><span class="tb-item" data-until="2026-12-15"><a href="../posts/2026-12-02-drt-naming-christmas-lights.html">영종구 DRT 이름 공모 12월 15일까지…</a></span><i>·</i><span class="tb-item" data-until="2026-12-16"><a href="../posts/2026-12-02-yeongjong-legal-tax-counseling-culture.html">영종구 무료 법률·세무상담 12월 16일…</a></span><i>·</i><span class="tb-item" data-until="2026-12-31"><a href="../posts/2026-12-02-yeongjong-winter-sea-fishing-guide.html">영종도 겨울 바다낚시 12월 가이드…</a></span></div>
       <div class="tb-right">
         <span class="tb-weather" data-today-weather hidden></span>
@@ -69,10 +72,17 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="../index.html" aria-label="영종인포 홈">
-        <span class="brand-mark" aria-hidden="true">YJ</span>
+        <svg class="brand-mark" viewBox="0 0 512 512" aria-hidden="true" focusable="false">
+          <rect width="512" height="512" rx="104" fill="#090B0E"/>
+          <circle cx="256" cy="256" r="190" fill="none" stroke="#14B8A6" stroke-width="15"/>
+          <circle cx="388" cy="119.3" r="17" fill="#14B8A6"/>
+          <g fill="#FFFFFF">
+            <g transform="translate(142.34 320.00) scale(0.085938 -0.085938)"><path d="M601 0L601 518L46 1490L521 1490L736 1040Q756 999 772 957Q789 915 804 868Q833 963 868 1040L1069 1490L1542 1490L1003 518L1003 0Z"/></g>
+            <g transform="translate(271.81 320.00) scale(0.085938 -0.085938)"><path d="M586 -20Q324 -20 182 106Q40 232 40 466L40 559L444 559L444 458Q444 294 586 294Q726 294 726 460L726 1490L1124 1490L1124 468Q1124 233 984 106Q845 -20 586 -20Z"/></g>
+          </g>
+        </svg>
         <span class="brand-text">
           <strong>영종인포</strong>
-          <small>영종구·인천 생활소식과 지원금을 한곳에</small>
         </span>
       </a>
       <nav class="nav" id="site-nav" aria-label="주요 메뉴">
@@ -84,7 +94,7 @@
           <a href="../deadline.html">마감</a>
       </nav>
       <div class="header-tools">
-        <a class="btn-search" href="../search.html"><span aria-hidden="true">🔍</span>검색</a><a class="btn-calc" href="../parking-calculator.html"><span aria-hidden="true">🧮</span>주차 계산기</a>
+        <a class="tool-btn" href="../search.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.6"/><path d="M16 16l4.6 4.6"/></svg><span>검색</span></a><a class="tool-btn tool-btn-calc" href="../parking-calculator.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="4.5" y="2.8" width="15" height="18.4" rx="2.4"/><rect x="7.6" y="5.8" width="8.8" height="3.4" rx="1"/><path d="M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01M16 17h.01"/></svg><span>주차 계산기</span></a>
         <div class="lang-switch" role="group" aria-label="언어 선택"><a href="2026-12-05-incheon-airport-to-gangneung-sokcho-ktx-bus.html" lang="ko" hreflang="ko" aria-current="true">KR</a><a href="../en/posts/2026-12-05-incheon-airport-to-gangneung-sokcho-ktx-bus.html" lang="en" hreflang="en">EN</a></div>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="메뉴 열기">
           <i aria-hidden="true"></i>
@@ -94,73 +104,77 @@
   </header>
 
   <main id="main">
+  <section class="post-hero">
+    <div class="wrap">
+      <nav class="crumb" aria-label="위치">
+        <a href="../index.html">홈</a>
+        <span class="sep" aria-hidden="true">›</span>
+        <a href="../category/traffic.html">교통·공고</a>
+        <span class="sep" aria-hidden="true">›</span>
+        <span class="cur">인천공항 강릉 속초 가는 법…</span>
+      </nav>
+      <h1>인천공항 강릉 속초 가는 법 KTX 버스 비교·설악산 투어</h1>
+      <p class="lead">인천공항에서 강릉·속초로 가는 길을 공식 자료로 비교했습니다. T2에서 강릉행 시외버스가 하루 9회(07:20~21:10), 우등 41,000원·약 3시간 50분입니다. 공항철도 51분+서울역 KTX 27,600원은 합계 40,600원·약 3시간으로 더 빠릅니다. 속초는 하루 4회·39,600원이고 막차가 15:10이라, 저녁 도착이면 강릉 KTX와 강릉발 버스를 이어 타야 합니다. 설악산 케이블카는 온라인 예매가 없어 당일 현장 발권(왕복 16,000원)입니다.</p>
+      <div class="badges"><span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.2 18 20 6.5"/></svg>확인일 2026.12.05</span><span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 7v5l3.2 2"/><circle cx="12" cy="12" r="9"/></svg>15분 읽기</span></div>
+      <div class="byline"><span class="av" aria-hidden="true">영</span><b>영종인포 편집부</b><span class="dot" aria-hidden="true"></span><span>2026년 12월 5일 (토) 기준 확인</span></div>
+    </div>
+  </section>
   <div class="wrap">
-    <nav class="breadcrumb" aria-label="위치">
-      <a href="../index.html">홈</a>
-      <span aria-hidden="true">›</span>
-      <a href="../category/traffic.html">교통·공고</a>
-    </nav>
-    <article class="post">
-      <header class="post-head">
-        <div class="card-cats"><a class="chip chip-traffic" href="../category/traffic.html">교통·공고</a></div>
-        <h1>인천공항 강릉 속초 가는 법 KTX 버스 비교·설악산 투어</h1>
-        <p class="post-summary">인천공항에서 강릉·속초로 가는 길을 공식 자료로 비교했습니다. T2에서 강릉행 시외버스가 하루 9회(07:20~21:10), 우등 41,000원·약 3시간 50분입니다. 공항철도 51분+서울역 KTX 27,600원은 합계 40,600원·약 3시간으로 더 빠릅니다. 속초는 하루 4회·39,600원이고 막차가 15:10이라, 저녁 도착이면 강릉 KTX와 강릉발 버스를 이어 타야 합니다. 설악산 케이블카는 온라인 예매가 없어 당일 현장 발권(왕복 16,000원)입니다.</p>
-        <div class="post-meta">
-          <time datetime="2026-12-05">2026년 12월 5일 (토)</time>
-          <span>읽기 약 15분</span>
-          <span>확인일 2026-12-05</span>
-        </div>
-        <dl class="fact-card">
-          <div><dt>분야</dt><dd>교통·공고</dd></div><div><dt>최초 발행</dt><dd><time datetime="2026-12-05">2026.12.05</time></dd></div><div><dt>최종 확인</dt><dd><time datetime="2026-12-05">2026.12.05</time></dd></div><div><dt>분량</dt><dd>약 15분</dd></div>
-          
-        </dl>
+    <div class="post-layout">
+      <article class="post">
         <section class="key-summary" aria-label="3줄 핵심 요약">
           <div class="key-summary-head">
-            <p class="key-summary-title">3줄 핵심 요약</p>
-            <button type="button" class="copy-btn" data-copy="key-summary">요약 복사</button>
+            <p class="key-summary-title">요약</p>
+            <button type="button" class="copy-btn" data-copy="key-summary">복사</button>
           </div>
+          <h2 class="key-summary-h">3줄 핵심 요약</h2>
           <ul><li>인천공항2터미널에서 강릉으로 가는 직통 시외버스는 하루 9회(07:20~21:10)입니다. 우등 41,000원·프리미엄 49,400원, 약 3시간 50분 걸리고, 승차장은 T2 교통센터 지하 1층 10번·T1 1층 13번입니다</li><li>공항철도 직통열차로 서울역까지 51분(13,000원), 서울역~강릉 KTX 일반실 27,600원·1시간 57분입니다. 합계 40,600원·약 3시간으로 직통버스보다 50분 빠르고, 일반열차(5,350원)로 바꾸면 32,950원까지 내려갑니다</li><li>속초행 직통 시외버스는 하루 4회(07:00·10:10·13:10·15:10)뿐이고 T2 막차가 15:10입니다. 39,600원·약 3시간 50분이며, 그 뒤에는 서울역 KTX로 강릉까지 간 뒤 강릉→속초 버스(7,800~10,800원·약 1시간)로 이어 타야 합니다</li></ul>
         </section>
-      </header>
+        <dl class="fact-card"><div><dt>분야</dt><dd>교통·공고</dd></div><div><dt>발행</dt><dd><time datetime="2026-12-05">2026.12.05</time></dd></div><div><dt>확인</dt><dd><time datetime="2026-12-05">2026.12.05</time></dd></div><div><dt>분량</dt><dd>약 15분</dd></div></dl>
+      <div class="toc-mobile">
+        <button class="toc-toggle" type="button" data-toc-toggle aria-expanded="false" aria-controls="toc-box">
+          <span>목차</span><b>17개</b>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="toc-box" id="toc-box" hidden>
+          <ol><li><a href="#sec-1">1. 세 가지 길을 숫자로만 비교했습니다</a></li><li><a href="#sec-2">2. 강릉행 시외버스 — T2 지하 1층에서 하루 9회</a></li><li><a href="#sec-3">3. KTX로 강릉 — 서울역에서 갈아타면 50분 빨라집니다</a></li><li class="toc-sub"><a href="#sec-4">직통열차 대신 일반열차를 타면 8,000원이 줄어듭니다</a></li><li class="toc-sub"><a href="#sec-5">실제로 계산해 봤습니다</a></li><li><a href="#sec-6">4. 속초행 버스 — 하루 4회, 막차 15:10이 전부입니다</a></li><li><a href="#sec-7">5. 속초 우회로 — KTX로 강릉까지, 거기서 버스로 1시간</a></li><li><a href="#sec-8">6. 밤에 도착했다면 — 강릉은 21:10, 속초는 이미 끝났습니다</a></li><li><a href="#sec-9">7. 설악산 케이블카 — 온라인 예매가 아예 없습니다</a></li><li><a href="#sec-10">8. 클룩에서 미리 사 두면 좋은 것 — 공항철도와 강릉·설악</a></li><li class="toc-sub"><a href="#sec-11">① AREX 인천공항 공항철도 (서울역 이동용)</a></li><li class="toc-sub"><a href="#sec-12">② 강릉 아르떼뮤지엄 — 겨울 실내 코스</a></li><li class="toc-sub"><a href="#sec-13">③ 강릉 1일 투어 (BTS·도깨비 촬영지·설악산)</a></li><li class="toc-sub"><a href="#sec-14">④ 서울 설악산 케이블카 &amp; 도깨비 촬영지 프라이빗 일일 투어</a></li><li><a href="#sec-15">9. 정리 — 오늘 결정할 세 가지</a></li><li class="toc-sub"><a href="#sec-16">함께 보면 좋은 글</a></li><li><a href="#sec-17">출처</a></li></ol>
+        </div>
+      </div>
         <!-- ===== 애드센스 광고 슬롯: 본문 상단 =====
              애드센스 승인 후 아래 주석 안에 광고 단위 코드를 붙여넣으세요.
              <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
                   data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
              <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
         ===== 애드센스 광고 슬롯 끝 ===== -->
-        <nav class="toc" aria-label="글 목차">
-          <p class="toc-title">목차</p>
-          <ol><li><a href="#sec-1">1. 세 가지 길을 숫자로만 비교했습니다</a></li><li><a href="#sec-2">2. 강릉행 시외버스 — T2 지하 1층에서 하루 9회</a></li><li><a href="#sec-3">3. KTX로 강릉 — 서울역에서 갈아타면 50분 빨라집니다</a></li><li class="toc-sub"><a href="#sec-4">직통열차 대신 일반열차를 타면 8,000원이 줄어듭니다</a></li><li class="toc-sub"><a href="#sec-5">실제로 계산해 봤습니다</a></li><li><a href="#sec-6">4. 속초행 버스 — 하루 4회, 막차 15:10이 전부입니다</a></li><li><a href="#sec-7">5. 속초 우회로 — KTX로 강릉까지, 거기서 버스로 1시간</a></li><li><a href="#sec-8">6. 밤에 도착했다면 — 강릉은 21:10, 속초는 이미 끝났습니다</a></li><li><a href="#sec-9">7. 설악산 케이블카 — 온라인 예매가 아예 없습니다</a></li><li><a href="#sec-10">8. 클룩에서 미리 사 두면 좋은 것 — 공항철도와 강릉·설악</a></li><li class="toc-sub"><a href="#sec-11">① AREX 인천공항 공항철도 (서울역 이동용)</a></li><li class="toc-sub"><a href="#sec-12">② 강릉 아르떼뮤지엄 — 겨울 실내 코스</a></li><li class="toc-sub"><a href="#sec-13">③ 강릉 1일 투어 (BTS·도깨비 촬영지·설악산)</a></li><li class="toc-sub"><a href="#sec-14">④ 서울 설악산 케이블카 &amp; 도깨비 촬영지 프라이빗 일일 투어</a></li><li><a href="#sec-15">9. 정리 — 오늘 결정할 세 가지</a></li><li class="toc-sub"><a href="#sec-16">함께 보면 좋은 글</a></li><li><a href="#sec-17">출처</a></li></ol>
-        </nav>
-      <div class="post-body">
+        <div class="post-body">
 <p>새벽에 인천공항에 내려 강릉이나 속초로 바로 가려는데, 버스 시간표를 보니 하루 몇 편뿐이고 속초는 오후 3시가 막차입니다. 그렇다고 KTX를 타려니 인천공항역에는 강릉행이 보이지 않습니다. 영종도에 살아도, 해외에서 막 들어와도 똑같이 막히는 지점입니다.</p>
 <p>답부터 정리합니다. <strong>인천공항에서 강릉·속초로 가는 KTX 직통은 없습니다.</strong> T2에서 <strong>강릉행 시외버스가 하루 9회(07:20~21:10)</strong>, 우등 <strong>41,000원·약 3시간 50분</strong>입니다. <strong>속초는 하루 4회, 막차 15:10·39,600원</strong>입니다. 시간까지 아끼려면 <strong>공항철도 51분 + 서울역 KTX 27,600원</strong>, 합계 <strong>40,600원·약 3시간</strong>입니다.</p>
 <ul><li><strong>강릉, 짐이 많다면</strong> — 직통버스. 41,000원, 짐은 한 번만 옮깁니다.</li><li><strong>강릉, 1시간이 아깝다면</strong> — 공항철도 + 서울역 KTX. 40,600원, 약 3시간.</li><li><strong>속초, 오후 3시 전 입국이라면</strong> — 직통버스 39,600원. 그 뒤엔 강릉 우회뿐입니다.</li></ul>
 <div class="callout callout-note"><p class="callout-title">한눈에 보기</p><ul><li><strong>강릉 직통버스</strong>: T2 07:20~21:10 하루 9회 / 우등 41,000원·프리미엄 49,400원 / 약 3시간 50분</li><li><strong>강릉 KTX</strong>: 공항철도 51분 + 서울역 KTX 1시간 57분 / 13,000+27,600=40,600원 / 약 3시간</li><li><strong>강릉 KTX(알뜰)</strong>: 공항철도 일반열차 5,350원 + KTX 27,600원 = 32,950원 / 약 3시간 20분</li><li><strong>속초 직통버스</strong>: T2 07:00·10:10·13:10·15:10 하루 4회 / 39,600원 / 약 3시간 50분</li><li><strong>속초 우회</strong>: 서울역 KTX로 강릉 + 강릉→속초 버스 8,400원 / 49,000원 안팎 / 약 4시간 30분</li><li><strong>설악산 케이블카</strong>: 온라인 예매 없음. 당일 현장 발권 왕복 16,000원</li></ul></div>
 <h2 id="sec-1">1. 세 가지 길을 숫자로만 비교했습니다</h2>
 <p>먼저 결론을 표로 봅니다. 모든 시각과 요금은 <strong>T2 기준, 짐을 찾고 입국장을 나온 뒤</strong>를 전제로 잡았습니다.</p>
-<div class="table-wrap"><table><thead><tr><th>방법</th><th>T2 출발</th><th>소요(문~문)</th><th>1인 요금</th><th>이런 사람에게</th></tr></thead><tbody><tr><td>직통버스(강릉)</td><td>07:20~21:10, 하루 9회</td><td>약 3시간 50분</td><td>41,000원(우등)</td><td>짐 2개 이상, 강릉 시내·터미널 근처</td></tr><tr><td>공항철도+서울역 KTX(강릉)</td><td>열차 51분 뒤 KTX</td><td>약 3시간</td><td>40,600원</td><td>시간이 급함, 강릉역 근처 숙소</td></tr><tr><td>공항철도 일반열차+KTX</td><td>66분 뒤 KTX</td><td>약 3시간 20분</td><td>32,950원</td><td>가장 싸게, 20분은 괜찮음</td></tr><tr><td>직통버스(속초)</td><td>07:00~15:10, 하루 4회</td><td>약 3시간 50분</td><td>39,600원</td><td>속초·설악 숙소, 오후 3시 전 입국</td></tr><tr><td>KTX+강릉→속초 버스</td><td>열차 51분 뒤 KTX</td><td>약 4시간 30분~5시간</td><td>49,000원 안팎</td><td>속초인데 직통버스 막차를 놓침</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="is-wide"><thead><tr><th>방법</th><th>T2 출발</th><th>소요(문~문)</th><th>1인 요금</th><th>이런 사람에게</th></tr></thead><tbody><tr><td data-label="방법">직통버스(강릉)</td><td data-label="T2 출발">07:20~21:10, 하루 9회</td><td data-label="소요(문~문)">약 3시간 50분</td><td data-label="1인 요금">41,000원(우등)</td><td data-label="이런 사람에게">짐 2개 이상, 강릉 시내·터미널 근처</td></tr><tr><td data-label="방법">공항철도+서울역 KTX(강릉)</td><td data-label="T2 출발">열차 51분 뒤 KTX</td><td data-label="소요(문~문)">약 3시간</td><td data-label="1인 요금">40,600원</td><td data-label="이런 사람에게">시간이 급함, 강릉역 근처 숙소</td></tr><tr><td data-label="방법">공항철도 일반열차+KTX</td><td data-label="T2 출발">66분 뒤 KTX</td><td data-label="소요(문~문)">약 3시간 20분</td><td data-label="1인 요금">32,950원</td><td data-label="이런 사람에게">가장 싸게, 20분은 괜찮음</td></tr><tr><td data-label="방법">직통버스(속초)</td><td data-label="T2 출발">07:00~15:10, 하루 4회</td><td data-label="소요(문~문)">약 3시간 50분</td><td data-label="1인 요금">39,600원</td><td data-label="이런 사람에게">속초·설악 숙소, 오후 3시 전 입국</td></tr><tr><td data-label="방법">KTX+강릉→속초 버스</td><td data-label="T2 출발">열차 51분 뒤 KTX</td><td data-label="소요(문~문)">약 4시간 30분~5시간</td><td data-label="1인 요금">49,000원 안팎</td><td data-label="이런 사람에게">속초인데 직통버스 막차를 놓침</td></tr></tbody></table></div>
 <p>숫자가 말하는 결론은 이렇습니다. <strong>강릉은 KTX가 버스보다 50분 빠르고 요금은 400원 차이</strong>입니다. 반대로 <strong>속초는 직통버스가 답</strong>이고, 문제는 시간이 아니라 <strong>막차가 오후 3시 10분</strong>이라는 점입니다.</p>
 <p>흔한 오해도 하나 짚습니다. &quot;인천공항에서 KTX 타고 강릉 간다&quot;는 말은 지금 성립하지 않습니다. 공항철도는 서울역까지만 이어지고, 그 위층에서 KTX로 갈아타야 합니다.</p>
 <blockquote><p><strong>👉 지금 할 일:</strong> 목적지가 강릉인지 속초인지부터 정하기. 속초면 아래 5장(막차 15:10)을, 강릉이면 2장(버스)과 3장(KTX) 중 하나를 고르면 됩니다.</p></blockquote>
 <h2 id="sec-2">2. 강릉행 시외버스 — T2 지하 1층에서 하루 9회</h2>
 <p>강릉행 버스는 인천공항을 출발해 김포공항 쪽으로 올라간 뒤 동해안으로 내려갑니다. T2가 첫 정류장이라 좌석이 가장 많이 남습니다.</p>
-<div class="table-wrap"><table><thead><tr><th>T2 출발</th><th>등급</th><th>요금(어른)</th><th>T1 출발</th></tr></thead><tbody><tr><td>07:20</td><td>우등</td><td>41,000원</td><td>07:40</td></tr><tr><td>09:10</td><td>프리미엄</td><td>49,400원</td><td>09:40</td></tr><tr><td>11:40</td><td>프리미엄</td><td>49,400원</td><td>12:00</td></tr><tr><td>12:30</td><td>프리미엄</td><td>49,400원</td><td>13:00</td></tr><tr><td>14:40</td><td>프리미엄</td><td>49,400원</td><td>15:00</td></tr><tr><td>16:00</td><td>프리미엄</td><td>49,400원</td><td>16:30</td></tr><tr><td>17:40</td><td>우등</td><td>41,000원</td><td>18:00</td></tr><tr><td>18:50</td><td>프리미엄</td><td>49,400원</td><td>19:10</td></tr><tr><td>21:10</td><td>프리미엄</td><td>49,400원</td><td>21:40</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>T2 출발</th><th>등급</th><th>요금(어른)</th><th>T1 출발</th></tr></thead><tbody><tr><td data-label="T2 출발">07:20</td><td data-label="등급">우등</td><td data-label="요금(어른)">41,000원</td><td data-label="T1 출발">07:40</td></tr><tr><td data-label="T2 출발">09:10</td><td data-label="등급">프리미엄</td><td data-label="요금(어른)">49,400원</td><td data-label="T1 출발">09:40</td></tr><tr><td data-label="T2 출발">11:40</td><td data-label="등급">프리미엄</td><td data-label="요금(어른)">49,400원</td><td data-label="T1 출발">12:00</td></tr><tr><td data-label="T2 출발">12:30</td><td data-label="등급">프리미엄</td><td data-label="요금(어른)">49,400원</td><td data-label="T1 출발">13:00</td></tr><tr><td data-label="T2 출발">14:40</td><td data-label="등급">프리미엄</td><td data-label="요금(어른)">49,400원</td><td data-label="T1 출발">15:00</td></tr><tr><td data-label="T2 출발">16:00</td><td data-label="등급">프리미엄</td><td data-label="요금(어른)">49,400원</td><td data-label="T1 출발">16:30</td></tr><tr><td data-label="T2 출발">17:40</td><td data-label="등급">우등</td><td data-label="요금(어른)">41,000원</td><td data-label="T1 출발">18:00</td></tr><tr><td data-label="T2 출발">18:50</td><td data-label="등급">프리미엄</td><td data-label="요금(어른)">49,400원</td><td data-label="T1 출발">19:10</td></tr><tr><td data-label="T2 출발">21:10</td><td data-label="등급">프리미엄</td><td data-label="요금(어른)">49,400원</td><td data-label="T1 출발">21:40</td></tr></tbody></table></div>
 <ul><li><strong>승차장</strong>: T2 <strong>교통센터 지하 1층 10번</strong>, T1 <strong>1층(도착층) 13번</strong></li><li><strong>소요</strong>: 약 3시간 50분 (도로 상황에 따라 4시간 30분까지)</li><li><strong>우등 vs 프리미엄</strong>: 8,400원 차이입니다. 프리미엄은 좌석 간격이 넓어 4시간 앉아 가는 값으로는 나쁘지 않지만, <strong>우등편은 하루 2편(07:20·17:40)뿐</strong>이라 시간이 맞아야 고를 수 있습니다.</li></ul>
 <p>T2 지하 1층으로 내려가면 공항철도 개찰구와 버스 매표소가 갈라집니다. 표지판은 서울역 방면과 지방버스 방면이 함께 서 있어, 처음엔 어느 쪽인지 헷갈립니다.</p>
 <figure class="post-figure">
-<img src="../static/assets/images/2026-12-05-icn-gangneung/01-t2-b1-arex-direction-sign.jpg" alt="인천공항2터미널 지하 1층 통로. 위쪽 안내판에 서울역·홍대입구·김포공항·청량리와 공항철도 표시가, 오른쪽에 승차권 발매기가 보입니다" loading="lazy" decoding="async">
+<img src="../static/assets/images/2026-12-05-icn-gangneung/01-t2-b1-arex-direction-sign.jpg" alt="인천공항2터미널 지하 1층 통로. 위쪽 안내판에 서울역·홍대입구·김포공항·청량리와 공항철도 표시가, 오른쪽에 승차권 발매기가 보입니다" width="1200" height="900" loading="lazy" decoding="async">
 <figcaption>인천공항2터미널 지하 1층 통로. 위쪽 안내판에 서울역·홍대입구·김포공항·청량리와 공항철도 표시가, 오른쪽에 승차권 발매기가 보입니다</figcaption>
 </figure>
 <ul><li><strong>버스 표 사는 곳</strong>: T2 교통센터 지하 1층 버스매표소, 무인발권기(카드 전용)</li><li><strong>앱 예매</strong>: 시외버스 통합예매(버스타고·티머니GO)에서 &#x27;인천공항T2 → 강릉&#x27;으로 조회하면 좌석까지 지정됩니다. 앱 예매는 QR로 바로 타서 발권 줄을 서지 않아도 됩니다.</li></ul>
 <blockquote><p><strong>👉 지금 할 일:</strong> 티머니GO에서 &#x27;인천공항2터미널 → 강릉&#x27;으로 검색해, 내 착륙 시각 +1시간 30분 이후 첫 편의 잔여석 확인하기.</p></blockquote>
 <h2 id="sec-3">3. KTX로 강릉 — 서울역에서 갈아타면 50분 빨라집니다</h2>
 <p>인천공항2터미널역에서 서울역까지 직통열차는 <strong>51분·13,000원</strong>입니다. 그 위 지상 승강장에서 강릉행 KTX를 타면 <strong>1시간 57분</strong>입니다.</p>
-<div class="table-wrap"><table><thead><tr><th>구간</th><th>시간</th><th>요금</th></tr></thead><tbody><tr><td>T2 → 서울역 (공항철도 직통열차)</td><td>51분</td><td>13,000원 (클룩 11,500원)</td></tr><tr><td>서울역 환승(지하 7층 → 지상 KTX 승강장)</td><td>10~15분</td><td>—</td></tr><tr><td>서울역 → 강릉 (KTX-이음 일반실)</td><td>1시간 51분~2시간 11분</td><td>27,600원</td></tr><tr><td>합계</td><td>약 3시간</td><td>40,600원</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>구간</th><th>시간</th><th>요금</th></tr></thead><tbody><tr><td data-label="구간">T2 → 서울역 (공항철도 직통열차)</td><td data-label="시간">51분</td><td data-label="요금">13,000원 (클룩 11,500원)</td></tr><tr><td data-label="구간">서울역 환승(지하 7층 → 지상 KTX 승강장)</td><td data-label="시간">10~15분</td><td data-label="요금">—</td></tr><tr><td data-label="구간">서울역 → 강릉 (KTX-이음 일반실)</td><td data-label="시간">1시간 51분~2시간 11분</td><td data-label="요금">27,600원</td></tr><tr><td data-label="구간">합계</td><td data-label="시간">약 3시간</td><td data-label="요금">40,600원</td></tr></tbody></table></div>
 <p>서울역~강릉 KTX는 <strong>하루 14회, 첫차 05:06·막차 22:14</strong>입니다. 같은 열차가 청량리·상봉을 먼저 서기 때문에, <strong>청량리에서 타면 1시간 36분·26,000원</strong>으로 더 싸고 빠릅니다. 다만 서울역에서 청량리까지 지하철로 20분가량 더 가야 해, 공항에서 바로 오는 사람에게는 이득이 크지 않습니다.</p>
 <h3 id="sec-4">직통열차 대신 일반열차를 타면 8,000원이 줄어듭니다</h3>
 <p>공항철도에는 두 종류가 있습니다. 13,000원 직통열차는 서울역까지 정차 없이 51분, 5,350원 일반열차는 중간역에 서며 66분입니다. <strong>15분 차이로 7,650원</strong>이 갈리니, KTX 시간에 여유가 있다면 일반열차가 낫습니다.</p>
-<div class="table-wrap"><table><thead><tr><th>조합</th><th>요금</th><th>소요(문~문)</th><th>이런 사람</th></tr></thead><tbody><tr><td>직통열차 13,000원 + KTX 27,600원</td><td>40,600원</td><td>약 3시간</td><td>15분이 아까운 사람</td></tr><tr><td>일반열차 5,350원 + KTX 27,600원</td><td>32,950원</td><td>약 3시간 20분</td><td>8,000원이 더 중요한 사람</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>조합</th><th>요금</th><th>소요(문~문)</th><th>이런 사람</th></tr></thead><tbody><tr><td data-label="조합">직통열차 13,000원 + KTX 27,600원</td><td data-label="요금">40,600원</td><td data-label="소요(문~문)">약 3시간</td><td data-label="이런 사람">15분이 아까운 사람</td></tr><tr><td data-label="조합">일반열차 5,350원 + KTX 27,600원</td><td data-label="요금">32,950원</td><td data-label="소요(문~문)">약 3시간 20분</td><td data-label="이런 사람">8,000원이 더 중요한 사람</td></tr></tbody></table></div>
 <h3 id="sec-5">실제로 계산해 봤습니다</h3>
 <p><strong>12월 13일(토) 오전 10시 30분에 입국장을 나왔다</strong>고 해봅시다.</p>
 <ol><li>11시 5분 직통열차를 타면 서울역에 11시 56분 도착합니다.</li><li>환승 15분을 잡으면 12시 11분 KTX를 탈 수 있습니다.</li><li>강릉역 도착은 오후 2시 14분입니다. 입국장을 나온 10시 30분부터 3시간 45분입니다.</li></ol>
@@ -170,12 +184,12 @@
 <blockquote><p><strong>👉 지금 할 일:</strong> 코레일+ 앱에서 &#x27;서울 → 강릉&#x27;을 조회해, 내가 공항철도를 타고 서울역에 닿는 시각 +20분 이후 첫 열차의 좌석 확인하기.</p></blockquote>
 <h2 id="sec-6">4. 속초행 버스 — 하루 4회, 막차 15:10이 전부입니다</h2>
 <p>속초는 강릉보다 사정이 급합니다. 하루 4편이 전부이고, 마지막 차가 오후 3시 10분입니다.</p>
-<div class="table-wrap"><table><thead><tr><th>T2 출발</th><th>T1 출발</th><th>요금(어른)</th><th>소요</th></tr></thead><tbody><tr><td>07:00</td><td>07:30</td><td>39,600원</td><td>약 3시간 50분</td></tr><tr><td>10:10</td><td>10:40</td><td>39,600원</td><td>약 3시간 50분</td></tr><tr><td>13:10</td><td>13:40</td><td>39,600원</td><td>약 3시간 50분</td></tr><tr><td>15:10</td><td>15:40</td><td>39,600원</td><td>약 3시간 50분</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>T2 출발</th><th>T1 출발</th><th>요금(어른)</th><th>소요</th></tr></thead><tbody><tr><td data-label="T2 출발">07:00</td><td data-label="T1 출발">07:30</td><td data-label="요금(어른)">39,600원</td><td data-label="소요">약 3시간 50분</td></tr><tr><td data-label="T2 출발">10:10</td><td data-label="T1 출발">10:40</td><td data-label="요금(어른)">39,600원</td><td data-label="소요">약 3시간 50분</td></tr><tr><td data-label="T2 출발">13:10</td><td data-label="T1 출발">13:40</td><td data-label="요금(어른)">39,600원</td><td data-label="소요">약 3시간 50분</td></tr><tr><td data-label="T2 출발">15:10</td><td data-label="T1 출발">15:40</td><td data-label="요금(어른)">39,600원</td><td data-label="소요">약 3시간 50분</td></tr></tbody></table></div>
 <ul><li><strong>승차장</strong>: T2 교통센터 지하 1층 10번, T1 1층 13A</li><li><strong>경유</strong>: 김포공항 → 양양 → 속초 (김포공항에서도 탈 수 있습니다)</li><li><strong>운수사</strong>: 금강고속</li><li><strong>돌아올 때</strong>: 속초발 공항행은 <strong>04:30·07:40·09:30·14:00</strong> 네 편입니다. 오전 비행기라면 04:30 첫차가 답입니다.</li></ul>
 <p>문제는 하나입니다. <strong>오후 3시 이후에 입국하면 속초로 가는 직통편이 그날은 없습니다.</strong> 이때 쓸 수 있는 우회로가 아래입니다.</p>
 <h2 id="sec-7">5. 속초 우회로 — KTX로 강릉까지, 거기서 버스로 1시간</h2>
 <p>서울역에서 강릉까지 KTX로 간 뒤, 강릉에서 속초로 버스를 이어 타는 방법입니다.</p>
-<div class="table-wrap"><table><thead><tr><th>구간</th><th>시간</th><th>요금</th></tr></thead><tbody><tr><td>T2 → 서울역 (공항철도 직통열차)</td><td>51분</td><td>13,000원</td></tr><tr><td>서울역 → 강릉역 (KTX 일반실)</td><td>1시간 57분</td><td>27,600원</td></tr><tr><td>강릉역 → 강릉시외버스터미널 (택시)</td><td>5~10분</td><td>5,000원 안팎</td></tr><tr><td>강릉시외버스터미널 → 속초 (시외버스)</td><td>1시간~1시간 46분</td><td>7,800~10,800원</td></tr><tr><td>합계</td><td>약 4시간 30분~5시간</td><td>49,000원 안팎</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>구간</th><th>시간</th><th>요금</th></tr></thead><tbody><tr><td data-label="구간">T2 → 서울역 (공항철도 직통열차)</td><td data-label="시간">51분</td><td data-label="요금">13,000원</td></tr><tr><td data-label="구간">서울역 → 강릉역 (KTX 일반실)</td><td data-label="시간">1시간 57분</td><td data-label="요금">27,600원</td></tr><tr><td data-label="구간">강릉역 → 강릉시외버스터미널 (택시)</td><td data-label="시간">5~10분</td><td data-label="요금">5,000원 안팎</td></tr><tr><td data-label="구간">강릉시외버스터미널 → 속초 (시외버스)</td><td data-label="시간">1시간~1시간 46분</td><td data-label="요금">7,800~10,800원</td></tr><tr><td data-label="구간">합계</td><td data-label="시간">약 4시간 30분~5시간</td><td data-label="요금">49,000원 안팎</td></tr></tbody></table></div>
 <ul><li><strong>강릉→속초 버스</strong>: 하루 20~23회, <strong>첫차 07:14·막차 21:00</strong>. 직통은 1시간, 주문진·양양·낙산을 도는 편은 1시간 40분가량 걸립니다. 예매할 때 <strong>소요 시간을 꼭 보고 고르세요.</strong></li><li><strong>강릉역에서 터미널까지</strong>: 택시 5~10분, 시내버스 202번으로 15분 안팎입니다. <strong>강릉역 앞에 시외버스터미널이 없습니다.</strong> 도보로는 20분 넘게 걸립니다.</li><li><strong>주의</strong>: KTX <strong>진부(오대산)역에서 속초로 바로 가는 버스는 없습니다.</strong> 지도 앱이 진부 경유를 안내하기도 하는데, 진부터미널 시외버스 노선에 속초행이 없어 강릉으로 되돌아가야 합니다.</li></ul>
 <p>정리하면 <strong>속초는 직통버스가 시간·요금 모두 낫고, 우회로는 막차를 놓쳤을 때의 보험</strong>입니다. 15시 이후 입국이라면 강릉에서 하룻밤을 자고 다음 날 아침 속초로 넘어가는 편이 속 편합니다.</p>
 <blockquote><p><strong>👉 지금 할 일:</strong> 속초 숙소를 잡기 전에 내 항공편 도착 시각 확인하기. 15시 이후 도착이면 첫날은 강릉 숙소로 잡는 게 이동이 편합니다.</p></blockquote>
@@ -184,7 +198,7 @@
 <blockquote><p><strong>👉 지금 할 일:</strong> 입국 예정 시각이 20시를 넘으면, 그날 강릉·속초 이동은 포기하고 서울 숙소를 미리 잡기.</p></blockquote>
 <h2 id="sec-9">7. 설악산 케이블카 — 온라인 예매가 아예 없습니다</h2>
 <p>설악산에 가려는 사람이 가장 많이 하는 실수가 이겁니다. <strong>설악케이블카는 사전예약을 받지 않습니다.</strong> 온라인 판매도, 편도권도 없습니다. 당일 현장 매표소에서 왕복권만 팝니다.</p>
-<div class="table-wrap"><table><thead><tr><th>구분</th><th>요금(왕복)</th></tr></thead><tbody><tr><td>대인(중학생 이상)</td><td>16,000원</td></tr><tr><td>소인(37개월~초등학생)</td><td>12,000원</td></tr><tr><td>유아(36개월 미만)</td><td>무료</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>구분</th><th>요금(왕복)</th></tr></thead><tbody><tr><td data-label="구분">대인(중학생 이상)</td><td data-label="요금(왕복)">16,000원</td></tr><tr><td data-label="구분">소인(37개월~초등학생)</td><td data-label="요금(왕복)">12,000원</td></tr><tr><td data-label="구분">유아(36개월 미만)</td><td data-label="요금(왕복)">무료</td></tr></tbody></table></div>
 <ul><li><strong>소요</strong>: 편도 약 5분, 왕복 10분. 권금성 체류 시간은 제한이 없습니다.</li><li><strong>하산로 없음</strong>: 권금성에서 걸어 내려오는 등산로가 없어 반드시 케이블카로 내려와야 합니다. <strong>마지막 하행편을 놓치면 곤란합니다.</strong></li><li><strong>운행 간격</strong>: 한가하면 10~15분, 붐비면 5분. 강풍·악천후에는 당일 중단될 수 있어, <strong>방문 당일 홈페이지에서 운행 여부를 먼저 확인</strong>해야 합니다.</li><li><strong>가는 법</strong>: 속초시외버스터미널에서 <strong>7번·7-1번 시내버스</strong>로 설악산소공원(케이블카)까지 갑니다. 케이블카 전용 주차장은 없고 신흥사 유료 주차장을 써야 합니다.</li></ul>
 <p>그래서 클룩에도 케이블카 &#x27;입장권&#x27;은 없습니다. 대신 서울에서 출발하는 투어 상품에 케이블카가 선택사항으로 들어 있는 형태입니다(아래 8장).</p>
 <blockquote><p><strong>👉 지금 할 일:</strong> 설악산 방문일 아침, 설악케이블카 홈페이지에서 운행 여부와 첫차 시각 확인하기. 매표는 소공원 입구에서 도보 5분 거리 1층 매표소입니다.</p></blockquote>
@@ -221,17 +235,30 @@
 <h2 id="sec-17">출처</h2>
 <ul><li>인천국제공항공사, 대중교통·버스 안내(강릉·속초 노선, 승차장, 운임): <a href="https://www.airport.kr/ap_cnt/ko/svc/transport/transport.do">https://www.airport.kr/ap_cnt/ko/svc/transport/transport.do</a></li><li>국토교통부 TAGO 국가대중교통정보센터, 시외버스 운행정보(인천공항2터미널→강릉 하루 9회, →속초 하루 4회): <a href="https://www.tago.go.kr">https://www.tago.go.kr</a></li><li>시외버스 통합예매: <a href="https://txbus.t-money.co.kr">https://txbus.t-money.co.kr</a></li><li>코레일, 강릉선 KTX-이음 시간표·운임(2026년 9월 1일 기준, 서울~강릉 27,600원·청량리~강릉 26,000원): <a href="https://www.letskorail.com">https://www.letskorail.com</a></li><li>공항철도(AREX), 직통열차·일반열차 운임 및 소요시간: <a href="https://www.airportrailroad.com">https://www.airportrailroad.com</a></li><li>설악케이블카, 이용 안내·요금(왕복 대인 16,000원, 사전예약 없음): <a href="https://www.sorakcablecar.co.kr/guide">https://www.sorakcablecar.co.kr/guide</a></li><li>속초시 버스정보시스템, 설악산소공원 방면 7·7-1번 노선: <a href="https://bis.sokcho.go.kr/schedule">https://bis.sokcho.go.kr/schedule</a></li><li>강릉시외버스터미널(강원특별자치도 강릉시 하슬라로 27) 및 강릉→속초 시외버스 운행정보: <a href="https://www.bustago.or.kr">https://www.bustago.or.kr</a></li><li>클룩, AREX 공항철도(11,500원)·강릉 아르떼뮤지엄(11,800원)·강릉 1일 투어(122,000원)·서울 설악산 케이블카 프라이빗 투어(132,000원) — 2026년 12월 5일 상품 페이지 확인(제휴 링크)</li><li>인천공항2터미널 지하 1층 공항철도·지방버스 안내 표지 직접 촬영</li></ul>
 <p><strong>확인일: 2026년 12월 5일.</strong> 버스 시각·요금은 인천국제공항공사 안내와 국토교통부 TAGO 자료를 대조했고, KTX 운임은 2026년 9월 1일 통합 이후 기준입니다. 클룩 금액은 같은 날 상품 페이지에 표시된 값입니다. 버스 시각과 소요 시간은 계절·도로 사정에 따라 달라지므로 출발 당일 예매 화면에서 다시 확인하세요. 영종인포는 공식 안내와 현장 게시물을 함께 확인해 정리합니다.</p>
-      </div>
-      <div class="post-foot">
-        <p class="post-foot-note">이 글은 2026년 12월 5일 (토) 기준으로 공개된 자료를 확인해 정리했습니다. 일정·영업시간은 사정으로 바뀔 수 있으니 방문 전에 확인하세요.</p>
-        <div class="post-tags"><span class="tag">#인천공항강릉</span><span class="tag">#인천공항속초</span><span class="tag">#강릉가는법</span><span class="tag">#강릉KTX</span><span class="tag">#강릉시외버스</span><span class="tag">#속초시외버스</span><span class="tag">#설악산케이블카</span><span class="tag">#클룩강릉</span></div>
-      </div>
-      <aside class="related">
-        <h2 class="side-title">함께 읽으면 좋은 글</h2>
-        <ul><li><a href="../posts/2026-12-08-incheon-airport-t2-duty-free-pickup-location.html">인천공항 T2 면세품 인도장, 3층이 아니라 2층입니다 — 274·225번 게이트 에스컬레이터 내려가는 길</a><span>2026년 12월 8일 (화) · 교통·공고</span></li><li><a href="../posts/2026-12-07-strong-wind-flight-cancellation-compensation.html">강풍 비행기 결항 보상, 항공사 0원일 때 돈 받는 3곳</a><span>2026년 12월 7일 (월) · 교통·공고</span></li><li><a href="../posts/2026-12-07-seoul-kpop-demon-hunters-photo-route.html">케이팝 데몬 헌터스 서울 성지, 인천공항에서 세계 1위 종로3가·남산까지 하루 코스</a><span>2026년 12월 7일 (월) · 문화·행사</span></li><li><a href="../posts/2026-12-07-incheon-airport-coat-storage-fee.html">인천공항 외투보관 T1·T2 3박4일 1만원, KE 탑승권이면 0원</a><span>2026년 12월 7일 (월) · 교통·공고</span></li><li><a href="../posts/2026-12-07-car-fine-check-20-percent-discount.html">자동차 과태료 조회 이파인·위택스 3곳, 안 내면 4만원이 7만원</a><span>2026년 12월 7일 (월) · 생활소식</span></li></ul>
+        </div>
+        <div class="post-foot">
+          <p class="post-foot-note">이 글은 2026년 12월 5일 (토) 기준으로 공개된 자료를 확인해 정리했습니다. 일정·영업시간은 사정으로 바뀔 수 있으니 방문 전에 확인하세요.</p>
+          <div class="post-tags"><span class="tag">#인천공항강릉</span><span class="tag">#인천공항속초</span><span class="tag">#강릉가는법</span><span class="tag">#강릉KTX</span><span class="tag">#강릉시외버스</span><span class="tag">#속초시외버스</span><span class="tag">#설악산케이블카</span><span class="tag">#클룩강릉</span></div>
+        </div>
+        <aside class="related">
+          <h2 class="side-title">함께 읽으면 좋은 글</h2>
+          <ul><li><a href="../posts/2026-12-08-incheon-airport-t2-duty-free-pickup-location.html">인천공항 T2 면세품 인도장, 3층이 아니라 2층입니다 — 274·225번 게이트 에스컬레이터 내려가는 길</a><span>2026년 12월 8일 (화) · 교통·공고</span></li><li><a href="../posts/2026-12-07-strong-wind-flight-cancellation-compensation.html">강풍 비행기 결항 보상, 항공사 0원일 때 돈 받는 3곳</a><span>2026년 12월 7일 (월) · 교통·공고</span></li><li><a href="../posts/2026-12-07-seoul-kpop-demon-hunters-photo-route.html">케이팝 데몬 헌터스 서울 성지, 인천공항에서 세계 1위 종로3가·남산까지 하루 코스</a><span>2026년 12월 7일 (월) · 문화·행사</span></li><li><a href="../posts/2026-12-07-incheon-airport-coat-storage-fee.html">인천공항 외투보관 T1·T2 3박4일 1만원, KE 탑승권이면 0원</a><span>2026년 12월 7일 (월) · 교통·공고</span></li></ul>
+        </aside>
+        <nav class="prev-next" aria-label="이전·다음 글"><a class="pn-prev" href="../posts/2026-12-05-yeongjong-jobs-alba-tide-events-guide.html"><span>최신 글</span>영종도 채용·주부알바 6곳·12월6일 소무의도 물때·무료 기프티콘</a><a class="pn-next" href="../posts/2026-12-05-incheon-airport-to-busan-transport-klook.html"><span>이전 글</span>인천공항 부산 가는 법 KTX 고속버스 비교·클룩 할인 티켓</a></nav>
+      </article>
+      <aside class="post-rail">
+        <nav class="toc" data-toc aria-label="글 목차">
+          <p class="toc-h">이 글에서</p>
+          <ol><li><a href="#sec-1">1. 세 가지 길을 숫자로만 비교했습니다</a></li><li><a href="#sec-2">2. 강릉행 시외버스 — T2 지하 1층에서 하루 9회</a></li><li><a href="#sec-3">3. KTX로 강릉 — 서울역에서 갈아타면 50분 빨라집니다</a></li><li class="toc-sub"><a href="#sec-4">직통열차 대신 일반열차를 타면 8,000원이 줄어듭니다</a></li><li class="toc-sub"><a href="#sec-5">실제로 계산해 봤습니다</a></li><li><a href="#sec-6">4. 속초행 버스 — 하루 4회, 막차 15:10이 전부입니다</a></li><li><a href="#sec-7">5. 속초 우회로 — KTX로 강릉까지, 거기서 버스로 1시간</a></li><li><a href="#sec-8">6. 밤에 도착했다면 — 강릉은 21:10, 속초는 이미 끝났습니다</a></li><li><a href="#sec-9">7. 설악산 케이블카 — 온라인 예매가 아예 없습니다</a></li><li><a href="#sec-10">8. 클룩에서 미리 사 두면 좋은 것 — 공항철도와 강릉·설악</a></li><li class="toc-sub"><a href="#sec-11">① AREX 인천공항 공항철도 (서울역 이동용)</a></li><li class="toc-sub"><a href="#sec-12">② 강릉 아르떼뮤지엄 — 겨울 실내 코스</a></li><li class="toc-sub"><a href="#sec-13">③ 강릉 1일 투어 (BTS·도깨비 촬영지·설악산)</a></li><li class="toc-sub"><a href="#sec-14">④ 서울 설악산 케이블카 &amp; 도깨비 촬영지 프라이빗 일일 투어</a></li><li><a href="#sec-15">9. 정리 — 오늘 결정할 세 가지</a></li><li class="toc-sub"><a href="#sec-16">함께 보면 좋은 글</a></li><li><a href="#sec-17">출처</a></li></ol>
+        </nav>
+        <div class="rail-cta">
+          <h4>주차요금, 미리 계산해 두세요</h4>
+          <p>출차 시각만 넣으면 인천공항·운서역 요금과 감면액이 바로 나옵니다.</p>
+          <a class="btn-pri" href="../parking-calculator.html">주차요금 계산하기</a>
+          <a class="rail-link" href="../deadline.html">마감 캘린더 보기 →</a>
+        </div>
       </aside>
-      <nav class="prev-next" aria-label="이전·다음 글"><a class="pn-prev" href="../posts/2026-12-05-yeongjong-jobs-alba-tide-events-guide.html"><span>최신 글</span>영종도 채용·주부알바 6곳·12월6일 소무의도 물때·무료 기프티콘</a><a class="pn-next" href="../posts/2026-12-05-incheon-airport-to-busan-transport-klook.html"><span>이전 글</span>인천공항 부산 가는 법 KTX 고속버스 비교·클룩 할인 티켓</a></nav>
-    </article>
+    </div>
   </div>
   </main>
 
@@ -387,6 +414,34 @@
         }
       });
     });
+
+    // 글 상세 목차: 모바일 접기/펴기 + 읽는 위치 표시
+    document.querySelectorAll('[data-toc-toggle]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var box = document.getElementById(btn.getAttribute('aria-controls'));
+        if (!box) { return; }
+        var open = box.hasAttribute('hidden');
+        if (open) { box.removeAttribute('hidden'); } else { box.setAttribute('hidden', ''); }
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    });
+
+    var tocLinks = Array.prototype.slice.call(document.querySelectorAll('[data-toc] a[href^="#"]'));
+    var headings = tocLinks.map(function (a) {
+      return document.getElementById(a.getAttribute('href').slice(1));
+    });
+    if (tocLinks.length && 'IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) { return; }
+          var id = entry.target.id;
+          tocLinks.forEach(function (a) {
+            a.classList.toggle('on', a.getAttribute('href') === '#' + id);
+          });
+        });
+      }, { rootMargin: '-96px 0px -70% 0px', threshold: 0 });
+      headings.forEach(function (h) { if (h) { io.observe(h); } });
+    }
   })();
   </script>
 </body>

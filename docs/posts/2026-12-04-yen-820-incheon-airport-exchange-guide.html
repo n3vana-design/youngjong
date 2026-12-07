@@ -25,17 +25,19 @@
   <meta name="twitter:title" content="엔화 820원대 최저, 인천공항 환전 10만 엔 1만 4,360원 차이 — 영종인포">
   <meta name="twitter:description" content="원·엔 환율이 100엔당 820원대로 19년 만에 최저입니다. 인천공항 창구에서 그냥 바꾸면 10만 엔에 1만 2,924원을 더 냅니다. 앱 90% 우대·트래블카드와 비교하고 제2터미널 24시간 환전소까지 영종인포가 정리했습니다.">
   <meta name="twitter:image" content="https://yeongjonginfo.com/static/og/v2/life.png">
-  <meta name="theme-color" content="#090B0E">
+  <meta name="theme-color" content="#ffffff">
 
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/static/icon-512.png" sizes="512x512" type="image/png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/static/apple-touch-icon.png">
-  <link rel="stylesheet" href="../static/style.css">
+  <link rel="apple-touch-icon" sizes="180x180" href="/static/apple-touch-icon.png?v=2">
+  <link rel="stylesheet" href="../static/style.css?v=3">
   <link rel="alternate" type="application/atom+xml" title="영종인포 새 글 피드" href="../feed.xml">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&family=Noto+Sans+KR:wght@400;500;700;800;900&family=Noto+Serif+KR:wght@600;700;900&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- 애드센스 사이트 소유 확인용 메타 태그가 필요하면 이 아래에 넣으세요. -->
     <meta property="article:published_time" content="2026-12-04T09:00:00+09:00">
@@ -56,6 +58,7 @@
   <div class="topbar">
     <div class="wrap topbar-inner">
       <span class="tb-date" data-today>—</span>
+      <span class="tb-sep" aria-hidden="true"></span>
       <div class="tb-ticker"><b>마감 임박</b><span class="tb-item" data-until="2026-12-15"><a href="../posts/2026-12-02-drt-naming-christmas-lights.html">영종구 DRT 이름 공모 12월 15일까지…</a></span><i>·</i><span class="tb-item" data-until="2026-12-16"><a href="../posts/2026-12-02-yeongjong-legal-tax-counseling-culture.html">영종구 무료 법률·세무상담 12월 16일…</a></span><i>·</i><span class="tb-item" data-until="2026-12-31"><a href="../posts/2026-12-02-yeongjong-winter-sea-fishing-guide.html">영종도 겨울 바다낚시 12월 가이드…</a></span></div>
       <div class="tb-right">
         <span class="tb-weather" data-today-weather hidden></span>
@@ -67,10 +70,17 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="../index.html" aria-label="영종인포 홈">
-        <span class="brand-mark" aria-hidden="true">YJ</span>
+        <svg class="brand-mark" viewBox="0 0 512 512" aria-hidden="true" focusable="false">
+          <rect width="512" height="512" rx="104" fill="#090B0E"/>
+          <circle cx="256" cy="256" r="190" fill="none" stroke="#14B8A6" stroke-width="15"/>
+          <circle cx="388" cy="119.3" r="17" fill="#14B8A6"/>
+          <g fill="#FFFFFF">
+            <g transform="translate(142.34 320.00) scale(0.085938 -0.085938)"><path d="M601 0L601 518L46 1490L521 1490L736 1040Q756 999 772 957Q789 915 804 868Q833 963 868 1040L1069 1490L1542 1490L1003 518L1003 0Z"/></g>
+            <g transform="translate(271.81 320.00) scale(0.085938 -0.085938)"><path d="M586 -20Q324 -20 182 106Q40 232 40 466L40 559L444 559L444 458Q444 294 586 294Q726 294 726 460L726 1490L1124 1490L1124 468Q1124 233 984 106Q845 -20 586 -20Z"/></g>
+          </g>
+        </svg>
         <span class="brand-text">
           <strong>영종인포</strong>
-          <small>영종구·인천 생활소식과 지원금을 한곳에</small>
         </span>
       </a>
       <nav class="nav" id="site-nav" aria-label="주요 메뉴">
@@ -82,7 +92,7 @@
           <a href="../deadline.html">마감</a>
       </nav>
       <div class="header-tools">
-        <a class="btn-search" href="../search.html"><span aria-hidden="true">🔍</span>검색</a><a class="btn-calc" href="../parking-calculator.html"><span aria-hidden="true">🧮</span>주차 계산기</a>
+        <a class="tool-btn" href="../search.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.6"/><path d="M16 16l4.6 4.6"/></svg><span>검색</span></a><a class="tool-btn tool-btn-calc" href="../parking-calculator.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="4.5" y="2.8" width="15" height="18.4" rx="2.4"/><rect x="7.6" y="5.8" width="8.8" height="3.4" rx="1"/><path d="M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01M16 17h.01"/></svg><span>주차 계산기</span></a>
         <div class="lang-switch" role="group" aria-label="언어 선택"><a href="2026-12-04-yen-820-incheon-airport-exchange-guide.html" lang="ko" hreflang="ko" aria-current="true">KR</a><a href="../en/index.html" lang="en" hreflang="en">EN</a></div>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="메뉴 열기">
           <i aria-hidden="true"></i>
@@ -92,45 +102,49 @@
   </header>
 
   <main id="main">
+  <section class="post-hero">
+    <div class="wrap">
+      <nav class="crumb" aria-label="위치">
+        <a href="../index.html">홈</a>
+        <span class="sep" aria-hidden="true">›</span>
+        <a href="../category/life.html">생활소식</a>
+        <span class="sep" aria-hidden="true">›</span>
+        <span class="cur">엔화 820원대 최저, 인천공항…</span>
+      </nav>
+      <h1>엔화 820원대 최저, 인천공항 환전 10만 엔 1만 4,360원 차이</h1>
+      <p class="lead">원·엔 환율이 100엔당 820원대로 19년 만에 최저입니다. 인천공항 창구에서 그냥 바꾸면 10만 엔에 1만 2,924원을 더 냅니다. 앱 90% 우대·트래블카드와 비교하고 제2터미널 24시간 환전소까지 영종인포가 정리했습니다.</p>
+      <div class="badges"><span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.2 18 20 6.5"/></svg>확인일 2026.12.04</span><span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 7v5l3.2 2"/><circle cx="12" cy="12" r="9"/></svg>13분 읽기</span></div>
+      <div class="byline"><span class="av" aria-hidden="true">영</span><b>영종인포 편집부</b><span class="dot" aria-hidden="true"></span><span>2026년 12월 4일 (금) 기준 확인</span></div>
+    </div>
+  </section>
   <div class="wrap">
-    <nav class="breadcrumb" aria-label="위치">
-      <a href="../index.html">홈</a>
-      <span aria-hidden="true">›</span>
-      <a href="../category/life.html">생활소식</a>
-    </nav>
-    <article class="post">
-      <header class="post-head">
-        <div class="card-cats"><a class="chip chip-life" href="../category/life.html">생활소식</a><a class="chip chip-benefits" href="../category/benefits.html">지원금·혜택</a></div>
-        <h1>엔화 820원대 최저, 인천공항 환전 10만 엔 1만 4,360원 차이</h1>
-        <p class="post-summary">원·엔 환율이 100엔당 820원대로 19년 만에 최저입니다. 인천공항 창구에서 그냥 바꾸면 10만 엔에 1만 2,924원을 더 냅니다. 앱 90% 우대·트래블카드와 비교하고 제2터미널 24시간 환전소까지 영종인포가 정리했습니다.</p>
-        <div class="post-meta">
-          <time datetime="2026-12-04">2026년 12월 4일 (금)</time>
-          <span>읽기 약 13분</span>
-          <span>확인일 2026-12-04</span>
-        </div>
-        <dl class="fact-card">
-          <div><dt>분야</dt><dd>생활소식</dd></div><div><dt>최초 발행</dt><dd><time datetime="2026-12-04">2026.12.04</time></dd></div><div><dt>최종 확인</dt><dd><time datetime="2026-12-04">2026.12.04</time></dd></div><div><dt>분량</dt><dd>약 13분</dd></div>
-          
-        </dl>
+    <div class="post-layout">
+      <article class="post">
         <section class="key-summary" aria-label="3줄 핵심 요약">
           <div class="key-summary-head">
-            <p class="key-summary-title">3줄 핵심 요약</p>
-            <button type="button" class="copy-btn" data-copy="key-summary">요약 복사</button>
+            <p class="key-summary-title">요약</p>
+            <button type="button" class="copy-btn" data-copy="key-summary">복사</button>
           </div>
+          <h2 class="key-summary-h">3줄 핵심 요약</h2>
           <ul><li>12월 3일 원·엔 재정환율은 100엔당 820.53원 마감(장중 819.92원). 2007년 9월 이후 19년 3개월 만의 최저입니다</li><li>하나은행 12월 3일 고시 기준 10만 엔은 공항 창구 835,360원, 앱 90% 우대 822,436원, 트래블카드 821,000원. 최대 1만 4,360원 차이입니다</li><li>인천공항 제2터미널은 24시간 환전소가 3곳(3층 국민은행 4·5번 출입구 사이, 1층 우리은행 7번 출입구, 3층 면세지역 249번 게이트)입니다</li></ul>
         </section>
-      </header>
+        <dl class="fact-card"><div><dt>분야</dt><dd>생활소식</dd></div><div><dt>발행</dt><dd><time datetime="2026-12-04">2026.12.04</time></dd></div><div><dt>확인</dt><dd><time datetime="2026-12-04">2026.12.04</time></dd></div><div><dt>분량</dt><dd>약 13분</dd></div></dl>
+      <div class="toc-mobile">
+        <button class="toc-toggle" type="button" data-toc-toggle aria-expanded="false" aria-controls="toc-box">
+          <span>목차</span><b>12개</b>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="toc-box" id="toc-box" hidden>
+          <ol><li><a href="#sec-1">지금 엔화, 얼마나 싼 건가요?</a></li><li class="toc-sub"><a href="#sec-2">지금이 바닥인가요?</a></li><li><a href="#sec-3">공항 창구에서 바꾸면 왜 손해인가요?</a></li><li><a href="#sec-4">방법 세 가지, 뭐가 다른가요?</a></li><li class="toc-sub"><a href="#sec-5">은행별 우대율은 얼마인가요?</a></li><li><a href="#sec-6">인천공항 어디서 받나요? — 제2터미널 기준</a></li><li><a href="#sec-7">트래블카드, 820원대에 미리 채워 두기</a></li><li><a href="#sec-8">실전 조합 — 3박 4일, 10만 엔이면</a></li><li><a href="#sec-9">영종구에 살면 오히려 유리합니다</a></li><li><a href="#sec-10">자주 걸리는 것들</a></li><li class="toc-sub"><a href="#sec-11">함께 보면 좋은 글</a></li><li><a href="#sec-12">출처</a></li></ol>
+        </div>
+      </div>
         <!-- ===== 애드센스 광고 슬롯: 본문 상단 =====
              애드센스 승인 후 아래 주석 안에 광고 단위 코드를 붙여넣으세요.
              <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
                   data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
              <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
         ===== 애드센스 광고 슬롯 끝 ===== -->
-        <nav class="toc" aria-label="글 목차">
-          <p class="toc-title">목차</p>
-          <ol><li><a href="#sec-1">지금 엔화, 얼마나 싼 건가요?</a></li><li class="toc-sub"><a href="#sec-2">지금이 바닥인가요?</a></li><li><a href="#sec-3">공항 창구에서 바꾸면 왜 손해인가요?</a></li><li><a href="#sec-4">방법 세 가지, 뭐가 다른가요?</a></li><li class="toc-sub"><a href="#sec-5">은행별 우대율은 얼마인가요?</a></li><li><a href="#sec-6">인천공항 어디서 받나요? — 제2터미널 기준</a></li><li><a href="#sec-7">트래블카드, 820원대에 미리 채워 두기</a></li><li><a href="#sec-8">실전 조합 — 3박 4일, 10만 엔이면</a></li><li><a href="#sec-9">영종구에 살면 오히려 유리합니다</a></li><li><a href="#sec-10">자주 걸리는 것들</a></li><li class="toc-sub"><a href="#sec-11">함께 보면 좋은 글</a></li><li><a href="#sec-12">출처</a></li></ol>
-        </nav>
-      <div class="post-body">
+        <div class="post-body">
 <p>엔화가 820원대까지 내려왔다는 뉴스, 보셨죠? &quot;이번에 일본 한 번 다녀올까&quot; 싶으면서도, 막상 공항 가서 환전 창구에 줄 서면 그 싸진 값이 반쯤 사라집니다.</p>
 <p>답부터 말하면 이렇습니다. 같은 날 같은 엔화라도 <strong>어디서 어떻게 바꾸느냐에 따라 10만 엔에 1만 4천 원</strong>이 갈립니다. 금액의 1.7%입니다.</p>
 <p>그 1.7%는 환율이 오르내려서 생기는 차이가 아닙니다. 은행이 붙이는 환전 수수료를 <strong>앱으로 미리 신청해서 깎느냐, 공항 창구에서 그냥 내느냐</strong>의 차이입니다. 오늘은 그 계산을 숫자로 다 보여 드리겠습니다.</p>
@@ -139,7 +153,7 @@
 <p>12월 3일 서울 외환시장에서 원·엔 재정환율은 100엔당 <strong>820.53원</strong>에 마감했습니다. 장중에는 819.92원까지 내려갔습니다. 2007년 9월 12일(818.49원) 이후 19년 3개월 만의 최저입니다.</p>
 <p>같은 날 원·달러 환율도 1,321.3원으로 2024년 10월 이후 가장 낮았습니다. 원화는 반도체 수출 호조로 강세인데, 엔화는 일본의 무역적자와 미·일 금리 차이로 약세가 이어지면서 벌어진 일입니다.</p>
 <p>숫자로 체감해 보면 이렇습니다.</p>
-<div class="table-wrap"><table><thead><tr><th>시점</th><th>100엔당</th><th>10만 엔</th></tr></thead><tbody><tr><td>2026년 초</td><td>918.61원</td><td>918,610원</td></tr><tr><td>2026년 11월 30일</td><td>829.19원</td><td>829,190원</td></tr><tr><td>2026년 12월 3일</td><td>820.53원</td><td>820,530원</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>시점</th><th>100엔당</th><th>10만 엔</th></tr></thead><tbody><tr><td data-label="시점">2026년 초</td><td data-label="100엔당">918.61원</td><td data-label="10만 엔">918,610원</td></tr><tr><td data-label="시점">2026년 11월 30일</td><td data-label="100엔당">829.19원</td><td data-label="10만 엔">829,190원</td></tr><tr><td data-label="시점">2026년 12월 3일</td><td data-label="100엔당">820.53원</td><td data-label="10만 엔">820,530원</td></tr></tbody></table></div>
 <p>올해 초에 10만 엔을 바꿨다면 91만 8천 원, 지금은 82만 원입니다. 1년 새 10만 원 가까이 싸졌습니다.</p>
 <h3 id="sec-2">지금이 바닥인가요?</h3>
 <p>그건 아무도 모릅니다. iM증권 박상현 연구위원은 &quot;원·엔 환율의 700원대 진입 가능성도 배제할 수 없다&quot;고 했고, 동시에 &quot;미·일 추가 외환시장 개입으로 일시 반등할 수 있지만 반등폭은 제한적&quot;이라고 봤습니다.</p>
@@ -148,18 +162,18 @@
 <h2 id="sec-3">공항 창구에서 바꾸면 왜 손해인가요?</h2>
 <p>은행 환율표에는 같은 엔화가 다섯 줄로 나옵니다. 여행자가 보는 건 딱 두 줄, <strong>현찰 살 때</strong>와 <strong>현찰 팔 때</strong>입니다.</p>
 <p>12월 3일 하나은행 고시(216회차)를 보겠습니다.</p>
-<div class="table-wrap"><table><thead><tr><th>구분</th><th>100엔당</th><th>언제 적용되나</th></tr></thead><tbody><tr><td>매매기준율</td><td>821.00원</td><td>기준값. 뉴스에 나오는 환율과 비슷</td></tr><tr><td>현찰 살 때</td><td>835.36원</td><td>원화로 엔화 현금을 살 때</td></tr><tr><td>현찰 팔 때</td><td>806.64원</td><td>남은 엔화를 원화로 바꿀 때</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>구분</th><th>100엔당</th><th>언제 적용되나</th></tr></thead><tbody><tr><td data-label="구분">매매기준율</td><td data-label="100엔당">821.00원</td><td data-label="언제 적용되나">기준값. 뉴스에 나오는 환율과 비슷</td></tr><tr><td data-label="구분">현찰 살 때</td><td data-label="100엔당">835.36원</td><td data-label="언제 적용되나">원화로 엔화 현금을 살 때</td></tr><tr><td data-label="구분">현찰 팔 때</td><td data-label="100엔당">806.64원</td><td data-label="언제 적용되나">남은 엔화를 원화로 바꿀 때</td></tr></tbody></table></div>
 <p>매매기준율 821원과 현찰 살 때 835.36원의 차이, <strong>14.36원</strong>이 환전 수수료입니다. 비율로는 1.75%입니다. 은행이 현찰을 보관·수송하는 비용을 여기에 얹는 구조라, 어느 은행이든 엔화·달러는 1.75% 선입니다.</p>
 <p>문제는 <strong>공항 창구에서 바로 바꾸면 이 14.36원을 고스란히 다 낸다</strong>는 것입니다. 은행연합회도 인천공항지점은 운영비 때문에 일반 영업점과 다른 환전수수료율이 적용된다고 안내합니다.</p>
 <p>반대로 은행 앱으로 미리 신청하면 이 수수료를 80~90% 깎아 줍니다. 100%를 깎는 카드도 있습니다. &quot;환율 우대 90%&quot;라는 말이 엔화가 90% 싸진다는 뜻이 아니라, <strong>이 14.36원 중 90%를 빼준다</strong>는 뜻입니다.</p>
 <blockquote><p><strong>👉 지금 할 일:</strong> 거래 은행 앱에서 엔화 환전 화면을 열어 &#x27;적용 환율&#x27;이 821원대인지 835원대인지 확인하기. 835원대면 우대가 안 붙은 것입니다.</p></blockquote>
 <h2 id="sec-4">방법 세 가지, 뭐가 다른가요?</h2>
-<div class="table-wrap"><table><thead><tr><th>구분</th><th>우대율</th><th>10만 엔 실부담</th><th>수령·사용</th></tr></thead><tbody><tr><td>① 공항 창구 현장 환전</td><td>0%</td><td>835,360원</td><td>줄 서서 즉시</td></tr><tr><td>② 은행 앱 사전 신청 → 공항 수령</td><td>80~90%</td><td>822,436~823,872원</td><td>신청 후 지정 수령점·무인 환전기</td></tr><tr><td>③ 트래블카드(트래블로그·트래블월렛·토스뱅크)</td><td>100%</td><td>821,000~822,806원</td><td>일본 현지 결제·ATM 인출</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>구분</th><th>우대율</th><th>10만 엔 실부담</th><th>수령·사용</th></tr></thead><tbody><tr><td data-label="구분">① 공항 창구 현장 환전</td><td data-label="우대율">0%</td><td data-label="10만 엔 실부담">835,360원</td><td data-label="수령·사용">줄 서서 즉시</td></tr><tr><td data-label="구분">② 은행 앱 사전 신청 → 공항 수령</td><td data-label="우대율">80~90%</td><td data-label="10만 엔 실부담">822,436~823,872원</td><td data-label="수령·사용">신청 후 지정 수령점·무인 환전기</td></tr><tr><td data-label="구분">③ 트래블카드(트래블로그·트래블월렛·토스뱅크)</td><td data-label="우대율">100%</td><td data-label="10만 엔 실부담">821,000~822,806원</td><td data-label="수령·사용">일본 현지 결제·ATM 인출</td></tr></tbody></table></div>
 <p>②와 ③의 차이는 10만 엔에 <strong>1,400~2,800원</strong>입니다. 90% 우대와 100% 우대의 차이는 크지 않습니다. 정작 큰 차이는 ①과 ② 사이에 있습니다. <strong>1만 2,924원</strong>입니다.</p>
 <p>그래서 결론은 이렇게 정리됩니다. 공항 창구에서 그냥 바꾸는 것만 피하면 90%는 이미 챙긴 것이고, 100%는 그 위에 커피 한 잔 값입니다.</p>
 <h3 id="sec-5">은행별 우대율은 얼마인가요?</h3>
 <p>2026년 11월 각 은행 앱 안내 기준입니다. 우대율은 이벤트에 따라 자주 바뀌니, 신청 화면에 뜨는 숫자가 최종입니다.</p>
-<div class="table-wrap"><table><thead><tr><th>은행(앱)</th><th>엔화 최대 우대</th><th>수령 장소</th></tr></thead><tbody><tr><td>신한은행 쏠편한 환전</td><td>90% (로그인) / 70% (비로그인)</td><td>영업점, 외화 ATM</td></tr><tr><td>KB국민은행 KB스타뱅킹</td><td>80% (로그인) / 70% (비로그인)</td><td>전 지점, 인천공항 환전소, 외화 ATM</td></tr><tr><td>하나은행 하나원큐 환전지갑</td><td>80%</td><td>전 지점, 인천공항 1·2터미널</td></tr><tr><td>우리은행 우리WON뱅킹 환전주머니</td><td>최대 75% (기본 50%, 이벤트 90%)</td><td>지점, 인천공항 환전소</td></tr><tr><td>NH농협 올원뱅크</td><td>최대 90% (앱 환전)</td><td>농협 지점</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>은행(앱)</th><th>엔화 최대 우대</th><th>수령 장소</th></tr></thead><tbody><tr><td data-label="은행(앱)">신한은행 쏠편한 환전</td><td data-label="엔화 최대 우대">90% (로그인) / 70% (비로그인)</td><td data-label="수령 장소">영업점, 외화 ATM</td></tr><tr><td data-label="은행(앱)">KB국민은행 KB스타뱅킹</td><td data-label="엔화 최대 우대">80% (로그인) / 70% (비로그인)</td><td data-label="수령 장소">전 지점, 인천공항 환전소, 외화 ATM</td></tr><tr><td data-label="은행(앱)">하나은행 하나원큐 환전지갑</td><td data-label="엔화 최대 우대">80%</td><td data-label="수령 장소">전 지점, 인천공항 1·2터미널</td></tr><tr><td data-label="은행(앱)">우리은행 우리WON뱅킹 환전주머니</td><td data-label="엔화 최대 우대">최대 75% (기본 50%, 이벤트 90%)</td><td data-label="수령 장소">지점, 인천공항 환전소</td></tr><tr><td data-label="은행(앱)">NH농협 올원뱅크</td><td data-label="엔화 최대 우대">최대 90% (앱 환전)</td><td data-label="수령 장소">농협 지점</td></tr></tbody></table></div>
 <p>은행마다 80~90%로 갈리는데, 10만 엔 기준 차이는 <strong>1,436원</strong>입니다. 은행을 고르느라 반나절 쓰는 것보다, <strong>우대가 붙은 채로 신청했는지</strong>가 훨씬 중요합니다.</p>
 <p>주의할 점이 세 가지 있습니다.</p>
 <ul><li><strong>본인만 받을 수 있습니다.</strong> 대리 수령은 안 되고, 신분증이 필요합니다.</li><li><strong>공항 수령은 보안검색 전에 끝내야 합니다.</strong> 검색대를 지나면 일반지역으로 돌아올 수 없습니다.</li><li><strong>창구 수령은 신청 다음 날부터인 경우가 많습니다.</strong> 출국 당일 바로 받으려면 무인 환전기(외화 ATM) 쪽이 낫습니다.</li></ul>
@@ -175,11 +189,11 @@
 <blockquote><p><strong>👉 지금 할 일:</strong> 출발 시각이 22시 이후라면, 앱에서 24시간 운영 수령점으로 지정했는지 다시 보기.</p></blockquote>
 <h2 id="sec-7">트래블카드, 820원대에 미리 채워 두기</h2>
 <p>여행 경비를 카드로 쓰는 비중이 크다면, 트래블카드가 가장 쌉니다. 엔화를 앱에서 100% 우대 환율로 충전해 두고, 일본에서는 그 잔액으로 결제하거나 ATM에서 인출하는 방식입니다. 충전해 두면 그 환율로 고정되니, 820원대에 미리 담아 두는 의미도 있습니다.</p>
-<div class="table-wrap"><table><thead><tr><th>항목</th><th>트래블로그(하나카드)</th><th>트래블월렛</th><th>토스뱅크 외화통장</th></tr></thead><tbody><tr><td>엔화 환전 수수료</td><td>100% 무료(상시)</td><td>0%</td><td>100% 우대(살 때·팔 때)</td></tr><tr><td>국제 브랜드</td><td>Mastercard</td><td>Visa</td><td>토스뱅크 체크카드</td></tr><tr><td>일본 ATM 기기 수수료 면제</td><td>세븐뱅크</td><td>이온뱅크(이온몰·맥스밸류·미니스톱)</td><td>없음(현지 부과분 별도)</td></tr><tr><td>카드사 인출 수수료</td><td>면제(외화 하나머니 결제)</td><td>월 500달러까지 무료, 초과 2%</td><td>월 5회 또는 700달러까지 무료</td></tr><tr><td>인출 한도</td><td>일 6,000·월 10,000달러</td><td>1회 400·일 1,000·월 2,000달러</td><td>한도 내</td></tr><tr><td>남은 돈 원화 환급</td><td>수수료 1%</td><td>별도 수수료 없음</td><td>수수료 없음</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>항목</th><th>트래블로그(하나카드)</th><th>트래블월렛</th><th>토스뱅크 외화통장</th></tr></thead><tbody><tr><td data-label="항목">엔화 환전 수수료</td><td data-label="트래블로그(하나카드)">100% 무료(상시)</td><td data-label="트래블월렛">0%</td><td data-label="토스뱅크 외화통장">100% 우대(살 때·팔 때)</td></tr><tr><td data-label="항목">국제 브랜드</td><td data-label="트래블로그(하나카드)">Mastercard</td><td data-label="트래블월렛">Visa</td><td data-label="토스뱅크 외화통장">토스뱅크 체크카드</td></tr><tr><td data-label="항목">일본 ATM 기기 수수료 면제</td><td data-label="트래블로그(하나카드)">세븐뱅크</td><td data-label="트래블월렛">이온뱅크(이온몰·맥스밸류·미니스톱)</td><td data-label="토스뱅크 외화통장">없음(현지 부과분 별도)</td></tr><tr><td data-label="항목">카드사 인출 수수료</td><td data-label="트래블로그(하나카드)">면제(외화 하나머니 결제)</td><td data-label="트래블월렛">월 500달러까지 무료, 초과 2%</td><td data-label="토스뱅크 외화통장">월 5회 또는 700달러까지 무료</td></tr><tr><td data-label="항목">인출 한도</td><td data-label="트래블로그(하나카드)">일 6,000·월 10,000달러</td><td data-label="트래블월렛">1회 400·일 1,000·월 2,000달러</td><td data-label="토스뱅크 외화통장">한도 내</td></tr><tr><td data-label="항목">남은 돈 원화 환급</td><td data-label="트래블로그(하나카드)">수수료 1%</td><td data-label="트래블월렛">별도 수수료 없음</td><td data-label="토스뱅크 외화통장">수수료 없음</td></tr></tbody></table></div>
 <p>여기서 자주 걸리는 부분이 <strong>ATM 기기 수수료</strong>입니다. 카드사가 인출 수수료를 면제해도 ATM을 운영하는 회사가 따로 받는 돈은 내야 합니다.</p>
 <p>예를 들어 트래블월렛(Visa)으로 세븐일레븐의 세븐뱅크 ATM에서 뽑으면 1만 엔 이하는 110엔, 1만 엔 초과는 220엔이 붙습니다. 트래블월렛은 이온뱅크 ATM을 써야 기기 수수료가 면제됩니다. 반대로 트래블로그(Mastercard)는 세븐뱅크 ATM 기기 수수료가 면제됩니다.</p>
 <p>10만 엔을 한 번에 뽑는다고 계산해 보면 이렇습니다.</p>
-<div class="table-wrap"><table><thead><tr><th>방법</th><th>100엔당 실질</th><th>10만 엔</th></tr></thead><tbody><tr><td>공항 창구 현장</td><td>835.36원</td><td>835,360원</td></tr><tr><td>앱 80% 우대</td><td>823.87원</td><td>823,872원</td></tr><tr><td>앱 90% 우대</td><td>822.44원</td><td>822,436원</td></tr><tr><td>트래블로그 + 세븐뱅크</td><td>821.00원</td><td>821,000원</td></tr><tr><td>트래블월렛 + 세븐뱅크 1회</td><td>821.00원 + 220엔</td><td>822,806원</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>방법</th><th>100엔당 실질</th><th>10만 엔</th></tr></thead><tbody><tr><td data-label="방법">공항 창구 현장</td><td data-label="100엔당 실질">835.36원</td><td data-label="10만 엔">835,360원</td></tr><tr><td data-label="방법">앱 80% 우대</td><td data-label="100엔당 실질">823.87원</td><td data-label="10만 엔">823,872원</td></tr><tr><td data-label="방법">앱 90% 우대</td><td data-label="100엔당 실질">822.44원</td><td data-label="10만 엔">822,436원</td></tr><tr><td data-label="방법">트래블로그 + 세븐뱅크</td><td data-label="100엔당 실질">821.00원</td><td data-label="10만 엔">821,000원</td></tr><tr><td data-label="방법">트래블월렛 + 세븐뱅크 1회</td><td data-label="100엔당 실질">821.00원 + 220엔</td><td data-label="10만 엔">822,806원</td></tr></tbody></table></div>
 <div class="callout callout-note"><p class="callout-title">ATM 화면에서 &#x27;원화로 결제&#x27;를 고르지 마세요</p><p>일본 ATM에서 카드로 현금을 뽑을 때 &quot;KRW로 환산하시겠습니까?&quot; 같은 화면이 뜨는 경우가 있습니다. 그건 현지 ATM이 원화로 바꿔 주는 서비스(DCC)이고, 환율이 불리합니다. <strong>엔화(JPY) 결제</strong>를 고르세요.</p></div>
 <blockquote><p><strong>👉 지금 할 일:</strong> 쓰는 카드가 트래블로그·트래블월렛·토스뱅크 중 어느 쪽인지 확인하고, 앱에서 엔화 충전 한도와 ATM 인출 한도 보기.</p></blockquote>
 <h2 id="sec-8">실전 조합 — 3박 4일, 10만 엔이면</h2>
@@ -208,17 +222,30 @@
 <h2 id="sec-12">출처</h2>
 <ul><li>기사: 한국경제 2026년 12월 3일 「원·엔 환율 820원…19년여 만에 최저」: <a href="https://www.hankyung.com/article/2026120382161">https://www.hankyung.com/article/2026120382161</a></li><li>기사: 연합뉴스 2026년 12월 3일 「원/엔 환율 한때 820원선 밑으로…연일 19년 만에 최저치 경신」: <a href="https://www.yna.co.kr/view/AKR20261203150700002">https://www.yna.co.kr/view/AKR20261203150700002</a></li><li>기사: 뉴시스 2026년 12월 4일 「820원대 원·엔 환율 19년만에 &#x27;최저&#x27;…&quot;당분간 엔화 약세 불가피&quot;」: <a href="https://www.newsis.com/view/NISX20261204_0003895769">https://www.newsis.com/view/NISX20261204_0003895769</a></li><li>기사: 서울신문 2026년 12월 3일 「원달러 환율 2년 2개월 만에 최저…원엔도 19년 만 가장 낮아」: <a href="https://seoul.co.kr/news/economy/finance/2026/12/03/20261203500248">https://seoul.co.kr/news/economy/finance/2026/12/03/20261203500248</a></li><li>하나은행 외국환 고시환율 2026년 12월 3일 12시 21분(216회차): <a href="https://www.kebhana.com/cont/mall/mall08/mall0805/mall080501/index.jsp">https://www.kebhana.com/cont/mall/mall08/mall0805/mall080501/index.jsp</a></li><li>한국은행 경제통계시스템(ECOS) 주요국 통화의 대원화환율: <a href="https://ecos.bok.or.kr">https://ecos.bok.or.kr</a></li><li>인천국제공항 누리집, 편의·공공시설 금융/보험(제2여객터미널): <a href="https://www.airport.kr/ap_ko/1008/subview.do?srchTerminalId=P03">https://www.airport.kr/ap_ko/1008/subview.do?srchTerminalId=P03</a></li><li>우리은행, 공항영업점 안내(인천공항 제1·2터미널 환전소 운영시간): <a href="https://sbiz.wooribank.com/biz/Dream?withyou=CMBRH0004">https://sbiz.wooribank.com/biz/Dream?withyou=CMBRH0004</a></li><li>하나카드, 트래블로그 소개(엔화 상시 무료환전·ATM 인출 한도·환급 수수료): <a href="https://app.hanamembership.com/gw/gsp/gSP002m.do">https://app.hanamembership.com/gw/gsp/gSP002m.do</a></li><li>트래블월렛 고객센터, 해외 ATM 출금 한도·수수료 안내: <a href="https://www.travel-wallet.com">https://www.travel-wallet.com</a></li><li>토스뱅크, 외화통장 안내(환율 우대 100%·ATM 수수료 면제 조건): <a href="https://www.tossbank.com/product-service/fx/account">https://www.tossbank.com/product-service/fx/account</a></li><li>토스뱅크, 체크카드 혜택(해외 ATM 출금 수수료 면제 한도): <a href="https://www.tossbank.com/card/benefits">https://www.tossbank.com/card/benefits</a></li></ul>
 <p><strong>확인일: 2026년 12월 4일.</strong> 환율은 12월 3일 마감값과 하나은행 고시를 기준으로 계산했고, 실제 적용 환율은 신청 시점의 고시 회차에 따라 달라집니다. 우대율과 ATM 수수료는 이벤트로 자주 바뀌니, 환전 전에 각 은행·카드 앱의 신청 화면에서 다시 확인하세요. 영종인포는 은행 고시와 카드사 안내를 대조해 정리합니다.</p>
-      </div>
-      <div class="post-foot">
-        <p class="post-foot-note">이 글은 2026년 12월 4일 (금) 기준으로 공개된 자료를 확인해 정리했습니다. 일정·영업시간은 사정으로 바뀔 수 있으니 방문 전에 확인하세요.</p>
-        <div class="post-tags"><span class="tag">#엔화환율</span><span class="tag">#원엔환율</span><span class="tag">#인천공항환전</span><span class="tag">#모바일환전</span><span class="tag">#트래블로그</span><span class="tag">#트래블월렛</span><span class="tag">#일본여행</span><span class="tag">#환전수수료</span></div>
-      </div>
-      <aside class="related">
-        <h2 class="side-title">함께 읽으면 좋은 글</h2>
-        <ul><li><a href="../posts/2026-12-05-yeongjong-jobs-alba-tide-events-guide.html">영종도 채용·주부알바 6곳·12월6일 소무의도 물때·무료 기프티콘</a><span>2026년 12월 5일 (토) · 생활소식</span></li><li><a href="../posts/2026-12-08-incheon-airport-t2-duty-free-pickup-location.html">인천공항 T2 면세품 인도장, 3층이 아니라 2층입니다 — 274·225번 게이트 에스컬레이터 내려가는 길</a><span>2026년 12월 8일 (화) · 교통·공고</span></li><li><a href="../posts/2026-12-07-strong-wind-flight-cancellation-compensation.html">강풍 비행기 결항 보상, 항공사 0원일 때 돈 받는 3곳</a><span>2026년 12월 7일 (월) · 교통·공고</span></li><li><a href="../posts/2026-12-07-incheon-airport-coat-storage-fee.html">인천공항 외투보관 T1·T2 3박4일 1만원, KE 탑승권이면 0원</a><span>2026년 12월 7일 (월) · 교통·공고</span></li><li><a href="../posts/2026-12-07-car-fine-check-20-percent-discount.html">자동차 과태료 조회 이파인·위택스 3곳, 안 내면 4만원이 7만원</a><span>2026년 12월 7일 (월) · 생활소식</span></li></ul>
+        </div>
+        <div class="post-foot">
+          <p class="post-foot-note">이 글은 2026년 12월 4일 (금) 기준으로 공개된 자료를 확인해 정리했습니다. 일정·영업시간은 사정으로 바뀔 수 있으니 방문 전에 확인하세요.</p>
+          <div class="post-tags"><span class="tag">#엔화환율</span><span class="tag">#원엔환율</span><span class="tag">#인천공항환전</span><span class="tag">#모바일환전</span><span class="tag">#트래블로그</span><span class="tag">#트래블월렛</span><span class="tag">#일본여행</span><span class="tag">#환전수수료</span></div>
+        </div>
+        <aside class="related">
+          <h2 class="side-title">함께 읽으면 좋은 글</h2>
+          <ul><li><a href="../posts/2026-12-05-yeongjong-jobs-alba-tide-events-guide.html">영종도 채용·주부알바 6곳·12월6일 소무의도 물때·무료 기프티콘</a><span>2026년 12월 5일 (토) · 생활소식</span></li><li><a href="../posts/2026-12-08-incheon-airport-t2-duty-free-pickup-location.html">인천공항 T2 면세품 인도장, 3층이 아니라 2층입니다 — 274·225번 게이트 에스컬레이터 내려가는 길</a><span>2026년 12월 8일 (화) · 교통·공고</span></li><li><a href="../posts/2026-12-07-strong-wind-flight-cancellation-compensation.html">강풍 비행기 결항 보상, 항공사 0원일 때 돈 받는 3곳</a><span>2026년 12월 7일 (월) · 교통·공고</span></li><li><a href="../posts/2026-12-07-incheon-airport-coat-storage-fee.html">인천공항 외투보관 T1·T2 3박4일 1만원, KE 탑승권이면 0원</a><span>2026년 12월 7일 (월) · 교통·공고</span></li></ul>
+        </aside>
+        <nav class="prev-next" aria-label="이전·다음 글"><a class="pn-prev" href="../posts/2026-12-05-incheon-airport-t2-arex-timetable-guide.html"><span>최신 글</span>인천공항 T2 공항철도 시간표·직통열차 예매 할인 총정리</a><a class="pn-next" href="../posts/2026-12-04-year-end-tax-checklist.html"><span>이전 글</span>2026 연말정산 12월 체크리스트 — 카드·연금저축·고향사랑기부</a></nav>
+      </article>
+      <aside class="post-rail">
+        <nav class="toc" data-toc aria-label="글 목차">
+          <p class="toc-h">이 글에서</p>
+          <ol><li><a href="#sec-1">지금 엔화, 얼마나 싼 건가요?</a></li><li class="toc-sub"><a href="#sec-2">지금이 바닥인가요?</a></li><li><a href="#sec-3">공항 창구에서 바꾸면 왜 손해인가요?</a></li><li><a href="#sec-4">방법 세 가지, 뭐가 다른가요?</a></li><li class="toc-sub"><a href="#sec-5">은행별 우대율은 얼마인가요?</a></li><li><a href="#sec-6">인천공항 어디서 받나요? — 제2터미널 기준</a></li><li><a href="#sec-7">트래블카드, 820원대에 미리 채워 두기</a></li><li><a href="#sec-8">실전 조합 — 3박 4일, 10만 엔이면</a></li><li><a href="#sec-9">영종구에 살면 오히려 유리합니다</a></li><li><a href="#sec-10">자주 걸리는 것들</a></li><li class="toc-sub"><a href="#sec-11">함께 보면 좋은 글</a></li><li><a href="#sec-12">출처</a></li></ol>
+        </nav>
+        <div class="rail-cta">
+          <h4>주차요금, 미리 계산해 두세요</h4>
+          <p>출차 시각만 넣으면 인천공항·운서역 요금과 감면액이 바로 나옵니다.</p>
+          <a class="btn-pri" href="../parking-calculator.html">주차요금 계산하기</a>
+          <a class="rail-link" href="../deadline.html">마감 캘린더 보기 →</a>
+        </div>
       </aside>
-      <nav class="prev-next" aria-label="이전·다음 글"><a class="pn-prev" href="../posts/2026-12-05-incheon-airport-t2-arex-timetable-guide.html"><span>최신 글</span>인천공항 T2 공항철도 시간표·직통열차 예매 할인 총정리</a><a class="pn-next" href="../posts/2026-12-04-year-end-tax-checklist.html"><span>이전 글</span>2026 연말정산 12월 체크리스트 — 카드·연금저축·고향사랑기부</a></nav>
-    </article>
+    </div>
   </div>
   </main>
 
@@ -374,6 +401,34 @@
         }
       });
     });
+
+    // 글 상세 목차: 모바일 접기/펴기 + 읽는 위치 표시
+    document.querySelectorAll('[data-toc-toggle]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var box = document.getElementById(btn.getAttribute('aria-controls'));
+        if (!box) { return; }
+        var open = box.hasAttribute('hidden');
+        if (open) { box.removeAttribute('hidden'); } else { box.setAttribute('hidden', ''); }
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    });
+
+    var tocLinks = Array.prototype.slice.call(document.querySelectorAll('[data-toc] a[href^="#"]'));
+    var headings = tocLinks.map(function (a) {
+      return document.getElementById(a.getAttribute('href').slice(1));
+    });
+    if (tocLinks.length && 'IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) { return; }
+          var id = entry.target.id;
+          tocLinks.forEach(function (a) {
+            a.classList.toggle('on', a.getAttribute('href') === '#' + id);
+          });
+        });
+      }, { rootMargin: '-96px 0px -70% 0px', threshold: 0 });
+      headings.forEach(function (h) { if (h) { io.observe(h); } });
+    }
   })();
   </script>
 </body>

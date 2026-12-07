@@ -25,17 +25,19 @@
   <meta name="twitter:title" content="영종도 겨울 바다낚시 12월 가이드 — 무의도·연안부두 물때·금어기·주차 — 영종인포">
   <meta name="twitter:description" content="12월 인천 바다는 도다리와 쥐노래미가 금어기입니다. 국립해양조사원 조석예보로 본 12월 첫 주 사리·조금, 인천시 금어기·금지체장 표, 영종구 공영주차장 요금, 연안부두 선상낚시 승선 규칙과 안전 수칙을 영종인포가 한 번에 정리했습니다.">
   <meta name="twitter:image" content="https://yeongjonginfo.com/static/og/v2/life.png">
-  <meta name="theme-color" content="#090B0E">
+  <meta name="theme-color" content="#ffffff">
 
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/static/icon-512.png" sizes="512x512" type="image/png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/static/apple-touch-icon.png">
-  <link rel="stylesheet" href="../static/style.css">
+  <link rel="apple-touch-icon" sizes="180x180" href="/static/apple-touch-icon.png?v=2">
+  <link rel="stylesheet" href="../static/style.css?v=3">
   <link rel="alternate" type="application/atom+xml" title="영종인포 새 글 피드" href="../feed.xml">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&family=Noto+Sans+KR:wght@400;500;700;800;900&family=Noto+Serif+KR:wght@600;700;900&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- 애드센스 사이트 소유 확인용 메타 태그가 필요하면 이 아래에 넣으세요. -->
     <meta property="article:published_time" content="2026-12-02T09:00:00+09:00">
@@ -56,6 +58,7 @@
   <div class="topbar">
     <div class="wrap topbar-inner">
       <span class="tb-date" data-today>—</span>
+      <span class="tb-sep" aria-hidden="true"></span>
       <div class="tb-ticker"><b>마감 임박</b><span class="tb-item" data-until="2026-12-15"><a href="../posts/2026-12-02-drt-naming-christmas-lights.html">영종구 DRT 이름 공모 12월 15일까지…</a></span><i>·</i><span class="tb-item" data-until="2026-12-16"><a href="../posts/2026-12-02-yeongjong-legal-tax-counseling-culture.html">영종구 무료 법률·세무상담 12월 16일…</a></span><i>·</i><span class="tb-item" data-until="2026-12-31"><a href="../posts/2026-12-02-yeongjong-winter-sea-fishing-guide.html">영종도 겨울 바다낚시 12월 가이드…</a></span></div>
       <div class="tb-right">
         <span class="tb-weather" data-today-weather hidden></span>
@@ -67,10 +70,17 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="../index.html" aria-label="영종인포 홈">
-        <span class="brand-mark" aria-hidden="true">YJ</span>
+        <svg class="brand-mark" viewBox="0 0 512 512" aria-hidden="true" focusable="false">
+          <rect width="512" height="512" rx="104" fill="#090B0E"/>
+          <circle cx="256" cy="256" r="190" fill="none" stroke="#14B8A6" stroke-width="15"/>
+          <circle cx="388" cy="119.3" r="17" fill="#14B8A6"/>
+          <g fill="#FFFFFF">
+            <g transform="translate(142.34 320.00) scale(0.085938 -0.085938)"><path d="M601 0L601 518L46 1490L521 1490L736 1040Q756 999 772 957Q789 915 804 868Q833 963 868 1040L1069 1490L1542 1490L1003 518L1003 0Z"/></g>
+            <g transform="translate(271.81 320.00) scale(0.085938 -0.085938)"><path d="M586 -20Q324 -20 182 106Q40 232 40 466L40 559L444 559L444 458Q444 294 586 294Q726 294 726 460L726 1490L1124 1490L1124 468Q1124 233 984 106Q845 -20 586 -20Z"/></g>
+          </g>
+        </svg>
         <span class="brand-text">
           <strong>영종인포</strong>
-          <small>영종구·인천 생활소식과 지원금을 한곳에</small>
         </span>
       </a>
       <nav class="nav" id="site-nav" aria-label="주요 메뉴">
@@ -82,7 +92,7 @@
           <a href="../deadline.html">마감</a>
       </nav>
       <div class="header-tools">
-        <a class="btn-search" href="../search.html"><span aria-hidden="true">🔍</span>검색</a><a class="btn-calc" href="../parking-calculator.html"><span aria-hidden="true">🧮</span>주차 계산기</a>
+        <a class="tool-btn" href="../search.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.6"/><path d="M16 16l4.6 4.6"/></svg><span>검색</span></a><a class="tool-btn tool-btn-calc" href="../parking-calculator.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="4.5" y="2.8" width="15" height="18.4" rx="2.4"/><rect x="7.6" y="5.8" width="8.8" height="3.4" rx="1"/><path d="M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01M16 17h.01"/></svg><span>주차 계산기</span></a>
         <div class="lang-switch" role="group" aria-label="언어 선택"><a href="2026-12-02-yeongjong-winter-sea-fishing-guide.html" lang="ko" hreflang="ko" aria-current="true">KR</a><a href="../en/index.html" lang="en" hreflang="en">EN</a></div>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="메뉴 열기">
           <i aria-hidden="true"></i>
@@ -92,45 +102,49 @@
   </header>
 
   <main id="main">
+  <section class="post-hero">
+    <div class="wrap">
+      <nav class="crumb" aria-label="위치">
+        <a href="../index.html">홈</a>
+        <span class="sep" aria-hidden="true">›</span>
+        <a href="../category/life.html">생활소식</a>
+        <span class="sep" aria-hidden="true">›</span>
+        <span class="cur">영종도 겨울 바다낚시 12월…</span>
+      </nav>
+      <h1>영종도 겨울 바다낚시 12월 가이드 — 무의도·연안부두 물때·금어기·주차</h1>
+      <p class="lead">12월 인천 바다는 도다리와 쥐노래미가 금어기입니다. 국립해양조사원 조석예보로 본 12월 첫 주 사리·조금, 인천시 금어기·금지체장 표, 영종구 공영주차장 요금, 연안부두 선상낚시 승선 규칙과 안전 수칙을 영종인포가 한 번에 정리했습니다.</p>
+      <div class="badges"><span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.2 18 20 6.5"/></svg>확인일 2026.12.02</span><span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 7v5l3.2 2"/><circle cx="12" cy="12" r="9"/></svg>22분 읽기</span></div>
+      <div class="byline"><span class="av" aria-hidden="true">영</span><b>영종인포 편집부</b><span class="dot" aria-hidden="true"></span><span>2026년 12월 2일 (수) 기준 확인</span></div>
+    </div>
+  </section>
   <div class="wrap">
-    <nav class="breadcrumb" aria-label="위치">
-      <a href="../index.html">홈</a>
-      <span aria-hidden="true">›</span>
-      <a href="../category/life.html">생활소식</a>
-    </nav>
-    <article class="post">
-      <header class="post-head">
-        <div class="card-cats"><a class="chip chip-life" href="../category/life.html">생활소식</a></div>
-        <h1>영종도 겨울 바다낚시 12월 가이드 — 무의도·연안부두 물때·금어기·주차</h1>
-        <p class="post-summary">12월 인천 바다는 도다리와 쥐노래미가 금어기입니다. 국립해양조사원 조석예보로 본 12월 첫 주 사리·조금, 인천시 금어기·금지체장 표, 영종구 공영주차장 요금, 연안부두 선상낚시 승선 규칙과 안전 수칙을 영종인포가 한 번에 정리했습니다.</p>
-        <div class="post-meta">
-          <time datetime="2026-12-02">2026년 12월 2일 (수)</time>
-          <span>읽기 약 22분</span>
-          <span>확인일 2026-12-02</span>
-        </div>
-        <dl class="fact-card">
-          <div><dt>분야</dt><dd>생활소식</dd></div><div><dt>최초 발행</dt><dd><time datetime="2026-12-02">2026.12.02</time></dd></div><div><dt>최종 확인</dt><dd><time datetime="2026-12-02">2026.12.02</time></dd></div><div><dt>분량</dt><dd>약 22분</dd></div>
-          <div class="fact-period"><dt>쥐노래미 금어기 종료</dt><dd><span class="dday" data-until="2026-12-31"><time datetime="2026-12-31">2026.12.31</time></span><span class="fact-dates">2026.12.01 ~ 2026.12.31</span></dd></div>
-        </dl>
+    <div class="post-layout">
+      <article class="post">
         <section class="key-summary" aria-label="3줄 핵심 요약">
           <div class="key-summary-head">
-            <p class="key-summary-title">3줄 핵심 요약</p>
-            <button type="button" class="copy-btn" data-copy="key-summary">요약 복사</button>
+            <p class="key-summary-title">요약</p>
+            <button type="button" class="copy-btn" data-copy="key-summary">복사</button>
           </div>
+          <h2 class="key-summary-h">3줄 핵심 요약</h2>
           <ul><li>12월 인천 금어기는 도다리(12월 1일~1월 31일)와 쥐노래미(11월 1일~12월 31일)예요. 크기와 관계없이 포획 금지입니다</li><li>12월 2일 인천 간조는 04:48·17:00, 만조는 10:49·23:22예요. 사리는 12월 8일~13일입니다</li><li>영종구 공영주차장은 30분 400원·전일 4,000원이고, 신도선착장은 2026년 11월 27일부터 낚시통제구역이에요</li></ul>
         </section>
-      </header>
+        <dl class="fact-card"><div><dt>분야</dt><dd>생활소식</dd></div><div><dt>발행</dt><dd><time datetime="2026-12-02">2026.12.02</time></dd></div><div><dt>확인</dt><dd><time datetime="2026-12-02">2026.12.02</time></dd></div><div><dt>분량</dt><dd>약 22분</dd></div><div class="fact-period"><dt>쥐노래미 금어기 종료</dt><dd><span class="dday" data-until="2026-12-31"><time datetime="2026-12-31">2026.12.31</time></span><span class="fact-dates">2026.12.01 ~ 2026.12.31</span></dd></div></dl>
+      <div class="toc-mobile">
+        <button class="toc-toggle" type="button" data-toc-toggle aria-expanded="false" aria-controls="toc-box">
+          <span>목차</span><b>25개</b>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="toc-box" id="toc-box" hidden>
+          <ol><li><a href="#sec-1">12월 첫 주, 물때는 어떻게 되나요?</a></li><li class="toc-sub"><a href="#sec-2">퇴근 후에 나간다면</a></li><li><a href="#sec-3">사리와 조금 — 어디에 서느냐로 갈립니다</a></li><li class="toc-sub"><a href="#sec-4">조금(12월 2일~5일)에 맞는 자리</a></li><li class="toc-sub"><a href="#sec-5">사리(12월 8일~13일)에 맞는 자리</a></li><li class="toc-sub"><a href="#sec-6">바람과 파고는 따로 봅니다</a></li><li><a href="#sec-7">금어기와 금지체장 — 12월에 잡으면 안 되는 것</a></li><li class="toc-sub"><a href="#sec-8">인천 해역, 12월 기준</a></li><li class="toc-sub"><a href="#sec-9">예: 우럭 22cm를 잡았다면</a></li><li><a href="#sec-10">그래서 12월에 노릴 수 있는 어종</a></li><li class="toc-sub"><a href="#sec-11">망둥어 — 12월 중순부터 씨알이 커집니다</a></li><li class="toc-sub"><a href="#sec-12">우럭·광어·농어 — 배를 타야 확률이 높습니다</a></li><li class="toc-sub"><a href="#sec-13">마을어장과 체험 구역은 별개입니다</a></li><li><a href="#sec-14">방파제·갯바위 포인트 — 영종도와 무의도</a></li><li class="toc-sub"><a href="#sec-15">신도선착장은 이제 막혔습니다</a></li><li><a href="#sec-16">연안부두 — 배를 타고 나가는 쪽</a></li><li class="toc-sub"><a href="#sec-17">승선료와 시간</a></li><li class="toc-sub"><a href="#sec-18">예: 혼자 시간배를 탄다면</a></li><li class="toc-sub"><a href="#sec-19">구명조끼는 선택이 아닙니다</a></li><li class="toc-sub"><a href="#sec-20">부두와 잔교에서는 낚싯대를 펴지 않습니다</a></li><li class="toc-sub"><a href="#sec-21">연안부두 주차</a></li><li><a href="#sec-22">안전 — 겨울 바다에서 먼저 볼 것</a></li><li><a href="#sec-23">이번 주말, 이렇게 짜 보세요</a></li><li><a href="#sec-24">같이 보면 좋은 글</a></li><li><a href="#sec-25">출처</a></li></ol>
+        </div>
+      </div>
         <!-- ===== 애드센스 광고 슬롯: 본문 상단 =====
              애드센스 승인 후 아래 주석 안에 광고 단위 코드를 붙여넣으세요.
              <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
                   data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
              <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
         ===== 애드센스 광고 슬롯 끝 ===== -->
-        <nav class="toc" aria-label="글 목차">
-          <p class="toc-title">목차</p>
-          <ol><li><a href="#sec-1">12월 첫 주, 물때는 어떻게 되나요?</a></li><li class="toc-sub"><a href="#sec-2">퇴근 후에 나간다면</a></li><li><a href="#sec-3">사리와 조금 — 어디에 서느냐로 갈립니다</a></li><li class="toc-sub"><a href="#sec-4">조금(12월 2일~5일)에 맞는 자리</a></li><li class="toc-sub"><a href="#sec-5">사리(12월 8일~13일)에 맞는 자리</a></li><li class="toc-sub"><a href="#sec-6">바람과 파고는 따로 봅니다</a></li><li><a href="#sec-7">금어기와 금지체장 — 12월에 잡으면 안 되는 것</a></li><li class="toc-sub"><a href="#sec-8">인천 해역, 12월 기준</a></li><li class="toc-sub"><a href="#sec-9">예: 우럭 22cm를 잡았다면</a></li><li><a href="#sec-10">그래서 12월에 노릴 수 있는 어종</a></li><li class="toc-sub"><a href="#sec-11">망둥어 — 12월 중순부터 씨알이 커집니다</a></li><li class="toc-sub"><a href="#sec-12">우럭·광어·농어 — 배를 타야 확률이 높습니다</a></li><li class="toc-sub"><a href="#sec-13">마을어장과 체험 구역은 별개입니다</a></li><li><a href="#sec-14">방파제·갯바위 포인트 — 영종도와 무의도</a></li><li class="toc-sub"><a href="#sec-15">신도선착장은 이제 막혔습니다</a></li><li><a href="#sec-16">연안부두 — 배를 타고 나가는 쪽</a></li><li class="toc-sub"><a href="#sec-17">승선료와 시간</a></li><li class="toc-sub"><a href="#sec-18">예: 혼자 시간배를 탄다면</a></li><li class="toc-sub"><a href="#sec-19">구명조끼는 선택이 아닙니다</a></li><li class="toc-sub"><a href="#sec-20">부두와 잔교에서는 낚싯대를 펴지 않습니다</a></li><li class="toc-sub"><a href="#sec-21">연안부두 주차</a></li><li><a href="#sec-22">안전 — 겨울 바다에서 먼저 볼 것</a></li><li><a href="#sec-23">이번 주말, 이렇게 짜 보세요</a></li><li><a href="#sec-24">같이 보면 좋은 글</a></li><li><a href="#sec-25">출처</a></li></ol>
-        </nav>
-      <div class="post-body">
+        <div class="post-body">
 <p>&quot;겨울엔 도다리지.&quot; 이 말 믿고 12월에 나갔다가 잡은 고기를 다시 물에 던지는 일이 매년 나옵니다.</p>
 <p>인천 해역에서 <strong>도다리는 12월 1일부터 금어기</strong>입니다. 크기가 커도 안 됩니다. 쥐노래미도 11월 1일~12월 31일이 금어기입니다.</p>
 <p>그럼 12월에 뭘 잡을 수 있나. 망둥어는 제한이 없고, 배를 타면 우럭과 광어를 노릴 수 있습니다.</p>
@@ -140,7 +154,7 @@
 <p>기준은 국립해양조사원 스마트조석예보의 &#x27;인천&#x27; 지점입니다. 예보지점 주소가 인천 중구 연안부두 관선부두로, 연안부두와 영종도 서쪽 해변을 보기에 가장 가까운 관측점입니다.</p>
 <p>다만 영종도 해변은 이 지점과 조금씩 다르므로, 정확한 자리에서는 인근 지점을 따로 확인하는 편이 좋습니다.</p>
 <p>2026년 12월 2일부터 8일까지 인천 주간 조석예보입니다.</p>
-<div class="table-wrap"><table><thead><tr><th>날짜</th><th>음력</th><th>물때</th><th>간조(저조)</th><th>만조(고조)</th></tr></thead><tbody><tr><td>12월 2일(수)</td><td>10.24</td><td>앉은조금</td><td>04:48 218cm · 17:00 218cm</td><td>10:49 654cm · 23:22 699cm</td></tr><tr><td>12월 3일(목)</td><td>10.25</td><td>한조금</td><td>05:55 218cm · 18:18 243cm</td><td>12:08 660cm</td></tr><tr><td>12월 4일(금)</td><td>10.26</td><td>한매</td><td>07:02 198cm · 19:36 238cm</td><td>00:34 680cm · 13:23 692cm</td></tr><tr><td>12월 5일(토)</td><td>10.27</td><td>두매</td><td>08:02 164cm · 20:41 215cm</td><td>01:41 681cm · 14:24 737cm</td></tr><tr><td>12월 6일(일)</td><td>10.28</td><td>무릎사리</td><td>08:52 129cm · 21:35 190cm</td><td>02:36 692cm · 15:14 777cm</td></tr><tr><td>12월 7일(월)</td><td>10.29</td><td>배꼽사리</td><td>09:36 100cm · 22:20 172cm</td><td>03:23 706cm · 15:57 804cm</td></tr><tr><td>12월 8일(화)</td><td>10.30</td><td>가슴사리</td><td>10:15 81cm · 23:00 163cm</td><td>04:05 717cm · 16:36 819cm</td></tr><tr><td>12월 9일(수)</td><td>11.01</td><td>턱사리</td><td>10:52 72cm · 23:38 162cm</td><td>04:42 724cm · 17:12 822cm</td></tr><tr><td>12월 10일(목)</td><td>11.02</td><td>한사리</td><td>11:26 70cm</td><td>05:19 727cm · 17:45 818cm</td></tr><tr><td>12월 11일(금)</td><td>11.03</td><td>목사리</td><td>00:12 165cm · 12:00 75cm</td><td>05:53 726cm · 18:16 812cm</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="is-wide"><thead><tr><th>날짜</th><th>음력</th><th>물때</th><th>간조(저조)</th><th>만조(고조)</th></tr></thead><tbody><tr><td data-label="날짜">12월 2일(수)</td><td data-label="음력">10.24</td><td data-label="물때">앉은조금</td><td data-label="간조(저조)">04:48 218cm · 17:00 218cm</td><td data-label="만조(고조)">10:49 654cm · 23:22 699cm</td></tr><tr><td data-label="날짜">12월 3일(목)</td><td data-label="음력">10.25</td><td data-label="물때">한조금</td><td data-label="간조(저조)">05:55 218cm · 18:18 243cm</td><td data-label="만조(고조)">12:08 660cm</td></tr><tr><td data-label="날짜">12월 4일(금)</td><td data-label="음력">10.26</td><td data-label="물때">한매</td><td data-label="간조(저조)">07:02 198cm · 19:36 238cm</td><td data-label="만조(고조)">00:34 680cm · 13:23 692cm</td></tr><tr><td data-label="날짜">12월 5일(토)</td><td data-label="음력">10.27</td><td data-label="물때">두매</td><td data-label="간조(저조)">08:02 164cm · 20:41 215cm</td><td data-label="만조(고조)">01:41 681cm · 14:24 737cm</td></tr><tr><td data-label="날짜">12월 6일(일)</td><td data-label="음력">10.28</td><td data-label="물때">무릎사리</td><td data-label="간조(저조)">08:52 129cm · 21:35 190cm</td><td data-label="만조(고조)">02:36 692cm · 15:14 777cm</td></tr><tr><td data-label="날짜">12월 7일(월)</td><td data-label="음력">10.29</td><td data-label="물때">배꼽사리</td><td data-label="간조(저조)">09:36 100cm · 22:20 172cm</td><td data-label="만조(고조)">03:23 706cm · 15:57 804cm</td></tr><tr><td data-label="날짜">12월 8일(화)</td><td data-label="음력">10.30</td><td data-label="물때">가슴사리</td><td data-label="간조(저조)">10:15 81cm · 23:00 163cm</td><td data-label="만조(고조)">04:05 717cm · 16:36 819cm</td></tr><tr><td data-label="날짜">12월 9일(수)</td><td data-label="음력">11.01</td><td data-label="물때">턱사리</td><td data-label="간조(저조)">10:52 72cm · 23:38 162cm</td><td data-label="만조(고조)">04:42 724cm · 17:12 822cm</td></tr><tr><td data-label="날짜">12월 10일(목)</td><td data-label="음력">11.02</td><td data-label="물때">한사리</td><td data-label="간조(저조)">11:26 70cm</td><td data-label="만조(고조)">05:19 727cm · 17:45 818cm</td></tr><tr><td data-label="날짜">12월 11일(금)</td><td data-label="음력">11.03</td><td data-label="물때">목사리</td><td data-label="간조(저조)">00:12 165cm · 12:00 75cm</td><td data-label="만조(고조)">05:53 726cm · 18:16 812cm</td></tr></tbody></table></div>
 <p>이번 주는 조금에서 사리로 넘어가는 구간입니다. 간조 시각은 하루에 1시간 안팎씩 늦어집니다. 12월 2일 04:48이던 첫 간조가 12월 5일에는 08:02가 됩니다.</p>
 <p>지난주와 같은 시간에 나가면 물이 이미 빠졌거나 벌써 들어와 있을 수 있습니다.</p>
 <p>낚시에서 읽어야 할 숫자는 조위(cm)입니다. 12월 2일은 간조 218cm, 만조 654cm로 하루의 물 높이 차가 436cm입니다. 12월 5일에는 간조 164cm까지 내려갑니다. 같은 &#x27;간조&#x27;라도 218cm와 164cm는 갯벌이 드러나는 폭이 다릅니다.</p>
@@ -152,7 +166,7 @@
 <ul><li>나갈 날의 간조 시각과 일몰 시각을 같이 보세요. 둘이 겹치는 날이 퇴근 후 출조에 가장 좋습니다.</li><li>간조 30분 전으로 알람을 맞추세요.</li></ul>
 <h2 id="sec-3">사리와 조금 — 어디에 서느냐로 갈립니다</h2>
 <p>사리는 음력 15일·30일 무렵, 조금은 음력 8일·23일 무렵입니다. 이름보다 중요한 것은 물이 오르는 속도입니다. 같은 인천 지점, 같은 6시간 안에서 비교해 봤습니다.</p>
-<div class="table-wrap"><table><thead><tr><th>구분</th><th>날짜</th><th>간조 → 만조</th><th>오르는 높이</th><th>시간당 상승(계산값)</th></tr></thead><tbody><tr><td>조금</td><td>12월 2일</td><td>04:48 218cm → 10:49 654cm</td><td>436cm</td><td>약 72cm</td></tr><tr><td>사리</td><td>12월 10일</td><td>11:26 70cm → 17:45 818cm</td><td>748cm</td><td>약 118cm</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="is-wide"><thead><tr><th>구분</th><th>날짜</th><th>간조 → 만조</th><th>오르는 높이</th><th>시간당 상승(계산값)</th></tr></thead><tbody><tr><td data-label="구분">조금</td><td data-label="날짜">12월 2일</td><td data-label="간조 → 만조">04:48 218cm → 10:49 654cm</td><td data-label="오르는 높이">436cm</td><td data-label="시간당 상승(계산값)">약 72cm</td></tr><tr><td data-label="구분">사리</td><td data-label="날짜">12월 10일</td><td data-label="간조 → 만조">11:26 70cm → 17:45 818cm</td><td data-label="오르는 높이">748cm</td><td data-label="시간당 상승(계산값)">약 118cm</td></tr></tbody></table></div>
 <p>12월 10일은 간조가 70cm까지 빠졌다가 6시간여 만에 818cm까지 찹니다. 갯바위에 앉아 있다면 발밑 7m가 6시간 만에 물이 되는 셈입니다.</p>
 <p>사리에는 물이 드나드는 폭도 크지만, 그만큼 빨리 들어옵니다. 같은 1시간에 조금은 72cm, 사리는 118cm가 오릅니다.</p>
 <h3 id="sec-4">조금(12월 2일~5일)에 맞는 자리</h3>
@@ -171,7 +185,7 @@
 <p>금어기에는 크기와 상관없이 잡을 수 없고, 금어기가 아닌 기간에도 기준 크기 이하는 놓아줘야 합니다. &quot;20cm 이하는 금어기&quot; 같은 표현은 틀린 말입니다.</p>
 <p>낚시에도 이 기준이 그대로 적용됩니다. 「낚시 관리 및 육성법」 시행령 제3조가 「수산자원관리법 시행령」 별표 1(금어기)과 별표 2(금지체장)를 준용합니다. 어업인에게 적용되는 표가 낚시인의 기준입니다. 어기면 같은 법 제55조에 따라 300만원 이하의 과태료 대상입니다.</p>
 <h3 id="sec-8">인천 해역, 12월 기준</h3>
-<div class="table-wrap"><table><thead><tr><th>수산물</th><th>금어기</th><th>금지체장</th><th>12월</th></tr></thead><tbody><tr><td>문치가자미(도다리)</td><td>12월 1일~다음 해 1월 31일</td><td>20cm 이하</td><td><strong>금어기</strong></td></tr><tr><td>쥐노래미(노래미)</td><td>11월 1일~12월 31일 (백령·대청 해역은 11월 15일~12월 14일)</td><td>20cm 이하</td><td><strong>금어기</strong></td></tr><tr><td>조피볼락(우럭)</td><td>없음</td><td>23cm 이하</td><td>23cm 초과만</td></tr><tr><td>넙치(광어)</td><td>없음</td><td>35cm 이하</td><td>35cm 초과만</td></tr><tr><td>농어</td><td>없음</td><td>30cm 이하</td><td>30cm 초과만</td></tr><tr><td>참돔</td><td>없음</td><td>24cm 이하</td><td>24cm 초과만</td></tr><tr><td>감성돔</td><td>5월 1일~5월 31일</td><td>25cm 이하</td><td>25cm 초과만</td></tr><tr><td>민어</td><td>없음</td><td>33cm 이하</td><td>33cm 초과만</td></tr><tr><td>붕장어</td><td>없음</td><td>35cm 이하</td><td>35cm 초과만</td></tr><tr><td>참홍어</td><td>6월 1일~7월 15일</td><td>체반폭 42cm 이하</td><td>체반폭 42cm 초과만</td></tr><tr><td>꽃게</td><td>6월 21일~8월 20일 (연평어장 7월 1일~8월 31일)</td><td>두흉갑장 6.4cm 이하</td><td>6.4cm 초과만</td></tr><tr><td>숭어·망둥어</td><td>없음</td><td>없음</td><td>제한 없음</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>수산물</th><th>금어기</th><th>금지체장</th><th>12월</th></tr></thead><tbody><tr><td data-label="수산물">문치가자미(도다리)</td><td data-label="금어기">12월 1일~다음 해 1월 31일</td><td data-label="금지체장">20cm 이하</td><td data-label="12월"><strong>금어기</strong></td></tr><tr><td data-label="수산물">쥐노래미(노래미)</td><td data-label="금어기">11월 1일~12월 31일 (백령·대청 해역은 11월 15일~12월 14일)</td><td data-label="금지체장">20cm 이하</td><td data-label="12월"><strong>금어기</strong></td></tr><tr><td data-label="수산물">조피볼락(우럭)</td><td data-label="금어기">없음</td><td data-label="금지체장">23cm 이하</td><td data-label="12월">23cm 초과만</td></tr><tr><td data-label="수산물">넙치(광어)</td><td data-label="금어기">없음</td><td data-label="금지체장">35cm 이하</td><td data-label="12월">35cm 초과만</td></tr><tr><td data-label="수산물">농어</td><td data-label="금어기">없음</td><td data-label="금지체장">30cm 이하</td><td data-label="12월">30cm 초과만</td></tr><tr><td data-label="수산물">참돔</td><td data-label="금어기">없음</td><td data-label="금지체장">24cm 이하</td><td data-label="12월">24cm 초과만</td></tr><tr><td data-label="수산물">감성돔</td><td data-label="금어기">5월 1일~5월 31일</td><td data-label="금지체장">25cm 이하</td><td data-label="12월">25cm 초과만</td></tr><tr><td data-label="수산물">민어</td><td data-label="금어기">없음</td><td data-label="금지체장">33cm 이하</td><td data-label="12월">33cm 초과만</td></tr><tr><td data-label="수산물">붕장어</td><td data-label="금어기">없음</td><td data-label="금지체장">35cm 이하</td><td data-label="12월">35cm 초과만</td></tr><tr><td data-label="수산물">참홍어</td><td data-label="금어기">6월 1일~7월 15일</td><td data-label="금지체장">체반폭 42cm 이하</td><td data-label="12월">체반폭 42cm 초과만</td></tr><tr><td data-label="수산물">꽃게</td><td data-label="금어기">6월 21일~8월 20일 (연평어장 7월 1일~8월 31일)</td><td data-label="금지체장">두흉갑장 6.4cm 이하</td><td data-label="12월">6.4cm 초과만</td></tr><tr><td data-label="수산물">숭어·망둥어</td><td data-label="금어기">없음</td><td data-label="금지체장">없음</td><td data-label="12월">제한 없음</td></tr></tbody></table></div>
 <ul><li>표의 &#x27;이하&#x27;는 그 크기까지 잡을 수 없다는 뜻입니다. 우럭은 23cm를 넘어야, 광어는 35cm를 넘어야 가져갈 수 있습니다.</li><li>꽃게는 배 바깥에 알이 붙은 암컷, 대게는 암컷을 기간·크기와 관계없이 잡을 수 없습니다.</li><li>시·도와 시·군·구는 조례로 이 기준을 더 강화할 수 있습니다. 낚싯배를 타는 곳이 인천 밖이라면 그 지역 고시를 따로 확인하세요.</li></ul>
 <div class="callout callout-warn"><p class="callout-title">12월에 가장 많이 하는 실수</p><p>&quot;겨울 도다리&quot;, &quot;겨울 노래미&quot;는 인천에서는 <strong>둘 다 금어기</strong>입니다. 크기가 커도 잡으면 안 됩니다. 낚싯배가 도다리 조황을 올렸다고 해서 그 배를 따라가면 안 되는 이유가 여기에 있습니다. 반대로 우럭과 광어는 12월에 금어기가 아니므로 크기만 넘기면 됩니다.</p></div>
 <h3 id="sec-9">예: 우럭 22cm를 잡았다면</h3>
@@ -199,7 +213,7 @@
 <ul><li>예약할 배에 &quot;오늘 대상 어종&quot;을 물어보세요. 도다리·노래미를 내세우면 그날은 피하는 게 안전합니다.</li><li>원투대와 청갯지렁이로 망둥어를 노린다면 삼목항이나 예단포를 후보로 두세요.</li></ul>
 <h2 id="sec-14">방파제·갯바위 포인트 — 영종도와 무의도</h2>
 <p>공식 안내로 위치와 주차가 확인된 곳만 정리했습니다. 어종과 철은 현장 조황에 따라 달라지므로, 아래 표는 &quot;차를 어디에 대고 어디로 걸어 나가는지&quot;를 판단하는 데 쓰세요.</p>
-<div class="table-wrap"><table><thead><tr><th>포인트</th><th>주소</th><th>주차</th><th>화장실·편의</th></tr></thead><tbody><tr><td>예단포선착장</td><td>영종구 예단포1로 2-10 (운북동)</td><td>선착장 주차장, 무료</td><td>둘레길 입구. 방파제까지 도보</td></tr><tr><td>삼목선착장(삼목항)</td><td>영종구 영종해안북로847번길 55 (운서동)</td><td>선착장 주차장</td><td>장봉도행 여객선이 드나드는 항</td></tr><tr><td>을왕리해수욕장</td><td>영종구 을왕동 일대</td><td>을왕리 공영주차장(을왕동 714), 138면</td><td>해변 화장실</td></tr><tr><td>왕산해수욕장</td><td>영종구 용유서로423번길 4 (을왕동)</td><td>왕산 공영주차장, 197면</td><td>해변 화장실, 마리나</td></tr><tr><td>선녀바위해변</td><td>영종구 을왕동 678-180</td><td>선녀바위해변 공영주차장, 203면</td><td>해변 화장실. 암반 지대</td></tr><tr><td>하나개해수욕장</td><td>영종구 하나개로 129 (무의동)</td><td>하나개 해수욕장 공영주차장, 171면</td><td>주차장 1층 화장실</td></tr><tr><td>광명항(무의도)</td><td>영종구 대무의로 523-2 (무의동)</td><td>무의(광명항) 공영주차장(무의동 50-18), 145면</td><td>화장실 있음. 소무의도 인도교 도보</td></tr><tr><td>무의대교 아래</td><td>영종구 무의동 산 10-12 인근 공유수면</td><td>무의대교 공영주차장, 86면</td><td>화장실 1개소</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>포인트</th><th>주소</th><th>주차</th><th>화장실·편의</th></tr></thead><tbody><tr><td data-label="포인트">예단포선착장</td><td data-label="주소">영종구 예단포1로 2-10 (운북동)</td><td data-label="주차">선착장 주차장, 무료</td><td data-label="화장실·편의">둘레길 입구. 방파제까지 도보</td></tr><tr><td data-label="포인트">삼목선착장(삼목항)</td><td data-label="주소">영종구 영종해안북로847번길 55 (운서동)</td><td data-label="주차">선착장 주차장</td><td data-label="화장실·편의">장봉도행 여객선이 드나드는 항</td></tr><tr><td data-label="포인트">을왕리해수욕장</td><td data-label="주소">영종구 을왕동 일대</td><td data-label="주차">을왕리 공영주차장(을왕동 714), 138면</td><td data-label="화장실·편의">해변 화장실</td></tr><tr><td data-label="포인트">왕산해수욕장</td><td data-label="주소">영종구 용유서로423번길 4 (을왕동)</td><td data-label="주차">왕산 공영주차장, 197면</td><td data-label="화장실·편의">해변 화장실, 마리나</td></tr><tr><td data-label="포인트">선녀바위해변</td><td data-label="주소">영종구 을왕동 678-180</td><td data-label="주차">선녀바위해변 공영주차장, 203면</td><td data-label="화장실·편의">해변 화장실. 암반 지대</td></tr><tr><td data-label="포인트">하나개해수욕장</td><td data-label="주소">영종구 하나개로 129 (무의동)</td><td data-label="주차">하나개 해수욕장 공영주차장, 171면</td><td data-label="화장실·편의">주차장 1층 화장실</td></tr><tr><td data-label="포인트">광명항(무의도)</td><td data-label="주소">영종구 대무의로 523-2 (무의동)</td><td data-label="주차">무의(광명항) 공영주차장(무의동 50-18), 145면</td><td data-label="화장실·편의">화장실 있음. 소무의도 인도교 도보</td></tr><tr><td data-label="포인트">무의대교 아래</td><td data-label="주소">영종구 무의동 산 10-12 인근 공유수면</td><td data-label="주차">무의대교 공영주차장, 86면</td><td data-label="화장실·편의">화장실 1개소</td></tr></tbody></table></div>
 <ul><li>영종구 공영주차장은 모두 3급지입니다. 최초 30분 400원, 15분 초과마다 200원, 전일(5시간 이상) 4,000원이고 24시간 운영합니다.</li><li>예단포는 영종구청이 &quot;예단포선착장에 무료 주차&quot;로 안내합니다. 방파제는 선착장 바로 옆이라 차에서 내려 몇 걸음이면 됩니다.</li><li>삼목항은 만조 전후에는 연안에서도, 간조에는 방파제 끝까지 걸어 들어가야 합니다. 항내에 주차장이 있어 드나들기 편합니다.</li><li>선녀바위는 암반이라 물이끼와 따개비로 미끄럽습니다. 주차장에서 해변까지 내려가는 길도 가파른 구간이 있습니다.</li><li>광명항은 소무의도 인도교를 건너는 사람들이 차를 두는 곳입니다. 인도교는 보행자·자전거 전용이고 차량은 섬으로 들어갈 수 없습니다.</li><li>무의대교 공영주차장은 주차면 안에서 낚시·취사·캠핑이 금지됩니다. 주차장 밖 석축 연안에서 하는 것이 원칙입니다.</li></ul>
 <div class="callout callout-warn"><p class="callout-title">을왕리·소무의도에서 특히 조심할 것</p><p>을왕리 선착장 쪽은 관계자가 상주해 출입을 관리하는 곳이 있고, 소무의도 인도교 위는 보행 통로라 낚싯대를 펴는 자리가 아닙니다. 하나개해수욕장 갯벌 일부는 인천해양경찰서가 연안 출입통제구역으로 지정해 야간(일몰 후 30분~일출 전 30분)과 주의보 이상 기상특보 때 출입이 막힙니다. 현장 안내판과 통제선을 먼저 확인하세요.</p></div>
 <h3 id="sec-15">신도선착장은 이제 막혔습니다</h3>
@@ -211,7 +225,7 @@
 <p>연안부두는 인천에서 섬으로 가는 여객선과 낚시어선이 함께 드나드는 곳입니다. 인천해양경찰서도 2026년 10월 28일 연안부두 일대에서 낚시어선·유선의 안전점검을 했고, 낚시어선업자에게 전자 승선자명부(낚시해 앱) 사용을 안내했습니다.</p>
 <h3 id="sec-17">승선료와 시간</h3>
 <p>인천관광공사가 안내하는 인천 남항유어선부두 기준입니다. 연안부두 선사들도 시간배와 종일배로 나뉘지만, 요금과 출항 시각은 배마다 다르므로 예약할 때 확인해야 합니다.</p>
-<div class="table-wrap"><table><thead><tr><th>구분</th><th>승선료</th><th>출항·귀항</th><th>포함</th></tr></thead><tbody><tr><td>시간배(오전)</td><td>어른 4만원, 청소년 3만원</td><td>07:00 또는 07:30 출항, 약 5시간</td><td>자세·추·채비, 릴낚싯대 1만원 대여</td></tr><tr><td>시간배(오후)</td><td>어른 4만원, 청소년 3만원</td><td>13:00 출항, 약 5시간</td><td>같음</td></tr><tr><td>종일배</td><td>어른 7만원, 청소년 3만원</td><td>04:30 또는 05:30 출발, 16:00 귀항</td><td>같음</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>구분</th><th>승선료</th><th>출항·귀항</th><th>포함</th></tr></thead><tbody><tr><td data-label="구분">시간배(오전)</td><td data-label="승선료">어른 4만원, 청소년 3만원</td><td data-label="출항·귀항">07:00 또는 07:30 출항, 약 5시간</td><td data-label="포함">자세·추·채비, 릴낚싯대 1만원 대여</td></tr><tr><td data-label="구분">시간배(오후)</td><td data-label="승선료">어른 4만원, 청소년 3만원</td><td data-label="출항·귀항">13:00 출항, 약 5시간</td><td data-label="포함">같음</td></tr><tr><td data-label="구분">종일배</td><td data-label="승선료">어른 7만원, 청소년 3만원</td><td data-label="출항·귀항">04:30 또는 05:30 출발, 16:00 귀항</td><td data-label="포함">같음</td></tr></tbody></table></div>
 <ul><li>승선료에 줄낚시(자세)와 추, 채비가 포함됩니다. 미끼만 사 가면 됩니다.</li><li>주말과 성수기는 배가 일찍 찹니다. 12월은 주꾸미 시즌이 아니라 비교적 여유가 있지만, 망둥어·우럭 조황이 좋은 날은 예약이 몰립니다.</li><li>배에서 내리면 바로 낚시가 아니라 이동입니다. 구명조끼는 낚시할 때만이 아니라 다른 포인트로 이동할 때, 선실에서 대기할 때도 착용해야 합니다.</li></ul>
 <h3 id="sec-18">예: 혼자 시간배를 탄다면</h3>
 <p>오전 시간배 어른 4만원에 릴낚싯대 대여 1만원을 더하면 5만원입니다. 채비와 미끼를 감안해 5만~6만원으로 잡으면 됩니다.</p>
@@ -255,17 +269,30 @@
 <h2 id="sec-25">출처</h2>
 <ul><li>국립해양조사원 스마트 조석예보(인천 지점, 12월 2일~15일 조회): <a href="https://khoa.go.kr/swtc/main.do">https://khoa.go.kr/swtc/main.do</a></li><li>인천광역시, 포획채취 금기기간 및 금지체장(최종업데이트 2025년 2월 21일): <a href="https://www.incheon.go.kr/ocean/OC020701">https://www.incheon.go.kr/ocean/OC020701</a></li><li>국가법령정보센터, 「낚시 관리 및 육성법」(법률 제20597호, 시행 2025년 6월 21일): <a href="https://www.law.go.kr/법령/낚시관리및육성법">https://www.law.go.kr/법령/낚시관리및육성법</a></li><li>국가법령정보센터, 「낚시 관리 및 육성법 시행령」(대통령령 제35396호, 시행 2026년 3월 26일): <a href="https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=270077">https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=270077</a></li><li>국가법령정보센터, 「수산자원관리법 시행령」 별표 1·2: <a href="https://www.law.go.kr/법령/수산자원관리법시행령">https://www.law.go.kr/법령/수산자원관리법시행령</a></li><li>해양수산부, 「수산자원의 금어기·금지체장 기준(&#x27;26. 1. 1.)」: <a href="https://www.mof.go.kr/doc/ko/selectDoc.do?bbsSeq=22&amp;docSeq=64389&amp;menuSeq=1009">https://www.mof.go.kr/doc/ko/selectDoc.do?bbsSeq=22&amp;docSeq=64389&amp;menuSeq=1009</a></li><li>해양수산부, 낚시 안전 기본 수칙: <a href="https://www.mof.go.kr/doc/ko/selectDoc.do?bbsSeq=22&amp;docSeq=11290&amp;menuSeq=1009">https://www.mof.go.kr/doc/ko/selectDoc.do?bbsSeq=22&amp;docSeq=11290&amp;menuSeq=1009</a></li><li>기상청 날씨누리, 해상 단기·중기예보(서해중부): <a href="https://www.weather.go.kr/w/forecast/ocean.do">https://www.weather.go.kr/w/forecast/ocean.do</a></li><li>인천광역시 영종구청, 해수욕장 공영주차장 안내: <a href="https://www.yeongjong.go.kr/tour/content/view.do?sn=893">https://www.yeongjong.go.kr/tour/content/view.do?sn=893</a></li><li>인천광역시 영종구청, 공영주차장 현황(최종업데이트 2026년 8월 27일): <a href="https://www.yeongjong.go.kr/main/life/open_parking/list.do">https://www.yeongjong.go.kr/main/life/open_parking/list.do</a></li><li>인천광역시 영종구청, 예단포 둘레길(예단포선착장 무료 주차): <a href="https://www.yeongjong.go.kr/tour/main.do">https://www.yeongjong.go.kr/tour/main.do</a></li><li>인천광역시 영종구청, 광명항: <a href="https://www.yeongjong.go.kr/tour/regional_tour/mooui/view.do?trspt_sn=184">https://www.yeongjong.go.kr/tour/regional_tour/mooui/view.do?trspt_sn=184</a></li><li>인천투어, 예단포선착장: <a href="https://itour.incheon.go.kr/ssst/ssst/detail.do?cotId=APD21120810001467186">https://itour.incheon.go.kr/ssst/ssst/detail.do?cotId=APD21120810001467186</a></li><li>인천투어, 삼목선착장: <a href="https://itour.incheon.go.kr/ssst/ssst/detail.do?cotId=APD21112609205949828">https://itour.incheon.go.kr/ssst/ssst/detail.do?cotId=APD21112609205949828</a></li><li>인천투어, 남항낚시(선상바다낚시 승선료·출항시간): <a href="https://itour.incheon.go.kr/ssst/ssst/detail.do?cotId=ITD22010315062399373">https://itour.incheon.go.kr/ssst/ssst/detail.do?cotId=ITD22010315062399373</a></li><li>인천투어, 무의도: <a href="https://itour.incheon.go.kr/ssst/ssst/detail.do?cotId=ITD21121517160097316">https://itour.incheon.go.kr/ssst/ssst/detail.do?cotId=ITD21121517160097316</a></li><li>인천해양경찰서, 2026년 6월 15일 「낚시어선 안전, 구명조끼 착용이 생명을 지킵니다」: <a href="https://www.kcg.go.kr/inchoncgs/na/ntt/selectNttInfo.do?nttSn=69851">https://www.kcg.go.kr/inchoncgs/na/ntt/selectNttInfo.do?nttSn=69851</a></li><li>인천해양경찰서, 2026년 10월 29일 「가을철 성수기 다중이용선박 현장 안전점검」: <a href="https://kcg.go.kr/inchoncgs/na/ntt/selectNttInfo.do?mi=2084&amp;nttSn=73226">https://kcg.go.kr/inchoncgs/na/ntt/selectNttInfo.do?mi=2084&amp;nttSn=73226</a></li><li>옹진군, 낚시통제구역 지정 고시(신도2리항 일원, 2026년 11월 27일): <a href="https://eminwon.ongjin.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?context=NTIS&amp;homepage_pbs_yn=Y&amp;jndinm=OfrNotAncmtEJB&amp;list_gubun=A&amp;method=selectOfrNotAncmt&amp;methodnm=selectOfrNotAncmtRegst&amp;not_ancmt_mgt_no=37797&amp;subCheck=Y">https://eminwon.ongjin.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?context=NTIS&amp;homepage_pbs_yn=Y&amp;jndinm=OfrNotAncmtEJB&amp;list_gubun=A&amp;method=selectOfrNotAncmt&amp;methodnm=selectOfrNotAncmtRegst&amp;not_ancmt_mgt_no=37797&amp;subCheck=Y</a></li><li>연합뉴스, 2026년 8월 7일 「해경청, 갯벌·낚시 출입통제구역 확대…과태료 상향」: <a href="https://www.yna.co.kr/view/AKR20260806100100065">https://www.yna.co.kr/view/AKR20260806100100065</a></li><li>낚시춘추, 「이게 망둥어야 몽둥이야?」 (영종도 삼목항 겨울 망둥어): <a href="https://fishingseasons.co.kr/contents_view_detail.asp?b_no=18231">https://fishingseasons.co.kr/contents_view_detail.asp?b_no=18231</a></li><li>한국관광공사 열린관광, 연안부두 해양광장(주차 요금·연락처): <a href="https://access.visitkorea.or.kr/opentour/detail.do?cotId=e043d2ce-0fa6-49f7-8109-e55097e1d6d6">https://access.visitkorea.or.kr/opentour/detail.do?cotId=e043d2ce-0fa6-49f7-8109-e55097e1d6d6</a></li></ul>
 <p><strong>확인일: 2026년 12월 2일.</strong> 조석예보는 예보값이라 바람·기압에 따라 실제 수위가 달라집니다. 금어기·금지체장과 낚시통제구역은 법령·고시 개정으로 바뀔 수 있으니 출조 전에 국가법령정보센터와 관할 지자체 안내를 다시 확인하세요. 영종인포는 조석예보와 법령·고시 원문을 확인해 정리합니다.</p>
-      </div>
-      <div class="post-foot">
-        <p class="post-foot-note">이 글은 2026년 12월 2일 (수) 기준으로 공개된 자료를 확인해 정리했습니다. 일정·영업시간은 사정으로 바뀔 수 있으니 방문 전에 확인하세요.</p>
-        <div class="post-tags"><span class="tag">#겨울바다낚시</span><span class="tag">#삼목항</span><span class="tag">#무의도</span><span class="tag">#연안부두</span><span class="tag">#금어기</span><span class="tag">#물때</span></div>
-      </div>
-      <aside class="related">
-        <h2 class="side-title">함께 읽으면 좋은 글</h2>
-        <ul><li><a href="../posts/2026-12-02-yeongjong-haerugil-fishing-guide.html">영종도 해루질 물때 보는 법 — 소무의도·금어기·주차·안전 (2026년 12월)</a><span>2026년 12월 2일 (수) · 생활소식</span></li><li><a href="../posts/2026-12-08-incheon-airport-t2-duty-free-pickup-location.html">인천공항 T2 면세품 인도장, 3층이 아니라 2층입니다 — 274·225번 게이트 에스컬레이터 내려가는 길</a><span>2026년 12월 8일 (화) · 교통·공고</span></li><li><a href="../posts/2026-12-07-strong-wind-flight-cancellation-compensation.html">강풍 비행기 결항 보상, 항공사 0원일 때 돈 받는 3곳</a><span>2026년 12월 7일 (월) · 교통·공고</span></li><li><a href="../posts/2026-12-07-incheon-airport-coat-storage-fee.html">인천공항 외투보관 T1·T2 3박4일 1만원, KE 탑승권이면 0원</a><span>2026년 12월 7일 (월) · 교통·공고</span></li><li><a href="../posts/2026-12-07-car-fine-check-20-percent-discount.html">자동차 과태료 조회 이파인·위택스 3곳, 안 내면 4만원이 7만원</a><span>2026년 12월 7일 (월) · 생활소식</span></li></ul>
+        </div>
+        <div class="post-foot">
+          <p class="post-foot-note">이 글은 2026년 12월 2일 (수) 기준으로 공개된 자료를 확인해 정리했습니다. 일정·영업시간은 사정으로 바뀔 수 있으니 방문 전에 확인하세요.</p>
+          <div class="post-tags"><span class="tag">#겨울바다낚시</span><span class="tag">#삼목항</span><span class="tag">#무의도</span><span class="tag">#연안부두</span><span class="tag">#금어기</span><span class="tag">#물때</span></div>
+        </div>
+        <aside class="related">
+          <h2 class="side-title">함께 읽으면 좋은 글</h2>
+          <ul><li><a href="../posts/2026-12-02-yeongjong-haerugil-fishing-guide.html">영종도 해루질 물때 보는 법 — 소무의도·금어기·주차·안전 (2026년 12월)</a><span>2026년 12월 2일 (수) · 생활소식</span></li><li><a href="../posts/2026-12-08-incheon-airport-t2-duty-free-pickup-location.html">인천공항 T2 면세품 인도장, 3층이 아니라 2층입니다 — 274·225번 게이트 에스컬레이터 내려가는 길</a><span>2026년 12월 8일 (화) · 교통·공고</span></li><li><a href="../posts/2026-12-07-strong-wind-flight-cancellation-compensation.html">강풍 비행기 결항 보상, 항공사 0원일 때 돈 받는 3곳</a><span>2026년 12월 7일 (월) · 교통·공고</span></li><li><a href="../posts/2026-12-07-incheon-airport-coat-storage-fee.html">인천공항 외투보관 T1·T2 3박4일 1만원, KE 탑승권이면 0원</a><span>2026년 12월 7일 (월) · 교통·공고</span></li></ul>
+        </aside>
+        <nav class="prev-next" aria-label="이전·다음 글"><a class="pn-prev" href="../posts/2026-12-03-yeongjong-local-things-to-do.html"><span>최신 글</span>영종도 가볼만한곳 로컬 즐길거리 총정리 — 경유·당일·1박 (2026년 12월)</a><a class="pn-next" href="../posts/2026-12-02-yeongjong-night-weekend-clinic-pharmacy.html"><span>이전 글</span>영종도 야간·주말 진료 병원, 심야약국 2곳 (2026년 12월 기준)</a></nav>
+      </article>
+      <aside class="post-rail">
+        <nav class="toc" data-toc aria-label="글 목차">
+          <p class="toc-h">이 글에서</p>
+          <ol><li><a href="#sec-1">12월 첫 주, 물때는 어떻게 되나요?</a></li><li class="toc-sub"><a href="#sec-2">퇴근 후에 나간다면</a></li><li><a href="#sec-3">사리와 조금 — 어디에 서느냐로 갈립니다</a></li><li class="toc-sub"><a href="#sec-4">조금(12월 2일~5일)에 맞는 자리</a></li><li class="toc-sub"><a href="#sec-5">사리(12월 8일~13일)에 맞는 자리</a></li><li class="toc-sub"><a href="#sec-6">바람과 파고는 따로 봅니다</a></li><li><a href="#sec-7">금어기와 금지체장 — 12월에 잡으면 안 되는 것</a></li><li class="toc-sub"><a href="#sec-8">인천 해역, 12월 기준</a></li><li class="toc-sub"><a href="#sec-9">예: 우럭 22cm를 잡았다면</a></li><li><a href="#sec-10">그래서 12월에 노릴 수 있는 어종</a></li><li class="toc-sub"><a href="#sec-11">망둥어 — 12월 중순부터 씨알이 커집니다</a></li><li class="toc-sub"><a href="#sec-12">우럭·광어·농어 — 배를 타야 확률이 높습니다</a></li><li class="toc-sub"><a href="#sec-13">마을어장과 체험 구역은 별개입니다</a></li><li><a href="#sec-14">방파제·갯바위 포인트 — 영종도와 무의도</a></li><li class="toc-sub"><a href="#sec-15">신도선착장은 이제 막혔습니다</a></li><li><a href="#sec-16">연안부두 — 배를 타고 나가는 쪽</a></li><li class="toc-sub"><a href="#sec-17">승선료와 시간</a></li><li class="toc-sub"><a href="#sec-18">예: 혼자 시간배를 탄다면</a></li><li class="toc-sub"><a href="#sec-19">구명조끼는 선택이 아닙니다</a></li><li class="toc-sub"><a href="#sec-20">부두와 잔교에서는 낚싯대를 펴지 않습니다</a></li><li class="toc-sub"><a href="#sec-21">연안부두 주차</a></li><li><a href="#sec-22">안전 — 겨울 바다에서 먼저 볼 것</a></li><li><a href="#sec-23">이번 주말, 이렇게 짜 보세요</a></li><li><a href="#sec-24">같이 보면 좋은 글</a></li><li><a href="#sec-25">출처</a></li></ol>
+        </nav>
+        <div class="rail-cta">
+          <h4>주차요금, 미리 계산해 두세요</h4>
+          <p>출차 시각만 넣으면 인천공항·운서역 요금과 감면액이 바로 나옵니다.</p>
+          <a class="btn-pri" href="../parking-calculator.html">주차요금 계산하기</a>
+          <a class="rail-link" href="../deadline.html">마감 캘린더 보기 →</a>
+        </div>
       </aside>
-      <nav class="prev-next" aria-label="이전·다음 글"><a class="pn-prev" href="../posts/2026-12-03-yeongjong-local-things-to-do.html"><span>최신 글</span>영종도 가볼만한곳 로컬 즐길거리 총정리 — 경유·당일·1박 (2026년 12월)</a><a class="pn-next" href="../posts/2026-12-02-yeongjong-night-weekend-clinic-pharmacy.html"><span>이전 글</span>영종도 야간·주말 진료 병원, 심야약국 2곳 (2026년 12월 기준)</a></nav>
-    </article>
+    </div>
   </div>
   </main>
 
@@ -421,6 +448,34 @@
         }
       });
     });
+
+    // 글 상세 목차: 모바일 접기/펴기 + 읽는 위치 표시
+    document.querySelectorAll('[data-toc-toggle]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var box = document.getElementById(btn.getAttribute('aria-controls'));
+        if (!box) { return; }
+        var open = box.hasAttribute('hidden');
+        if (open) { box.removeAttribute('hidden'); } else { box.setAttribute('hidden', ''); }
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    });
+
+    var tocLinks = Array.prototype.slice.call(document.querySelectorAll('[data-toc] a[href^="#"]'));
+    var headings = tocLinks.map(function (a) {
+      return document.getElementById(a.getAttribute('href').slice(1));
+    });
+    if (tocLinks.length && 'IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) { return; }
+          var id = entry.target.id;
+          tocLinks.forEach(function (a) {
+            a.classList.toggle('on', a.getAttribute('href') === '#' + id);
+          });
+        });
+      }, { rootMargin: '-96px 0px -70% 0px', threshold: 0 });
+      headings.forEach(function (h) { if (h) { io.observe(h); } });
+    }
   })();
   </script>
 </body>

@@ -27,17 +27,19 @@
   <meta name="twitter:title" content="Yeongjong Info — Yeongjong Island and Incheon, in plain English">
   <meta name="twitter:description" content="A local guide for English-speaking residents and visitors on Yeongjong Island, Incheon: airport parking, night and weekend medical care, and safe shore fishing on the west coast.">
   <meta name="twitter:image" content="https://yeongjonginfo.com/static/og/v2/en/default.png">
-  <meta name="theme-color" content="#090B0E">
+  <meta name="theme-color" content="#ffffff">
 
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/static/icon-512.png" sizes="512x512" type="image/png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/static/apple-touch-icon.png">
-  <link rel="stylesheet" href="../static/style.css">
+  <link rel="apple-touch-icon" sizes="180x180" href="/static/apple-touch-icon.png?v=2">
+  <link rel="stylesheet" href="../static/style.css?v=3">
   <link rel="alternate" type="application/atom+xml" title="Yeongjong Info feed" href="feed.xml">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&family=Noto+Sans+KR:wght@400;500;700;800;900&family=Noto+Serif+KR:wght@600;700;900&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- 애드센스 사이트 소유 확인용 메타 태그가 필요하면 이 아래에 넣으세요. -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-YRDVPSJYTT"></script>
@@ -56,6 +58,7 @@
   <div class="topbar">
     <div class="wrap topbar-inner">
       <span class="tb-date" data-today>—</span>
+      <span class="tb-sep" aria-hidden="true"></span>
       <div class="tb-ticker"><b>Deadlines</b><span class="tb-item" data-until="2027-01-31"><a href="posts/2026-12-02-yeongjong-haerugil-fishing-guide.html">Haerugil and Shore…</a></span></div>
       <div class="tb-right">
         <span class="tb-weather" data-today-weather hidden></span>
@@ -67,10 +70,17 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="index.html" aria-label="Yeongjong Info home">
-        <span class="brand-mark" aria-hidden="true">YJ</span>
+        <svg class="brand-mark" viewBox="0 0 512 512" aria-hidden="true" focusable="false">
+          <rect width="512" height="512" rx="104" fill="#090B0E"/>
+          <circle cx="256" cy="256" r="190" fill="none" stroke="#14B8A6" stroke-width="15"/>
+          <circle cx="388" cy="119.3" r="17" fill="#14B8A6"/>
+          <g fill="#FFFFFF">
+            <g transform="translate(142.34 320.00) scale(0.085938 -0.085938)"><path d="M601 0L601 518L46 1490L521 1490L736 1040Q756 999 772 957Q789 915 804 868Q833 963 868 1040L1069 1490L1542 1490L1003 518L1003 0Z"/></g>
+            <g transform="translate(271.81 320.00) scale(0.085938 -0.085938)"><path d="M586 -20Q324 -20 182 106Q40 232 40 466L40 559L444 559L444 458Q444 294 586 294Q726 294 726 460L726 1490L1124 1490L1124 468Q1124 233 984 106Q845 -20 586 -20Z"/></g>
+          </g>
+        </svg>
         <span class="brand-text">
           <strong>Yeongjong Info</strong>
-          <small>Yeongjong Island and Incheon, in plain English</small>
         </span>
       </a>
       <nav class="nav" id="site-nav" aria-label="Main menu">
@@ -82,7 +92,7 @@
           <a href="deadline.html">Deadlines</a>
       </nav>
       <div class="header-tools">
-        <a class="btn-search" href="search.html"><span aria-hidden="true">🔍</span>Search</a><a class="btn-calc" href="../parking-calculator.html"><span aria-hidden="true">🧮</span>Parking fee</a>
+        <a class="tool-btn" href="search.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.6"/><path d="M16 16l4.6 4.6"/></svg><span>Search</span></a><a class="tool-btn tool-btn-calc" href="../parking-calculator.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="4.5" y="2.8" width="15" height="18.4" rx="2.4"/><rect x="7.6" y="5.8" width="8.8" height="3.4" rx="1"/><path d="M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01M16 17h.01"/></svg><span>Parking fee</span></a>
         <div class="lang-switch" role="group" aria-label="Language"><a href="../index.html" lang="ko" hreflang="ko">KR</a><a href="index.html" lang="en" hreflang="en" aria-current="true">EN</a></div>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
           <i aria-hidden="true"></i>
@@ -92,131 +102,177 @@
   </header>
 
   <main id="main">
-  <div class="wrap">
-    <section class="lead">
-      <div class="lead-grid">
-        <article class="p-hero">
-          <div class="p-hero-main">
-            <a class="p-hero-photo" href="posts/2026-12-08-incheon-airport-t2-duty-free-pickup-location.html" tabindex="-1" aria-hidden="true"><img src="../static/assets/images/2026-12-08-t2-duty-free-pickup/01-t2-duty-free-pickup-sign-transfer-lounge.jpg" alt="" width="1280" height="720" fetchpriority="high" decoding="async"></a>
-            <div class="p-hero-body">
-              <p class="kicker">Lead story · <a href="category/traffic.html">Transport &amp; Notices</a></p>
-              <h1><a href="posts/2026-12-08-incheon-airport-t2-duty-free-pickup-location.html">Incheon Airport T2 Duty Free Pickup Is on Level 2, Not Level 3 — Down the Escalator by Gate 274 or 225</a></h1>
-              <p class="deck">At Incheon Airport Terminal 2 the duty free pickup counters are not on the Level 3 departure floor. Take the escalator opposite the Korean Traditional Culture Center down one level: east side near Gate 274, west side near Gate 225, where Lotte, Shilla, Shinsegae and Hyundai share one hall from 05:00 until the last flight.</p>
-              <div class="meta">
-                <span class="who">Yeongjong Info editorial desk</span><i></i><span>2026.12.08 checked</span><i></i><span>10 min read</span>
-              </div>
-            </div>
-          </div>
-          <dl class="hero-facts" style="--n:3"><div><dt>T2 pickup counters</dt><dd>Level 2<small>escalator opposite the Culture Center</small></dd></div><div><dt>East side</dt><dd>near Gate 274<small>west side near Gate 225</small></dd></div><div><dt>Hours</dt><dd>05:00 to last flight<small>airport listing says 24 hours</small></dd></div></dl>
-        </article>
-        <aside class="rail">
-          <section class="panel">
-            <div class="panel-head"><span class="dot"></span><h2>Key guides</h2>
-              <a class="more" href="category/life.html">By category</a></div>
-            <ol class="rank"><li><a href="posts/2026-12-08-incheon-airport-t2-duty-free-pickup-location.html"><span class="no">01</span><span class="txt"><strong>Incheon Airport T2 Duty Free…</strong><span>At Incheon Airport Terminal 2 the duty free pickup counters are not on the Level 3 departure floor. Take the escalator opposite the Korean Traditional Culture Center down one level: east side near Gate 274, west side near Gate 225, where Lotte, Shilla, Shinsegae and Hyundai share one hall from 05:00 until the last flight.</span></span><img class="thumb" src="../static/assets/images/2026-12-08-t2-duty-free-pickup/01-t2-duty-free-pickup-sign-transfer-lounge.jpg" alt="" width="56" height="56" loading="lazy" decoding="async"></a></li><li><a href="posts/2026-12-07-seoul-kpop-demon-hunters-photo-route.html"><span class="no">02</span><span class="txt"><strong>KPop Demon Hunters Seoul Spots:…</strong><span>The AREX express from Incheon Airport T2 to Seoul Station takes 51 minutes for 13,000 won, and Line 4 adds 8 minutes to the National Museum of Korea. In September 2026 Time Out named Jongno 3-ga the coolest neighbourhood in the world, and its pocha alley on Donhwamun-ro 11-gil fills up from 17:00 every day. This one-day route links the KPop Demon Hunters spots with Jongno 3-ga, Nakwon Arcade and Tapgol Park, plus exits, hours, fares and the N Seoul Tower closure from 1 January to 31 March 2027.</span></span></a></li><li><a href="posts/2026-12-06-goodwill-yeongjong-store-guide.html"><span class="no">03</span><span class="txt"><strong>Goodwill Store on Yeongjong…</strong><span>The Goodwill Store at 4 Yeongjong-daero 327beon-gil (Unseo-dong 2927-1) opens Monday to Saturday, 10:30–19:30, and closes on Sundays. Donations are accepted until 18:00. It is 19 minutes by car from Terminal 2 and about 50 minutes by airport rail plus bus 2202. Clothes, shoes, bags, cosmetics, food and toys come in, and the shop is the cheapest way to buy a winter coat on the island.</span></span><img class="thumb" src="../static/assets/images/2026-12-06-goodwill-yeongjong/01-goodwill-technician-truck-box.jpg" alt="" width="56" height="56" loading="lazy" decoding="async"></a></li><li><a href="posts/2026-12-05-incheon-airport-to-gangneung-sokcho-ktx-bus.html"><span class="no">04</span><span class="txt"><strong>Incheon Airport to Gangneung and…</strong><span>Buses from Terminal 2 reach Gangneung in about 3 hours 50 minutes for 41,000 won, nine times a day between 07:20 and 21:10. Sokcho has only four buses a day and the last leaves T2 at 15:10. The AREX plus Seoul Station KTX reaches Gangneung in about three hours for 40,600 won.</span></span><img class="thumb" src="../static/assets/images/2026-12-05-icn-gangneung/01-t2-b1-arex-direction-sign.jpg" alt="" width="56" height="56" loading="lazy" decoding="async"></a></li></ol>
-          </section>
-          <section class="panel">
-            <div class="panel-head"><span class="dot is-gold"></span><h2>Latest</h2>
-              <a class="more" href="deadline.html">Deadlines →</a></div>
-            <ul class="latest"><li><a href="posts/2026-12-08-incheon-airport-t2-duty-free-pickup-location.html"><span class="t">Incheon Airport T2 Duty Free…</span><time datetime="2026-12-08">12.08 · Transport &amp; Notices</time></a></li><li><a href="posts/2026-12-07-seoul-kpop-demon-hunters-photo-route.html"><span class="t">KPop Demon Hunters Seoul…</span><time datetime="2026-12-07">12.07 · Culture &amp; Events</time></a></li><li><a href="posts/2026-12-06-goodwill-yeongjong-store-guide.html"><span class="t">Goodwill Store on Yeongjong…</span><time datetime="2026-12-06">12.06 · Life in Yeongjong</time></a></li><li><a href="posts/2026-12-05-incheon-airport-to-gangneung-sokcho-ktx-bus.html"><span class="t">Incheon Airport to Gangneung…</span><time datetime="2026-12-05">12.05 · Transport &amp; Notices</time></a></li></ul>
-          </section>
-        </aside>
-      </div>
-    <div class="quickband"><a href="../parking-calculator.html"><span class="ico" aria-hidden="true">🧮</span><span class="lbl"><b>Parking fee</b><span>Enter your exit time</span></span><span class="val">Calc</span></a><a href="posts/2026-12-02-yeongjong-haerugil-fishing-guide.html"><span class="ico" aria-hidden="true">🌊</span><span class="lbl"><b>Tide at Somuido</b><span>Low tide, size and closed season</span></span><span class="val">Check</span></a><a href="../routine.html"><span class="ico" aria-hidden="true">💸</span><span class="lbl"><b>Daily rewards</b><span>NAVER Pay and check-ins in 5 min</span></span><span class="val">5 min</span></a></div>
-    </section>
-    <div class="portal-head">
-      <h2>Yeongjong in four sections</h2>
-      <p>Transport, benefits, life and culture</p>
+  <div class="search-zone">
+    <div class="wrap">
+      <form class="search-pill" action="search.html" method="get" role="search">
+        <div class="seg seg-main">
+          <label class="lab" for="q-home">What do you need?</label>
+          <input type="search" id="q-home" name="q" placeholder="Parking fees, night pharmacy, bridge tolls…" autocomplete="off">
+        </div>
+        <div class="seg seg-area" aria-hidden="true">
+          <span class="lab">Where</span>
+          <span class="val">Yeongjong, Incheon</span>
+        </div>
+        <button class="orb" type="submit" aria-label="Search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.4"/><path d="M15.8 15.8 21 21"/></svg>
+        </button>
+      </form>
+    <nav class="tabs" aria-label="Categories">
+      <a class="tab" href="category/traffic.html"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2.3c.95 0 1.65 1.16 1.65 2.64v4.08l7.15 4.16v2.08l-7.15-2.15v4.32l2.35 1.76v1.66L12 19.2l-3.65 1.68v-1.66l2.35-1.76v-4.32L3.55 15.29V13.2l7.15-4.16V4.94C10.7 3.46 11.05 2.3 12 2.3Z"/></svg><span>Transport</span></a>
+      <a class="tab" href="category/benefits.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><rect x="2.6" y="6.2" width="18.8" height="11.6" rx="2.2"/><circle cx="12" cy="12" r="2.5"/><path d="M6.2 12h.01M17.8 12h.01"/></svg><span>Benefits</span></a>
+      <a class="tab" href="category/life.html"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2.6a7 7 0 0 0-7 7c0 4.6 5.4 10.4 6.4 11.4a.85.85 0 0 0 1.2 0c1-1 6.4-6.8 6.4-11.4a7 7 0 0 0-7-7Z"/><circle cx="12" cy="9.5" r="2.7" fill="#fff"/></svg><span>Life</span></a>
+      <a class="tab" href="category/culture.html"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2.8l2.7 5.5 6 .9-4.4 4.3 1 6-5.3-2.8-5.3 2.8 1-6L3.3 9.2l6-.9z"/></svg><span>Culture</span></a>
+    </nav>
     </div>
-    <section class="catband" id="cat-traffic" style="--c:#1f6fb2;--c2:#4a8fc7">
-      <div class="cat-head"><span class="bar"></span><h3>Transport &amp; Notices</h3>
-        <span class="count">5 articles</span>
-        <a class="more" href="category/traffic.html">See all →</a></div>
-      <div class="cards">
-        <a class="acard" href="posts/2026-12-07-seoul-kpop-demon-hunters-photo-route.html">
-          <div class="ghost"><b>12.07</b><span>Last checked</span></div>
-          <div class="body">
-            <h4>KPop Demon Hunters Seoul Spots: Incheon Airport to Jongno 3-ga, the World&#x27;s Coolest Neighbourhood</h4>
-            <p>The AREX express from Incheon Airport T2 to Seoul Station takes 51 minutes for 13,000 won, and Line 4 adds 8 minutes to the National Museum of Korea. In September 2026 Time Out named Jongno 3-ga the coolest neighbourhood in the world, and its pocha alley on Donhwamun-ro 11-gil fills up from 17:00 every day. This one-day route links the KPop Demon Hunters spots with Jongno 3-ga, Nakwon Arcade and Tapgol Park, plus exits, hours, fares and the N Seoul Tower closure from 1 January to 31 March 2027.</p>
-            <div class="meta"><b>Transport &amp; Notices</b><i></i><span>12.07 checked</span><i></i><span>24 min</span></div>
-          </div>
-        </a>        <a class="acard" href="posts/2026-12-05-incheon-airport-to-gangneung-sokcho-ktx-bus.html">
-          <div class="ph"><img src="../static/assets/images/2026-12-05-icn-gangneung/01-t2-b1-arex-direction-sign.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"></div>
-          <div class="body">
-            <h4>Incheon Airport to Gangneung and Sokcho: Bus Times, KTX and the 15:10 Trap</h4>
-            <p>Buses from Terminal 2 reach Gangneung in about 3 hours 50 minutes for 41,000 won, nine times a day between 07:20 and 21:10. Sokcho has only four buses a day and the last leaves T2 at 15:10. The AREX plus Seoul Station KTX reaches Gangneung in about three hours for 40,600 won.</p>
-            <div class="meta"><b>Transport &amp; Notices</b><i></i><span>12.06 checked</span><i></i><span>6 min</span></div>
-          </div>
-        </a>        <a class="acard" href="posts/2026-12-05-incheon-airport-to-busan-transport-klook.html">
-          <div class="ph"><img src="../static/assets/images/2026-12-05-icn-busan/01-t2-b1-bus-ticket-office.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"></div>
-          <div class="body">
-            <h4>Incheon Airport to Busan: 18 Daily Buses or KTX via Seoul Station</h4>
-            <p>There is no direct KTX from Incheon Airport to Busan. Buses leave Terminal 2 18 times a day between 05:30 and 23:30 and reach Nopo in about 4 hours 40 minutes for 53,900 won. The faster route is the AREX to Seoul Station plus KTX: 67,400 won and about four hours.</p>
-            <div class="meta"><b>Transport &amp; Notices</b><i></i><span>12.06 checked</span><i></i><span>7 min</span></div>
-          </div>
+  </div>
+  <div class="wrap">
+    <section class="sec sec-latest">
+      <div class="sec-head">
+        <h2>Just published<span class="sub">The latest 8 guides · new posts every morning</span></h2>
+      </div>
+      <div class="grid grid-4">
+        <a class="hcard" href="posts/2026-12-08-incheon-airport-t2-duty-free-pickup-location.html">
+          <div class="thumb"><img src="../static/assets/images/2026-12-08-t2-duty-free-pickup/01-t2-duty-free-pickup-sign-transfer-lounge.jpg" alt="" width="640" height="640" loading="lazy" decoding="async"><span class="badge">NEW</span></div>
+          <h3>Incheon Airport T2 Duty Free Pickup Is on Level 2, Not Level 3 — Down the Escalator by Gate 274 or 225</h3>
+          <div class="meta"><span class="where">Transport · checked 8 Dec 2026</span><span class="time">10 min</span></div>
         </a>
-      </div>
-    </section>
-    <section class="catband" id="cat-benefits" style="--c:#b06a1f;--c2:#d99a55">
-      <div class="cat-head"><span class="bar"></span><h3>Grants &amp; Benefits</h3>
-        <span class="count">0 articles</span>
-        <a class="more" href="category/benefits.html">See all →</a></div>
-      <div class="cards">
-<p class="empty">No articles in this section yet.</p>
-      </div>
-    </section>
-    <section class="catband" id="cat-life" style="--c:#0e5c55;--c2:#2f8b80">
-      <div class="cat-head"><span class="bar"></span><h3>Life in Yeongjong</h3>
-        <span class="count">5 articles</span>
-        <a class="more" href="category/life.html">See all →</a></div>
-      <div class="cards">
-        <a class="acard" href="posts/2026-12-06-goodwill-yeongjong-store-guide.html">
-          <div class="ph"><img src="../static/assets/images/2026-12-06-goodwill-yeongjong/01-goodwill-technician-truck-box.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"></div>
-          <div class="body">
-            <h4>Goodwill Store on Yeongjong Island: Hours, Address and Secondhand Clothes Near Incheon Airport</h4>
-            <p>The Goodwill Store at 4 Yeongjong-daero 327beon-gil (Unseo-dong 2927-1) opens Monday to Saturday, 10:30–19:30, and closes on Sundays. Donations are accepted until 18:00. It is 19 minutes by car from Terminal 2 and about 50 minutes by airport rail plus bus 2202. Clothes, shoes, bags, cosmetics, food and toys come in, and the shop is the cheapest way to buy a winter coat on the island.</p>
-            <div class="meta"><b>Life in Yeongjong</b><i></i><span>12.06 checked</span><i></i><span>8 min</span></div>
-          </div>
-        </a>        <a class="acard" href="posts/2026-12-02-yeongjong-night-weekend-clinic-pharmacy.html">
-          <div class="ghost"><b>12.02</b><span>Last checked</span></div>
-          <div class="body">
-            <h4>Night and Weekend Care in Yeongjongdo: the 24-Hour Clinic, the Children&#x27;s Night Clinic and Late-Night Pharmacies</h4>
-            <p>Yeongjongdo has no general hospital. After hours, care runs through Yeongjong International Hospital, open around the clock as an emergency medical facility, and Yeongjong EM365 Clinic, a government-designated children&#x27;s night clinic. Here are the hours, phone numbers, the district&#x27;s two public late-night pharmacies and the hotlines that answer in English.</p>
-            <div class="meta"><b>Life in Yeongjong</b><i></i><span>12.02 checked</span><i></i><span>8 min</span></div>
-          </div>
-        </a>        <a class="acard" href="posts/2026-12-02-yeongjong-haerugil-fishing-guide.html">
-          <div class="ghost"><b>12.02</b><span>Last checked</span></div>
-          <div class="body">
-            <h4>Haerugil and Shore Fishing on Yeongjongdo and Somuido: Tides, Closed Seasons, Parking and Safety</h4>
-            <p>On the west coast the wrong tide cuts you off and the wrong season makes what you catch illegal. How to read the Somuido tide table, the closed seasons and minimum sizes that apply in Incheon, the gear non-commercial gatherers may use, parking and toilets at the main spots, and the safety record that makes the mudflats here worth taking seriously.</p>
-            <div class="meta"><b>Life in Yeongjong</b><i></i><span>12.02 checked</span><i></i><span>9 min</span></div>
-          </div>
+        <a class="hcard" href="posts/2026-12-07-seoul-kpop-demon-hunters-photo-route.html">
+          <div class="thumb is-ghost" style="--c1:#8a4f8f;--c2:#a86aad"><span class="g-cat">Culture &amp; Events</span><b class="g-val">12.07</b><span class="g-note">Last checked</span></div>
+          <h3>KPop Demon Hunters Seoul Spots: Incheon Airport to Jongno 3-ga, the World&#x27;s Coolest Neighbourhood</h3>
+          <div class="meta"><span class="where">Culture · checked 7 Dec 2026</span><span class="time">24 min</span></div>
         </a>
-      </div>
-    </section>
-    <section class="catband" id="cat-culture" style="--c:#8a4f8f;--c2:#a86aad">
-      <div class="cat-head"><span class="bar"></span><h3>Culture &amp; Events</h3>
-        <span class="count">2 articles</span>
-        <a class="more" href="category/culture.html">See all →</a></div>
-      <div class="cards">
-        <a class="acard" href="posts/2026-12-07-seoul-kpop-demon-hunters-photo-route.html">
-          <div class="ghost"><b>12.07</b><span>Last checked</span></div>
-          <div class="body">
-            <h4>KPop Demon Hunters Seoul Spots: Incheon Airport to Jongno 3-ga, the World&#x27;s Coolest Neighbourhood</h4>
-            <p>The AREX express from Incheon Airport T2 to Seoul Station takes 51 minutes for 13,000 won, and Line 4 adds 8 minutes to the National Museum of Korea. In September 2026 Time Out named Jongno 3-ga the coolest neighbourhood in the world, and its pocha alley on Donhwamun-ro 11-gil fills up from 17:00 every day. This one-day route links the KPop Demon Hunters spots with Jongno 3-ga, Nakwon Arcade and Tapgol Park, plus exits, hours, fares and the N Seoul Tower closure from 1 January to 31 March 2027.</p>
-            <div class="meta"><b>Culture &amp; Events</b><i></i><span>12.07 checked</span><i></i><span>24 min</span></div>
-          </div>
-        </a>        <a class="acard" href="posts/2026-12-03-yeongjong-local-things-to-do.html">
-          <div class="ghost"><b>12.03</b><span>Last checked</span></div>
-          <div class="body">
-            <h4>What Locals Actually Do on Yeongjong Island: Beyond the Airport &amp; Convenience Stores</h4>
-            <p>A practical local guide to spending a day on Yeongjong Island without going into Seoul: the Seaside Park barefoot trail and Incheon Bridge views, the Hanagae boardwalk rules, walking to Silmido at low tide, the Masian mudflat experience, and free indoor options including Inspire&#x27;s Aurora and Incheon Student Science Museum — checked on 3 December 2026.</p>
-            <div class="meta"><b>Culture &amp; Events</b><i></i><span>12.03 checked</span><i></i><span>13 min</span></div>
-          </div>
+        <a class="hcard" href="posts/2026-12-06-goodwill-yeongjong-store-guide.html">
+          <div class="thumb"><img src="../static/assets/images/2026-12-06-goodwill-yeongjong/01-goodwill-technician-truck-box.jpg" alt="" width="640" height="640" loading="lazy" decoding="async"></div>
+          <h3>Goodwill Store on Yeongjong Island: Hours, Address and Secondhand Clothes Near Incheon Airport</h3>
+          <div class="meta"><span class="where">Life · checked 6 Dec 2026</span><span class="time">8 min</span></div>
+        </a>
+        <a class="hcard" href="posts/2026-12-05-incheon-airport-to-gangneung-sokcho-ktx-bus.html">
+          <div class="thumb"><img src="../static/assets/images/2026-12-05-icn-gangneung/01-t2-b1-arex-direction-sign.jpg" alt="" width="640" height="640" loading="lazy" decoding="async"></div>
+          <h3>Incheon Airport to Gangneung and Sokcho: Bus Times, KTX and the 15:10 Trap</h3>
+          <div class="meta"><span class="where">Transport · checked 6 Dec 2026</span><span class="time">6 min</span></div>
+        </a>
+        <a class="hcard" href="posts/2026-12-05-incheon-airport-to-busan-transport-klook.html">
+          <div class="thumb"><img src="../static/assets/images/2026-12-05-icn-busan/01-t2-b1-bus-ticket-office.jpg" alt="" width="640" height="640" loading="lazy" decoding="async"></div>
+          <h3>Incheon Airport to Busan: 18 Daily Buses or KTX via Seoul Station</h3>
+          <div class="meta"><span class="where">Transport · checked 6 Dec 2026</span><span class="time">7 min</span></div>
+        </a>
+        <a class="hcard" href="posts/2026-12-05-incheon-airport-t2-arex-timetable-guide.html">
+          <div class="thumb"><img src="../static/assets/images/2026-12-05-icn-t2-arex/01-t2-station-timetable-2026-10-23.jpg" alt="" width="640" height="640" loading="lazy" decoding="async"></div>
+          <h3>Incheon Airport T2 to Seoul by AREX: Timetable, Fares and the 1,500 Won Discount</h3>
+          <div class="meta"><span class="where">Transport · checked 6 Dec 2026</span><span class="time">6 min</span></div>
+        </a>
+        <a class="hcard" href="posts/2026-12-03-yeongjong-local-things-to-do.html">
+          <div class="thumb is-ghost" style="--c1:#8a4f8f;--c2:#a86aad"><span class="g-cat">Culture &amp; Events</span><b class="g-val">12.03</b><span class="g-note">Last checked</span></div>
+          <h3>What Locals Actually Do on Yeongjong Island: Beyond the Airport &amp; Convenience Stores</h3>
+          <div class="meta"><span class="where">Culture · checked 3 Dec 2026</span><span class="time">13 min</span></div>
+        </a>
+        <a class="hcard" href="posts/2026-12-02-yeongjong-night-weekend-clinic-pharmacy.html">
+          <div class="thumb is-ghost" style="--c1:#0e5c55;--c2:#2f8b80"><span class="g-cat">Life in Yeongjong</span><b class="g-val">12.02</b><span class="g-note">Last checked</span></div>
+          <h3>Night and Weekend Care in Yeongjongdo: the 24-Hour Clinic, the Children&#x27;s Night Clinic and Late-Night Pharmacies</h3>
+          <div class="meta"><span class="where">Life · checked 2 Dec 2026</span><span class="time">8 min</span></div>
         </a>
       </div>
     </section>
 
+    <section class="sec sec-tools">
+      <div class="sec-head">
+        <h2>Tools you can use now<span class="sub">Three things that work without reading a guide</span></h2>
+      </div>
+      <div class="tool-grid">
+        <a class="tool-card" href="../parking-calculator.html">
+          <span class="t-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false"><rect x="4.5" y="2.8" width="15" height="18.4" rx="2.4"/><rect x="7.6" y="5.8" width="8.8" height="3.4" rx="1"/><path d="M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01M16 17h.01"/></svg></span>
+          <b>Parking fee</b>
+          <span class="t-sub">Enter your exit time to price ICN and Unseo parking</span>
+          <span class="t-go">Calculate →</span>
+        </a>        <a class="tool-card" href="posts/2026-12-02-yeongjong-haerugil-fishing-guide.html">
+          <span class="t-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M2.5 8.5c2.4-2 4.4-2 6.5 0s4.1 2 6.5 0 4.4-2 6 0"/><path d="M2.5 13c2.4-2 4.4-2 6.5 0s4.1 2 6.5 0 4.4-2 6 0"/><path d="M2.5 17.5c2.4-2 4.4-2 6.5 0s4.1 2 6.5 0 4.4-2 6 0"/></svg></span>
+          <b>Tide at Somuido</b>
+          <span class="t-sub">Low tide, height and the closed season on one screen</span>
+          <span class="t-go">Check →</span>
+        </a>        <a class="tool-card" href="../routine.html">
+          <span class="t-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false"><ellipse cx="12" cy="6.4" rx="7.4" ry="3.1"/><path d="M4.6 6.4v5.2c0 1.7 3.3 3.1 7.4 3.1s7.4-1.4 7.4-3.1V6.4"/><path d="M4.6 11.6v5.2c0 1.7 3.3 3.1 7.4 3.1s7.4-1.4 7.4-3.1v-5.2"/></svg></span>
+          <b>Daily rewards</b>
+          <span class="t-sub">NAVER Pay and check-ins in five minutes a day</span>
+          <span class="t-go">Open →</span>
+        </a>
+      </div>
+    </section>
+    <section class="catband" id="cat-traffic">
+      <div class="sec-head">
+        <h2>Transport &amp; Notices<span class="sub">6 articles</span></h2>
+        <a class="more" href="category/traffic.html">See all →</a>
+      </div>
+      <div class="grid grid-3">
+        <a class="hcard" href="posts/2026-12-08-incheon-airport-t2-duty-free-pickup-location.html">
+          <div class="thumb"><img src="../static/assets/images/2026-12-08-t2-duty-free-pickup/01-t2-duty-free-pickup-sign-transfer-lounge.jpg" alt="" width="640" height="640" loading="lazy" decoding="async"><span class="badge">NEW</span></div>
+          <h3>Incheon Airport T2 Duty Free Pickup Is on Level 2, Not Level 3 — Down the Escalator by Gate 274 or 225</h3>
+          <div class="meta"><span class="where">Transport · checked 8 Dec 2026</span><span class="time">10 min</span></div>
+        </a>        <a class="hcard" href="posts/2026-12-07-seoul-kpop-demon-hunters-photo-route.html">
+          <div class="thumb is-ghost" style="--c1:#8a4f8f;--c2:#a86aad"><span class="g-cat">Culture &amp; Events</span><b class="g-val">12.07</b><span class="g-note">Last checked</span></div>
+          <h3>KPop Demon Hunters Seoul Spots: Incheon Airport to Jongno 3-ga, the World&#x27;s Coolest Neighbourhood</h3>
+          <div class="meta"><span class="where">Culture · checked 7 Dec 2026</span><span class="time">24 min</span></div>
+        </a>        <a class="hcard" href="posts/2026-12-05-incheon-airport-to-gangneung-sokcho-ktx-bus.html">
+          <div class="thumb"><img src="../static/assets/images/2026-12-05-icn-gangneung/01-t2-b1-arex-direction-sign.jpg" alt="" width="640" height="640" loading="lazy" decoding="async"></div>
+          <h3>Incheon Airport to Gangneung and Sokcho: Bus Times, KTX and the 15:10 Trap</h3>
+          <div class="meta"><span class="where">Transport · checked 6 Dec 2026</span><span class="time">6 min</span></div>
+        </a>
+      </div>
+    </section>
+    <section class="catband" id="cat-benefits">
+      <div class="sec-head">
+        <h2>Grants &amp; Benefits<span class="sub">0 articles</span></h2>
+        <a class="more" href="category/benefits.html">See all →</a>
+      </div>
+      <div class="grid grid-3">
+<p class="empty">No articles in this section yet.</p>
+      </div>
+    </section>
+    <section class="catband" id="cat-life">
+      <div class="sec-head">
+        <h2>Life in Yeongjong<span class="sub">6 articles</span></h2>
+        <a class="more" href="category/life.html">See all →</a>
+      </div>
+      <div class="grid grid-3">
+        <a class="hcard" href="posts/2026-12-02-yeongjong-haerugil-fishing-guide.html">
+          <div class="thumb is-ghost" style="--c1:#0e5c55;--c2:#2f8b80"><span class="g-cat">Life in Yeongjong</span><b class="g-val" data-until-num="2027-01-31">D-54</b><span class="g-note">until 31 Jan 2027</span><span class="badge is-dday" data-until-num="2027-01-31">D-54</span></div>
+          <h3>Haerugil and Shore Fishing on Yeongjongdo and Somuido: Tides, Closed Seasons, Parking and Safety</h3>
+          <div class="meta"><span class="where">Life · checked 2 Dec 2026</span><span class="time">9 min</span></div>
+        </a>        <a class="hcard" href="posts/2026-12-02-unseo-badahoejip-sashimi.html">
+          <div class="thumb"><img src="../static/assets/images/2026-12-02-badahoejip/04-assorted-sashimi.jpg" alt="" width="640" height="640" loading="lazy" decoding="async"></div>
+          <h3>Bada Hoejip in Unseo-dong: a sashimi house 10 minutes on foot from Unseo Station</h3>
+          <div class="meta"><span class="where">Life · checked 2 Dec 2026</span><span class="time">5 min</span></div>
+        </a>        <a class="hcard" href="posts/2026-12-02-incheon-airport-parking-guide.html">
+          <div class="thumb is-ghost" style="--c1:#1f6fb2;--c2:#4a8fc7"><span class="g-cat">Transport &amp; Notices</span><b class="g-val">12.02</b><span class="g-note">Last checked</span></div>
+          <h3>Incheon Airport Parking: Rates, Reserved Parking and the Free Shuttles at Terminals 1 and 2</h3>
+          <div class="meta"><span class="where">Transport · checked 2 Dec 2026</span><span class="time">7 min</span></div>
+        </a>
+      </div>
+    </section>
+    <section class="catband" id="cat-culture">
+      <div class="sec-head">
+        <h2>Culture &amp; Events<span class="sub">2 articles</span></h2>
+        <a class="more" href="category/culture.html">See all →</a>
+      </div>
+      <div class="grid grid-3">
+        <a class="hcard" href="posts/2026-12-07-seoul-kpop-demon-hunters-photo-route.html">
+          <div class="thumb is-ghost" style="--c1:#8a4f8f;--c2:#a86aad"><span class="g-cat">Culture &amp; Events</span><b class="g-val">12.07</b><span class="g-note">Last checked</span></div>
+          <h3>KPop Demon Hunters Seoul Spots: Incheon Airport to Jongno 3-ga, the World&#x27;s Coolest Neighbourhood</h3>
+          <div class="meta"><span class="where">Culture · checked 7 Dec 2026</span><span class="time">24 min</span></div>
+        </a>        <a class="hcard" href="posts/2026-12-03-yeongjong-local-things-to-do.html">
+          <div class="thumb is-ghost" style="--c1:#8a4f8f;--c2:#a86aad"><span class="g-cat">Culture &amp; Events</span><b class="g-val">12.03</b><span class="g-note">Last checked</span></div>
+          <h3>What Locals Actually Do on Yeongjong Island: Beyond the Airport &amp; Convenience Stores</h3>
+          <div class="meta"><span class="where">Culture · checked 3 Dec 2026</span><span class="time">13 min</span></div>
+        </a>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2>Find it fast<span class="sub">Jump straight to the thing you need</span></h2>
+      </div>
+      <div class="tiles">
+        <a class="tile" href="../parking-calculator.html"><span class="n">Parking fee</span><span class="s">Price your exit time</span></a><a class="tile" href="deadline.html"><span class="n">Deadlines</span><span class="s">Applications in date order</span></a><a class="tile" href="posts/2026-12-02-yeongjong-haerugil-fishing-guide.html"><span class="n">Somuido tide</span><span class="s">Low tide and closed season</span></a><a class="tile" href="posts/2026-12-05-incheon-airport-t2-arex-timetable-guide.html"><span class="n">Airport rail</span><span class="s">T2 timetable and fares</span></a><a class="tile" href="posts/2026-12-02-yeongjong-night-weekend-clinic-pharmacy.html"><span class="n">Night pharmacy</span><span class="s">Weekend and late care</span></a><a class="tile" href="posts/2026-12-02-incheon-airport-parking-guide.html"><span class="n">Airport parking</span><span class="s">Short, long and booked</span></a><a class="tile" href="../routine.html"><span class="n">Daily rewards</span><span class="s">Five minutes a day</span></a><a class="tile" href="../index.html"><span class="n">한국어판</span><span class="s">Korean edition</span></a>
+      </div>
+    </section>
   </div>
   </main>
 
@@ -372,6 +428,34 @@
         }
       });
     });
+
+    // 글 상세 목차: 모바일 접기/펴기 + 읽는 위치 표시
+    document.querySelectorAll('[data-toc-toggle]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var box = document.getElementById(btn.getAttribute('aria-controls'));
+        if (!box) { return; }
+        var open = box.hasAttribute('hidden');
+        if (open) { box.removeAttribute('hidden'); } else { box.setAttribute('hidden', ''); }
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    });
+
+    var tocLinks = Array.prototype.slice.call(document.querySelectorAll('[data-toc] a[href^="#"]'));
+    var headings = tocLinks.map(function (a) {
+      return document.getElementById(a.getAttribute('href').slice(1));
+    });
+    if (tocLinks.length && 'IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) { return; }
+          var id = entry.target.id;
+          tocLinks.forEach(function (a) {
+            a.classList.toggle('on', a.getAttribute('href') === '#' + id);
+          });
+        });
+      }, { rootMargin: '-96px 0px -70% 0px', threshold: 0 });
+      headings.forEach(function (h) { if (h) { io.observe(h); } });
+    }
   })();
   </script>
 </body>

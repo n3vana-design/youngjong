@@ -25,17 +25,19 @@
   <meta name="twitter:title" content="자동차 과태료 조회 이파인·위택스 3곳, 안 내면 4만원이 7만원 — 영종인포">
   <meta name="twitter:description" content="자동차 과태료는 경찰 무인단속이면 교통민원24(이파인), 지자체 주정차면 위택스에서 조회합니다. 사전통지 기한 안에 내면 20% 감경되지만 속도위반 20km/h 이하·주정차 등 일부뿐이고, 넘기면 3%에 매월 1.2%씩 최대 75%가 붙어 4만원이 7만원이 됩니다.">
   <meta name="twitter:image" content="https://yeongjonginfo.com/static/og/v2/life.png">
-  <meta name="theme-color" content="#090B0E">
+  <meta name="theme-color" content="#ffffff">
 
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/static/icon-512.png" sizes="512x512" type="image/png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/static/apple-touch-icon.png">
-  <link rel="stylesheet" href="../static/style.css">
+  <link rel="apple-touch-icon" sizes="180x180" href="/static/apple-touch-icon.png?v=2">
+  <link rel="stylesheet" href="../static/style.css?v=3">
   <link rel="alternate" type="application/atom+xml" title="영종인포 새 글 피드" href="../feed.xml">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&family=Noto+Sans+KR:wght@400;500;700;800;900&family=Noto+Serif+KR:wght@600;700;900&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- 애드센스 사이트 소유 확인용 메타 태그가 필요하면 이 아래에 넣으세요. -->
     <meta property="article:published_time" content="2026-12-07T10:44:23+09:00">
@@ -56,6 +58,7 @@
   <div class="topbar">
     <div class="wrap topbar-inner">
       <span class="tb-date" data-today>—</span>
+      <span class="tb-sep" aria-hidden="true"></span>
       <div class="tb-ticker"><b>마감 임박</b><span class="tb-item" data-until="2026-12-15"><a href="../posts/2026-12-02-drt-naming-christmas-lights.html">영종구 DRT 이름 공모 12월 15일까지…</a></span><i>·</i><span class="tb-item" data-until="2026-12-16"><a href="../posts/2026-12-02-yeongjong-legal-tax-counseling-culture.html">영종구 무료 법률·세무상담 12월 16일…</a></span><i>·</i><span class="tb-item" data-until="2026-12-31"><a href="../posts/2026-12-02-yeongjong-winter-sea-fishing-guide.html">영종도 겨울 바다낚시 12월 가이드…</a></span></div>
       <div class="tb-right">
         <span class="tb-weather" data-today-weather hidden></span>
@@ -67,10 +70,17 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="../index.html" aria-label="영종인포 홈">
-        <span class="brand-mark" aria-hidden="true">YJ</span>
+        <svg class="brand-mark" viewBox="0 0 512 512" aria-hidden="true" focusable="false">
+          <rect width="512" height="512" rx="104" fill="#090B0E"/>
+          <circle cx="256" cy="256" r="190" fill="none" stroke="#14B8A6" stroke-width="15"/>
+          <circle cx="388" cy="119.3" r="17" fill="#14B8A6"/>
+          <g fill="#FFFFFF">
+            <g transform="translate(142.34 320.00) scale(0.085938 -0.085938)"><path d="M601 0L601 518L46 1490L521 1490L736 1040Q756 999 772 957Q789 915 804 868Q833 963 868 1040L1069 1490L1542 1490L1003 518L1003 0Z"/></g>
+            <g transform="translate(271.81 320.00) scale(0.085938 -0.085938)"><path d="M586 -20Q324 -20 182 106Q40 232 40 466L40 559L444 559L444 458Q444 294 586 294Q726 294 726 460L726 1490L1124 1490L1124 468Q1124 233 984 106Q845 -20 586 -20Z"/></g>
+          </g>
+        </svg>
         <span class="brand-text">
           <strong>영종인포</strong>
-          <small>영종구·인천 생활소식과 지원금을 한곳에</small>
         </span>
       </a>
       <nav class="nav" id="site-nav" aria-label="주요 메뉴">
@@ -82,7 +92,7 @@
           <a href="../deadline.html">마감</a>
       </nav>
       <div class="header-tools">
-        <a class="btn-search" href="../search.html"><span aria-hidden="true">🔍</span>검색</a><a class="btn-calc" href="../parking-calculator.html"><span aria-hidden="true">🧮</span>주차 계산기</a>
+        <a class="tool-btn" href="../search.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.6"/><path d="M16 16l4.6 4.6"/></svg><span>검색</span></a><a class="tool-btn tool-btn-calc" href="../parking-calculator.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="4.5" y="2.8" width="15" height="18.4" rx="2.4"/><rect x="7.6" y="5.8" width="8.8" height="3.4" rx="1"/><path d="M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01M16 17h.01"/></svg><span>주차 계산기</span></a>
         <div class="lang-switch" role="group" aria-label="언어 선택"><a href="2026-12-07-car-fine-check-20-percent-discount.html" lang="ko" hreflang="ko" aria-current="true">KR</a><a href="../en/index.html" lang="en" hreflang="en">EN</a></div>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="메뉴 열기">
           <i aria-hidden="true"></i>
@@ -92,52 +102,56 @@
   </header>
 
   <main id="main">
+  <section class="post-hero">
+    <div class="wrap">
+      <nav class="crumb" aria-label="위치">
+        <a href="../index.html">홈</a>
+        <span class="sep" aria-hidden="true">›</span>
+        <a href="../category/life.html">생활소식</a>
+        <span class="sep" aria-hidden="true">›</span>
+        <span class="cur">자동차 과태료 조회 이파인·위택스…</span>
+      </nav>
+      <h1>자동차 과태료 조회 이파인·위택스 3곳, 안 내면 4만원이 7만원</h1>
+      <p class="lead">자동차 과태료는 경찰 무인단속이면 교통민원24(이파인), 지자체 주정차면 위택스에서 조회합니다. 사전통지 기한 안에 내면 20% 감경되지만 속도위반 20km/h 이하·주정차 등 일부뿐이고, 넘기면 3%에 매월 1.2%씩 최대 75%가 붙어 4만원이 7만원이 됩니다.</p>
+      <div class="badges"><span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.2 18 20 6.5"/></svg>확인일 2026.12.07</span><span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 7v5l3.2 2"/><circle cx="12" cy="12" r="9"/></svg>17분 읽기</span></div>
+      <div class="byline"><span class="av" aria-hidden="true">영</span><b>영종인포 편집부</b><span class="dot" aria-hidden="true"></span><span>2026년 12월 7일 (월) 기준 확인</span></div>
+    </div>
+  </section>
   <div class="wrap">
-    <nav class="breadcrumb" aria-label="위치">
-      <a href="../index.html">홈</a>
-      <span aria-hidden="true">›</span>
-      <a href="../category/life.html">생활소식</a>
-    </nav>
-    <article class="post">
-      <header class="post-head">
-        <div class="card-cats"><a class="chip chip-life" href="../category/life.html">생활소식</a><a class="chip chip-traffic" href="../category/traffic.html">교통·공고</a></div>
-        <h1>자동차 과태료 조회 이파인·위택스 3곳, 안 내면 4만원이 7만원</h1>
-        <p class="post-summary">자동차 과태료는 경찰 무인단속이면 교통민원24(이파인), 지자체 주정차면 위택스에서 조회합니다. 사전통지 기한 안에 내면 20% 감경되지만 속도위반 20km/h 이하·주정차 등 일부뿐이고, 넘기면 3%에 매월 1.2%씩 최대 75%가 붙어 4만원이 7만원이 됩니다.</p>
-        <div class="post-meta">
-          <time datetime="2026-12-07">2026년 12월 7일 (월)</time>
-          <span>읽기 약 17분</span>
-          <span>확인일 2026-12-07</span>
-        </div>
-        <dl class="fact-card">
-          <div><dt>분야</dt><dd>생활소식</dd></div><div><dt>최초 발행</dt><dd><time datetime="2026-12-07">2026.12.07</time></dd></div><div><dt>최종 확인</dt><dd><time datetime="2026-12-07">2026.12.07</time></dd></div><div><dt>분량</dt><dd>약 17분</dd></div>
-          
-        </dl>
+    <div class="post-layout">
+      <article class="post">
         <section class="key-summary" aria-label="3줄 핵심 요약">
           <div class="key-summary-head">
-            <p class="key-summary-title">3줄 핵심 요약</p>
-            <button type="button" class="copy-btn" data-copy="key-summary">요약 복사</button>
+            <p class="key-summary-title">요약</p>
+            <button type="button" class="copy-btn" data-copy="key-summary">복사</button>
           </div>
+          <h2 class="key-summary-h">3줄 핵심 요약</h2>
           <ul><li>자동차 과태료는 부과한 기관에 따라 조회처가 갈립니다. 경찰이 찍은 과속·신호위반은 경찰청 교통민원24(efine.go.kr)에서, 시·군·구가 부과한 주정차·검사지연·의무보험 과태료는 위택스(wetax.go.kr)에서 조회합니다. 서울에서 단속된 주정차는 서울시 교통위반 단속조회(cartax.seoul.go.kr)에 먼저 나옵니다</li><li>사전통지서를 받고 의견제출 기한(법정 10일 이상, 실무상 20~30일) 안에 자진납부하면 과태료가 20% 감경됩니다. 다만 도로교통법 시행규칙 별표 39에 있는 위반만 해당합니다. 속도위반 20km/h 이하, 주정차(일반·어린이·노인·장애인 보호구역), 좌석안전띠 등이 대상이고 신호위반·20km/h 초과 속도위반·중앙선 침범·버스전용차로 위반은 감경되지 않습니다</li><li>납부기한을 넘기면 3% 가산금이 붙고, 그 뒤 1개월마다 1.2% 중가산금이 최대 60개월 붙습니다. 합치면 75%가 되어 4만원 주정차 과태료가 70,000원이 됩니다. 자동차 관련 과태료를 60일 넘게 체납했고 가산금 포함 합계가 30만원 이상이면 번호판 영치 대상이 됩니다</li></ul>
         </section>
-      </header>
+        <dl class="fact-card"><div><dt>분야</dt><dd>생활소식</dd></div><div><dt>발행</dt><dd><time datetime="2026-12-07">2026.12.07</time></dd></div><div><dt>확인</dt><dd><time datetime="2026-12-07">2026.12.07</time></dd></div><div><dt>분량</dt><dd>약 17분</dd></div></dl>
+      <div class="toc-mobile">
+        <button class="toc-toggle" type="button" data-toc-toggle aria-expanded="false" aria-controls="toc-box">
+          <span>목차</span><b>13개</b>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="toc-box" id="toc-box" hidden>
+          <ol><li><a href="#sec-1">1. 조회처는 부과한 기관이 정합니다</a></li><li><a href="#sec-2">2. 이파인 조회 — 6단계, 3분</a></li><li><a href="#sec-3">3. 위택스 조회 — 주정차는 여기서만 나옵니다</a></li><li><a href="#sec-4">4. 세 번째 창구 — 알림을 켜 두면 기한을 놓치지 않습니다</a></li><li><a href="#sec-5">5. 과태료와 범칙금, 무엇이 다른가</a></li><li><a href="#sec-6">6. 얼마인가 — 승용차 기준 금액표</a></li><li><a href="#sec-7">7. 20% 감경, 전부가 아닙니다</a></li><li><a href="#sec-8">8. 놓치면 4만원이 7만원이 됩니다</a></li><li><a href="#sec-9">9. 60일 넘기고 30만원이면 번호판을 떼갑니다</a></li><li><a href="#sec-10">10. 중고차 살 때는 과태료가 따라오지 않습니다</a></li><li><a href="#sec-11">11. 정리 — 오늘 10분이면 끝납니다</a></li><li class="toc-sub"><a href="#sec-12">함께 보면 좋은 글</a></li><li><a href="#sec-13">출처</a></li></ol>
+        </div>
+      </div>
         <!-- ===== 애드센스 광고 슬롯: 본문 상단 =====
              애드센스 승인 후 아래 주석 안에 광고 단위 코드를 붙여넣으세요.
              <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
                   data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
              <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
         ===== 애드센스 광고 슬롯 끝 ===== -->
-        <nav class="toc" aria-label="글 목차">
-          <p class="toc-title">목차</p>
-          <ol><li><a href="#sec-1">1. 조회처는 부과한 기관이 정합니다</a></li><li><a href="#sec-2">2. 이파인 조회 — 6단계, 3분</a></li><li><a href="#sec-3">3. 위택스 조회 — 주정차는 여기서만 나옵니다</a></li><li><a href="#sec-4">4. 세 번째 창구 — 알림을 켜 두면 기한을 놓치지 않습니다</a></li><li><a href="#sec-5">5. 과태료와 범칙금, 무엇이 다른가</a></li><li><a href="#sec-6">6. 얼마인가 — 승용차 기준 금액표</a></li><li><a href="#sec-7">7. 20% 감경, 전부가 아닙니다</a></li><li><a href="#sec-8">8. 놓치면 4만원이 7만원이 됩니다</a></li><li><a href="#sec-9">9. 60일 넘기고 30만원이면 번호판을 떼갑니다</a></li><li><a href="#sec-10">10. 중고차 살 때는 과태료가 따라오지 않습니다</a></li><li><a href="#sec-11">11. 정리 — 오늘 10분이면 끝납니다</a></li><li class="toc-sub"><a href="#sec-12">함께 보면 좋은 글</a></li><li><a href="#sec-13">출처</a></li></ol>
-        </nav>
-      <div class="post-body">
+        <div class="post-body">
 <p>주차금지 구역에 잠깐 세워 둔 게 지난달 초입니다. 고지서가 왔는지도 몰랐고, 봉투는 다른 우편에 섞여 있었습니다. 두 달 뒤 조회해 보니 금액은 4만원이 아니라 7만원입니다. 계산이 틀린 게 아닙니다. <strong>과태료는 기한을 넘기는 순간 요율이 바뀌는 청구서</strong>입니다.</p>
 <p>답부터 정리합니다. <strong>경찰이 찍은 과속·신호위반은 경찰청 교통민원24(이파인, efine.go.kr)</strong>, <strong>지자체가 부과한 주정차·검사지연·의무보험은 위택스(wetax.go.kr)</strong>에서 조회합니다. 서울 단속분은 <strong>서울시 교통위반 단속조회(cartax.seoul.go.kr)</strong>에 먼저 뜹니다. 사전통지 기한 안에 내면 20% 감경되지만 <strong>속도위반 20km/h 이하와 주정차 등 일부 위반만</strong> 대상입니다.</p>
 <ul><li><strong>카메라에 찍혔다</strong> — 이파인에서 조회. 차 주인에게 과태료, 벌점 없음.</li><li><strong>주차하다 걸렸다</strong> — 위택스(서울은 단속조회)에서 조회. 4만원이 기본.</li><li><strong>기한을 넘겼다</strong> — 3%가 붙고 매달 1.2%씩, 최대 75%까지 늘어납니다.</li></ul>
 <div class="callout callout-note"><p class="callout-title">한눈에 보기</p><ul><li><strong>경찰 과태료</strong>: 교통민원24(이파인) <code>efine.go.kr</code> — 과속·신호위반 무인단속, 범칙금</li><li><strong>지자체 과태료</strong>: 위택스 <code>wetax.go.kr</code> — 주정차, 자동차 검사지연, 의무보험 미가입</li><li><strong>서울 단속</strong>: 서울시 교통위반 단속조회 <code>cartax.seoul.go.kr</code> — 납부는 서울 ETAX·위택스로 연결</li><li><strong>알림</strong>: 국민비서 &#x27;구삐&#x27; <code>ips.go.kr</code> — 교통과태료 납부기한을 마감 3일 전에 알려 줌</li><li><strong>기한</strong>: 사전통지 의견제출 10일 이상 → 고지서 납부 60일 → 이의제기 60일</li><li><strong>감경</strong>: 자진납부 20%(별표 39 항목만), 사회적 약자 50%(체납 시 제외)</li><li><strong>가산금</strong>: 3% + 매월 1.2% × 최대 60개월 = 최대 75%</li></ul></div>
 <h2 id="sec-1">1. 조회처는 부과한 기관이 정합니다</h2>
 <p>사람들이 가장 많이 하는 실수는 <strong>이파인만 열어 보고 &quot;미납 없음&quot;으로 끝내는 것</strong>입니다. 주정차 과태료는 경찰이 아니라 시·군·구청이 부과하기 때문에 이파인에 나오지 않습니다(도로교통법 제161조).</p>
-<div class="table-wrap"><table><thead><tr><th>과태료 종류</th><th>부과 기관</th><th>조회·납부처</th></tr></thead><tbody><tr><td>과속·신호위반 등 무인단속</td><td>시·도경찰청·경찰서</td><td>이파인(교통민원24), 182</td></tr><tr><td>현장에서 발부한 범칙금</td><td>경찰서장</td><td>이파인</td></tr><tr><td>주정차 위반(서울 외)</td><td>시·군·구청</td><td>위택스, 스마트 위택스</td></tr><tr><td>주정차·전용차로 위반(서울)</td><td>서울시·자치구</td><td>서울시 교통위반 단속조회</td></tr><tr><td>자동차 검사지연·의무보험 미가입</td><td>시·군·구청</td><td>위택스</td></tr><tr><td>고속도로 미납 통행료</td><td>한국도로공사</td><td>도로공사 통행료 조회(과태료 아님)</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>과태료 종류</th><th>부과 기관</th><th>조회·납부처</th></tr></thead><tbody><tr><td data-label="과태료 종류">과속·신호위반 등 무인단속</td><td data-label="부과 기관">시·도경찰청·경찰서</td><td data-label="조회·납부처">이파인(교통민원24), 182</td></tr><tr><td data-label="과태료 종류">현장에서 발부한 범칙금</td><td data-label="부과 기관">경찰서장</td><td data-label="조회·납부처">이파인</td></tr><tr><td data-label="과태료 종류">주정차 위반(서울 외)</td><td data-label="부과 기관">시·군·구청</td><td data-label="조회·납부처">위택스, 스마트 위택스</td></tr><tr><td data-label="과태료 종류">주정차·전용차로 위반(서울)</td><td data-label="부과 기관">서울시·자치구</td><td data-label="조회·납부처">서울시 교통위반 단속조회</td></tr><tr><td data-label="과태료 종류">자동차 검사지연·의무보험 미가입</td><td data-label="부과 기관">시·군·구청</td><td data-label="조회·납부처">위택스</td></tr><tr><td data-label="과태료 종류">고속도로 미납 통행료</td><td data-label="부과 기관">한국도로공사</td><td data-label="조회·납부처">도로공사 통행료 조회(과태료 아님)</td></tr></tbody></table></div>
 <p>마지막 줄이 중요합니다. 고속도로 통행료 미납은 <strong>과태료가 아니라 통행료 체납</strong>이라 창구도 벌칙도 다릅니다. 영종대교·인천대교 통행료 감면처럼 요금 자체가 깎이는 제도는 <a href="2026-12-02-yeongjong-bridge-toll-relief.html">영종대교·인천대교 통행료 감면 안내</a>에 정리해 두었습니다.</p>
 <p>고지서를 잃어버렸다면 <strong>고지서 맨 위 발송 기관</strong>을 보면 됩니다. 경찰서장 명의면 이파인, 구청장 명의면 위택스입니다. 고지서가 아예 없다면 두 곳을 모두 조회하는 것이 안전합니다.</p>
 <blockquote><p><strong>👉 지금 할 일:</strong> 최근 3개월 안에 차를 몰고 낯선 곳에 주차한 적이 있다면, 이파인과 위택스를 각각 한 번씩 열어 보세요. 한쪽만 보면 절반만 확인한 셈입니다.</p></blockquote>
@@ -156,30 +170,30 @@
 <h2 id="sec-4">4. 세 번째 창구 — 알림을 켜 두면 기한을 놓치지 않습니다</h2>
 <p>조회를 잘해도 <strong>고지서가 오기 전에 잊는 것</strong>이 문제입니다. 행정안전부 국민비서 &#x27;구삐&#x27;는 이 구간을 메워 줍니다.</p>
 <p>국민비서 누리집(ips.go.kr) 기준 2026년 11월 현재 알림·고지 서비스는 <strong>134개</strong>입니다. 이 가운데 차량·운전 분야에 이런 항목이 있습니다.</p>
-<div class="table-wrap"><table><thead><tr><th>알림</th><th>발송기관</th><th>언제 오나</th></tr></thead><tbody><tr><td>교통과태료 납부기한</td><td>경찰청</td><td>사전통지·1차·2차 고지 후 미납자에게 <strong>납부 마감 3일 전</strong></td></tr><tr><td>교통범칙금 납부기한</td><td>경찰청</td><td>범칙금 통지 후 미납자에게 마감 3일 전</td></tr><tr><td>경찰청 고지(법적알림)</td><td>경찰청</td><td>교통안전·운전면허·생활질서 분야 고지서를 전자고지로</td></tr><tr><td>자동차검사</td><td>한국교통안전공단</td><td>검사기간 안에 4회</td></tr><tr><td>자동차 의무보험 만기</td><td>국토교통부</td><td>만기 예정·경과 시</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>알림</th><th>발송기관</th><th>언제 오나</th></tr></thead><tbody><tr><td data-label="알림">교통과태료 납부기한</td><td data-label="발송기관">경찰청</td><td data-label="언제 오나">사전통지·1차·2차 고지 후 미납자에게 <strong>납부 마감 3일 전</strong></td></tr><tr><td data-label="알림">교통범칙금 납부기한</td><td data-label="발송기관">경찰청</td><td data-label="언제 오나">범칙금 통지 후 미납자에게 마감 3일 전</td></tr><tr><td data-label="알림">경찰청 고지(법적알림)</td><td data-label="발송기관">경찰청</td><td data-label="언제 오나">교통안전·운전면허·생활질서 분야 고지서를 전자고지로</td></tr><tr><td data-label="알림">자동차검사</td><td data-label="발송기관">한국교통안전공단</td><td data-label="언제 오나">검사기간 안에 4회</td></tr><tr><td data-label="알림">자동차 의무보험 만기</td><td data-label="발송기관">국토교통부</td><td data-label="언제 오나">만기 예정·경과 시</td></tr></tbody></table></div>
 <p><strong>경찰청 고지</strong>는 특히 쓸모가 있습니다. 종이 고지서를 대신해 전자고지로 받는 방식이고, 받는 데 동의하면 경찰청의 고지서 모바일 통지에 일괄 동의됩니다. 전자고지도 종이 고지서와 같은 효력이 있으니, 신청했다면 앱 알림함을 수시로 봐야 합니다.</p>
 <p>신청은 국민비서 누리집에서 하거나, 이미 쓰는 앱에서 할 수 있습니다. 카카오톡은 <strong>검색 → &#x27;국민비서 구삐&#x27;</strong>, 네이버는 <strong>전자문서 → 국민비서</strong>, 토스는 <strong>전체메뉴 → 국민비서</strong> 경로입니다. 알림을 받을 앱은 2개까지 고를 수 있습니다.</p>
 <blockquote><p><strong>👉 지금 할 일:</strong> 카카오톡에서 &#x27;국민비서 구삐&#x27;를 검색해 교통과태료·경찰청 고지 두 항목만 켜 두세요. 3분이면 끝나고, 그 뒤로는 마감 사흘 전에 알림이 옵니다.</p></blockquote>
 <h2 id="sec-5">5. 과태료와 범칙금, 무엇이 다른가</h2>
 <p>같은 신호위반이라도 <strong>카메라에 찍히면 과태료, 경찰관이 현장에서 잡으면 범칙금</strong>입니다. 이 구분이 벌점과 금액을 갈라놓습니다.</p>
-<div class="table-wrap"><table><thead><tr><th>구분</th><th>과태료</th><th>범칙금</th></tr></thead><tbody><tr><td>부과 대상</td><td>차 주인 등 고용주(운전자 미확인)</td><td>실제 운전자</td></tr><tr><td>벌점</td><td>없음</td><td>있음(신호위반 15점)</td></tr><tr><td>첫 통지</td><td>사전통지서(의견제출 10일 이상)</td><td>범칙금 통고서</td></tr><tr><td>납부 기한</td><td>고지서 받은 날부터 60일</td><td>통고서 받은 날부터 10일</td></tr><tr><td>감경</td><td>자진납부 20%(일부 위반)</td><td>없음, 대신 기한 넘기면 20% 가산 후 즉결심판</td></tr><tr><td>신호위반 승용 금액</td><td>7만원</td><td>6만원 + 벌점 15점</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>구분</th><th>과태료</th><th>범칙금</th></tr></thead><tbody><tr><td data-label="구분">부과 대상</td><td data-label="과태료">차 주인 등 고용주(운전자 미확인)</td><td data-label="범칙금">실제 운전자</td></tr><tr><td data-label="구분">벌점</td><td data-label="과태료">없음</td><td data-label="범칙금">있음(신호위반 15점)</td></tr><tr><td data-label="구분">첫 통지</td><td data-label="과태료">사전통지서(의견제출 10일 이상)</td><td data-label="범칙금">범칙금 통고서</td></tr><tr><td data-label="구분">납부 기한</td><td data-label="과태료">고지서 받은 날부터 60일</td><td data-label="범칙금">통고서 받은 날부터 10일</td></tr><tr><td data-label="구분">감경</td><td data-label="과태료">자진납부 20%(일부 위반)</td><td data-label="범칙금">없음, 대신 기한 넘기면 20% 가산 후 즉결심판</td></tr><tr><td data-label="구분">신호위반 승용 금액</td><td data-label="과태료">7만원</td><td data-label="범칙금">6만원 + 벌점 15점</td></tr></tbody></table></div>
 <p>&quot;카메라면 과태료, 현장이면 범칙금&quot;은 절반만 맞습니다. <strong>무인단속 과태료도 실제 운전자가 위반을 인정하면 범칙금으로 전환</strong>할 수 있습니다. 선택 사항이고, 전환하지 않고 과태료로 내도 됩니다.</p>
 <div class="callout callout-warn"><p class="callout-title">바꾸면 되돌릴 수 없습니다</p><p>신호위반 승용 기준 과태료 7만원, 범칙금 6만원입니다. 1만원을 아끼는 대신 <strong>벌점 15점</strong>이 붙고, 한 번 전환하면 과태료로 되돌릴 수 없습니다. 벌점은 40점이면 면허가 정지되고(1점을 1일로 계산), 1년에 121점이 쌓이면 취소됩니다(도로교통법 시행규칙 별표 28). 운전을 직업으로 하거나 면허가 급한 사람이라면 1만원 차이로 바꿀 이유가 거의 없습니다.</p></div>
 <blockquote><p><strong>👉 지금 할 일:</strong> 통고서를 받았다면 10일 안에 내야 20% 가산을 피할 수 있습니다. 반대로 과태료 사전통지서라면 감경 대상인지부터 확인하세요.</p></blockquote>
 <h2 id="sec-6">6. 얼마인가 — 승용차 기준 금액표</h2>
 <p>금액은 도로교통법 시행령 별표 6(과태료)·별표 8(범칙금)에 차종별로 정해져 있습니다. 승용자동차는 4톤 이하 화물차까지 같은 칸입니다.</p>
-<div class="table-wrap"><table><thead><tr><th>위반</th><th>과태료(승용)</th><th>과태료(승합)</th><th>범칙금(승용)</th><th>벌점</th></tr></thead><tbody><tr><td>속도위반 20km/h 이하</td><td>4만원</td><td>4만원</td><td>3만원</td><td>없음</td></tr><tr><td>속도위반 20~40km/h</td><td>7만원</td><td>8만원</td><td>6만원</td><td>15점</td></tr><tr><td>속도위반 40~60km/h</td><td>10만원</td><td>11만원</td><td>9만원</td><td>30점</td></tr><tr><td>속도위반 60km/h 초과</td><td>13만원</td><td>14만원</td><td>12만원</td><td>60점 이상</td></tr><tr><td>신호·지시 위반</td><td>7만원</td><td>8만원</td><td>6만원</td><td>15점</td></tr><tr><td>중앙선 침범</td><td>9만원</td><td>10만원</td><td>6만원</td><td>30점</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="is-wide"><thead><tr><th>위반</th><th>과태료(승용)</th><th>과태료(승합)</th><th>범칙금(승용)</th><th>벌점</th></tr></thead><tbody><tr><td data-label="위반">속도위반 20km/h 이하</td><td data-label="과태료(승용)">4만원</td><td data-label="과태료(승합)">4만원</td><td data-label="범칙금(승용)">3만원</td><td data-label="벌점">없음</td></tr><tr><td data-label="위반">속도위반 20~40km/h</td><td data-label="과태료(승용)">7만원</td><td data-label="과태료(승합)">8만원</td><td data-label="범칙금(승용)">6만원</td><td data-label="벌점">15점</td></tr><tr><td data-label="위반">속도위반 40~60km/h</td><td data-label="과태료(승용)">10만원</td><td data-label="과태료(승합)">11만원</td><td data-label="범칙금(승용)">9만원</td><td data-label="벌점">30점</td></tr><tr><td data-label="위반">속도위반 60km/h 초과</td><td data-label="과태료(승용)">13만원</td><td data-label="과태료(승합)">14만원</td><td data-label="범칙금(승용)">12만원</td><td data-label="벌점">60점 이상</td></tr><tr><td data-label="위반">신호·지시 위반</td><td data-label="과태료(승용)">7만원</td><td data-label="과태료(승합)">8만원</td><td data-label="범칙금(승용)">6만원</td><td data-label="벌점">15점</td></tr><tr><td data-label="위반">중앙선 침범</td><td data-label="과태료(승용)">9만원</td><td data-label="과태료(승합)">10만원</td><td data-label="범칙금(승용)">6만원</td><td data-label="벌점">30점</td></tr></tbody></table></div>
 <p>주정차는 장소가 금액을 정합니다. 같은 승용차라도 어디에 세웠느냐에 따라 세 배까지 벌어집니다.</p>
-<div class="table-wrap"><table><thead><tr><th>장소</th><th>과태료(승용)</th><th>범칙금(승용)</th></tr></thead><tbody><tr><td>일반 주정차 금지 구역</td><td>4만원</td><td>4만원</td></tr><tr><td>소방시설 5m 이내(안전표지 있는 곳)</td><td>8만원</td><td>8만원</td></tr><tr><td>노인·장애인보호구역(08:00~20:00)</td><td>8만원</td><td>8만원</td></tr><tr><td>어린이보호구역(08:00~20:00)</td><td>12만원</td><td>12만원</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>장소</th><th>과태료(승용)</th><th>범칙금(승용)</th></tr></thead><tbody><tr><td data-label="장소">일반 주정차 금지 구역</td><td data-label="과태료(승용)">4만원</td><td data-label="범칙금(승용)">4만원</td></tr><tr><td data-label="장소">소방시설 5m 이내(안전표지 있는 곳)</td><td data-label="과태료(승용)">8만원</td><td data-label="범칙금(승용)">8만원</td></tr><tr><td data-label="장소">노인·장애인보호구역(08:00~20:00)</td><td data-label="과태료(승용)">8만원</td><td data-label="범칙금(승용)">8만원</td></tr><tr><td data-label="장소">어린이보호구역(08:00~20:00)</td><td data-label="과태료(승용)">12만원</td><td data-label="범칙금(승용)">12만원</td></tr></tbody></table></div>
 <p><strong>같은 장소에서 2시간 이상</strong> 주정차하면 1만원이 더 붙습니다. 잠깐 세운 줄 알았는데 오후 내내 두고 온 경우가 여기에 해당합니다.</p>
 <blockquote><p><strong>👉 지금 할 일:</strong> 내 위반이 금액표의 어느 줄인지 먼저 찾으세요. 그 금액에 감경이 되는지, 가산금이 얼마인지가 그다음입니다.</p></blockquote>
 <h2 id="sec-7">7. 20% 감경, 전부가 아닙니다</h2>
 <p>여기가 이 글에서 가장 중요한 부분입니다. &quot;과태료는 미리 내면 20% 할인&quot;이라는 말이 널리 퍼져 있는데, <strong>도로교통법 과태료는 시행규칙 별표 39에 적힌 위반만</strong> 감경됩니다.</p>
 <p>별표 39 주석 1은 &quot;법 제160조의 위반행위 중 위 표 이외에 위반행위에 대해서는 과태료를 감경하지 아니한다&quot;고 못 박고 있습니다. 법제처가 공개한 법무부 해석도 같은 결론입니다.</p>
 <p><strong>20% 감경되는 위반</strong> (승용차 기준)</p>
-<div class="table-wrap"><table><thead><tr><th>위반</th><th>과태료</th><th>기한 안에 내면</th></tr></thead><tbody><tr><td>속도위반 20km/h 이하</td><td>4만원</td><td>32,000원</td></tr><tr><td>일반 주정차</td><td>4만원</td><td>32,000원</td></tr><tr><td>어린이보호구역 주정차</td><td>12만원</td><td>96,000원</td></tr><tr><td>노인·장애인보호구역 주정차</td><td>8만원</td><td>64,000원</td></tr><tr><td>좌석안전띠, 고인 물 튀김 등</td><td>별표 39 각 호</td><td>20% 감경</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>위반</th><th>과태료</th><th>기한 안에 내면</th></tr></thead><tbody><tr><td data-label="위반">속도위반 20km/h 이하</td><td data-label="과태료">4만원</td><td data-label="기한 안에 내면">32,000원</td></tr><tr><td data-label="위반">일반 주정차</td><td data-label="과태료">4만원</td><td data-label="기한 안에 내면">32,000원</td></tr><tr><td data-label="위반">어린이보호구역 주정차</td><td data-label="과태료">12만원</td><td data-label="기한 안에 내면">96,000원</td></tr><tr><td data-label="위반">노인·장애인보호구역 주정차</td><td data-label="과태료">8만원</td><td data-label="기한 안에 내면">64,000원</td></tr><tr><td data-label="위반">좌석안전띠, 고인 물 튀김 등</td><td data-label="과태료">별표 39 각 호</td><td data-label="기한 안에 내면">20% 감경</td></tr></tbody></table></div>
 <p><strong>감경되지 않는 위반</strong> (승용차 기준)</p>
-<div class="table-wrap"><table><thead><tr><th>위반</th><th>과태료</th><th>기한 안에 내도</th></tr></thead><tbody><tr><td>신호·지시 위반</td><td>7만원</td><td>7만원</td></tr><tr><td>속도위반 20km/h 초과</td><td>7만~13만원</td><td>그대로</td></tr><tr><td>중앙선 침범</td><td>9만원</td><td>그대로</td></tr><tr><td>버스전용차로 위반(일반도로)</td><td>5만원</td><td>그대로</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>위반</th><th>과태료</th><th>기한 안에 내도</th></tr></thead><tbody><tr><td data-label="위반">신호·지시 위반</td><td data-label="과태료">7만원</td><td data-label="기한 안에 내도">7만원</td></tr><tr><td data-label="위반">속도위반 20km/h 초과</td><td data-label="과태료">7만~13만원</td><td data-label="기한 안에 내도">그대로</td></tr><tr><td data-label="위반">중앙선 침범</td><td data-label="과태료">9만원</td><td data-label="기한 안에 내도">그대로</td></tr><tr><td data-label="위반">버스전용차로 위반(일반도로)</td><td data-label="과태료">5만원</td><td data-label="기한 안에 내도">그대로</td></tr></tbody></table></div>
 <div class="callout callout-warn"><p class="callout-title">신호위반 고지서에 감경 금액이 없는 게 정상입니다</p><p>신호위반 과태료 7만원은 사전통지 기한 안에 내도 7만원입니다. 사전통지서 서식에는 20% 감경 안내가 인쇄되어 있지만, 실제 적용은 별표 39가 정합니다. 감경 금액이 없다고 부과 기관에 항의할 일은 아닙니다.</p></div>
 <p>감경은 이것만이 아닙니다. 다음에 해당하면 <strong>50% 범위</strong>에서 한 번 더 깎입니다(질서위반행위규제법 시행령 제2조의2).</p>
 <ul><li>국민기초생활보장 수급자</li><li>한부모가족 보호대상자</li><li>장애의 정도가 심한 장애인</li><li>국가유공자 1~3급 상이등급</li><li>미성년자</li></ul>
@@ -189,7 +203,7 @@
 <h2 id="sec-8">8. 놓치면 4만원이 7만원이 됩니다</h2>
 <p>납부기한을 넘기면 <strong>3% 가산금</strong>이 붙고, 그 뒤 <strong>1개월마다 1.2%</strong>가 더해집니다. 이 중가산금은 <strong>최대 60개월</strong>까지만 붙습니다. 3% + 72% = 75%가 상한입니다.</p>
 <p>주정차 과태료 4만원을 예로 계산하면 이렇습니다.</p>
-<div class="table-wrap"><table><thead><tr><th>시점</th><th>금액</th><th>계산</th></tr></thead><tbody><tr><td>사전통지 기한 안</td><td>32,000원</td><td>4만원 − 20%</td></tr><tr><td>납부기한 경과 직후</td><td>41,200원</td><td>4만원 + 3%</td></tr><tr><td>6개월 경과</td><td>44,080원</td><td>41,200원 + 480원×6</td></tr><tr><td>12개월 경과</td><td>46,960원</td><td>41,200원 + 480원×12</td></tr><tr><td>60개월 경과</td><td><strong>70,000원</strong></td><td>41,200원 + 480원×60</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>시점</th><th>금액</th><th>계산</th></tr></thead><tbody><tr><td data-label="시점">사전통지 기한 안</td><td data-label="금액">32,000원</td><td data-label="계산">4만원 − 20%</td></tr><tr><td data-label="시점">납부기한 경과 직후</td><td data-label="금액">41,200원</td><td data-label="계산">4만원 + 3%</td></tr><tr><td data-label="시점">6개월 경과</td><td data-label="금액">44,080원</td><td data-label="계산">41,200원 + 480원×6</td></tr><tr><td data-label="시점">12개월 경과</td><td data-label="금액">46,960원</td><td data-label="계산">41,200원 + 480원×12</td></tr><tr><td data-label="시점">60개월 경과</td><td data-label="금액"><strong>70,000원</strong></td><td data-label="계산">41,200원 + 480원×60</td></tr></tbody></table></div>
 <p>인천시가 공개한 주정차 과태료 안내에도 승용차 4만원 기준 <strong>가산금 3% 41,200원, 매월 480원, 최대 70,000원</strong>으로 같은 숫자가 적혀 있습니다. 신호위반 7만원이면 60개월 뒤 122,500원입니다.</p>
 <p>숫자보다 무서운 것은 뒤에 붙는 절차입니다. 가산금을 붙여도 내지 않으면 <strong>국세·지방세 체납처분의 예에 따라 압류</strong>로 넘어가고, 신용정보기관에 체납 자료가 제공될 수 있습니다.</p>
 <blockquote><p><strong>👉 지금 할 일:</strong> 방치된 과태료가 있다면 &#x27;원금&#x27;이 아니라 <strong>가산금 포함 금액</strong>으로 계산하세요. 60개월이 지났다면 더 늘지 않으니, 지금 내면 그 금액에서 끝납니다.</p></blockquote>
@@ -222,17 +236,30 @@
 <h2 id="sec-13">출처</h2>
 <ul><li>국가법령정보센터, 질서위반행위규제법(시행 2026. 10. 2.) 제16조(사전통지·10일 이상), 제18조(자진납부 감경), 제20조(이의제기 60일), 제24조(가산금 3%·중가산금 1.2%·60개월), 제52조~제55조(관허사업 제한·신용정보 제공·고액 체납자 제재·번호판 영치): <a href="https://www.law.go.kr/LSW/lsInfoR.do?efYd=20261002&amp;lsiSeq=290635">https://www.law.go.kr/LSW/lsInfoR.do?efYd=20261002&amp;lsiSeq=290635</a></li><li>국가법령정보센터, 질서위반행위규제법 시행령 제2조의2(사회적 약자 50% 감경), 제5조(자진납부 감경), 제14조(번호판 영치 요건 — 60일 초과·30만원 이상·본인 소유, 영치 전 10일 통지): <a href="https://law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lspttninfSeq=130778">https://law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lspttninfSeq=130778</a></li><li>국가법령정보센터, 도로교통법 시행령 별표 6(과태료 부과기준 — 신호위반 승용 7만원, 속도위반 4·7·10·13만원), 별표 7(보호구역 주정차 12만·13만원), 별표 8(범칙금), 제88조제6항(고지서 받은 날부터 60일): <a href="https://www.law.go.kr/LSW/flDownload.do?flSeq=161683463">https://www.law.go.kr/LSW/flDownload.do?flSeq=161683463</a></li><li>국가법령정보센터, 도로교통법 시행규칙 별표 39(과태료의 감경기준 — 제9·10호 속도위반 20km/h 이하, 제11·11의2·12호 주정차, 주석 1 &quot;표 이외 위반은 감경하지 아니한다&quot;): <a href="https://www.law.go.kr/LSW/flDownload.do?bylClsCd=110201&amp;flSeq=168509315">https://www.law.go.kr/LSW/flDownload.do?bylClsCd=110201&amp;flSeq=168509315</a></li><li>국가법령정보센터, 도로교통법 시행규칙 별표 28(운전면허 취소·정지처분 기준 — 정지 40점·1점=1일, 취소 1년 121점·2년 201점·3년 271점): <a href="https://www.law.go.kr/LSW/flDownload.do?flSeq=168840685">https://www.law.go.kr/LSW/flDownload.do?flSeq=168840685</a></li><li>법제처 국가법령정보센터, 중앙부처 1차 해석 「자진납부 감경(7)」 — 별표 39에 없는 도로교통법 제160조 위반은 자진납부 감경 불가(법무부): <a href="https://www.law.go.kr/LSW/cgmExpcInfoP.do?cgmExpcDatSeq=480040&amp;mode=2&amp;ofiClsCd=350115">https://www.law.go.kr/LSW/cgmExpcInfoP.do?cgmExpcDatSeq=480040&amp;mode=2&amp;ofiClsCd=350115</a></li><li>인천광역시, 주차/버스전용차로 위반조회(승용 주정차 4만원 → 자진납부 32,000원 → 가산금 3% 41,200원 → 매월 480원 → 최대 70,000원): <a href="https://www.incheon.go.kr/IC030101/65">https://www.incheon.go.kr/IC030101/65</a></li><li>인천광역시, 납부방법안내(위택스 지방세외수입 조회·납부, 비회원 전자납부번호): <a href="https://www.incheon.go.kr/traffic/TR030201">https://www.incheon.go.kr/traffic/TR030201</a></li><li>경찰청 교통민원24(이파인), 조회·신청·통지 메뉴 안내: <a href="https://www.efine.go.kr">https://www.efine.go.kr</a></li><li>서울특별시, 교통위반 단속조회(주정차·전용차로·자동차 관련 과태료 통합조회): <a href="https://cartax.seoul.go.kr/cartax/main/main.do">https://cartax.seoul.go.kr/cartax/main/main.do</a></li><li>서울특별시 보도자료 「서울시, 자치구별 제각각 자동차과태료정보 통합…조회~납부 한 번에」(2020-11-12, cartax.seoul.go.kr 개시): <a href="https://news.seoul.go.kr/traffic/archives/504364">https://news.seoul.go.kr/traffic/archives/504364</a></li><li>행정안전부 국민비서, 서비스 안내(교통과태료 납부기한 — 경찰청, 마감 3일 전 / 경찰청 고지 — 법적알림): <a href="https://www.ips.go.kr/pot/svc/ntcn/selectSvcGuide.do">https://www.ips.go.kr/pot/svc/ntcn/selectSvcGuide.do</a></li><li>행정안전부 국민비서, FAQ 「어떤 알림을 받을 수 있나요?」(2026년 11월 기준 134개): <a href="https://www.ips.go.kr/cht/ptl/bbs/selectFaqFrom.ndo">https://www.ips.go.kr/cht/ptl/bbs/selectFaqFrom.ndo</a></li><li>경기도 구리시, 자동차 검사지연 과태료 안내(사전처분 10일 이상, 자진납부 20% 감경, 가산금 3%·중가산금 1.2% 최대 60개월): <a href="https://www.guri.go.kr/www/contents.do?key=7881">https://www.guri.go.kr/www/contents.do?key=7881</a></li><li>부여군청, 주정차 과태료 금액 안내(승용 4만원·어린이보호구역 12만원, 가산금 최고 75%): <a href="https://www.buyeo.go.kr/html/kr/refo/refo_060506.html">https://www.buyeo.go.kr/html/kr/refo/refo_060506.html</a></li></ul>
 <p><strong>확인일: 2026년 12월 7일.</strong> 금액은 도로교통법 시행령(시행 2026. 12. 3.) 별표 6·7·8과 시행규칙 별표 39 현행본을 기준으로 했고, 감경 대상 여부는 별표 39 표와 법무부 해석을 함께 확인했습니다. 실제 부과 금액과 기한은 고지서가 우선합니다.</p>
-      </div>
-      <div class="post-foot">
-        <p class="post-foot-note">이 글은 2026년 12월 7일 (월) 기준으로 공개된 자료를 확인해 정리했습니다. 일정·영업시간은 사정으로 바뀔 수 있으니 방문 전에 확인하세요.</p>
-        <div class="post-tags"><span class="tag">#자동차과태료조회</span><span class="tag">#과태료조회</span><span class="tag">#이파인</span><span class="tag">#교통민원24</span><span class="tag">#위택스</span><span class="tag">#주정차과태료</span><span class="tag">#과태료감경</span><span class="tag">#가산금</span><span class="tag">#번호판영치</span><span class="tag">#범칙금전환</span><span class="tag">#국민비서구삐</span><span class="tag">#자동차생활꿀팁</span></div>
-      </div>
-      <aside class="related">
-        <h2 class="side-title">함께 읽으면 좋은 글</h2>
-        <ul><li><a href="../posts/2026-12-08-incheon-airport-t2-duty-free-pickup-location.html">인천공항 T2 면세품 인도장, 3층이 아니라 2층입니다 — 274·225번 게이트 에스컬레이터 내려가는 길</a><span>2026년 12월 8일 (화) · 교통·공고</span></li><li><a href="../posts/2026-12-07-strong-wind-flight-cancellation-compensation.html">강풍 비행기 결항 보상, 항공사 0원일 때 돈 받는 3곳</a><span>2026년 12월 7일 (월) · 교통·공고</span></li><li><a href="../posts/2026-12-07-incheon-airport-coat-storage-fee.html">인천공항 외투보관 T1·T2 3박4일 1만원, KE 탑승권이면 0원</a><span>2026년 12월 7일 (월) · 교통·공고</span></li><li><a href="../posts/2026-12-02-incheon-airport-parking-guide.html">인천공항 주차요금 2026 — 장기주차 9,000원·예약주차·무료 셔틀</a><span>2026년 12월 2일 (수) · 교통·공고</span></li><li><a href="../posts/2026-12-07-seoul-kpop-demon-hunters-photo-route.html">케이팝 데몬 헌터스 서울 성지, 인천공항에서 세계 1위 종로3가·남산까지 하루 코스</a><span>2026년 12월 7일 (월) · 문화·행사</span></li></ul>
+        </div>
+        <div class="post-foot">
+          <p class="post-foot-note">이 글은 2026년 12월 7일 (월) 기준으로 공개된 자료를 확인해 정리했습니다. 일정·영업시간은 사정으로 바뀔 수 있으니 방문 전에 확인하세요.</p>
+          <div class="post-tags"><span class="tag">#자동차과태료조회</span><span class="tag">#과태료조회</span><span class="tag">#이파인</span><span class="tag">#교통민원24</span><span class="tag">#위택스</span><span class="tag">#주정차과태료</span><span class="tag">#과태료감경</span><span class="tag">#가산금</span><span class="tag">#번호판영치</span><span class="tag">#범칙금전환</span><span class="tag">#국민비서구삐</span><span class="tag">#자동차생활꿀팁</span></div>
+        </div>
+        <aside class="related">
+          <h2 class="side-title">함께 읽으면 좋은 글</h2>
+          <ul><li><a href="../posts/2026-12-08-incheon-airport-t2-duty-free-pickup-location.html">인천공항 T2 면세품 인도장, 3층이 아니라 2층입니다 — 274·225번 게이트 에스컬레이터 내려가는 길</a><span>2026년 12월 8일 (화) · 교통·공고</span></li><li><a href="../posts/2026-12-07-strong-wind-flight-cancellation-compensation.html">강풍 비행기 결항 보상, 항공사 0원일 때 돈 받는 3곳</a><span>2026년 12월 7일 (월) · 교통·공고</span></li><li><a href="../posts/2026-12-07-incheon-airport-coat-storage-fee.html">인천공항 외투보관 T1·T2 3박4일 1만원, KE 탑승권이면 0원</a><span>2026년 12월 7일 (월) · 교통·공고</span></li><li><a href="../posts/2026-12-02-incheon-airport-parking-guide.html">인천공항 주차요금 2026 — 장기주차 9,000원·예약주차·무료 셔틀</a><span>2026년 12월 2일 (수) · 교통·공고</span></li></ul>
+        </aside>
+        <nav class="prev-next" aria-label="이전·다음 글"><a class="pn-prev" href="../posts/2026-12-07-incheon-airport-coat-storage-fee.html"><span>최신 글</span>인천공항 외투보관 T1·T2 3박4일 1만원, KE 탑승권이면 0원</a><a class="pn-next" href="../posts/2026-12-06-unseo-station-public-parking-fee.html"><span>이전 글</span>운서역 공영주차장 2일 20,000원, 공항 장기주차보다 비싸다</a></nav>
+      </article>
+      <aside class="post-rail">
+        <nav class="toc" data-toc aria-label="글 목차">
+          <p class="toc-h">이 글에서</p>
+          <ol><li><a href="#sec-1">1. 조회처는 부과한 기관이 정합니다</a></li><li><a href="#sec-2">2. 이파인 조회 — 6단계, 3분</a></li><li><a href="#sec-3">3. 위택스 조회 — 주정차는 여기서만 나옵니다</a></li><li><a href="#sec-4">4. 세 번째 창구 — 알림을 켜 두면 기한을 놓치지 않습니다</a></li><li><a href="#sec-5">5. 과태료와 범칙금, 무엇이 다른가</a></li><li><a href="#sec-6">6. 얼마인가 — 승용차 기준 금액표</a></li><li><a href="#sec-7">7. 20% 감경, 전부가 아닙니다</a></li><li><a href="#sec-8">8. 놓치면 4만원이 7만원이 됩니다</a></li><li><a href="#sec-9">9. 60일 넘기고 30만원이면 번호판을 떼갑니다</a></li><li><a href="#sec-10">10. 중고차 살 때는 과태료가 따라오지 않습니다</a></li><li><a href="#sec-11">11. 정리 — 오늘 10분이면 끝납니다</a></li><li class="toc-sub"><a href="#sec-12">함께 보면 좋은 글</a></li><li><a href="#sec-13">출처</a></li></ol>
+        </nav>
+        <div class="rail-cta">
+          <h4>주차요금, 미리 계산해 두세요</h4>
+          <p>출차 시각만 넣으면 인천공항·운서역 요금과 감면액이 바로 나옵니다.</p>
+          <a class="btn-pri" href="../parking-calculator.html">주차요금 계산하기</a>
+          <a class="rail-link" href="../deadline.html">마감 캘린더 보기 →</a>
+        </div>
       </aside>
-      <nav class="prev-next" aria-label="이전·다음 글"><a class="pn-prev" href="../posts/2026-12-07-incheon-airport-coat-storage-fee.html"><span>최신 글</span>인천공항 외투보관 T1·T2 3박4일 1만원, KE 탑승권이면 0원</a><a class="pn-next" href="../posts/2026-12-06-unseo-station-public-parking-fee.html"><span>이전 글</span>운서역 공영주차장 2일 20,000원, 공항 장기주차보다 비싸다</a></nav>
-    </article>
+    </div>
   </div>
   </main>
 
@@ -388,6 +415,34 @@
         }
       });
     });
+
+    // 글 상세 목차: 모바일 접기/펴기 + 읽는 위치 표시
+    document.querySelectorAll('[data-toc-toggle]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var box = document.getElementById(btn.getAttribute('aria-controls'));
+        if (!box) { return; }
+        var open = box.hasAttribute('hidden');
+        if (open) { box.removeAttribute('hidden'); } else { box.setAttribute('hidden', ''); }
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    });
+
+    var tocLinks = Array.prototype.slice.call(document.querySelectorAll('[data-toc] a[href^="#"]'));
+    var headings = tocLinks.map(function (a) {
+      return document.getElementById(a.getAttribute('href').slice(1));
+    });
+    if (tocLinks.length && 'IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) { return; }
+          var id = entry.target.id;
+          tocLinks.forEach(function (a) {
+            a.classList.toggle('on', a.getAttribute('href') === '#' + id);
+          });
+        });
+      }, { rootMargin: '-96px 0px -70% 0px', threshold: 0 });
+      headings.forEach(function (h) { if (h) { io.observe(h); } });
+    }
   })();
   </script>
 </body>

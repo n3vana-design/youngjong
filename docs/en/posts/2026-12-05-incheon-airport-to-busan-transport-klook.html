@@ -27,17 +27,19 @@
   <meta name="twitter:title" content="Incheon Airport to Busan — Yeongjong Info">
   <meta name="twitter:description" content="There is no direct KTX from Incheon Airport to Busan. Buses leave Terminal 2 18 times a day between 05:30 and 23:30 and reach Nopo in about 4 hours 40 minutes for 53,900 won. The faster route is the AREX to Seoul Station plus KTX: 67,400 won and about four hours.">
   <meta name="twitter:image" content="https://yeongjonginfo.com/static/assets/images/2026-12-05-icn-busan/01-t2-b1-bus-ticket-office.jpg">
-  <meta name="theme-color" content="#090B0E">
+  <meta name="theme-color" content="#ffffff">
 
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/static/icon-512.png" sizes="512x512" type="image/png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/static/apple-touch-icon.png">
-  <link rel="stylesheet" href="../../static/style.css">
+  <link rel="apple-touch-icon" sizes="180x180" href="/static/apple-touch-icon.png?v=2">
+  <link rel="stylesheet" href="../../static/style.css?v=3">
   <link rel="alternate" type="application/atom+xml" title="Yeongjong Info feed" href="../feed.xml">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&family=Noto+Sans+KR:wght@400;500;700;800;900&family=Noto+Serif+KR:wght@600;700;900&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- 애드센스 사이트 소유 확인용 메타 태그가 필요하면 이 아래에 넣으세요. -->
     <meta property="article:published_time" content="2026-12-05T09:00:00+09:00">
@@ -58,6 +60,7 @@
   <div class="topbar">
     <div class="wrap topbar-inner">
       <span class="tb-date" data-today>—</span>
+      <span class="tb-sep" aria-hidden="true"></span>
       <div class="tb-ticker"><b>Deadlines</b><span class="tb-item" data-until="2027-01-31"><a href="../posts/2026-12-02-yeongjong-haerugil-fishing-guide.html">Haerugil and Shore…</a></span></div>
       <div class="tb-right">
         <span class="tb-weather" data-today-weather hidden></span>
@@ -69,10 +72,17 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="../index.html" aria-label="Yeongjong Info home">
-        <span class="brand-mark" aria-hidden="true">YJ</span>
+        <svg class="brand-mark" viewBox="0 0 512 512" aria-hidden="true" focusable="false">
+          <rect width="512" height="512" rx="104" fill="#090B0E"/>
+          <circle cx="256" cy="256" r="190" fill="none" stroke="#14B8A6" stroke-width="15"/>
+          <circle cx="388" cy="119.3" r="17" fill="#14B8A6"/>
+          <g fill="#FFFFFF">
+            <g transform="translate(142.34 320.00) scale(0.085938 -0.085938)"><path d="M601 0L601 518L46 1490L521 1490L736 1040Q756 999 772 957Q789 915 804 868Q833 963 868 1040L1069 1490L1542 1490L1003 518L1003 0Z"/></g>
+            <g transform="translate(271.81 320.00) scale(0.085938 -0.085938)"><path d="M586 -20Q324 -20 182 106Q40 232 40 466L40 559L444 559L444 458Q444 294 586 294Q726 294 726 460L726 1490L1124 1490L1124 468Q1124 233 984 106Q845 -20 586 -20Z"/></g>
+          </g>
+        </svg>
         <span class="brand-text">
           <strong>Yeongjong Info</strong>
-          <small>Yeongjong Island and Incheon, in plain English</small>
         </span>
       </a>
       <nav class="nav" id="site-nav" aria-label="Main menu">
@@ -84,7 +94,7 @@
           <a href="../deadline.html">Deadlines</a>
       </nav>
       <div class="header-tools">
-        <a class="btn-search" href="../search.html"><span aria-hidden="true">🔍</span>Search</a><a class="btn-calc" href="../../parking-calculator.html"><span aria-hidden="true">🧮</span>Parking fee</a>
+        <a class="tool-btn" href="../search.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.6"/><path d="M16 16l4.6 4.6"/></svg><span>Search</span></a><a class="tool-btn tool-btn-calc" href="../../parking-calculator.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="4.5" y="2.8" width="15" height="18.4" rx="2.4"/><rect x="7.6" y="5.8" width="8.8" height="3.4" rx="1"/><path d="M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01M16 17h.01"/></svg><span>Parking fee</span></a>
         <div class="lang-switch" role="group" aria-label="Language"><a href="../../posts/2026-12-05-incheon-airport-to-busan-transport-klook.html" lang="ko" hreflang="ko">KR</a><a href="2026-12-05-incheon-airport-to-busan-transport-klook.html" lang="en" hreflang="en" aria-current="true">EN</a></div>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
           <i aria-hidden="true"></i>
@@ -94,79 +104,83 @@
   </header>
 
   <main id="main">
+  <section class="post-hero">
+    <div class="wrap">
+      <nav class="crumb" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep" aria-hidden="true">›</span>
+        <a href="../category/traffic.html">Transport &amp; Notices</a>
+        <span class="sep" aria-hidden="true">›</span>
+        <span class="cur">Incheon Airport to…</span>
+      </nav>
+      <h1>Incheon Airport to Busan: 18 Daily Buses or KTX via Seoul Station</h1>
+      <p class="lead">There is no direct KTX from Incheon Airport to Busan. Buses leave Terminal 2 18 times a day between 05:30 and 23:30 and reach Nopo in about 4 hours 40 minutes for 53,900 won. The faster route is the AREX to Seoul Station plus KTX: 67,400 won and about four hours.</p>
+      <div class="badges"><span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.2 18 20 6.5"/></svg>Checked 2026.12.06</span><span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 7v5l3.2 2"/><circle cx="12" cy="12" r="9"/></svg>7 min read</span><span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 7v5l3.2 2"/><circle cx="12" cy="12" r="9"/></svg>Published 2026.12.05</span></div>
+      <div class="byline"><span class="av" aria-hidden="true">Y</span><b>Yeongjong Info editorial desk</b><span class="dot" aria-hidden="true"></span><span>Checked 6 December 2026</span></div>
+    </div>
+  </section>
   <div class="wrap">
-    <nav class="breadcrumb" aria-label="Breadcrumb">
-      <a href="../index.html">Home</a>
-      <span aria-hidden="true">›</span>
-      <a href="../category/traffic.html">Transport &amp; Notices</a>
-    </nav>
-    <article class="post">
-      <header class="post-head">
-        <div class="card-cats"><a class="chip chip-traffic" href="../category/traffic.html">Transport &amp; Notices</a></div>
-        <h1>Incheon Airport to Busan: 18 Daily Buses or KTX via Seoul Station</h1>
-        <p class="post-summary">There is no direct KTX from Incheon Airport to Busan. Buses leave Terminal 2 18 times a day between 05:30 and 23:30 and reach Nopo in about 4 hours 40 minutes for 53,900 won. The faster route is the AREX to Seoul Station plus KTX: 67,400 won and about four hours.</p>
-        <div class="post-meta">
-          <time datetime="2026-12-05">5 December 2026</time>
-          <span>7 min read</span>
-          <span>Sources checked 2026-12-06</span>
-        </div>
-        <dl class="fact-card">
-          <div><dt>Section</dt><dd>Transport &amp; Notices</dd></div><div><dt>Published</dt><dd><time datetime="2026-12-05">2026.12.05</time></dd></div><div><dt>Checked</dt><dd><time datetime="2026-12-06">2026.12.06</time></dd></div><div><dt>Length</dt><dd>7 min read</dd></div>
-          
-        </dl>
-        <section class="key-summary" aria-label="In short">
+    <div class="post-layout">
+      <article class="post">
+        <section class="key-summary" aria-label="The short version">
           <div class="key-summary-head">
-            <p class="key-summary-title">In short</p>
+            <p class="key-summary-title">Summary</p>
             <button type="button" class="copy-btn" data-copy="key-summary">Copy</button>
           </div>
+          <h2 class="key-summary-h">The short version</h2>
           <ul><li>Direct express buses from Terminal 2 to Busan run 18 times a day, first at 05:30 (via Dongnae) and last at 23:30. The fare is 53,900 won to Busan Central Bus Terminal at Nopo, about 4 hours 40 minutes, and 58,400 won to Haeundae, about 5 hours 10 minutes</li><li>The faster option is the AREX express to Seoul Station (51 minutes, 13,000 won) and a KTX to Busan (54,400 won, 2 hours 18 minutes at the fastest). Door to door that is about four hours and 67,400 won: an hour quicker than the bus for 13,500 won more</li><li>There is no KTX from Incheon Airport station; the direct service ended in March 2018 and the Incheon (Songdo) KTX line is not open as of December 2026. The Incheon to Gimhae transfer flight is only for passengers holding an onward international ticket, so it is not usable for a Busan holiday</li></ul>
         </section>
-      </header>
+        <dl class="fact-card"><div><dt>Section</dt><dd>Transport &amp; Notices</dd></div><div><dt>Published</dt><dd><time datetime="2026-12-05">2026.12.05</time></dd></div><div><dt>Checked</dt><dd><time datetime="2026-12-06">2026.12.06</time></dd></div><div><dt>Length</dt><dd>7 min read</dd></div></dl>
+      <div class="toc-mobile">
+        <button class="toc-toggle" type="button" data-toc-toggle aria-expanded="false" aria-controls="toc-box">
+          <span>Contents</span><b>10 sections</b>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="toc-box" id="toc-box" hidden>
+          <ol><li><a href="#sec-1">1. Three routes, compared by numbers only</a></li><li><a href="#sec-2">2. By KTX: AREX 51 minutes, then change at Seoul Station</a></li><li><a href="#sec-3">3. The Gwangmyeong alternative</a></li><li><a href="#sec-4">4. By direct bus: 18 a day, bags handled once</a></li><li class="toc-sub"><a href="#sec-5">Fares by class</a></li><li><a href="#sec-6">5. Tickets and the airport bus desk</a></li><li><a href="#sec-7">6. If you land late</a></li><li><a href="#sec-8">7. In short</a></li><li class="toc-sub"><a href="#sec-9">Related reading</a></li><li><a href="#sec-10">Sources</a></li></ol>
+        </div>
+      </div>
         <!-- ===== 애드센스 광고 슬롯: 본문 상단 =====
              애드센스 승인 후 아래 주석 안에 광고 단위 코드를 붙여넣으세요.
              <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
                   data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
              <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
         ===== 애드센스 광고 슬롯 끝 ===== -->
-        <nav class="toc" aria-label="Table of contents">
-          <p class="toc-title">Contents</p>
-          <ol><li><a href="#sec-1">1. Three routes, compared by numbers only</a></li><li><a href="#sec-2">2. By KTX: AREX 51 minutes, then change at Seoul Station</a></li><li><a href="#sec-3">3. The Gwangmyeong alternative</a></li><li><a href="#sec-4">4. By direct bus: 18 a day, bags handled once</a></li><li class="toc-sub"><a href="#sec-5">Fares by class</a></li><li><a href="#sec-6">5. Tickets and the airport bus desk</a></li><li><a href="#sec-7">6. If you land late</a></li><li><a href="#sec-8">7. In short</a></li><li class="toc-sub"><a href="#sec-9">Related reading</a></li><li><a href="#sec-10">Sources</a></li></ol>
-        </nav>
-      <div class="post-body">
+        <div class="post-body">
 <p>You land at Incheon at dawn, look for a train to Busan, and the airport station does not appear in the KTX app at all. The bus timetable says Nopo and Haeundae and five hours and you cannot tell which one you want. This is the most common place travellers to Busan get stuck.</p>
 <p>Here is the short answer. <strong>There is no direct KTX from Incheon Airport to Busan.</strong> From Terminal 2 the <strong>direct bus runs 18 times a day (05:30–23:30)</strong>, reaching <strong>Nopo in about 4 hours 40 minutes for 53,900 won</strong>. If time matters more, take the <strong>AREX 51 minutes plus KTX to Busan</strong>, which is <strong>67,400 won and about four hours</strong>.</p>
 <ul><li><strong>Cheapest, easiest with luggage</strong> — direct bus. 53,900 won to Nopo, 58,400 won to Haeundae.</li><li><strong>Fastest</strong> — AREX (13,000 won) plus Seoul Station KTX (54,400 won). One hour quicker, 13,500 won more.</li><li><strong>Late arrival</strong> — bus only. The 22:00 and 23:30 night buses reach Busan after the last KTX has gone.</li></ul>
 <div class="callout callout-note"><p class="callout-title">At a glance</p><ul><li><strong>Direct bus</strong>: T2 05:30–23:30, 18 a day to Nopo, Haeundae and Dongnae / Nopo 53,900 won, Haeundae 58,400 won (express) / 4 h 40 min to 5 h 10 min</li><li><strong>KTX via Seoul Station</strong>: AREX 51 min + KTX 2 h 18 min / 13,000 + 54,400 = 67,400 won / about 4 h</li><li><strong>KTX via Gwangmyeong</strong>: bus 6770 1 h 10 min + KTX / 16,000 + 52,200 = 68,200 won / about 4 h</li><li><strong>Direct KTX from the airport</strong>: none (ended March 2018)</li><li><strong>Boarding at T2</strong>: B1 transport centre, gate 4 for Busan and Haeundae</li></ul></div>
 <h2 id="sec-1">1. Three routes, compared by numbers only</h2>
 <p>All times assume you have cleared immigration and collected your bags.</p>
-<div class="table-wrap"><table><thead><tr><th>Route</th><th>Door to door</th><th>Cost (adult)</th><th>Bags handled</th><th>Best for</th></tr></thead><tbody><tr><td>Direct bus to Nopo</td><td>4 h 40 min – 5 h</td><td>53,900 won</td><td>Once</td><td>Heavy luggage, Seomyeon or Nampo</td></tr><tr><td>Direct bus to Haeundae</td><td>5 h 10 min – 6 h</td><td>58,400 won</td><td>Once</td><td>Haeundae or Gwangalli hotels</td></tr><tr><td>AREX + Seoul Station KTX</td><td>3 h 30 min – 4 h</td><td>67,400 won</td><td>Three times</td><td>Busan Station, time-sensitive</td></tr><tr><td>Bus 6770 + Gwangmyeong KTX</td><td>3 h 50 min – 4 h 20 min</td><td>68,200 won</td><td>Twice</td><td>When Seoul trains are full</td></tr><tr><td>Domestic flight via Gimpo</td><td>4 h 30 min+</td><td>80,000–120,000 won</td><td>Three or more</td><td>Almost nobody</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="is-wide"><thead><tr><th>Route</th><th>Door to door</th><th>Cost (adult)</th><th>Bags handled</th><th>Best for</th></tr></thead><tbody><tr><td data-label="Route">Direct bus to Nopo</td><td data-label="Door to door">4 h 40 min – 5 h</td><td data-label="Cost (adult)">53,900 won</td><td data-label="Bags handled">Once</td><td data-label="Best for">Heavy luggage, Seomyeon or Nampo</td></tr><tr><td data-label="Route">Direct bus to Haeundae</td><td data-label="Door to door">5 h 10 min – 6 h</td><td data-label="Cost (adult)">58,400 won</td><td data-label="Bags handled">Once</td><td data-label="Best for">Haeundae or Gwangalli hotels</td></tr><tr><td data-label="Route">AREX + Seoul Station KTX</td><td data-label="Door to door">3 h 30 min – 4 h</td><td data-label="Cost (adult)">67,400 won</td><td data-label="Bags handled">Three times</td><td data-label="Best for">Busan Station, time-sensitive</td></tr><tr><td data-label="Route">Bus 6770 + Gwangmyeong KTX</td><td data-label="Door to door">3 h 50 min – 4 h 20 min</td><td data-label="Cost (adult)">68,200 won</td><td data-label="Bags handled">Twice</td><td data-label="Best for">When Seoul trains are full</td></tr><tr><td data-label="Route">Domestic flight via Gimpo</td><td data-label="Door to door">4 h 30 min+</td><td data-label="Cost (adult)">80,000–120,000 won</td><td data-label="Bags handled">Three or more</td><td data-label="Best for">Almost nobody</td></tr></tbody></table></div>
 <p>The difference between bus and train is <strong>13,500 won and about an hour</strong>. If five hours on a bus does not bother you, take the bus. If an hour matters or your hotel is near Busan Station, take the train.</p>
 <p>One correction to a common assumption: &quot;take the KTX from Incheon Airport to Busan&quot; describes the service that ended in March 2018.</p>
 <blockquote><p><strong>👉 What to do now:</strong> Count your suitcases. Two or more, read the bus section. One backpack, read the KTX section.</p></blockquote>
 <h2 id="sec-2">2. By KTX: AREX 51 minutes, then change at Seoul Station</h2>
 <p>The AREX express runs from Terminal 2 to Seoul Station in 51 minutes for 13,000 won (11,500 won on Klook). The KTX to Busan leaves from the upper levels of the same station and takes 2 hours 18 minutes at the fastest.</p>
-<div class="table-wrap"><table><thead><tr><th>Leg</th><th>Time</th><th>Fare</th></tr></thead><tbody><tr><td>T2 to Seoul Station (AREX express)</td><td>51 min</td><td>13,000 won (Klook 11,500)</td></tr><tr><td>Transfer inside Seoul Station (B7 to KTX level)</td><td>10–15 min</td><td>—</td></tr><tr><td>Seoul Station to Busan Station (KTX standard)</td><td>2 h 18 min – 2 h 50 min</td><td>54,400 won</td></tr><tr><td><strong>Total</strong></td><td><strong>about 3 h 30 min – 4 h</strong></td><td><strong>67,400 won</strong></td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Leg</th><th>Time</th><th>Fare</th></tr></thead><tbody><tr><td data-label="Leg">T2 to Seoul Station (AREX express)</td><td data-label="Time">51 min</td><td data-label="Fare">13,000 won (Klook 11,500)</td></tr><tr><td data-label="Leg">Transfer inside Seoul Station (B7 to KTX level)</td><td data-label="Time">10–15 min</td><td data-label="Fare">—</td></tr><tr><td data-label="Leg">Seoul Station to Busan Station (KTX standard)</td><td data-label="Time">2 h 18 min – 2 h 50 min</td><td data-label="Fare">54,400 won</td></tr><tr><td data-label="Leg"><strong>Total</strong></td><td data-label="Time"><strong>about 3 h 30 min – 4 h</strong></td><td data-label="Fare"><strong>67,400 won</strong></td></tr></tbody></table></div>
 <p>The transfer is the part people underestimate. The AREX platform is on B7; the KTX concourse is at ground level. With two suitcases and a lift queue, allow 15 minutes.</p>
 <p>Book the KTX as soon as your flight time is fixed. Seoul to Busan is the busiest line in the country, and on Fridays and holidays the cheap seats sell out days ahead.</p>
 <blockquote><p><strong>👉 What to do now:</strong> Check the KTX app for Seoul to Busan on your date before you fly. If only first class is left, the total passes 100,000 won and the bus becomes the better buy.</p></blockquote>
 <h2 id="sec-3">3. The Gwangmyeong alternative</h2>
 <p>A second rail route skips central Seoul. Bus 6770 runs from the airport to Gwangmyeong Station in about 70 minutes for 16,000 won, and Gwangmyeong has KTX trains to Busan.</p>
-<div class="table-wrap"><table><thead><tr><th>Leg</th><th>Time</th><th>Fare</th></tr></thead><tbody><tr><td>T2 to Gwangmyeong (bus 6770)</td><td>about 1 h 10 min</td><td>16,000 won</td></tr><tr><td>Gwangmyeong to Busan Station (KTX)</td><td>2 h 4 min – 2 h 30 min</td><td>52,200 won</td></tr><tr><td><strong>Total</strong></td><td><strong>about 3 h 50 min – 4 h 20 min</strong></td><td><strong>68,200 won</strong></td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Leg</th><th>Time</th><th>Fare</th></tr></thead><tbody><tr><td data-label="Leg">T2 to Gwangmyeong (bus 6770)</td><td data-label="Time">about 1 h 10 min</td><td data-label="Fare">16,000 won</td></tr><tr><td data-label="Leg">Gwangmyeong to Busan Station (KTX)</td><td data-label="Time">2 h 4 min – 2 h 30 min</td><td data-label="Fare">52,200 won</td></tr><tr><td data-label="Leg"><strong>Total</strong></td><td data-label="Time"><strong>about 3 h 50 min – 4 h 20 min</strong></td><td data-label="Fare"><strong>68,200 won</strong></td></tr></tbody></table></div>
 <p>Two reasons to choose it: Gwangmyeong has a city airport terminal where you can check in and drop bags on the way back (06:30–17:00), and it can have seats when Seoul Station is full. The downside is that Gwangmyeong has about half the KTX departures of Seoul Station, and the bus is exposed to traffic.</p>
 <blockquote><p><strong>👉 What to do now:</strong> Compare &quot;Gwangmyeong to Busan&quot; and &quot;Seoul to Busan&quot; in the Korail app for the same hour and take whichever has a seat.</p></blockquote>
 <h2 id="sec-4">4. By direct bus: 18 a day, bags handled once</h2>
 <p>Three routes serve Busan. Almost everyone uses the Busan–Haeundae service via Nopo.</p>
-<div class="table-wrap"><table><thead><tr><th>Route</th><th>T1 depart</th><th>T2 depart</th><th>Per day</th><th>Fare (adult)</th><th>Duration</th></tr></thead><tbody><tr><td>Busan Haeundae (via Nopo)</td><td>06:30–23:50</td><td>06:10–23:30</td><td>16</td><td>Nopo 53,900 / Haeundae 58,400</td><td>4 h 41 min / 5 h 12 min</td></tr><tr><td>Busan east (via Dongnae)</td><td>05:50, 18:25</td><td>05:30, 18:05</td><td>2</td><td>70,000 (premium)</td><td>5 h 18 min</td></tr><tr><td>Busan west / Sasang</td><td>07:00, 17:40</td><td>06:40, 17:20</td><td>2</td><td>53,900</td><td>5 h 9 min</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="is-wide"><thead><tr><th>Route</th><th>T1 depart</th><th>T2 depart</th><th>Per day</th><th>Fare (adult)</th><th>Duration</th></tr></thead><tbody><tr><td data-label="Route">Busan Haeundae (via Nopo)</td><td data-label="T1 depart">06:30–23:50</td><td data-label="T2 depart">06:10–23:30</td><td data-label="Per day">16</td><td data-label="Fare (adult)">Nopo 53,900 / Haeundae 58,400</td><td data-label="Duration">4 h 41 min / 5 h 12 min</td></tr><tr><td data-label="Route">Busan east (via Dongnae)</td><td data-label="T1 depart">05:50, 18:25</td><td data-label="T2 depart">05:30, 18:05</td><td data-label="Per day">2</td><td data-label="Fare (adult)">70,000 (premium)</td><td data-label="Duration">5 h 18 min</td></tr><tr><td data-label="Route">Busan west / Sasang</td><td data-label="T1 depart">07:00, 17:40</td><td data-label="T2 depart">06:40, 17:20</td><td data-label="Per day">2</td><td data-label="Fare (adult)">53,900</td><td data-label="Duration">5 h 9 min</td></tr></tbody></table></div>
 <p>The &quot;18 a day&quot; figure covers the Haeundae (16) and Dongnae (2) services; the two Sasang departures are additional.</p>
 <p><strong>Departure times from Terminal 1</strong> (Terminal 2 is 20 minutes earlier):</p>
 <ul><li><strong>Morning</strong>: 05:50 (premium, via Dongnae) · 06:30 · 07:50 · 09:00 · 09:50 · 10:30 · 11:10</li><li><strong>Afternoon</strong>: 12:10 · 13:10 · 14:00 · 15:00 · 16:00 · 17:00 · 18:25 (Dongnae only) · 19:40 · 21:00</li><li><strong>Night</strong>: 22:20 night express 64,700 won · 23:50 night premium 84,000 won</li></ul>
 <p>There is a <strong>2 hour 40 minute gap between 17:00 and 19:40</strong> for Haeundae. If you leave the arrivals hall between 3 pm and 5 pm, you will hit it.</p>
 <h3 id="sec-5">Fares by class</h3>
-<div class="table-wrap"><table><thead><tr><th>Class</th><th>To Nopo</th><th>To Haeundae</th></tr></thead><tbody><tr><td>Express (우등)</td><td>53,900 won</td><td>58,400 won</td></tr><tr><td>Premium (프리미엄)</td><td>70,000 won</td><td>76,100 won</td></tr><tr><td>Night express</td><td>64,700 won</td><td>70,100 won</td></tr><tr><td>Night premium</td><td>84,000 won</td><td>91,300 won</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Class</th><th>To Nopo</th><th>To Haeundae</th></tr></thead><tbody><tr><td data-label="Class">Express (우등)</td><td data-label="To Nopo">53,900 won</td><td data-label="To Haeundae">58,400 won</td></tr><tr><td data-label="Class">Premium (프리미엄)</td><td data-label="To Nopo">70,000 won</td><td data-label="To Haeundae">76,100 won</td></tr><tr><td data-label="Class">Night express</td><td data-label="To Nopo">64,700 won</td><td data-label="To Haeundae">70,100 won</td></tr><tr><td data-label="Class">Night premium</td><td data-label="To Nopo">84,000 won</td><td data-label="To Haeundae">91,300 won</td></tr></tbody></table></div>
 <p>Paying to Haeundae rather than Nopo costs 4,500 to 7,300 won more. If your hotel is in Seomyeon or Nampo, get off at Nopo and take line 1 of the metro — the bus terminal is next to Nopo Station.</p>
 <div class="callout callout-note"><p class="callout-title">Where to board at Terminal 2</p><ul><li><strong>T1</strong>: arrivals floor (1F), stand 10B, outside exits 11–13</li><li><strong>T2</strong>: B1 transport centre, <strong>gate 4</strong> for Busan and Haeundae, <strong>gate 3</strong> for Busan west and Sasang</li><li><strong>Tickets</strong>: counter or machines at T2 B1; the machines take cards only</li></ul></div>
 <figure class="post-figure">
-<img src="../../static/assets/images/2026-12-05-icn-busan/01-t2-b1-bus-ticket-office.jpg" alt="The bus ticket office at Incheon Airport Terminal 2, B1. The sign above reads BUS TICKET and the pillar on the left points to the self-service machines" loading="lazy" decoding="async">
+<img src="../../static/assets/images/2026-12-05-icn-busan/01-t2-b1-bus-ticket-office.jpg" alt="The bus ticket office at Incheon Airport Terminal 2, B1. The sign above reads BUS TICKET and the pillar on the left points to the self-service machines" width="1200" height="932" loading="lazy" decoding="async">
 <figcaption>The bus ticket office at Incheon Airport Terminal 2, B1. The sign above reads BUS TICKET and the pillar on the left points to the self-service machines</figcaption>
 </figure>
 <blockquote><p><strong>👉 What to do now:</strong> Work out which side of Busan your hotel is on. Nopo for Seomyeon and Nampo, Haeundae for the beach. Then take the first departure after you clear customs.</p></blockquote>
@@ -181,7 +195,7 @@
 <div class="callout callout-warn"><p class="callout-title">Affiliate links in this article</p><p>If you book through the Klook links above, Yeongjong Info receives a small commission. It is not added to the price you pay, and it does not change which options are recommended here.</p></div>
 <blockquote><p><strong>👉 What to do now:</strong> Buy the AREX ticket before you fly, and book any Sky Capsule slot a week ahead — time slots sell out on weekends.</p></blockquote>
 <h2 id="sec-7">6. If you land late</h2>
-<div class="table-wrap"><table><thead><tr><th>Time</th><th>Option</th><th>Arrival</th></tr></thead><tbody><tr><td>22:00 from T2</td><td>Night express, 64,700 won</td><td>Nopo 03:05</td></tr><tr><td>23:30 from T2</td><td>Night premium, 84,000 won</td><td>Nopo 04:35</td></tr><tr><td>After that</td><td>Airport hotel or Seoul</td><td>—</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Time</th><th>Option</th><th>Arrival</th></tr></thead><tbody><tr><td data-label="Time">22:00 from T2</td><td data-label="Option">Night express, 64,700 won</td><td data-label="Arrival">Nopo 03:05</td></tr><tr><td data-label="Time">23:30 from T2</td><td data-label="Option">Night premium, 84,000 won</td><td data-label="Arrival">Nopo 04:35</td></tr><tr><td data-label="Time">After that</td><td data-label="Option">Airport hotel or Seoul</td><td data-label="Arrival">—</td></tr></tbody></table></div>
 <p>The last all-stop AREX reaches Seoul Station at 00:38, but no KTX runs to Busan overnight. If you must reach Busan the same night, the bus is the only way, and even then allow 40 to 60 minutes for immigration.</p>
 <blockquote><p><strong>👉 What to do now:</strong> If you land after 21:30 with a Busan booking the next morning, book a hotel near the airport and take the 06:10 bus. Sleeping four hours on a night bus costs more than one night&#x27;s room.</p></blockquote>
 <h2 id="sec-8">7. In short</h2>
@@ -199,17 +213,30 @@
 <h2 id="sec-10">Sources</h2>
 <ul><li>Incheon Airport, intercity bus information (routes, times, fares to Busan Nopo, Haeundae, Dongnae and Sasang; boarding stands at T1 10B and T2 B1 gates 3–4): <a href="https://www.airport.kr/ap/en/tpt/busInfoInter.do">https://www.airport.kr/ap/en/tpt/busInfoInter.do</a></li><li>Korail, Seoul to Busan KTX timetable and fares (standard 54,400 won, 2 h 18 min fastest): <a href="https://www.letskorail.com/">https://www.letskorail.com/</a></li><li>Korea Rail Network Authority and Korail notices: Incheon Airport KTX withdrawal (March 2018); Incheon (Songdo) KTX line not open as of December 2026</li><li>Airport Railroad (AREX) timetable, revised 23 October 2026: <a href="https://www.airportrailroad.com/">https://www.airportrailroad.com/</a></li><li>Klook, AREX express 11,500 won, Haeundae Blueline Park Sky Capsule 47,500 won and Beach Train 9,800 won, SpaLand 18,800 won, Haeundae yacht tour 26,400 won (checked 6 December 2026, affiliate links)</li><li>Photographs taken at Terminal 2 B1 transport centre, December 2026</li></ul>
 <p><strong>Checked 6 December 2026.</strong> Bus times and fares come from the airport&#x27;s bus information and TAGO; KTX fares are the post-integration prices. Schedules change with the season, so confirm on the day.</p>
-      </div>
-      <div class="post-foot">
-        <p class="post-foot-note">This guide reflects public notices and reports available on 6 December 2026. Schedules, prices and opening hours are set by the organisations named here and can change, so confirm before you travel or set out.</p>
-        <div class="post-tags"><span class="tag">#Incheon Airport to Busan</span><span class="tag">#Busan bus</span><span class="tag">#KTX</span><span class="tag">#Seoul Station transfer</span><span class="tag">#Korea travel</span><span class="tag">#Klook Busan</span></div>
-      </div>
-      <aside class="related">
-        <h2 class="side-title">Read next</h2>
-        <ul><li><a href="../posts/2026-12-05-incheon-airport-t2-arex-timetable-guide.html">Incheon Airport T2 to Seoul by AREX: Timetable, Fares and the 1,500 Won Discount</a><span>5 December 2026 · Transport &amp; Notices</span></li><li><a href="../posts/2026-12-08-incheon-airport-t2-duty-free-pickup-location.html">Incheon Airport T2 Duty Free Pickup Is on Level 2, Not Level 3 — Down the Escalator by Gate 274 or 225</a><span>8 December 2026 · Transport &amp; Notices</span></li><li><a href="../posts/2026-12-07-seoul-kpop-demon-hunters-photo-route.html">KPop Demon Hunters Seoul Spots: Incheon Airport to Jongno 3-ga, the World&#x27;s Coolest Neighbourhood</a><span>7 December 2026 · Culture &amp; Events</span></li><li><a href="../posts/2026-12-05-incheon-airport-to-gangneung-sokcho-ktx-bus.html">Incheon Airport to Gangneung and Sokcho: Bus Times, KTX and the 15:10 Trap</a><span>5 December 2026 · Transport &amp; Notices</span></li><li><a href="../posts/2026-12-02-incheon-airport-parking-guide.html">Incheon Airport Parking: Rates, Reserved Parking and the Free Shuttles at Terminals 1 and 2</a><span>2 December 2026 · Transport &amp; Notices</span></li></ul>
+        </div>
+        <div class="post-foot">
+          <p class="post-foot-note">This guide reflects public notices and reports available on 6 December 2026. Schedules, prices and opening hours are set by the organisations named here and can change, so confirm before you travel or set out.</p>
+          <div class="post-tags"><span class="tag">#Incheon Airport to Busan</span><span class="tag">#Busan bus</span><span class="tag">#KTX</span><span class="tag">#Seoul Station transfer</span><span class="tag">#Korea travel</span><span class="tag">#Klook Busan</span></div>
+        </div>
+        <aside class="related">
+          <h2 class="side-title">Read next</h2>
+          <ul><li><a href="../posts/2026-12-05-incheon-airport-t2-arex-timetable-guide.html">Incheon Airport T2 to Seoul by AREX: Timetable, Fares and the 1,500 Won Discount</a><span>5 December 2026 · Transport &amp; Notices</span></li><li><a href="../posts/2026-12-08-incheon-airport-t2-duty-free-pickup-location.html">Incheon Airport T2 Duty Free Pickup Is on Level 2, Not Level 3 — Down the Escalator by Gate 274 or 225</a><span>8 December 2026 · Transport &amp; Notices</span></li><li><a href="../posts/2026-12-07-seoul-kpop-demon-hunters-photo-route.html">KPop Demon Hunters Seoul Spots: Incheon Airport to Jongno 3-ga, the World&#x27;s Coolest Neighbourhood</a><span>7 December 2026 · Culture &amp; Events</span></li><li><a href="../posts/2026-12-05-incheon-airport-to-gangneung-sokcho-ktx-bus.html">Incheon Airport to Gangneung and Sokcho: Bus Times, KTX and the 15:10 Trap</a><span>5 December 2026 · Transport &amp; Notices</span></li></ul>
+        </aside>
+        <nav class="prev-next" aria-label="More guides"><a class="pn-prev" href="../posts/2026-12-05-incheon-airport-to-gangneung-sokcho-ktx-bus.html"><span>Newer guide</span>Incheon Airport to Gangneung and Sokcho: Bus Times, KTX and the 15:10 Trap</a><a class="pn-next" href="../posts/2026-12-05-incheon-airport-t2-arex-timetable-guide.html"><span>Older guide</span>Incheon Airport T2 to Seoul by AREX: Timetable, Fares and the 1,500 Won Discount</a></nav>
+      </article>
+      <aside class="post-rail">
+        <nav class="toc" data-toc aria-label="Table of contents">
+          <p class="toc-h">In this article</p>
+          <ol><li><a href="#sec-1">1. Three routes, compared by numbers only</a></li><li><a href="#sec-2">2. By KTX: AREX 51 minutes, then change at Seoul Station</a></li><li><a href="#sec-3">3. The Gwangmyeong alternative</a></li><li><a href="#sec-4">4. By direct bus: 18 a day, bags handled once</a></li><li class="toc-sub"><a href="#sec-5">Fares by class</a></li><li><a href="#sec-6">5. Tickets and the airport bus desk</a></li><li><a href="#sec-7">6. If you land late</a></li><li><a href="#sec-8">7. In short</a></li><li class="toc-sub"><a href="#sec-9">Related reading</a></li><li><a href="#sec-10">Sources</a></li></ol>
+        </nav>
+        <div class="rail-cta">
+          <h4>Price your parking first</h4>
+          <p>Enter the exit time to see ICN and Unseo fees with discounts applied.</p>
+          <a class="btn-pri" href="../../parking-calculator.html">Open the calculator</a>
+          <a class="rail-link" href="../deadline.html">All deadlines →</a>
+        </div>
       </aside>
-      <nav class="prev-next" aria-label="More guides"><a class="pn-prev" href="../posts/2026-12-05-incheon-airport-to-gangneung-sokcho-ktx-bus.html"><span>Newer guide</span>Incheon Airport to Gangneung and Sokcho: Bus Times, KTX and the 15:10 Trap</a><a class="pn-next" href="../posts/2026-12-05-incheon-airport-t2-arex-timetable-guide.html"><span>Older guide</span>Incheon Airport T2 to Seoul by AREX: Timetable, Fares and the 1,500 Won Discount</a></nav>
-    </article>
+    </div>
   </div>
   </main>
 
@@ -365,6 +392,34 @@
         }
       });
     });
+
+    // 글 상세 목차: 모바일 접기/펴기 + 읽는 위치 표시
+    document.querySelectorAll('[data-toc-toggle]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var box = document.getElementById(btn.getAttribute('aria-controls'));
+        if (!box) { return; }
+        var open = box.hasAttribute('hidden');
+        if (open) { box.removeAttribute('hidden'); } else { box.setAttribute('hidden', ''); }
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    });
+
+    var tocLinks = Array.prototype.slice.call(document.querySelectorAll('[data-toc] a[href^="#"]'));
+    var headings = tocLinks.map(function (a) {
+      return document.getElementById(a.getAttribute('href').slice(1));
+    });
+    if (tocLinks.length && 'IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) { return; }
+          var id = entry.target.id;
+          tocLinks.forEach(function (a) {
+            a.classList.toggle('on', a.getAttribute('href') === '#' + id);
+          });
+        });
+      }, { rootMargin: '-96px 0px -70% 0px', threshold: 0 });
+      headings.forEach(function (h) { if (h) { io.observe(h); } });
+    }
   })();
   </script>
 </body>

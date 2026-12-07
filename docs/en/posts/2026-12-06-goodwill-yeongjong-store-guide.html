@@ -27,17 +27,19 @@
   <meta name="twitter:title" content="Goodwill Store on Yeongjong Island — Yeongjong Info">
   <meta name="twitter:description" content="The Goodwill Store at 4 Yeongjong-daero 327beon-gil (Unseo-dong 2927-1) opens Monday to Saturday, 10:30–19:30, and closes on Sundays. Donations are accepted until 18:00. It is 19 minutes by car from Terminal 2 and about 50 minutes by airport rail plus bus 2202. Clothes, shoes, bags, cosmetics, food and toys come in, and the shop is the cheapest way to buy a winter coat on the island.">
   <meta name="twitter:image" content="https://yeongjonginfo.com/static/assets/images/2026-12-06-goodwill-yeongjong/01-goodwill-technician-truck-box.jpg">
-  <meta name="theme-color" content="#090B0E">
+  <meta name="theme-color" content="#ffffff">
 
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/static/icon-512.png" sizes="512x512" type="image/png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/static/apple-touch-icon.png">
-  <link rel="stylesheet" href="../../static/style.css">
+  <link rel="apple-touch-icon" sizes="180x180" href="/static/apple-touch-icon.png?v=2">
+  <link rel="stylesheet" href="../../static/style.css?v=3">
   <link rel="alternate" type="application/atom+xml" title="Yeongjong Info feed" href="../feed.xml">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&family=Noto+Sans+KR:wght@400;500;700;800;900&family=Noto+Serif+KR:wght@600;700;900&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- 애드센스 사이트 소유 확인용 메타 태그가 필요하면 이 아래에 넣으세요. -->
     <meta property="article:published_time" content="2026-12-06T10:40:08+09:00">
@@ -58,6 +60,7 @@
   <div class="topbar">
     <div class="wrap topbar-inner">
       <span class="tb-date" data-today>—</span>
+      <span class="tb-sep" aria-hidden="true"></span>
       <div class="tb-ticker"><b>Deadlines</b><span class="tb-item" data-until="2027-01-31"><a href="../posts/2026-12-02-yeongjong-haerugil-fishing-guide.html">Haerugil and Shore…</a></span></div>
       <div class="tb-right">
         <span class="tb-weather" data-today-weather hidden></span>
@@ -69,10 +72,17 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="../index.html" aria-label="Yeongjong Info home">
-        <span class="brand-mark" aria-hidden="true">YJ</span>
+        <svg class="brand-mark" viewBox="0 0 512 512" aria-hidden="true" focusable="false">
+          <rect width="512" height="512" rx="104" fill="#090B0E"/>
+          <circle cx="256" cy="256" r="190" fill="none" stroke="#14B8A6" stroke-width="15"/>
+          <circle cx="388" cy="119.3" r="17" fill="#14B8A6"/>
+          <g fill="#FFFFFF">
+            <g transform="translate(142.34 320.00) scale(0.085938 -0.085938)"><path d="M601 0L601 518L46 1490L521 1490L736 1040Q756 999 772 957Q789 915 804 868Q833 963 868 1040L1069 1490L1542 1490L1003 518L1003 0Z"/></g>
+            <g transform="translate(271.81 320.00) scale(0.085938 -0.085938)"><path d="M586 -20Q324 -20 182 106Q40 232 40 466L40 559L444 559L444 458Q444 294 586 294Q726 294 726 460L726 1490L1124 1490L1124 468Q1124 233 984 106Q845 -20 586 -20Z"/></g>
+          </g>
+        </svg>
         <span class="brand-text">
           <strong>Yeongjong Info</strong>
-          <small>Yeongjong Island and Incheon, in plain English</small>
         </span>
       </a>
       <nav class="nav" id="site-nav" aria-label="Main menu">
@@ -84,7 +94,7 @@
           <a href="../deadline.html">Deadlines</a>
       </nav>
       <div class="header-tools">
-        <a class="btn-search" href="../search.html"><span aria-hidden="true">🔍</span>Search</a><a class="btn-calc" href="../../parking-calculator.html"><span aria-hidden="true">🧮</span>Parking fee</a>
+        <a class="tool-btn" href="../search.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.6"/><path d="M16 16l4.6 4.6"/></svg><span>Search</span></a><a class="tool-btn tool-btn-calc" href="../../parking-calculator.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="4.5" y="2.8" width="15" height="18.4" rx="2.4"/><rect x="7.6" y="5.8" width="8.8" height="3.4" rx="1"/><path d="M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01M16 17h.01"/></svg><span>Parking fee</span></a>
         <div class="lang-switch" role="group" aria-label="Language"><a href="../../posts/2026-12-06-goodwill-yeongjong-store-guide.html" lang="ko" hreflang="ko">KR</a><a href="2026-12-06-goodwill-yeongjong-store-guide.html" lang="en" hreflang="en" aria-current="true">EN</a></div>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
           <i aria-hidden="true"></i>
@@ -94,72 +104,76 @@
   </header>
 
   <main id="main">
+  <section class="post-hero">
+    <div class="wrap">
+      <nav class="crumb" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep" aria-hidden="true">›</span>
+        <a href="../category/life.html">Life in Yeongjong</a>
+        <span class="sep" aria-hidden="true">›</span>
+        <span class="cur">Goodwill Store on…</span>
+      </nav>
+      <h1>Goodwill Store on Yeongjong Island: Hours, Address and Secondhand Clothes Near Incheon Airport</h1>
+      <p class="lead">The Goodwill Store at 4 Yeongjong-daero 327beon-gil (Unseo-dong 2927-1) opens Monday to Saturday, 10:30–19:30, and closes on Sundays. Donations are accepted until 18:00. It is 19 minutes by car from Terminal 2 and about 50 minutes by airport rail plus bus 2202. Clothes, shoes, bags, cosmetics, food and toys come in, and the shop is the cheapest way to buy a winter coat on the island.</p>
+      <div class="badges"><span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.2 18 20 6.5"/></svg>Checked 2026.12.06</span><span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 7v5l3.2 2"/><circle cx="12" cy="12" r="9"/></svg>8 min read</span></div>
+      <div class="byline"><span class="av" aria-hidden="true">Y</span><b>Yeongjong Info editorial desk</b><span class="dot" aria-hidden="true"></span><span>Checked 6 December 2026</span></div>
+    </div>
+  </section>
   <div class="wrap">
-    <nav class="breadcrumb" aria-label="Breadcrumb">
-      <a href="../index.html">Home</a>
-      <span aria-hidden="true">›</span>
-      <a href="../category/life.html">Life in Yeongjong</a>
-    </nav>
-    <article class="post">
-      <header class="post-head">
-        <div class="card-cats"><a class="chip chip-life" href="../category/life.html">Life in Yeongjong</a></div>
-        <h1>Goodwill Store on Yeongjong Island: Hours, Address and Secondhand Clothes Near Incheon Airport</h1>
-        <p class="post-summary">The Goodwill Store at 4 Yeongjong-daero 327beon-gil (Unseo-dong 2927-1) opens Monday to Saturday, 10:30–19:30, and closes on Sundays. Donations are accepted until 18:00. It is 19 minutes by car from Terminal 2 and about 50 minutes by airport rail plus bus 2202. Clothes, shoes, bags, cosmetics, food and toys come in, and the shop is the cheapest way to buy a winter coat on the island.</p>
-        <div class="post-meta">
-          <time datetime="2026-12-06">6 December 2026</time>
-          <span>8 min read</span>
-          <span>Sources checked 2026-12-06</span>
-        </div>
-        <dl class="fact-card">
-          <div><dt>Section</dt><dd>Life in Yeongjong</dd></div><div><dt>Published</dt><dd><time datetime="2026-12-06">2026.12.06</time></dd></div><div><dt>Checked</dt><dd><time datetime="2026-12-06">2026.12.06</time></dd></div><div><dt>Length</dt><dd>8 min read</dd></div>
-          
-        </dl>
-        <section class="key-summary" aria-label="In short">
+    <div class="post-layout">
+      <article class="post">
+        <section class="key-summary" aria-label="The short version">
           <div class="key-summary-head">
-            <p class="key-summary-title">In short</p>
+            <p class="key-summary-title">Summary</p>
             <button type="button" class="copy-btn" data-copy="key-summary">Copy</button>
           </div>
+          <h2 class="key-summary-h">The short version</h2>
           <ul><li>Goodwill Store Milal Yeongjongdo is at 4 Yeongjong-daero 327beon-gil, Yeongjong-gu, Incheon (Unseo-dong 2927-1), at the entrance of the Kumho Eoullim 1 apartment complex. It opens Monday to Saturday from 10:30 to 19:30, closes on Sundays, and stops accepting donated goods at 18:00. The phone number is 032-513-9102</li><li>From Terminal 2 it is about 19 minutes by car (12.6 km) and from Terminal 1 about 11 minutes (9.8 km). By public transport, take the airport railway to Unseo Station (14 minutes, three stops), then bus 2202 to the Kumho Eoullim II stop and walk 2 minutes: about 50 minutes in total. The building has parking</li><li>Clothes, shoes, bags, cosmetics, food, toys and small appliances come in. Stock is whatever has been donated that week, so you cannot count on a particular size or design, but it is the cheapest way to solve a missing winter coat on your first day in Korea</li></ul>
         </section>
-      </header>
+        <dl class="fact-card"><div><dt>Section</dt><dd>Life in Yeongjong</dd></div><div><dt>Published</dt><dd><time datetime="2026-12-06">2026.12.06</time></dd></div><div><dt>Checked</dt><dd><time datetime="2026-12-06">2026.12.06</time></dd></div><div><dt>Length</dt><dd>8 min read</dd></div></dl>
+      <div class="toc-mobile">
+        <button class="toc-toggle" type="button" data-toc-toggle aria-expanded="false" aria-controls="toc-box">
+          <span>Contents</span><b>10 sections</b>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="toc-box" id="toc-box" hidden>
+          <ol><li><a href="#sec-1">1. Address and opening hours</a></li><li><a href="#sec-2">2. Getting there from the airport</a></li><li><a href="#sec-3">3. What you actually find inside</a></li><li><a href="#sec-4">4. Why it matters for visitors</a></li><li><a href="#sec-5">5. Donating: three routes</a></li><li><a href="#sec-6">6. Giving at year end: 26 December is the line</a></li><li><a href="#sec-7">7. Five things that save a wasted trip</a></li><li><a href="#sec-8">8. In short</a></li><li class="toc-sub"><a href="#sec-9">Related reading</a></li><li><a href="#sec-10">Sources</a></li></ol>
+        </div>
+      </div>
         <!-- ===== 애드센스 광고 슬롯: 본문 상단 =====
              애드센스 승인 후 아래 주석 안에 광고 단위 코드를 붙여넣으세요.
              <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
                   data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
              <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
         ===== 애드센스 광고 슬롯 끝 ===== -->
-        <nav class="toc" aria-label="Table of contents">
-          <p class="toc-title">Contents</p>
-          <ol><li><a href="#sec-1">1. Address and opening hours</a></li><li><a href="#sec-2">2. Getting there from the airport</a></li><li><a href="#sec-3">3. What you actually find inside</a></li><li><a href="#sec-4">4. Why it matters for visitors</a></li><li><a href="#sec-5">5. Donating: three routes</a></li><li><a href="#sec-6">6. Giving at year end: 26 December is the line</a></li><li><a href="#sec-7">7. Five things that save a wasted trip</a></li><li><a href="#sec-8">8. In short</a></li><li class="toc-sub"><a href="#sec-9">Related reading</a></li><li><a href="#sec-10">Sources</a></li></ol>
-        </nav>
-      <div class="post-body">
+        <div class="post-body">
 <p>You land at Incheon Airport in December with a suitcase full of summer clothes, and your first appointment in Seoul is tomorrow morning. A department store trip is not going to happen. The same problem faces residents who simply need a coat before the cold sets in.</p>
 <p>Here is the short answer. <strong>Goodwill Store Milal Yeongjongdo</strong> is at <strong>4 Yeongjong-daero 327beon-gil</strong> in Yeongjong-gu, at the entrance of the Kumho Eoullim 1 apartment complex. It opens <strong>Monday to Saturday, 10:30–19:30</strong>, and is <strong>closed on Sundays</strong>. Donations are accepted until <strong>18:00</strong>, parking is available in the building, and it is <strong>19 minutes by car from Terminal 2</strong> or about <strong>50 minutes by airport railway and bus</strong>.</p>
 <ul><li><strong>Need a winter coat today?</strong> Clothes, shoes, bags and accessories are all in one room.</li><li><strong>Bringing donations?</strong> Avoid Sunday and anything after 18:00.</li><li><strong>Want a 2026 donation receipt?</strong> Goods must arrive by 26 December.</li></ul>
 <div class="callout callout-note"><p class="callout-title">At a glance</p><ul><li><strong>Store</strong>: Goodwill Store Milal Yeongjongdo (run by the Milal Welfare Foundation)</li><li><strong>Address</strong>: 4 Yeongjong-daero 327beon-gil, Yeongjong-gu, Incheon (Unseo-dong 2927-1)</li><li><strong>Hours</strong>: Monday–Saturday 10:30–19:30 / <strong>closed every Sunday</strong></li><li><strong>Donation counter</strong>: closes at 18:00</li><li><strong>Phone</strong>: 032-513-9102 (central line 1533-0091)</li><li><strong>Parking</strong>: building car park</li><li><strong>From Terminal 2</strong>: 19 minutes by car (12.6 km) / 49 minutes by rail and bus 2202</li></ul></div>
 <h2 id="sec-1">1. Address and opening hours</h2>
-<div class="table-wrap"><table><thead><tr><th>Item</th><th>Detail</th></tr></thead><tbody><tr><td>Store</td><td>Goodwill Store Milal Yeongjongdo</td></tr><tr><td>Address</td><td>4 Yeongjong-daero 327beon-gil, Yeongjong-gu, Incheon (Unseo-dong 2927-1)</td></tr><tr><td>Days</td><td>Monday to Saturday</td></tr><tr><td>Hours</td><td>10:30–19:30</td></tr><tr><td>Closed</td><td>Every Sunday</td></tr><tr><td>Donations</td><td>Accepted until 18:00</td></tr><tr><td>Phone</td><td>032-513-9102</td></tr><tr><td>Parking</td><td>Building car park</td></tr><tr><td>Where it is</td><td>Yeongjong Sky City, next to the No. 6 neighbourhood park, at the Kumho Eoullim 1 entrance</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Item</th><th>Detail</th></tr></thead><tbody><tr><td data-label="Item">Store</td><td data-label="Detail">Goodwill Store Milal Yeongjongdo</td></tr><tr><td data-label="Item">Address</td><td data-label="Detail">4 Yeongjong-daero 327beon-gil, Yeongjong-gu, Incheon (Unseo-dong 2927-1)</td></tr><tr><td data-label="Item">Days</td><td data-label="Detail">Monday to Saturday</td></tr><tr><td data-label="Item">Hours</td><td data-label="Detail">10:30–19:30</td></tr><tr><td data-label="Item">Closed</td><td data-label="Detail">Every Sunday</td></tr><tr><td data-label="Item">Donations</td><td data-label="Detail">Accepted until 18:00</td></tr><tr><td data-label="Item">Phone</td><td data-label="Detail">032-513-9102</td></tr><tr><td data-label="Item">Parking</td><td data-label="Detail">Building car park</td></tr><tr><td data-label="Item">Where it is</td><td data-label="Detail">Yeongjong Sky City, next to the No. 6 neighbourhood park, at the Kumho Eoullim 1 entrance</td></tr></tbody></table></div>
 <p>Two things catch people out. The shop <strong>closes on Sunday</strong>, so a weekend visit has to be on Saturday. And although the shop trades until 19:30, <strong>the donation counter shuts at 18:00</strong> — arrive at 18:30 with a bag of clothes and you will be carrying it home again.</p>
 <p>One more note on the address. Goodwill Store&#x27;s own store finder still prints the same location as <strong>&quot;4 Yeongjong-daero 327beon-gil, Jung-gu, Incheon&quot;</strong>, the pre-2026 district name, so maps and older listings may show Jung-gu. It is the same place: enter &quot;Yeongjong-daero 327beon-gil 4&quot; or the store name in your navigation app and turn off Yeongjong-daero into the 327beon-gil lane.</p>
 <blockquote><p><strong>👉 What to do now:</strong> Check the day before you go — Sunday is closed. If you are planning a visit on a public holiday, call 032-513-9102 first.</p></blockquote>
 <h2 id="sec-2">2. Getting there from the airport</h2>
-<div class="table-wrap"><table><thead><tr><th>From</th><th>Method</th><th>Time</th><th>Note</th></tr></thead><tbody><tr><td>Terminal 2</td><td>Car or taxi</td><td>about 19 min (12.6 km)</td><td>Airport road, then Yeongjong-daero</td></tr><tr><td>Terminal 1</td><td>Car or taxi</td><td>about 11 min (9.8 km)</td><td>Airport road, Yeongjong coastal south road</td></tr><tr><td>Terminal 2</td><td>Airport railway + bus 2202</td><td>about 49 min</td><td>Unseo Station exit 2, get off at Kumho Eoullim II, 2 min walk</td></tr><tr><td>Terminal 2</td><td>Bus 203</td><td>about 50 min</td><td>Board on the third floor, get off at Kumho Eoullim</td></tr><tr><td>Unseo Station</td><td>On foot</td><td>about 32 min (2.0 km)</td><td>Only without luggage</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>From</th><th>Method</th><th>Time</th><th>Note</th></tr></thead><tbody><tr><td data-label="From">Terminal 2</td><td data-label="Method">Car or taxi</td><td data-label="Time">about 19 min (12.6 km)</td><td data-label="Note">Airport road, then Yeongjong-daero</td></tr><tr><td data-label="From">Terminal 1</td><td data-label="Method">Car or taxi</td><td data-label="Time">about 11 min (9.8 km)</td><td data-label="Note">Airport road, Yeongjong coastal south road</td></tr><tr><td data-label="From">Terminal 2</td><td data-label="Method">Airport railway + bus 2202</td><td data-label="Time">about 49 min</td><td data-label="Note">Unseo Station exit 2, get off at Kumho Eoullim II, 2 min walk</td></tr><tr><td data-label="From">Terminal 2</td><td data-label="Method">Bus 203</td><td data-label="Time">about 50 min</td><td data-label="Note">Board on the third floor, get off at Kumho Eoullim</td></tr><tr><td data-label="From">Unseo Station</td><td data-label="Method">On foot</td><td data-label="Time">about 32 min (2.0 km)</td><td data-label="Note">Only without luggage</td></tr></tbody></table></div>
 <p>Driving times were checked on the morning of 6 December 2026 and include live traffic. Weekend traffic on Yeongjong-daero can add five or ten minutes.</p>
 <p>By public transport the simplest route is <strong>airport railway plus bus 2202</strong>. Three stops and 14 minutes from Terminal 2 to Unseo Station, exit 2, then six minutes on bus 2202 to Kumho Eoullim II, and two minutes on foot. With the wait for the bus it comes to about 50 minutes.</p>
 <p>With a suitcase that is not worth it: a taxi from Terminal 2 takes 20 minutes and drops you at the door. Tell the driver &quot;Kumho Eoullim 1 danji ipgu, Goodwill Store&quot;.</p>
 <blockquote><p><strong>👉 What to do now:</strong> Taxi if you are carrying luggage, railway and bus 2202 if you are not.</p></blockquote>
 <h2 id="sec-3">3. What you actually find inside</h2>
 <figure class="post-figure">
-<img src="../../static/assets/images/2026-12-06-goodwill-yeongjong/02-goodwill-price-tag-and-box-art.jpg" alt="A 2,010-piece LEPIN Technic truck bought at the store. The price sticker in the top right reads 20,000 won" loading="lazy" decoding="async">
+<img src="../../static/assets/images/2026-12-06-goodwill-yeongjong/02-goodwill-price-tag-and-box-art.jpg" alt="A 2,010-piece LEPIN Technic truck bought at the store. The price sticker in the top right reads 20,000 won" width="1400" height="1037" loading="lazy" decoding="async">
 <figcaption>A 2,010-piece LEPIN Technic truck bought at the store. The price sticker in the top right reads 20,000 won</figcaption>
 </figure>
 <p>This is what we bought here on 4 December: a 2,010-piece remote-control Technic truck for ages 6–12. The sticker on the box says <strong>20,000 won</strong>; it went for <strong>10,000 won</strong> that day.</p>
 <figure class="post-figure">
-<img src="../../static/assets/images/2026-12-06-goodwill-yeongjong/01-goodwill-technician-truck-box.jpg" alt="The same box from the side, showing the RC controller, motors and battery box of the Power Function set" loading="lazy" decoding="async">
+<img src="../../static/assets/images/2026-12-06-goodwill-yeongjong/01-goodwill-technician-truck-box.jpg" alt="The same box from the side, showing the RC controller, motors and battery box of the Power Function set" width="1600" height="1200" loading="lazy" decoding="async">
 <figcaption>The same box from the side, showing the RC controller, motors and battery box of the Power Function set</figcaption>
 </figure>
 <p>Toys do turn up, but the core of the shop is <strong>clothes and shoes</strong>:</p>
-<div class="table-wrap"><table><thead><tr><th>Category</th><th>What you will see</th></tr></thead><tbody><tr><td>Clothing</td><td>T-shirts, trousers, knitwear, jackets, padded coats, children&#x27;s clothes</td></tr><tr><td>Shoes and bags</td><td>Trainers, dress shoes, hiking boots, handbags, backpacks, suitcases</td></tr><tr><td>Accessories</td><td>Hats, gloves, scarves, belts, sunglasses, watches</td></tr><tr><td>Cosmetics</td><td>Unopened cosmetics, shampoo and toiletries</td></tr><tr><td>Food</td><td>Cup noodles, instant rice, tinned goods, drinks, supplements</td></tr><tr><td>Kitchen and home</td><td>Dishes, pots, pans, unopened detergent, homeware</td></tr><tr><td>Books and music</td><td>Novels, children&#x27;s books, albums, LPs</td></tr><tr><td>Toys and sport</td><td>Building blocks, dolls, board games, hiking, golf and gym gear</td></tr><tr><td>Small appliances</td><td>Rice cookers, microwaves, blenders, monitors, laptops</td></tr><tr><td>Small furniture</td><td>Side tables, chairs</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Category</th><th>What you will see</th></tr></thead><tbody><tr><td data-label="Category">Clothing</td><td data-label="What you will see">T-shirts, trousers, knitwear, jackets, padded coats, children&#x27;s clothes</td></tr><tr><td data-label="Category">Shoes and bags</td><td data-label="What you will see">Trainers, dress shoes, hiking boots, handbags, backpacks, suitcases</td></tr><tr><td data-label="Category">Accessories</td><td data-label="What you will see">Hats, gloves, scarves, belts, sunglasses, watches</td></tr><tr><td data-label="Category">Cosmetics</td><td data-label="What you will see">Unopened cosmetics, shampoo and toiletries</td></tr><tr><td data-label="Category">Food</td><td data-label="What you will see">Cup noodles, instant rice, tinned goods, drinks, supplements</td></tr><tr><td data-label="Category">Kitchen and home</td><td data-label="What you will see">Dishes, pots, pans, unopened detergent, homeware</td></tr><tr><td data-label="Category">Books and music</td><td data-label="What you will see">Novels, children&#x27;s books, albums, LPs</td></tr><tr><td data-label="Category">Toys and sport</td><td data-label="What you will see">Building blocks, dolls, board games, hiking, golf and gym gear</td></tr><tr><td data-label="Category">Small appliances</td><td data-label="What you will see">Rice cookers, microwaves, blenders, monitors, laptops</td></tr><tr><td data-label="Category">Small furniture</td><td data-label="What you will see">Side tables, chairs</td></tr></tbody></table></div>
 <p>The stock is not a catalogue. It is whatever was donated that week, sorted and priced by staff, many of whom have disabilities — the shop is a workplace for them and the proceeds pay their wages.</p>
 <p>So &quot;a black padded coat, size L&quot; is the wrong way to shop here. &quot;Anything warm that fits&quot; works, and it costs a fraction of a new coat. Cosmetics and food are only accepted unopened with at least six months of shelf life left, which is also what ends up on the shelves.</p>
 <blockquote><p><strong>👉 What to do now:</strong> Decide on one item before you go. One target is enough; two usually means one of them is not there.</p></blockquote>
@@ -171,10 +185,10 @@
 <p>Two cautions. As second-hand goods, <strong>returns and exchanges are limited</strong> — try the coat on in the shop rather than at home. And every item carries a price sticker, so there is no surprise at the counter.</p>
 <blockquote><p><strong>👉 What to do now:</strong> If you land on a Saturday, that afternoon is your last chance that week. Land on Sunday and plan for Monday morning.</p></blockquote>
 <h2 id="sec-5">5. Donating: three routes</h2>
-<div class="table-wrap"><table><thead><tr><th>Route</th><th>Conditions</th><th>On Yeongjong Island</th></tr></thead><tbody><tr><td>Bring it to the shop</td><td>Small amounts fine, before 18:00</td><td>Fastest, same-day drop-off</td></tr><tr><td>Courier pickup</td><td>One box or more (no bags), Korea Post box 5 size (50×40×35 cm, under 15 kg)</td><td>Available nationwide</td></tr><tr><td>Door-to-door collection</td><td>Two 50-litre bags or three boxes</td><td>Officially listed as courier pickup only on Yeongjong Island</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Route</th><th>Conditions</th><th>On Yeongjong Island</th></tr></thead><tbody><tr><td data-label="Route">Bring it to the shop</td><td data-label="Conditions">Small amounts fine, before 18:00</td><td data-label="On Yeongjong Island">Fastest, same-day drop-off</td></tr><tr><td data-label="Route">Courier pickup</td><td data-label="Conditions">One box or more (no bags), Korea Post box 5 size (50×40×35 cm, under 15 kg)</td><td data-label="On Yeongjong Island">Available nationwide</td></tr><tr><td data-label="Route">Door-to-door collection</td><td data-label="Conditions">Two 50-litre bags or three boxes</td><td data-label="On Yeongjong Island">Officially listed as courier pickup only on Yeongjong Island</td></tr></tbody></table></div>
 <p>That last line matters. Goodwill Store&#x27;s collection map lists <strong>Jung-gu (Yeongjong Island) as courier pickup only</strong>, while most other Incheon districts have door-to-door collection. If you are counting on a van coming to your flat, call <strong>1533-0091</strong> first.</p>
 <p>What can be donated:</p>
-<div class="table-wrap"><table><thead><tr><th>Item</th><th>Accepted</th><th>Not accepted</th></tr></thead><tbody><tr><td>Clothing</td><td>Shirts, trousers, jackets, unopened underwear</td><td>Damaged or stained clothes, school and scout uniforms, used underwear, socks, tights</td></tr><tr><td>Shoes and bags</td><td>Trainers, dress shoes, hiking boots, backpacks, suitcases</td><td>Damaged or stained items</td></tr><tr><td>Kitchen and home</td><td>Dishes, pots, unopened detergent</td><td>Broken glass, pans with flaking coating, used towels, bedding, curtains</td></tr><tr><td>Cosmetics</td><td>Unopened, six months or more of shelf life</td><td>Opened cosmetics and masks</td></tr><tr><td>Food</td><td>Unopened, six months or more of shelf life</td><td>Chilled and frozen food, opened or expired food</td></tr><tr><td>Appliances</td><td>Rice cookers, microwaves, monitors, laptops</td><td>Fridges, washing machines, air conditioners and anything needing installation</td></tr><tr><td>Furniture</td><td>Side tables, chairs, small tables</td><td>Wardrobes, beds, bookcases</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Item</th><th>Accepted</th><th>Not accepted</th></tr></thead><tbody><tr><td data-label="Item">Clothing</td><td data-label="Accepted">Shirts, trousers, jackets, unopened underwear</td><td data-label="Not accepted">Damaged or stained clothes, school and scout uniforms, used underwear, socks, tights</td></tr><tr><td data-label="Item">Shoes and bags</td><td data-label="Accepted">Trainers, dress shoes, hiking boots, backpacks, suitcases</td><td data-label="Not accepted">Damaged or stained items</td></tr><tr><td data-label="Item">Kitchen and home</td><td data-label="Accepted">Dishes, pots, unopened detergent</td><td data-label="Not accepted">Broken glass, pans with flaking coating, used towels, bedding, curtains</td></tr><tr><td data-label="Item">Cosmetics</td><td data-label="Accepted">Unopened, six months or more of shelf life</td><td data-label="Not accepted">Opened cosmetics and masks</td></tr><tr><td data-label="Item">Food</td><td data-label="Accepted">Unopened, six months or more of shelf life</td><td data-label="Not accepted">Chilled and frozen food, opened or expired food</td></tr><tr><td data-label="Item">Appliances</td><td data-label="Accepted">Rice cookers, microwaves, monitors, laptops</td><td data-label="Not accepted">Fridges, washing machines, air conditioners and anything needing installation</td></tr><tr><td data-label="Item">Furniture</td><td data-label="Accepted">Side tables, chairs, small tables</td><td data-label="Not accepted">Wardrobes, beds, bookcases</td></tr></tbody></table></div>
 <p>Wrap anything breakable in newspaper, and tie books in bundles of 15 to 20. Clothes hangers and shopping bags are accepted but do not count towards the value of your donation.</p>
 <blockquote><p><strong>👉 What to do now:</strong> Fill one basket or one box with clothes you no longer wear and take it to the shop on a weekday before 18:00.</p></blockquote>
 <h2 id="sec-6">6. Giving at year end: 26 December is the line</h2>
@@ -198,17 +212,30 @@
 <h2 id="sec-10">Sources</h2>
 <ul><li>Goodwill Store, store finder (address, Monday–Saturday 10:30–19:30, closed Sunday, donation cut-off 18:00, parking, phone 032-513-9102): <a href="https://goodwillstore.org/store/store.php">https://goodwillstore.org/store/store.php</a></li><li>Goodwill Store, donating goods (accepted and refused items, packing, courier and door-to-door rules, collection areas): <a href="https://goodwillstore.org/donation/donate_items.php">https://goodwillstore.org/donation/donate_items.php</a></li><li>Goodwill Store, notices: 2026 tax-year donation receipts (19 November 2026) and courier delays with the year of attribution (2 December 2026): <a href="https://goodwillstore.org/notices">https://goodwillstore.org/notices</a></li><li>Milal Welfare Foundation, domestic facilities: <a href="https://www.miral.org/project/location_domestic.do">https://www.miral.org/project/location_domestic.do</a></li><li>Kakao Map and Google Maps, store location; TMAP driving routes (Terminal 2 19 min / 12.6 km, Terminal 1 11 min / 9.8 km); Kakao Map walking route (Unseo Station 32 min / 2.0 km); Google Maps transit route (railway plus bus 2202, 49 min) — checked on the morning of 6 December 2026</li><li>Photographs taken in the store, 4 December 2026</li></ul>
 <p><strong>Checked 6 December 2026.</strong> Address, hours, closing day and donation cut-off come from Goodwill Store&#x27;s official store finder; routes and times were looked up the same morning. Public holiday hours and stock vary, so call ahead.</p>
-      </div>
-      <div class="post-foot">
-        <p class="post-foot-note">This guide reflects public notices and reports available on 6 December 2026. Schedules, prices and opening hours are set by the organisations named here and can change, so confirm before you travel or set out.</p>
-        <div class="post-tags"><span class="tag">#goodwill store</span><span class="tag">#thrift shop</span><span class="tag">#secondhand clothes</span><span class="tag">#Yeongjong Island</span><span class="tag">#Incheon Airport</span><span class="tag">#winter coat</span><span class="tag">#Unseo-dong</span></div>
-      </div>
-      <aside class="related">
-        <h2 class="side-title">Read next</h2>
-        <ul><li><a href="../posts/2026-12-03-yeongjong-local-things-to-do.html">What Locals Actually Do on Yeongjong Island: Beyond the Airport &amp; Convenience Stores</a><span>3 December 2026 · Culture &amp; Events</span></li><li><a href="../posts/2026-12-08-incheon-airport-t2-duty-free-pickup-location.html">Incheon Airport T2 Duty Free Pickup Is on Level 2, Not Level 3 — Down the Escalator by Gate 274 or 225</a><span>8 December 2026 · Transport &amp; Notices</span></li><li><a href="../posts/2026-12-02-yeongjong-night-weekend-clinic-pharmacy.html">Night and Weekend Care in Yeongjongdo: the 24-Hour Clinic, the Children&#x27;s Night Clinic and Late-Night Pharmacies</a><span>2 December 2026 · Life in Yeongjong</span></li><li><a href="../posts/2026-12-02-yeongjong-haerugil-fishing-guide.html">Haerugil and Shore Fishing on Yeongjongdo and Somuido: Tides, Closed Seasons, Parking and Safety</a><span>2 December 2026 · Life in Yeongjong</span></li><li><a href="../posts/2026-12-02-unseo-badahoejip-sashimi.html">Bada Hoejip in Unseo-dong: a sashimi house 10 minutes on foot from Unseo Station</a><span>2 December 2026 · Life in Yeongjong</span></li></ul>
+        </div>
+        <div class="post-foot">
+          <p class="post-foot-note">This guide reflects public notices and reports available on 6 December 2026. Schedules, prices and opening hours are set by the organisations named here and can change, so confirm before you travel or set out.</p>
+          <div class="post-tags"><span class="tag">#goodwill store</span><span class="tag">#thrift shop</span><span class="tag">#secondhand clothes</span><span class="tag">#Yeongjong Island</span><span class="tag">#Incheon Airport</span><span class="tag">#winter coat</span><span class="tag">#Unseo-dong</span></div>
+        </div>
+        <aside class="related">
+          <h2 class="side-title">Read next</h2>
+          <ul><li><a href="../posts/2026-12-03-yeongjong-local-things-to-do.html">What Locals Actually Do on Yeongjong Island: Beyond the Airport &amp; Convenience Stores</a><span>3 December 2026 · Culture &amp; Events</span></li><li><a href="../posts/2026-12-08-incheon-airport-t2-duty-free-pickup-location.html">Incheon Airport T2 Duty Free Pickup Is on Level 2, Not Level 3 — Down the Escalator by Gate 274 or 225</a><span>8 December 2026 · Transport &amp; Notices</span></li><li><a href="../posts/2026-12-02-yeongjong-night-weekend-clinic-pharmacy.html">Night and Weekend Care in Yeongjongdo: the 24-Hour Clinic, the Children&#x27;s Night Clinic and Late-Night Pharmacies</a><span>2 December 2026 · Life in Yeongjong</span></li><li><a href="../posts/2026-12-02-yeongjong-haerugil-fishing-guide.html">Haerugil and Shore Fishing on Yeongjongdo and Somuido: Tides, Closed Seasons, Parking and Safety</a><span>2 December 2026 · Life in Yeongjong</span></li></ul>
+        </aside>
+        <nav class="prev-next" aria-label="More guides"><a class="pn-prev" href="../posts/2026-12-07-seoul-kpop-demon-hunters-photo-route.html"><span>Newer guide</span>KPop Demon Hunters Seoul Spots: Incheon Airport to Jongno 3-ga, the World&#x27;s Coolest Neighbourhood</a><a class="pn-next" href="../posts/2026-12-05-incheon-airport-to-gangneung-sokcho-ktx-bus.html"><span>Older guide</span>Incheon Airport to Gangneung and Sokcho: Bus Times, KTX and the 15:10 Trap</a></nav>
+      </article>
+      <aside class="post-rail">
+        <nav class="toc" data-toc aria-label="Table of contents">
+          <p class="toc-h">In this article</p>
+          <ol><li><a href="#sec-1">1. Address and opening hours</a></li><li><a href="#sec-2">2. Getting there from the airport</a></li><li><a href="#sec-3">3. What you actually find inside</a></li><li><a href="#sec-4">4. Why it matters for visitors</a></li><li><a href="#sec-5">5. Donating: three routes</a></li><li><a href="#sec-6">6. Giving at year end: 26 December is the line</a></li><li><a href="#sec-7">7. Five things that save a wasted trip</a></li><li><a href="#sec-8">8. In short</a></li><li class="toc-sub"><a href="#sec-9">Related reading</a></li><li><a href="#sec-10">Sources</a></li></ol>
+        </nav>
+        <div class="rail-cta">
+          <h4>Price your parking first</h4>
+          <p>Enter the exit time to see ICN and Unseo fees with discounts applied.</p>
+          <a class="btn-pri" href="../../parking-calculator.html">Open the calculator</a>
+          <a class="rail-link" href="../deadline.html">All deadlines →</a>
+        </div>
       </aside>
-      <nav class="prev-next" aria-label="More guides"><a class="pn-prev" href="../posts/2026-12-07-seoul-kpop-demon-hunters-photo-route.html"><span>Newer guide</span>KPop Demon Hunters Seoul Spots: Incheon Airport to Jongno 3-ga, the World&#x27;s Coolest Neighbourhood</a><a class="pn-next" href="../posts/2026-12-05-incheon-airport-to-gangneung-sokcho-ktx-bus.html"><span>Older guide</span>Incheon Airport to Gangneung and Sokcho: Bus Times, KTX and the 15:10 Trap</a></nav>
-    </article>
+    </div>
   </div>
   </main>
 
@@ -364,6 +391,34 @@
         }
       });
     });
+
+    // 글 상세 목차: 모바일 접기/펴기 + 읽는 위치 표시
+    document.querySelectorAll('[data-toc-toggle]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var box = document.getElementById(btn.getAttribute('aria-controls'));
+        if (!box) { return; }
+        var open = box.hasAttribute('hidden');
+        if (open) { box.removeAttribute('hidden'); } else { box.setAttribute('hidden', ''); }
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    });
+
+    var tocLinks = Array.prototype.slice.call(document.querySelectorAll('[data-toc] a[href^="#"]'));
+    var headings = tocLinks.map(function (a) {
+      return document.getElementById(a.getAttribute('href').slice(1));
+    });
+    if (tocLinks.length && 'IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) { return; }
+          var id = entry.target.id;
+          tocLinks.forEach(function (a) {
+            a.classList.toggle('on', a.getAttribute('href') === '#' + id);
+          });
+        });
+      }, { rootMargin: '-96px 0px -70% 0px', threshold: 0 });
+      headings.forEach(function (h) { if (h) { io.observe(h); } });
+    }
   })();
   </script>
 </body>

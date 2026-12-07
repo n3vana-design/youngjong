@@ -27,17 +27,19 @@
   <meta name="twitter:title" content="운서동 바다회집 — 영종도 공항운서역 도보 10분, 스끼다시 나오는 횟집 — 영종인포">
   <meta name="twitter:description" content="공항운서역 2번 출구에서 도보 10분, 운서동 골목 안 바다회집입니다. 석화·치즈홍합·새우초밥·계란말이 등 스끼다시 여섯 가지와 회무침, 계란죽, 모둠회, 통고등어구이까지 사진으로 담은 상차림과, 출처마다 다르게 적힌 영업시간·휴무·주차 정보를 영종인포가 정리했습니다.">
   <meta name="twitter:image" content="https://yeongjonginfo.com/static/assets/images/2026-12-02-badahoejip/04-assorted-sashimi.jpg">
-  <meta name="theme-color" content="#090B0E">
+  <meta name="theme-color" content="#ffffff">
 
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/static/icon-512.png" sizes="512x512" type="image/png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/static/apple-touch-icon.png">
-  <link rel="stylesheet" href="../static/style.css">
+  <link rel="apple-touch-icon" sizes="180x180" href="/static/apple-touch-icon.png?v=2">
+  <link rel="stylesheet" href="../static/style.css?v=3">
   <link rel="alternate" type="application/atom+xml" title="영종인포 새 글 피드" href="../feed.xml">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&family=Noto+Sans+KR:wght@400;500;700;800;900&family=Noto+Serif+KR:wght@600;700;900&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- 애드센스 사이트 소유 확인용 메타 태그가 필요하면 이 아래에 넣으세요. -->
     <meta property="article:published_time" content="2026-12-02T09:00:00+09:00">
@@ -58,6 +60,7 @@
   <div class="topbar">
     <div class="wrap topbar-inner">
       <span class="tb-date" data-today>—</span>
+      <span class="tb-sep" aria-hidden="true"></span>
       <div class="tb-ticker"><b>마감 임박</b><span class="tb-item" data-until="2026-12-15"><a href="../posts/2026-12-02-drt-naming-christmas-lights.html">영종구 DRT 이름 공모 12월 15일까지…</a></span><i>·</i><span class="tb-item" data-until="2026-12-16"><a href="../posts/2026-12-02-yeongjong-legal-tax-counseling-culture.html">영종구 무료 법률·세무상담 12월 16일…</a></span><i>·</i><span class="tb-item" data-until="2026-12-31"><a href="../posts/2026-12-02-yeongjong-winter-sea-fishing-guide.html">영종도 겨울 바다낚시 12월 가이드…</a></span></div>
       <div class="tb-right">
         <span class="tb-weather" data-today-weather hidden></span>
@@ -69,10 +72,17 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="../index.html" aria-label="영종인포 홈">
-        <span class="brand-mark" aria-hidden="true">YJ</span>
+        <svg class="brand-mark" viewBox="0 0 512 512" aria-hidden="true" focusable="false">
+          <rect width="512" height="512" rx="104" fill="#090B0E"/>
+          <circle cx="256" cy="256" r="190" fill="none" stroke="#14B8A6" stroke-width="15"/>
+          <circle cx="388" cy="119.3" r="17" fill="#14B8A6"/>
+          <g fill="#FFFFFF">
+            <g transform="translate(142.34 320.00) scale(0.085938 -0.085938)"><path d="M601 0L601 518L46 1490L521 1490L736 1040Q756 999 772 957Q789 915 804 868Q833 963 868 1040L1069 1490L1542 1490L1003 518L1003 0Z"/></g>
+            <g transform="translate(271.81 320.00) scale(0.085938 -0.085938)"><path d="M586 -20Q324 -20 182 106Q40 232 40 466L40 559L444 559L444 458Q444 294 586 294Q726 294 726 460L726 1490L1124 1490L1124 468Q1124 233 984 106Q845 -20 586 -20Z"/></g>
+          </g>
+        </svg>
         <span class="brand-text">
           <strong>영종인포</strong>
-          <small>영종구·인천 생활소식과 지원금을 한곳에</small>
         </span>
       </a>
       <nav class="nav" id="site-nav" aria-label="주요 메뉴">
@@ -84,7 +94,7 @@
           <a href="../deadline.html">마감</a>
       </nav>
       <div class="header-tools">
-        <a class="btn-search" href="../search.html"><span aria-hidden="true">🔍</span>검색</a><a class="btn-calc" href="../parking-calculator.html"><span aria-hidden="true">🧮</span>주차 계산기</a>
+        <a class="tool-btn" href="../search.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.6"/><path d="M16 16l4.6 4.6"/></svg><span>검색</span></a><a class="tool-btn tool-btn-calc" href="../parking-calculator.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="4.5" y="2.8" width="15" height="18.4" rx="2.4"/><rect x="7.6" y="5.8" width="8.8" height="3.4" rx="1"/><path d="M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01M16 17h.01"/></svg><span>주차 계산기</span></a>
         <div class="lang-switch" role="group" aria-label="언어 선택"><a href="2026-12-02-unseo-badahoejip-sashimi.html" lang="ko" hreflang="ko" aria-current="true">KR</a><a href="../en/posts/2026-12-02-unseo-badahoejip-sashimi.html" lang="en" hreflang="en">EN</a></div>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="메뉴 열기">
           <i aria-hidden="true"></i>
@@ -94,52 +104,56 @@
   </header>
 
   <main id="main">
+  <section class="post-hero">
+    <div class="wrap">
+      <nav class="crumb" aria-label="위치">
+        <a href="../index.html">홈</a>
+        <span class="sep" aria-hidden="true">›</span>
+        <a href="../category/life.html">생활소식</a>
+        <span class="sep" aria-hidden="true">›</span>
+        <span class="cur">운서동 바다회집 — 영종도…</span>
+      </nav>
+      <h1>운서동 바다회집 — 영종도 공항운서역 도보 10분, 스끼다시 나오는 횟집</h1>
+      <p class="lead">공항운서역 2번 출구에서 도보 10분, 운서동 골목 안 바다회집입니다. 석화·치즈홍합·새우초밥·계란말이 등 스끼다시 여섯 가지와 회무침, 계란죽, 모둠회, 통고등어구이까지 사진으로 담은 상차림과, 출처마다 다르게 적힌 영업시간·휴무·주차 정보를 영종인포가 정리했습니다.</p>
+      <div class="badges"><span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.2 18 20 6.5"/></svg>확인일 2026.12.02</span><span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 7v5l3.2 2"/><circle cx="12" cy="12" r="9"/></svg>8분 읽기</span></div>
+      <div class="byline"><span class="av" aria-hidden="true">영</span><b>영종인포 편집부</b><span class="dot" aria-hidden="true"></span><span>2026년 12월 2일 (수) 기준 확인</span></div>
+    </div>
+  </section>
   <div class="wrap">
-    <nav class="breadcrumb" aria-label="위치">
-      <a href="../index.html">홈</a>
-      <span aria-hidden="true">›</span>
-      <a href="../category/life.html">생활소식</a>
-    </nav>
-    <article class="post">
-      <header class="post-head">
-        <div class="card-cats"><a class="chip chip-life" href="../category/life.html">생활소식</a></div>
-        <h1>운서동 바다회집 — 영종도 공항운서역 도보 10분, 스끼다시 나오는 횟집</h1>
-        <p class="post-summary">공항운서역 2번 출구에서 도보 10분, 운서동 골목 안 바다회집입니다. 석화·치즈홍합·새우초밥·계란말이 등 스끼다시 여섯 가지와 회무침, 계란죽, 모둠회, 통고등어구이까지 사진으로 담은 상차림과, 출처마다 다르게 적힌 영업시간·휴무·주차 정보를 영종인포가 정리했습니다.</p>
-        <div class="post-meta">
-          <time datetime="2026-12-02">2026년 12월 2일 (수)</time>
-          <span>읽기 약 8분</span>
-          <span>확인일 2026-12-02</span>
-        </div>
-        <dl class="fact-card">
-          <div><dt>분야</dt><dd>생활소식</dd></div><div><dt>최초 발행</dt><dd><time datetime="2026-12-02">2026.12.02</time></dd></div><div><dt>최종 확인</dt><dd><time datetime="2026-12-02">2026.12.02</time></dd></div><div><dt>분량</dt><dd>약 8분</dd></div>
-          
-        </dl>
+    <div class="post-layout">
+      <article class="post">
         <section class="key-summary" aria-label="3줄 핵심 요약">
           <div class="key-summary-head">
-            <p class="key-summary-title">3줄 핵심 요약</p>
-            <button type="button" class="copy-btn" data-copy="key-summary">요약 복사</button>
+            <p class="key-summary-title">요약</p>
+            <button type="button" class="copy-btn" data-copy="key-summary">복사</button>
           </div>
+          <h2 class="key-summary-h">3줄 핵심 요약</h2>
           <ul><li>주소는 인천 영종구 햇내로안길 14 1층, 전화 032-461-9922예요. 공항운서역 2번 출구에서 576m, 도보 약 10분</li><li>영업시간은 안내마다 달라요. 카카오맵 11:30~22:30(14~16시 브레이크), 구글 11:00~21:30, 당근 15:30~24:00</li><li>회를 시키면 석화·치즈홍합·새우초밥 등 스끼다시 → 회무침 → 계란죽 → 모둠회 → 통고등어구이 순서로 나옵니다</li></ul>
         </section>
-      </header>
+        <dl class="fact-card"><div><dt>분야</dt><dd>생활소식</dd></div><div><dt>발행</dt><dd><time datetime="2026-12-02">2026.12.02</time></dd></div><div><dt>확인</dt><dd><time datetime="2026-12-02">2026.12.02</time></dd></div><div><dt>분량</dt><dd>약 8분</dd></div></dl>
+      <div class="toc-mobile">
+        <button class="toc-toggle" type="button" data-toc-toggle aria-expanded="false" aria-controls="toc-box">
+          <span>목차</span><b>7개</b>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="toc-box" id="toc-box" hidden>
+          <ol><li><a href="#sec-1">어떻게 찾아가나요?</a></li><li><a href="#sec-2">상차림은 어떻게 나오나요?</a></li><li><a href="#sec-3">영업시간이 왜 이렇게 다르게 적혀 있나요?</a></li><li><a href="#sec-4">가격은 얼마인가요?</a></li><li><a href="#sec-5">누구에게 어울리는 집인가요?</a></li><li><a href="#sec-6">같이 보면 좋은 글</a></li><li><a href="#sec-7">출처</a></li></ol>
+        </div>
+      </div>
         <!-- ===== 애드센스 광고 슬롯: 본문 상단 =====
              애드센스 승인 후 아래 주석 안에 광고 단위 코드를 붙여넣으세요.
              <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
                   data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
              <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
         ===== 애드센스 광고 슬롯 끝 ===== -->
-        <nav class="toc" aria-label="글 목차">
-          <p class="toc-title">목차</p>
-          <ol><li><a href="#sec-1">어떻게 찾아가나요?</a></li><li><a href="#sec-2">상차림은 어떻게 나오나요?</a></li><li><a href="#sec-3">영업시간이 왜 이렇게 다르게 적혀 있나요?</a></li><li><a href="#sec-4">가격은 얼마인가요?</a></li><li><a href="#sec-5">누구에게 어울리는 집인가요?</a></li><li><a href="#sec-6">같이 보면 좋은 글</a></li><li><a href="#sec-7">출처</a></li></ol>
-        </nav>
-      <div class="post-body">
+        <div class="post-body">
 <p>공항운서역 근처에서 회를 한 상 먹고 싶은데, 어디 앉아야 할지 모르겠다면 이 집이 후보입니다. 역 2번 출구에서 576m, 걸어서 10분 남짓입니다.</p>
 <p>핵심은 <strong>회보다 스끼다시가 먼저 나온다</strong>는 점입니다. 석화, 치즈홍합, 새우초밥, 계란말이가 한 판에 차려지고, 그 뒤로 무침과 죽, 모둠회, 생선구이가 이어집니다.</p>
 <p>다만 영업시간이 안내마다 다릅니다. 출발 전에 전화 한 통(032-461-9922)이 필요한 집입니다.</p>
 <div class="callout callout-note"><p class="callout-title">한눈에 보기</p><ul><li><strong>주소</strong>: 인천광역시 영종구 햇내로안길 14, 1층 (운서동 3043-7)</li><li><strong>전화</strong>: 032-461-9922</li><li><strong>찾아가기</strong>: 공항운서역 2번 출구에서 576m, 도보 약 10분 (카카오맵 안내)</li><li><strong>영업시간</strong>: 카카오맵은 11:30~22:30(14:00~16:00 브레이크, 라스트오더 20:40), 구글 지도는 11:00~21:30으로 적혀 있습니다</li><li><strong>휴무</strong>: 카카오맵·당근 동네업체는 일요일 휴무, 구글 지도에는 휴무 표기가 없습니다</li><li><strong>주차</strong>: 가게 앞 주차 가능(카카오맵 안내)</li><li><strong>좌석</strong>: 단체석 있음</li></ul></div>
 <h2 id="sec-1">어떻게 찾아가나요?</h2>
 <p>바다회집은 운서동 카페거리 안, 골목에 면한 1층 매장입니다. 도로명 주소는 햇내로안길 14이고, 지번으로는 운서동 3043-7입니다. 건물 1층에 바로 문이 나 있어 층을 찾아 올라갈 일은 없습니다.</p>
-<div class="table-wrap"><table><thead><tr><th>구분</th><th>내용</th></tr></thead><tbody><tr><td>도로명 주소</td><td>인천광역시 영종구 햇내로안길 14, 1층</td></tr><tr><td>지번 주소</td><td>인천 영종구 운서동 3043-7</td></tr><tr><td>전화</td><td>032-461-9922</td></tr><tr><td>역에서</td><td>공항운서역 2번 출구 576m, 도보 약 10분</td></tr><tr><td>차로</td><td>인천공항 제1·2여객터미널에서 10~15분</td></tr><tr><td>주차</td><td>가게 앞 주차 가능(카카오맵 안내)</td></tr><tr><td>좌석</td><td>단체석 있음</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>구분</th><th>내용</th></tr></thead><tbody><tr><td data-label="구분">도로명 주소</td><td data-label="내용">인천광역시 영종구 햇내로안길 14, 1층</td></tr><tr><td data-label="구분">지번 주소</td><td data-label="내용">인천 영종구 운서동 3043-7</td></tr><tr><td data-label="구분">전화</td><td data-label="내용">032-461-9922</td></tr><tr><td data-label="구분">역에서</td><td data-label="내용">공항운서역 2번 출구 576m, 도보 약 10분</td></tr><tr><td data-label="구분">차로</td><td data-label="내용">인천공항 제1·2여객터미널에서 10~15분</td></tr><tr><td data-label="구분">주차</td><td data-label="내용">가게 앞 주차 가능(카카오맵 안내)</td></tr><tr><td data-label="구분">좌석</td><td data-label="내용">단체석 있음</td></tr></tbody></table></div>
 <p>지하철을 타고 온다면 공항철도·공항자기부상철도가 서는 공항운서역에서 내려 2번 출구로 나오면 됩니다. 역에서 곧바로 이어지는 카페거리를 지나 골목으로 한 번 꺾으면 되니, 처음 가더라도 길이 어렵지는 않습니다.</p>
 <p>차로 온다면 골목 안 주차 자리가 몇 대 되지 않으니, 일행이 많을 때는 미리 전화로 자리와 주차를 함께 물어보는 편이 좋습니다.</p>
 <p>👉 지금 할 일</p>
@@ -147,28 +161,28 @@
 <h2 id="sec-2">상차림은 어떻게 나오나요?</h2>
 <p>회를 주문하면 가장 먼저 나오는 판입니다.</p>
 <figure class="post-figure">
-<img src="../static/assets/images/2026-12-02-badahoejip/01-side-dishes.jpg" alt="석화·돼지고기구이·치즈홍합·새우초밥·백김치·계란말이가 한 판에 담긴 스끼다시" loading="lazy" decoding="async">
+<img src="../static/assets/images/2026-12-02-badahoejip/01-side-dishes.jpg" alt="석화·돼지고기구이·치즈홍합·새우초밥·백김치·계란말이가 한 판에 담긴 스끼다시" width="1200" height="900" loading="lazy" decoding="async">
 <figcaption>석화·돼지고기구이·치즈홍합·새우초밥·백김치·계란말이가 한 판에 담긴 스끼다시</figcaption>
 </figure>
 <p>왼쪽 위부터 <strong>석화(굴) 두 개</strong>, 간장 양념이 밴 <strong>돼지고기구이 두 점</strong>, 노란 치즈를 올려 구운 <strong>홍합 두 개</strong>가 놓이고, 아래줄에는 <strong>새우초밥</strong> 한 점과 담백하게 절인 <strong>백김치</strong>, 노란 <strong>계란말이</strong>가 자리합니다. 여섯 가지가 각각 다른 그릇에 담겨 나와, 회가 나오기 전에 입을 여는 역할을 합니다.</p>
 <p>사진 위쪽에는 네 칸으로 나뉜 소스 접시가 보입니다. 초고추장과 기름장, 간장, 와사비가 담겨 있어 생선과 스끼다시를 골라 찍어 먹으면 됩니다.</p>
 <figure class="post-figure">
-<img src="../static/assets/images/2026-12-02-badahoejip/02-seasoned-raw-fish.jpg" alt="매콤새콤한 양념에 오징어와 채소를 버무린 무침" loading="lazy" decoding="async">
+<img src="../static/assets/images/2026-12-02-badahoejip/02-seasoned-raw-fish.jpg" alt="매콤새콤한 양념에 오징어와 채소를 버무린 무침" width="1200" height="900" loading="lazy" decoding="async">
 <figcaption>매콤새콤한 양념에 오징어와 채소를 버무린 무침</figcaption>
 </figure>
 <p>이어서 나오는 것은 <strong>회무침</strong>입니다. 쫄깃한 오징어 살과 양파, 오이, 당근을 붉은 양념에 버무리고 깨를 뿌렸습니다. 매콤한 맛 뒤에 새콤한 맛이 따라붙는 양념이라, 기름진 회를 먹기 전에 입맛을 다시는 데 맞습니다.</p>
 <figure class="post-figure">
-<img src="../static/assets/images/2026-12-02-badahoejip/03-egg-porridge.jpg" alt="게맛살과 검은깨를 올린 계란죽 한 그릇" loading="lazy" decoding="async">
+<img src="../static/assets/images/2026-12-02-badahoejip/03-egg-porridge.jpg" alt="게맛살과 검은깨를 올린 계란죽 한 그릇" width="1200" height="900" loading="lazy" decoding="async">
 <figcaption>게맛살과 검은깨를 올린 계란죽 한 그릇</figcaption>
 </figure>
 <p>세 번째는 <strong>계란죽</strong>입니다. 달걀을 풀어 넣은 맑은 죽에 게맛살을 찢어 넣고 검은깨를 올렸습니다. 술을 곁들이거나 찬 바람을 맞고 들어왔을 때 속을 데우기 좋은 온도로 나옵니다.</p>
 <figure class="post-figure">
-<img src="../static/assets/images/2026-12-02-badahoejip/04-assorted-sashimi.jpg" alt="얼음 위에 흰살생선과 붉은 살 생선을 모둠으로 담은 접시" loading="lazy" decoding="async">
+<img src="../static/assets/images/2026-12-02-badahoejip/04-assorted-sashimi.jpg" alt="얼음 위에 흰살생선과 붉은 살 생선을 모둠으로 담은 접시" width="1200" height="900" loading="lazy" decoding="async">
 <figcaption>얼음 위에 흰살생선과 붉은 살 생선을 모둠으로 담은 접시</figcaption>
 </figure>
 <p>기다리던 <strong>모둠회</strong>는 얼음과 무채를 깔고 흰살생선과 붉은 살 생선을 모둠으로 담아 냅니다. 접시 가운데에는 웃는 얼굴을 그린 작은 화분이 놓여 있고, 옆으로 미나리와 파슬리가 장식으로 붙습니다. 회는 두툼하게 썰어 올려 손으로 집었을 때 무게가 느껴지는 두께입니다.</p>
 <figure class="post-figure">
-<img src="../static/assets/images/2026-12-02-badahoejip/05-grilled-mackerel.jpg" alt="통째로 구워 껍질에 칼집을 낸 통고등어구이" loading="lazy" decoding="async">
+<img src="../static/assets/images/2026-12-02-badahoejip/05-grilled-mackerel.jpg" alt="통째로 구워 껍질에 칼집을 낸 통고등어구이" width="1200" height="1600" loading="lazy" decoding="async">
 <figcaption>통째로 구워 껍질에 칼집을 낸 통고등어구이</figcaption>
 </figure>
 <p>마지막은 <strong>통고등어구이</strong>입니다. 머리와 꼬리를 그대로 둔 채 통째로 구웠고, 껍질에 칼집을 여러 번 내 살까지 고루 익혔습니다. 회 코스의 끝에 기름진 생선구이가 한 번 들어가면 밥이나 죽 없이도 배가 든다는 후기가 많습니다.</p>
@@ -177,7 +191,7 @@
 <ul><li>회를 시키면 다섯 가지 상차림이 순서대로 나오니, 1시간 점심보다는 저녁에 맞는 집입니다.</li></ul>
 <h2 id="sec-3">영업시간이 왜 이렇게 다르게 적혀 있나요?</h2>
 <p>이 집은 영업시간이 적힌 곳마다 조금씩 다릅니다. 방문 전에 전화 한 통을 하는 이유가 여기에 있습니다.</p>
-<div class="table-wrap"><table><thead><tr><th>출처</th><th>영업시간</th><th>휴무</th><th>비고</th></tr></thead><tbody><tr><td>카카오맵</td><td>11:30~22:30, 14:00~16:00 브레이크, 라스트오더 20:40</td><td>일요일</td><td>2026년 12월 2일 확인</td></tr><tr><td>구글 지도</td><td>월~일 11:00~21:30</td><td>휴무 표기 없음</td><td>이용자 제공 정보, 리뷰 31개</td></tr><tr><td>당근 동네업체</td><td>15:30~24:00</td><td>일요일</td><td>매장 공지 &quot;매주 일요일 휴무&quot;</td></tr><tr><td>식신</td><td>15:30 영업 시작</td><td>—</td><td>2026년 12월 2일 확인</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>출처</th><th>영업시간</th><th>휴무</th><th>비고</th></tr></thead><tbody><tr><td data-label="출처">카카오맵</td><td data-label="영업시간">11:30~22:30, 14:00~16:00 브레이크, 라스트오더 20:40</td><td data-label="휴무">일요일</td><td data-label="비고">2026년 12월 2일 확인</td></tr><tr><td data-label="출처">구글 지도</td><td data-label="영업시간">월~일 11:00~21:30</td><td data-label="휴무">휴무 표기 없음</td><td data-label="비고">이용자 제공 정보, 리뷰 31개</td></tr><tr><td data-label="출처">당근 동네업체</td><td data-label="영업시간">15:30~24:00</td><td data-label="휴무">일요일</td><td data-label="비고">매장 공지 &quot;매주 일요일 휴무&quot;</td></tr><tr><td data-label="출처">식신</td><td data-label="영업시간">15:30 영업 시작</td><td data-label="휴무">—</td><td data-label="비고">2026년 12월 2일 확인</td></tr></tbody></table></div>
 <p>카카오맵은 11:30에 문을 열어 14:00~16:00에 브레이크를 두고 22:30에 닫는다고 적고 있고, 구글 지도는 11:00~21:30으로 한 시간가량 짧게 적혀 있습니다.</p>
 <p>당근 동네업체와 식신은 15:30에 시작한다고 적어, 낮 장사 여부부터가 서로 다릅니다. 점심에 들르려면 특히 확인이 필요합니다.</p>
 <p>예를 들어 퇴근길 6시에 들른다면 어느 안내를 봐도 영업 시간 안입니다. 하지만 낮 12시에 점심을 먹으러 간다면 카카오맵 기준으로만 열려 있고, 나머지 안내대로면 닫힌 시간입니다.</p>
@@ -208,17 +222,30 @@
 <h2 id="sec-7">출처</h2>
 <ul><li>카카오맵, 바다회집: <a href="http://place.map.kakao.com/1212840338">http://place.map.kakao.com/1212840338</a> (주소·전화·영업시간·주차·단체석, 2026년 12월 2일 확인)</li><li>구글 지도, 바다회집 (운서동 3043-7): <a href="https://www.google.com/maps/search/?api=1&amp;query=%EB%B0%94%EB%8B%A4%ED%9A%8C%EC%A7%91+%EC%9A%B4%EC%84%9C%EB%8F%99+3043-7">https://www.google.com/maps/search/?api=1&amp;query=%EB%B0%94%EB%8B%A4%ED%9A%8C%EC%A7%91+%EC%9A%B4%EC%84%9C%EB%8F%99+3043-7</a> (평점 4.5, 리뷰 31개, 1인당 1만~2만원대, 영업시간)</li><li>당근 동네업체, 바다회집: <a href="https://www.daangn.com/kr/local-profile/%EB%B0%94%EB%8B%A4%ED%9A%8C%EC%A7%91-tctasoz32gfm/">https://www.daangn.com/kr/local-profile/%EB%B0%94%EB%8B%A4%ED%9A%8C%EC%A7%91-tctasoz32gfm/</a> (매장 공지·가격표, 2026년 12월 2일 확인)</li><li>식신, 영종바다회집: <a href="https://www.siksinhot.com/P/407998">https://www.siksinhot.com/P/407998</a></li><li>오늘도 홀짝홀짝, 「[바다회집] 인천 영종도 운서동 맛집」 (2023년 5월 23일): <a href="https://kdongho.tistory.com/236">https://kdongho.tistory.com/236</a></li></ul>
 <p><strong>확인일: 2026년 12월 2일.</strong> 영업시간·휴무·가격은 매장 사정으로 바뀔 수 있습니다. 방문 전에 032-461-9922로 확인하세요. 영종인포는 카카오맵·구글 지도·당근 동네업체·식신에 적힌 안내를 나란히 놓고 확인해 정리합니다.</p>
-      </div>
-      <div class="post-foot">
-        <p class="post-foot-note">이 글은 2026년 12월 2일 (수) 기준으로 공개된 자료를 확인해 정리했습니다. 일정·영업시간은 사정으로 바뀔 수 있으니 방문 전에 확인하세요.</p>
-        <div class="post-tags"><span class="tag">#운서동맛집</span><span class="tag">#바다회집</span><span class="tag">#영종도횟집</span><span class="tag">#공항운서역맛집</span><span class="tag">#스끼다시</span></div>
-      </div>
-      <aside class="related">
-        <h2 class="side-title">함께 읽으면 좋은 글</h2>
-        <ul><li><a href="../posts/2026-12-08-incheon-airport-t2-duty-free-pickup-location.html">인천공항 T2 면세품 인도장, 3층이 아니라 2층입니다 — 274·225번 게이트 에스컬레이터 내려가는 길</a><span>2026년 12월 8일 (화) · 교통·공고</span></li><li><a href="../posts/2026-12-07-strong-wind-flight-cancellation-compensation.html">강풍 비행기 결항 보상, 항공사 0원일 때 돈 받는 3곳</a><span>2026년 12월 7일 (월) · 교통·공고</span></li><li><a href="../posts/2026-12-07-incheon-airport-coat-storage-fee.html">인천공항 외투보관 T1·T2 3박4일 1만원, KE 탑승권이면 0원</a><span>2026년 12월 7일 (월) · 교통·공고</span></li><li><a href="../posts/2026-12-07-car-fine-check-20-percent-discount.html">자동차 과태료 조회 이파인·위택스 3곳, 안 내면 4만원이 7만원</a><span>2026년 12월 7일 (월) · 생활소식</span></li><li><a href="../posts/2026-12-06-unseo-station-public-parking-fee.html">운서역 공영주차장 2일 20,000원, 공항 장기주차보다 비싸다</a><span>2026년 12월 6일 (일) · 생활소식</span></li></ul>
+        </div>
+        <div class="post-foot">
+          <p class="post-foot-note">이 글은 2026년 12월 2일 (수) 기준으로 공개된 자료를 확인해 정리했습니다. 일정·영업시간은 사정으로 바뀔 수 있으니 방문 전에 확인하세요.</p>
+          <div class="post-tags"><span class="tag">#운서동맛집</span><span class="tag">#바다회집</span><span class="tag">#영종도횟집</span><span class="tag">#공항운서역맛집</span><span class="tag">#스끼다시</span></div>
+        </div>
+        <aside class="related">
+          <h2 class="side-title">함께 읽으면 좋은 글</h2>
+          <ul><li><a href="../posts/2026-12-08-incheon-airport-t2-duty-free-pickup-location.html">인천공항 T2 면세품 인도장, 3층이 아니라 2층입니다 — 274·225번 게이트 에스컬레이터 내려가는 길</a><span>2026년 12월 8일 (화) · 교통·공고</span></li><li><a href="../posts/2026-12-07-strong-wind-flight-cancellation-compensation.html">강풍 비행기 결항 보상, 항공사 0원일 때 돈 받는 3곳</a><span>2026년 12월 7일 (월) · 교통·공고</span></li><li><a href="../posts/2026-12-07-incheon-airport-coat-storage-fee.html">인천공항 외투보관 T1·T2 3박4일 1만원, KE 탑승권이면 0원</a><span>2026년 12월 7일 (월) · 교통·공고</span></li><li><a href="../posts/2026-12-07-car-fine-check-20-percent-discount.html">자동차 과태료 조회 이파인·위택스 3곳, 안 내면 4만원이 7만원</a><span>2026년 12월 7일 (월) · 생활소식</span></li></ul>
+        </aside>
+        <nav class="prev-next" aria-label="이전·다음 글"><a class="pn-prev" href="../posts/2026-12-02-winter-gas-cashback-ipass.html"><span>최신 글</span>도시가스 캐시백 신청방법 2026 — 인천은 기온 보정으로 환급액이 달라집니다</a><a class="pn-next" href="../posts/2026-12-02-incheon-airport-parking-guide.html"><span>이전 글</span>인천공항 주차요금 2026 — 장기주차 9,000원·예약주차·무료 셔틀</a></nav>
+      </article>
+      <aside class="post-rail">
+        <nav class="toc" data-toc aria-label="글 목차">
+          <p class="toc-h">이 글에서</p>
+          <ol><li><a href="#sec-1">어떻게 찾아가나요?</a></li><li><a href="#sec-2">상차림은 어떻게 나오나요?</a></li><li><a href="#sec-3">영업시간이 왜 이렇게 다르게 적혀 있나요?</a></li><li><a href="#sec-4">가격은 얼마인가요?</a></li><li><a href="#sec-5">누구에게 어울리는 집인가요?</a></li><li><a href="#sec-6">같이 보면 좋은 글</a></li><li><a href="#sec-7">출처</a></li></ol>
+        </nav>
+        <div class="rail-cta">
+          <h4>주차요금, 미리 계산해 두세요</h4>
+          <p>출차 시각만 넣으면 인천공항·운서역 요금과 감면액이 바로 나옵니다.</p>
+          <a class="btn-pri" href="../parking-calculator.html">주차요금 계산하기</a>
+          <a class="rail-link" href="../deadline.html">마감 캘린더 보기 →</a>
+        </div>
       </aside>
-      <nav class="prev-next" aria-label="이전·다음 글"><a class="pn-prev" href="../posts/2026-12-02-winter-gas-cashback-ipass.html"><span>최신 글</span>도시가스 캐시백 신청방법 2026 — 인천은 기온 보정으로 환급액이 달라집니다</a><a class="pn-next" href="../posts/2026-12-02-incheon-airport-parking-guide.html"><span>이전 글</span>인천공항 주차요금 2026 — 장기주차 9,000원·예약주차·무료 셔틀</a></nav>
-    </article>
+    </div>
   </div>
   </main>
 
@@ -374,6 +401,34 @@
         }
       });
     });
+
+    // 글 상세 목차: 모바일 접기/펴기 + 읽는 위치 표시
+    document.querySelectorAll('[data-toc-toggle]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var box = document.getElementById(btn.getAttribute('aria-controls'));
+        if (!box) { return; }
+        var open = box.hasAttribute('hidden');
+        if (open) { box.removeAttribute('hidden'); } else { box.setAttribute('hidden', ''); }
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    });
+
+    var tocLinks = Array.prototype.slice.call(document.querySelectorAll('[data-toc] a[href^="#"]'));
+    var headings = tocLinks.map(function (a) {
+      return document.getElementById(a.getAttribute('href').slice(1));
+    });
+    if (tocLinks.length && 'IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) { return; }
+          var id = entry.target.id;
+          tocLinks.forEach(function (a) {
+            a.classList.toggle('on', a.getAttribute('href') === '#' + id);
+          });
+        });
+      }, { rootMargin: '-96px 0px -70% 0px', threshold: 0 });
+      headings.forEach(function (h) { if (h) { io.observe(h); } });
+    }
   })();
   </script>
 </body>

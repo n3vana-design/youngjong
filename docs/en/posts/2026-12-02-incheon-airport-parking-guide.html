@@ -27,17 +27,19 @@
   <meta name="twitter:title" content="Incheon Airport Parking — Yeongjong Info">
   <meta name="twitter:description" content="Short-term parking costs up to 24,000 won a day; long-term and reserved parking cost 9,000. The reserved car park changed its rules on 1 December 2026 — a minimum three-day stay and a booking two days ahead — so for a short trip the long-term car park is now cheaper. Rates, discounts, shuttle routes and the numbers to call.">
   <meta name="twitter:image" content="https://yeongjonginfo.com/static/og/v2/en/traffic.png">
-  <meta name="theme-color" content="#090B0E">
+  <meta name="theme-color" content="#ffffff">
 
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/static/icon-512.png" sizes="512x512" type="image/png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/static/apple-touch-icon.png">
-  <link rel="stylesheet" href="../../static/style.css">
+  <link rel="apple-touch-icon" sizes="180x180" href="/static/apple-touch-icon.png?v=2">
+  <link rel="stylesheet" href="../../static/style.css?v=3">
   <link rel="alternate" type="application/atom+xml" title="Yeongjong Info feed" href="../feed.xml">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&family=Noto+Sans+KR:wght@400;500;700;800;900&family=Noto+Serif+KR:wght@600;700;900&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- 애드센스 사이트 소유 확인용 메타 태그가 필요하면 이 아래에 넣으세요. -->
     <meta property="article:published_time" content="2026-12-02T09:00:00+09:00">
@@ -58,6 +60,7 @@
   <div class="topbar">
     <div class="wrap topbar-inner">
       <span class="tb-date" data-today>—</span>
+      <span class="tb-sep" aria-hidden="true"></span>
       <div class="tb-ticker"><b>Deadlines</b><span class="tb-item" data-until="2027-01-31"><a href="../posts/2026-12-02-yeongjong-haerugil-fishing-guide.html">Haerugil and Shore…</a></span></div>
       <div class="tb-right">
         <span class="tb-weather" data-today-weather hidden></span>
@@ -69,10 +72,17 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="../index.html" aria-label="Yeongjong Info home">
-        <span class="brand-mark" aria-hidden="true">YJ</span>
+        <svg class="brand-mark" viewBox="0 0 512 512" aria-hidden="true" focusable="false">
+          <rect width="512" height="512" rx="104" fill="#090B0E"/>
+          <circle cx="256" cy="256" r="190" fill="none" stroke="#14B8A6" stroke-width="15"/>
+          <circle cx="388" cy="119.3" r="17" fill="#14B8A6"/>
+          <g fill="#FFFFFF">
+            <g transform="translate(142.34 320.00) scale(0.085938 -0.085938)"><path d="M601 0L601 518L46 1490L521 1490L736 1040Q756 999 772 957Q789 915 804 868Q833 963 868 1040L1069 1490L1542 1490L1003 518L1003 0Z"/></g>
+            <g transform="translate(271.81 320.00) scale(0.085938 -0.085938)"><path d="M586 -20Q324 -20 182 106Q40 232 40 466L40 559L444 559L444 458Q444 294 586 294Q726 294 726 460L726 1490L1124 1490L1124 468Q1124 233 984 106Q845 -20 586 -20Z"/></g>
+          </g>
+        </svg>
         <span class="brand-text">
           <strong>Yeongjong Info</strong>
-          <small>Yeongjong Island and Incheon, in plain English</small>
         </span>
       </a>
       <nav class="nav" id="site-nav" aria-label="Main menu">
@@ -84,7 +94,7 @@
           <a href="../deadline.html">Deadlines</a>
       </nav>
       <div class="header-tools">
-        <a class="btn-search" href="../search.html"><span aria-hidden="true">🔍</span>Search</a><a class="btn-calc" href="../../parking-calculator.html"><span aria-hidden="true">🧮</span>Parking fee</a>
+        <a class="tool-btn" href="../search.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.6"/><path d="M16 16l4.6 4.6"/></svg><span>Search</span></a><a class="tool-btn tool-btn-calc" href="../../parking-calculator.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="4.5" y="2.8" width="15" height="18.4" rx="2.4"/><rect x="7.6" y="5.8" width="8.8" height="3.4" rx="1"/><path d="M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01M16 17h.01"/></svg><span>Parking fee</span></a>
         <div class="lang-switch" role="group" aria-label="Language"><a href="../../posts/2026-12-02-incheon-airport-parking-guide.html" lang="ko" hreflang="ko">KR</a><a href="2026-12-02-incheon-airport-parking-guide.html" lang="en" hreflang="en" aria-current="true">EN</a></div>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
           <i aria-hidden="true"></i>
@@ -94,76 +104,80 @@
   </header>
 
   <main id="main">
+  <section class="post-hero">
+    <div class="wrap">
+      <nav class="crumb" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep" aria-hidden="true">›</span>
+        <a href="../category/traffic.html">Transport &amp; Notices</a>
+        <span class="sep" aria-hidden="true">›</span>
+        <span class="cur">Incheon Airport…</span>
+      </nav>
+      <h1>Incheon Airport Parking: Rates, Reserved Parking and the Free Shuttles at Terminals 1 and 2</h1>
+      <p class="lead">Short-term parking costs up to 24,000 won a day; long-term and reserved parking cost 9,000. The reserved car park changed its rules on 1 December 2026 — a minimum three-day stay and a booking two days ahead — so for a short trip the long-term car park is now cheaper. Rates, discounts, shuttle routes and the numbers to call.</p>
+      <div class="badges"><span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.2 18 20 6.5"/></svg>Checked 2026.12.02</span><span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 7v5l3.2 2"/><circle cx="12" cy="12" r="9"/></svg>7 min read</span></div>
+      <div class="byline"><span class="av" aria-hidden="true">Y</span><b>Yeongjong Info editorial desk</b><span class="dot" aria-hidden="true"></span><span>Checked 2 December 2026</span></div>
+    </div>
+  </section>
   <div class="wrap">
-    <nav class="breadcrumb" aria-label="Breadcrumb">
-      <a href="../index.html">Home</a>
-      <span aria-hidden="true">›</span>
-      <a href="../category/traffic.html">Transport &amp; Notices</a>
-    </nav>
-    <article class="post">
-      <header class="post-head">
-        <div class="card-cats"><a class="chip chip-traffic" href="../category/traffic.html">Transport &amp; Notices</a><a class="chip chip-life" href="../category/life.html">Life in Yeongjong</a></div>
-        <h1>Incheon Airport Parking: Rates, Reserved Parking and the Free Shuttles at Terminals 1 and 2</h1>
-        <p class="post-summary">Short-term parking costs up to 24,000 won a day; long-term and reserved parking cost 9,000. The reserved car park changed its rules on 1 December 2026 — a minimum three-day stay and a booking two days ahead — so for a short trip the long-term car park is now cheaper. Rates, discounts, shuttle routes and the numbers to call.</p>
-        <div class="post-meta">
-          <time datetime="2026-12-02">2 December 2026</time>
-          <span>7 min read</span>
-          <span>Sources checked 2026-12-02</span>
-        </div>
-        <dl class="fact-card">
-          <div><dt>Section</dt><dd>Transport &amp; Notices</dd></div><div><dt>Published</dt><dd><time datetime="2026-12-02">2026.12.02</time></dd></div><div><dt>Checked</dt><dd><time datetime="2026-12-02">2026.12.02</time></dd></div><div><dt>Length</dt><dd>7 min read</dd></div>
-          
-        </dl>
-        <section class="key-summary" aria-label="In short">
+    <div class="post-layout">
+      <article class="post">
+        <section class="key-summary" aria-label="The short version">
           <div class="key-summary-head">
-            <p class="key-summary-title">In short</p>
+            <p class="key-summary-title">Summary</p>
             <button type="button" class="copy-btn" data-copy="key-summary">Copy</button>
           </div>
+          <h2 class="key-summary-h">The short version</h2>
           <ul><li>Short-term parking costs up to 24,000 won a day; long-term and reserved parking 9,000 won (three nights: 96,000 vs 36,000 won)</li><li>Since 1 December 2026 the reserved car park requires a 72-hour minimum stay and a booking 48 hours ahead</li><li>Five free shuttle routes. The Terminal 1 long-term car park runs 04:30–24:00; Terminal 2 runs around the clock</li></ul>
         </section>
-      </header>
+        <dl class="fact-card"><div><dt>Section</dt><dd>Transport &amp; Notices</dd></div><div><dt>Published</dt><dd><time datetime="2026-12-02">2026.12.02</time></dd></div><div><dt>Checked</dt><dd><time datetime="2026-12-02">2026.12.02</time></dd></div><div><dt>Length</dt><dd>7 min read</dd></div></dl>
+      <div class="toc-mobile">
+        <button class="toc-toggle" type="button" data-toc-toggle aria-expanded="false" aria-controls="toc-box">
+          <span>Contents</span><b>9 sections</b>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="toc-box" id="toc-box" hidden>
+          <ol><li><a href="#sec-1">1. What each car park costs</a></li><li class="toc-sub"><a href="#sec-2">What three nights costs</a></li><li><a href="#sec-3">2. Reserved parking: a space held for you, with conditions</a></li><li class="toc-sub"><a href="#sec-4">What changed on 1 December 2026</a></li><li><a href="#sec-5">3. Discounts</a></li><li><a href="#sec-6">4. The free shuttles</a></li><li class="toc-sub"><a href="#sec-7">Where to catch them</a></li><li><a href="#sec-8">5. Paying, and who to call</a></li><li><a href="#sec-9">Sources</a></li></ol>
+        </div>
+      </div>
         <!-- ===== 애드센스 광고 슬롯: 본문 상단 =====
              애드센스 승인 후 아래 주석 안에 광고 단위 코드를 붙여넣으세요.
              <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
                   data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
              <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
         ===== 애드센스 광고 슬롯 끝 ===== -->
-        <nav class="toc" aria-label="Table of contents">
-          <p class="toc-title">Contents</p>
-          <ol><li><a href="#sec-1">1. What each car park costs</a></li><li class="toc-sub"><a href="#sec-2">What three nights costs</a></li><li><a href="#sec-3">2. Reserved parking: a space held for you, with conditions</a></li><li class="toc-sub"><a href="#sec-4">What changed on 1 December 2026</a></li><li><a href="#sec-5">3. Discounts</a></li><li><a href="#sec-6">4. The free shuttles</a></li><li class="toc-sub"><a href="#sec-7">Where to catch them</a></li><li><a href="#sec-8">5. Paying, and who to call</a></li><li><a href="#sec-9">Sources</a></li></ol>
-        </nav>
-      <div class="post-body">
+        <div class="post-body">
 <p>Leaving a car at Incheon Airport comes down to three choices: the short-term car park at the terminal, the long-term car park a little further out, and the reserved car park where you book a space in advance. Short-term is the expensive one; long-term and reserved cost the same per hour. But the reserved car park changed its conditions on 1 December 2026, and for a short trip it can now cost you more than leaving the car in long-term parking.</p>
 <div class="callout callout-note"><p class="callout-title">At a glance</p><ul><li><strong>Short-term</strong>: first 10 minutes free, 1,200 won for 30 minutes, then 600 won every 15 minutes, <strong>maximum 24,000 won a day</strong></li><li><strong>Long-term and reserved</strong>: first 10 minutes free, 1,000 won an hour, <strong>maximum 9,000 won a day</strong></li><li><strong>Discounts</strong>: 50% for compact cars, disabled drivers, veterans, families with two or more children and low-emission vehicles of class 1 or 2; 20% for class 3. No stacking</li><li><strong>Free shuttles</strong>: five routes. The Terminal 1 long-term car park is served 04:30–24:00; the Terminal 2 long-term car park 24 hours</li></ul></div>
 <h2 id="sec-1">1. What each car park costs</h2>
-<div class="table-wrap"><table><thead><tr><th>Car park</th><th>Free period</th><th>Base and additional rate</th><th>Daily maximum</th></tr></thead><tbody><tr><td>Short-term</td><td>10 minutes</td><td>1,200 won for the first 30 minutes, then 600 won every 15 minutes (2,400 won an hour)</td><td>24,000 won</td></tr><tr><td>Long-term (including the Terminal 1 parking tower)</td><td>10 minutes</td><td>1,000 won an hour</td><td>9,000 won</td></tr><tr><td>Reserved</td><td>10 minutes</td><td>1,000 won an hour</td><td>9,000 won</td></tr><tr><td>Cargo terminal, small vehicles</td><td>45 minutes</td><td>500 won every 15 minutes after that</td><td>10,000 won</td></tr><tr><td>Cargo terminal, large vehicles</td><td>45 minutes</td><td>600 won every 15 minutes after that</td><td>12,000 won</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Car park</th><th>Free period</th><th>Base and additional rate</th><th>Daily maximum</th></tr></thead><tbody><tr><td data-label="Car park">Short-term</td><td data-label="Free period">10 minutes</td><td data-label="Base and additional rate">1,200 won for the first 30 minutes, then 600 won every 15 minutes (2,400 won an hour)</td><td data-label="Daily maximum">24,000 won</td></tr><tr><td data-label="Car park">Long-term (including the Terminal 1 parking tower)</td><td data-label="Free period">10 minutes</td><td data-label="Base and additional rate">1,000 won an hour</td><td data-label="Daily maximum">9,000 won</td></tr><tr><td data-label="Car park">Reserved</td><td data-label="Free period">10 minutes</td><td data-label="Base and additional rate">1,000 won an hour</td><td data-label="Daily maximum">9,000 won</td></tr><tr><td data-label="Car park">Cargo terminal, small vehicles</td><td data-label="Free period">45 minutes</td><td data-label="Base and additional rate">500 won every 15 minutes after that</td><td data-label="Daily maximum">10,000 won</td></tr><tr><td data-label="Car park">Cargo terminal, large vehicles</td><td data-label="Free period">45 minutes</td><td data-label="Base and additional rate">600 won every 15 minutes after that</td><td data-label="Daily maximum">12,000 won</td></tr></tbody></table></div>
 <ul><li>Rates are the same at Terminal 1 and Terminal 2, and there is no weekday or weekend surcharge.</li><li>The short-term car park is for passenger cars only. Vehicles taller than 2.1 m cannot enter.</li><li>Reserved parking is charged on the actual entry and exit times, and vehicles 2.8 m or taller cannot use it.</li><li>The joint office buildings at Terminals 1 and 2 are charged at short-term rates, not long-term.</li></ul>
 <h3 id="sec-2">What three nights costs</h3>
 <p>Small passenger car, counted in 24-hour periods, before any discount.</p>
-<div class="table-wrap"><table><thead><tr><th>Stay</th><th>Short-term</th><th>Long-term</th></tr></thead><tbody><tr><td>Same day (12 hours)</td><td>24,000 won</td><td>9,000 won</td></tr><tr><td>1 night</td><td>48,000 won</td><td>18,000 won</td></tr><tr><td>2 nights</td><td>72,000 won</td><td>27,000 won</td></tr><tr><td>3 nights</td><td>96,000 won</td><td>36,000 won</td></tr><tr><td>7 nights</td><td>192,000 won</td><td>72,000 won</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Stay</th><th>Short-term</th><th>Long-term</th></tr></thead><tbody><tr><td data-label="Stay">Same day (12 hours)</td><td data-label="Short-term">24,000 won</td><td data-label="Long-term">9,000 won</td></tr><tr><td data-label="Stay">1 night</td><td data-label="Short-term">48,000 won</td><td data-label="Long-term">18,000 won</td></tr><tr><td data-label="Stay">2 nights</td><td data-label="Short-term">72,000 won</td><td data-label="Long-term">27,000 won</td></tr><tr><td data-label="Stay">3 nights</td><td data-label="Short-term">96,000 won</td><td data-label="Long-term">36,000 won</td></tr><tr><td data-label="Stay">7 nights</td><td data-label="Short-term">192,000 won</td><td data-label="Long-term">72,000 won</td></tr></tbody></table></div>
 <p>One night alone is a 15,000 won difference. That is why the airport tells anyone parking for a day or more to use the long-term car park. If your departure and return times are fixed, the estimated-fee calculator on the airport website is the accurate way to check: it takes the actual times into account.</p>
 <h2 id="sec-3">2. Reserved parking: a space held for you, with conditions</h2>
 <p>The reserved car park is a <strong>separate car park with its own entrance</strong>, not a section of the short- or long-term car park. You park outdoors yourself. Bookings are taken only on the website and in the Incheon Airport+ app; there is no telephone booking.</p>
-<div class="table-wrap"><table><thead><tr><th>Item</th><th>Terminal 1</th><th>Terminal 2</th></tr></thead><tbody><tr><td>Location</td><td>P5 reserved car park, 2851-76 Unseo-dong, Yeongjong-gu, Incheon (opposite the Grand Hyatt hotel)</td><td>3233-51 Unseo-dong, Yeongjong-gu, Incheon</td></tr><tr><td>Shuttle</td><td>Airport bus 03 (departures) and 04 (arrivals); no service 00:00–05:00, when the terminal is about 30 minutes on foot</td><td>Airport bus 02, 24 hours</td></tr><tr><td>Payment</td><td>Card only</td><td>Card only</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Item</th><th>Terminal 1</th><th>Terminal 2</th></tr></thead><tbody><tr><td data-label="Item">Location</td><td data-label="Terminal 1">P5 reserved car park, 2851-76 Unseo-dong, Yeongjong-gu, Incheon (opposite the Grand Hyatt hotel)</td><td data-label="Terminal 2">3233-51 Unseo-dong, Yeongjong-gu, Incheon</td></tr><tr><td data-label="Item">Shuttle</td><td data-label="Terminal 1">Airport bus 03 (departures) and 04 (arrivals); no service 00:00–05:00, when the terminal is about 30 minutes on foot</td><td data-label="Terminal 2">Airport bus 02, 24 hours</td></tr><tr><td data-label="Item">Payment</td><td data-label="Terminal 1">Card only</td><td data-label="Terminal 2">Card only</td></tr></tbody></table></div>
 <ul><li>A 10,000 won deposit is taken on your card when you book. It is not a parking charge: when you leave normally, the authorisation is cancelled within five business days, depending on your card issuer.</li><li>You must enter within four hours either side of your booked time — an eight-hour window. A booking for 14:00 means entry between 10:00 and 18:00.</li><li>If you have not entered four hours after your booked time, the booking is cancelled automatically and the deposit is not returned. Parking in the short- or long-term car park instead still counts as a no-show.</li><li>Once you exit, the booking is used up. You cannot re-enter on the same reservation.</li></ul>
 <h3 id="sec-4">What changed on 1 December 2026</h3>
 <p>The airport announced revised reserved-parking terms on 21 October 2026, effective 1 December 2026. Three things changed.</p>
-<div class="table-wrap"><table><thead><tr><th>Item</th><th>Before</th><th>From 1 December 2026</th></tr></thead><tbody><tr><td>Booking deadline</td><td>Up to 4 hours before entry</td><td>Up to 2 days (48 hours) before entry</td></tr><tr><td>Minimum stay</td><td>1 day (24 hours)</td><td>3 days (72 hours)</td></tr><tr><td>Charge for a short stay</td><td>For the time actually used</td><td>The three-day base rate if you stay less than 72 hours</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Item</th><th>Before</th><th>From 1 December 2026</th></tr></thead><tbody><tr><td data-label="Item">Booking deadline</td><td data-label="Before">Up to 4 hours before entry</td><td data-label="From 1 December 2026">Up to 2 days (48 hours) before entry</td></tr><tr><td data-label="Item">Minimum stay</td><td data-label="Before">1 day (24 hours)</td><td data-label="From 1 December 2026">3 days (72 hours)</td></tr><tr><td data-label="Item">Charge for a short stay</td><td data-label="Before">For the time actually used</td><td data-label="From 1 December 2026">The three-day base rate if you stay less than 72 hours</td></tr></tbody></table></div>
 <p>At a maximum of 9,000 won a day, a stay of under three days is charged 27,000 won. For a one-night trip that makes the reserved car park (27,000 won) more expensive than the long-term car park (18,000 won). If you leave early because your flight is cancelled or delayed, or because you or an immediate family member falls ill, you can ask for the charge to be recalculated on the time actually used by presenting the supporting documents. Bookings made before the effective date follow the old terms.</p>
 <div class="callout callout-warn"><p class="callout-title">Check before you book</p><p>On 2 December 2026 the reservation site&#x27;s &quot;How to use&quot; page still showed the old criteria: bookings from 45 days ahead to as little as 4 hours before entry, and a minimum stay of one day. Check what the booking screen actually applies, and if it is unclear, call the reserved-parking team on 032-743-3460 or 032-743-3461. The notice also says that when bookings are low the minimum stay may be relaxed to one-day units.</p></div>
 <h2 id="sec-5">3. Discounts</h2>
-<div class="table-wrap"><table><thead><tr><th>Who</th><th>Discount</th><th>What to check</th></tr></thead><tbody><tr><td>Compact cars</td><td>50%</td><td>Vehicles classed as compact under the Enforcement Rules of the Motor Vehicle Management Act; verified through administrative data</td></tr><tr><td>Disabled drivers, veterans, 18 May democratisation merit, Agent Orange patients</td><td>50%</td><td>Applied in real time through linked administrative data</td></tr><tr><td>Families with two or more children</td><td>50%</td><td>Two or more children, youngest aged 18 or under. <strong>Advance registration is required</strong></td></tr><tr><td>Low-emission vehicles, class 1 and 2</td><td>50%</td><td>Confirm the vehicle in the integrated clean-car portal</td></tr><tr><td>Low-emission vehicles, class 3</td><td>20%</td><td>As above</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Who</th><th>Discount</th><th>What to check</th></tr></thead><tbody><tr><td data-label="Who">Compact cars</td><td data-label="Discount">50%</td><td data-label="What to check">Vehicles classed as compact under the Enforcement Rules of the Motor Vehicle Management Act; verified through administrative data</td></tr><tr><td data-label="Who">Disabled drivers, veterans, 18 May democratisation merit, Agent Orange patients</td><td data-label="Discount">50%</td><td data-label="What to check">Applied in real time through linked administrative data</td></tr><tr><td data-label="Who">Families with two or more children</td><td data-label="Discount">50%</td><td data-label="What to check">Two or more children, youngest aged 18 or under. <strong>Advance registration is required</strong></td></tr><tr><td data-label="Who">Low-emission vehicles, class 1 and 2</td><td data-label="Discount">50%</td><td data-label="What to check">Confirm the vehicle in the integrated clean-car portal</td></tr><tr><td data-label="Who">Low-emission vehicles, class 3</td><td data-label="Discount">20%</td><td data-label="What to check">As above</td></tr></tbody></table></div>
 <ul><li>Discounts do not stack. If you qualify for two, the higher single rate applies.</li><li>The multi-child discount is not applied at the barrier unless you have registered in advance. Register on the automatic discount website before you leave, or claim a refund afterwards.</li><li>Commercial vehicles — call vans, taxis and the like — are not eligible in principle. If you used the vehicle privately, you can claim the discount with documents proving it.</li></ul>
 <h2 id="sec-6">4. The free shuttles</h2>
 <p>All airport shuttles are free. Buses 01 and 02 connect the terminals with their car parks; buses 03 and 04 serve the Terminal 1 P5 reserved car park.</p>
-<div class="table-wrap"><table><thead><tr><th>Route</th><th>Main stops</th><th>Frequency</th><th>Hours</th><th>Journey</th></tr></thead><tbody><tr><td>Airport 01</td><td>Terminal 1 ↔ Terminal 1 long-term car park</td><td>8–16 minutes</td><td>04:30–24:00</td><td>16 minutes round trip</td></tr><tr><td>Airport 02</td><td>Terminal 2 ↔ Terminal 2 long-term and reserved car parks</td><td>6–30 minutes</td><td>24 hours</td><td>30 minutes round trip</td></tr><tr><td>Airport 03</td><td>Terminal 2 → P5 reserved car park → Terminal 1 → International Business District → Cargo Terminal → AICC</td><td>7–20 minutes</td><td>04:30–23:35</td><td>83 minutes one way</td></tr><tr><td>Airport 04</td><td>AICC → Cargo Terminal → International Business District → Terminal 1 → P5 reserved car park → Terminal 2</td><td>10–20 minutes</td><td>04:30–23:20</td><td>62 minutes one way</td></tr><tr><td>Airport 05</td><td>Cargo Terminal Station ↔ logistics complex</td><td>10–22 minutes</td><td>05:40–23:00</td><td>40 minutes round trip</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="is-wide"><thead><tr><th>Route</th><th>Main stops</th><th>Frequency</th><th>Hours</th><th>Journey</th></tr></thead><tbody><tr><td data-label="Route">Airport 01</td><td data-label="Main stops">Terminal 1 ↔ Terminal 1 long-term car park</td><td data-label="Frequency">8–16 minutes</td><td data-label="Hours">04:30–24:00</td><td data-label="Journey">16 minutes round trip</td></tr><tr><td data-label="Route">Airport 02</td><td data-label="Main stops">Terminal 2 ↔ Terminal 2 long-term and reserved car parks</td><td data-label="Frequency">6–30 minutes</td><td data-label="Hours">24 hours</td><td data-label="Journey">30 minutes round trip</td></tr><tr><td data-label="Route">Airport 03</td><td data-label="Main stops">Terminal 2 → P5 reserved car park → Terminal 1 → International Business District → Cargo Terminal → AICC</td><td data-label="Frequency">7–20 minutes</td><td data-label="Hours">04:30–23:35</td><td data-label="Journey">83 minutes one way</td></tr><tr><td data-label="Route">Airport 04</td><td data-label="Main stops">AICC → Cargo Terminal → International Business District → Terminal 1 → P5 reserved car park → Terminal 2</td><td data-label="Frequency">10–20 minutes</td><td data-label="Hours">04:30–23:20</td><td data-label="Journey">62 minutes one way</td></tr><tr><td data-label="Route">Airport 05</td><td data-label="Main stops">Cargo Terminal Station ↔ logistics complex</td><td data-label="Frequency">10–22 minutes</td><td data-label="Hours">05:40–23:00</td><td data-label="Journey">40 minutes round trip</td></tr></tbody></table></div>
 <h3 id="sec-7">Where to catch them</h3>
 <ul><li><strong>Terminal 1 to the long-term car park (01)</strong>: across the road from exit 3 on the first floor (3C), and across the road from exit 13 (13C). The bus calls at long-term stops 1 to 7.</li><li><strong>Terminal 2 to the long-term car park (02)</strong>: in front of gate 5 on the first floor. The maintenance base is only served between 07:00 and 19:00.</li><li><strong>Terminal 1 P5 reserved car park (03 and 04)</strong>: cross the pedestrian crossing at the car park entrance to reach the stop. There is no shuttle between 00:00 and 05:00, and the walk to the terminal takes about 30 minutes.</li></ul>
 <p>If you use a wheelchair, call the shuttle operator on 032-741-3217 in advance to ask for the free lift vehicle. Availability depends on vehicles and staff on the day, so book ahead.</p>
 <h2 id="sec-8">5. Paying, and who to call</h2>
 <p>You can pay at the unmanned pre-payment machines inside the car park, in the Incheon Airport guide app, or at a manned or unmanned booth. The reserved car park has no manned booth, so payment there is by the exit machine or the app only.</p>
 <ul><li>A Hi-pass-only card cannot pay 50,000 won or more. Use an ordinary credit card for larger amounts.</li><li><strong>Credit cards issued outside Korea are not accepted.</strong> Check with the customer centre before you park if that is the only card you carry.</li><li>If you pay for a different vehicle number, your exit can be delayed. Check the plate number on the machine.</li></ul>
-<div class="table-wrap"><table><thead><tr><th>Who</th><th>Phone</th></tr></thead><tbody><tr><td>Incheon Airport customer centre</td><td>1577-2600 (07:00–22:00, every day)</td></tr><tr><td>Terminal 1 traffic management centre</td><td>032-741-7700</td></tr><tr><td>Terminal 1 short-term and long-term car parks</td><td>032-741-6023 and 032-741-6017</td></tr><tr><td>Terminal 2 traffic management centre</td><td>032-741-0260</td></tr><tr><td>Terminal 2 short-term and long-term car parks</td><td>032-741-0277 and 032-741-0258</td></tr><tr><td>Reserved parking team</td><td>032-743-3460 and 032-743-3461</td></tr><tr><td>Shuttle bus operations</td><td>032-741-3217</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Who</th><th>Phone</th></tr></thead><tbody><tr><td data-label="Who">Incheon Airport customer centre</td><td data-label="Phone">1577-2600 (07:00–22:00, every day)</td></tr><tr><td data-label="Who">Terminal 1 traffic management centre</td><td data-label="Phone">032-741-7700</td></tr><tr><td data-label="Who">Terminal 1 short-term and long-term car parks</td><td data-label="Phone">032-741-6023 and 032-741-6017</td></tr><tr><td data-label="Who">Terminal 2 traffic management centre</td><td data-label="Phone">032-741-0260</td></tr><tr><td data-label="Who">Terminal 2 short-term and long-term car parks</td><td data-label="Phone">032-741-0277 and 032-741-0258</td></tr><tr><td data-label="Who">Reserved parking team</td><td data-label="Phone">032-743-3460 and 032-743-3461</td></tr><tr><td data-label="Who">Shuttle bus operations</td><td data-label="Phone">032-741-3217</td></tr></tbody></table></div>
       <section class="faq" aria-labelledby="faq-title">
         <h2 id="faq-title">Frequently asked questions</h2>
         <details class="faq-item"><summary>Can I book the reserved car park for one night?</summary><p>No. Under the terms in force from 1 December 2026 the minimum stay is 72 hours, so a shorter stay is charged the three-day rate of 27,000 won. For one night the long-term car park at 18,000 won is cheaper.</p></details><details class="faq-item"><summary>Do the discounts stack?</summary><p>No. If you qualify for more than one, the single highest rate applies.</p></details><details class="faq-item"><summary>Is the multi-child discount applied at the barrier?</summary><p>Only if you registered in advance. Otherwise register before you travel or claim a refund afterwards.</p></details><details class="faq-item"><summary>Can I pay with a card issued outside Korea?</summary><p>No. Credit cards issued outside Korea are not accepted, and the reserved car park has no manned booth, so payment there is by the exit machine or the app only.</p></details>
@@ -174,17 +188,30 @@
 <h2 id="sec-9">Sources</h2>
 <ul><li>Incheon International Airport, parking rates and discounts: <a href="https://www.airport.kr/ap_ko/969/subview.do">https://www.airport.kr/ap_ko/969/subview.do</a></li><li>Incheon International Airport, full shuttle bus route map: <a href="https://www.airport.kr/ap_ko/6600/subview.do">https://www.airport.kr/ap_ko/6600/subview.do</a></li><li>Incheon International Airport, airport bus 01 (Terminal 1 to long-term car park): <a href="https://www.airport.kr/ap_ko/991/subview.do">https://www.airport.kr/ap_ko/991/subview.do</a></li><li>Incheon International Airport, airport bus 02 (Terminal 2 to long-term car park): <a href="https://www.airport.kr/ap_ko/992/subview.do">https://www.airport.kr/ap_ko/992/subview.do</a></li><li>Incheon International Airport reserved parking: <a href="https://parking.airport.kr/reserve/main">https://parking.airport.kr/reserve/main</a></li><li>Incheon International Airport reserved parking, how to use: <a href="https://parking.airport.kr/reserve/6330_01">https://parking.airport.kr/reserve/6330_01</a></li><li>Incheon International Airport reserved parking, Terminal 1 location and shuttle: <a href="https://parking.airport.kr/reserve/6310_02/NT2022070019">https://parking.airport.kr/reserve/6310_02/NT2022070019</a></li><li>Incheon International Airport reserved parking, Terminal 2 location and shuttle: <a href="https://parking.airport.kr/reserve/6310_02/NT2022070021">https://parking.airport.kr/reserve/6310_02/NT2022070021</a></li><li>Incheon International Airport reserved parking, notice of revised terms of 21 October 2026 and the comparison table of old and new clauses: <a href="https://parking.airport.kr/reserve/6310_02/NT2026100061">https://parking.airport.kr/reserve/6310_02/NT2026100061</a></li></ul>
 <p><strong>Checked 2 December 2026.</strong> Rates and operating hours are set by the airport corporation and can change. Check the parking rates page and the reserved-parking notice again before you travel.</p>
-      </div>
-      <div class="post-foot">
-        <p class="post-foot-note">This guide reflects public notices and reports available on 2 December 2026. Schedules, prices and opening hours are set by the organisations named here and can change, so confirm before you travel or set out.</p>
-        <div class="post-tags"><span class="tag">#airport parking</span><span class="tag">#reserved parking</span><span class="tag">#long-term parking</span><span class="tag">#airport shuttle</span><span class="tag">#discounts</span></div>
-      </div>
-      <aside class="related">
-        <h2 class="side-title">Read next</h2>
-        <ul><li><a href="../posts/2026-12-08-incheon-airport-t2-duty-free-pickup-location.html">Incheon Airport T2 Duty Free Pickup Is on Level 2, Not Level 3 — Down the Escalator by Gate 274 or 225</a><span>8 December 2026 · Transport &amp; Notices</span></li><li><a href="../posts/2026-12-07-seoul-kpop-demon-hunters-photo-route.html">KPop Demon Hunters Seoul Spots: Incheon Airport to Jongno 3-ga, the World&#x27;s Coolest Neighbourhood</a><span>7 December 2026 · Culture &amp; Events</span></li><li><a href="../posts/2026-12-06-goodwill-yeongjong-store-guide.html">Goodwill Store on Yeongjong Island: Hours, Address and Secondhand Clothes Near Incheon Airport</a><span>6 December 2026 · Life in Yeongjong</span></li><li><a href="../posts/2026-12-05-incheon-airport-to-gangneung-sokcho-ktx-bus.html">Incheon Airport to Gangneung and Sokcho: Bus Times, KTX and the 15:10 Trap</a><span>5 December 2026 · Transport &amp; Notices</span></li><li><a href="../posts/2026-12-05-incheon-airport-to-busan-transport-klook.html">Incheon Airport to Busan: 18 Daily Buses or KTX via Seoul Station</a><span>5 December 2026 · Transport &amp; Notices</span></li></ul>
+        </div>
+        <div class="post-foot">
+          <p class="post-foot-note">This guide reflects public notices and reports available on 2 December 2026. Schedules, prices and opening hours are set by the organisations named here and can change, so confirm before you travel or set out.</p>
+          <div class="post-tags"><span class="tag">#airport parking</span><span class="tag">#reserved parking</span><span class="tag">#long-term parking</span><span class="tag">#airport shuttle</span><span class="tag">#discounts</span></div>
+        </div>
+        <aside class="related">
+          <h2 class="side-title">Read next</h2>
+          <ul><li><a href="../posts/2026-12-08-incheon-airport-t2-duty-free-pickup-location.html">Incheon Airport T2 Duty Free Pickup Is on Level 2, Not Level 3 — Down the Escalator by Gate 274 or 225</a><span>8 December 2026 · Transport &amp; Notices</span></li><li><a href="../posts/2026-12-07-seoul-kpop-demon-hunters-photo-route.html">KPop Demon Hunters Seoul Spots: Incheon Airport to Jongno 3-ga, the World&#x27;s Coolest Neighbourhood</a><span>7 December 2026 · Culture &amp; Events</span></li><li><a href="../posts/2026-12-06-goodwill-yeongjong-store-guide.html">Goodwill Store on Yeongjong Island: Hours, Address and Secondhand Clothes Near Incheon Airport</a><span>6 December 2026 · Life in Yeongjong</span></li><li><a href="../posts/2026-12-05-incheon-airport-to-gangneung-sokcho-ktx-bus.html">Incheon Airport to Gangneung and Sokcho: Bus Times, KTX and the 15:10 Trap</a><span>5 December 2026 · Transport &amp; Notices</span></li></ul>
+        </aside>
+        <nav class="prev-next" aria-label="More guides"><a class="pn-prev" href="../posts/2026-12-02-unseo-badahoejip-sashimi.html"><span>Newer guide</span>Bada Hoejip in Unseo-dong: a sashimi house 10 minutes on foot from Unseo Station</a></nav>
+      </article>
+      <aside class="post-rail">
+        <nav class="toc" data-toc aria-label="Table of contents">
+          <p class="toc-h">In this article</p>
+          <ol><li><a href="#sec-1">1. What each car park costs</a></li><li class="toc-sub"><a href="#sec-2">What three nights costs</a></li><li><a href="#sec-3">2. Reserved parking: a space held for you, with conditions</a></li><li class="toc-sub"><a href="#sec-4">What changed on 1 December 2026</a></li><li><a href="#sec-5">3. Discounts</a></li><li><a href="#sec-6">4. The free shuttles</a></li><li class="toc-sub"><a href="#sec-7">Where to catch them</a></li><li><a href="#sec-8">5. Paying, and who to call</a></li><li><a href="#sec-9">Sources</a></li></ol>
+        </nav>
+        <div class="rail-cta">
+          <h4>Price your parking first</h4>
+          <p>Enter the exit time to see ICN and Unseo fees with discounts applied.</p>
+          <a class="btn-pri" href="../../parking-calculator.html">Open the calculator</a>
+          <a class="rail-link" href="../deadline.html">All deadlines →</a>
+        </div>
       </aside>
-      <nav class="prev-next" aria-label="More guides"><a class="pn-prev" href="../posts/2026-12-02-unseo-badahoejip-sashimi.html"><span>Newer guide</span>Bada Hoejip in Unseo-dong: a sashimi house 10 minutes on foot from Unseo Station</a></nav>
-    </article>
+    </div>
   </div>
   </main>
 
@@ -340,6 +367,34 @@
         }
       });
     });
+
+    // 글 상세 목차: 모바일 접기/펴기 + 읽는 위치 표시
+    document.querySelectorAll('[data-toc-toggle]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var box = document.getElementById(btn.getAttribute('aria-controls'));
+        if (!box) { return; }
+        var open = box.hasAttribute('hidden');
+        if (open) { box.removeAttribute('hidden'); } else { box.setAttribute('hidden', ''); }
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    });
+
+    var tocLinks = Array.prototype.slice.call(document.querySelectorAll('[data-toc] a[href^="#"]'));
+    var headings = tocLinks.map(function (a) {
+      return document.getElementById(a.getAttribute('href').slice(1));
+    });
+    if (tocLinks.length && 'IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) { return; }
+          var id = entry.target.id;
+          tocLinks.forEach(function (a) {
+            a.classList.toggle('on', a.getAttribute('href') === '#' + id);
+          });
+        });
+      }, { rootMargin: '-96px 0px -70% 0px', threshold: 0 });
+      headings.forEach(function (h) { if (h) { io.observe(h); } });
+    }
   })();
   </script>
 </body>

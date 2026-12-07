@@ -25,17 +25,19 @@
   <meta name="twitter:title" content="인스파이어 식당 13곳 동선·영업시간, 4만원 결제하면 주차비 0원 — 영종인포">
   <meta name="twitter:description" content="인스파이어 식당은 시그니처 레스토랑(1층)·오로라(2층)·인스파이어 몰 1층 푸드코트 세 구역에 13곳이 모여 있습니다. 아레나 공연 전이라면 오로라 2층 MJ23·하이파이가 자정까지 열고, 결제 4만원이면 당일 주차가 무료입니다. 2026년 12월 6일 공식 홈페이지 기준 위치·영업시간·브레이크 타임·예약 조건을 정리했습니다.">
   <meta name="twitter:image" content="https://yeongjonginfo.com/static/assets/images/2026-12-06-inspire-dining/01-inspire-aurora-forest-ceiling.jpg">
-  <meta name="theme-color" content="#090B0E">
+  <meta name="theme-color" content="#ffffff">
 
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/static/icon-512.png" sizes="512x512" type="image/png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/static/apple-touch-icon.png">
-  <link rel="stylesheet" href="../static/style.css">
+  <link rel="apple-touch-icon" sizes="180x180" href="/static/apple-touch-icon.png?v=2">
+  <link rel="stylesheet" href="../static/style.css?v=3">
   <link rel="alternate" type="application/atom+xml" title="영종인포 새 글 피드" href="../feed.xml">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&family=Noto+Sans+KR:wght@400;500;700;800;900&family=Noto+Serif+KR:wght@600;700;900&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- 애드센스 사이트 소유 확인용 메타 태그가 필요하면 이 아래에 넣으세요. -->
     <meta property="article:published_time" content="2026-12-06T23:06:36+09:00">
@@ -56,6 +58,7 @@
   <div class="topbar">
     <div class="wrap topbar-inner">
       <span class="tb-date" data-today>—</span>
+      <span class="tb-sep" aria-hidden="true"></span>
       <div class="tb-ticker"><b>마감 임박</b><span class="tb-item" data-until="2026-12-15"><a href="../posts/2026-12-02-drt-naming-christmas-lights.html">영종구 DRT 이름 공모 12월 15일까지…</a></span><i>·</i><span class="tb-item" data-until="2026-12-16"><a href="../posts/2026-12-02-yeongjong-legal-tax-counseling-culture.html">영종구 무료 법률·세무상담 12월 16일…</a></span><i>·</i><span class="tb-item" data-until="2026-12-31"><a href="../posts/2026-12-02-yeongjong-winter-sea-fishing-guide.html">영종도 겨울 바다낚시 12월 가이드…</a></span></div>
       <div class="tb-right">
         <span class="tb-weather" data-today-weather hidden></span>
@@ -67,10 +70,17 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="../index.html" aria-label="영종인포 홈">
-        <span class="brand-mark" aria-hidden="true">YJ</span>
+        <svg class="brand-mark" viewBox="0 0 512 512" aria-hidden="true" focusable="false">
+          <rect width="512" height="512" rx="104" fill="#090B0E"/>
+          <circle cx="256" cy="256" r="190" fill="none" stroke="#14B8A6" stroke-width="15"/>
+          <circle cx="388" cy="119.3" r="17" fill="#14B8A6"/>
+          <g fill="#FFFFFF">
+            <g transform="translate(142.34 320.00) scale(0.085938 -0.085938)"><path d="M601 0L601 518L46 1490L521 1490L736 1040Q756 999 772 957Q789 915 804 868Q833 963 868 1040L1069 1490L1542 1490L1003 518L1003 0Z"/></g>
+            <g transform="translate(271.81 320.00) scale(0.085938 -0.085938)"><path d="M586 -20Q324 -20 182 106Q40 232 40 466L40 559L444 559L444 458Q444 294 586 294Q726 294 726 460L726 1490L1124 1490L1124 468Q1124 233 984 106Q845 -20 586 -20Z"/></g>
+          </g>
+        </svg>
         <span class="brand-text">
           <strong>영종인포</strong>
-          <small>영종구·인천 생활소식과 지원금을 한곳에</small>
         </span>
       </a>
       <nav class="nav" id="site-nav" aria-label="주요 메뉴">
@@ -82,7 +92,7 @@
           <a href="../deadline.html">마감</a>
       </nav>
       <div class="header-tools">
-        <a class="btn-search" href="../search.html"><span aria-hidden="true">🔍</span>검색</a><a class="btn-calc" href="../parking-calculator.html"><span aria-hidden="true">🧮</span>주차 계산기</a>
+        <a class="tool-btn" href="../search.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.6"/><path d="M16 16l4.6 4.6"/></svg><span>검색</span></a><a class="tool-btn tool-btn-calc" href="../parking-calculator.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="4.5" y="2.8" width="15" height="18.4" rx="2.4"/><rect x="7.6" y="5.8" width="8.8" height="3.4" rx="1"/><path d="M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01M16 17h.01"/></svg><span>주차 계산기</span></a>
         <div class="lang-switch" role="group" aria-label="언어 선택"><a href="2026-12-06-inspire-resort-dining-guide.html" lang="ko" hreflang="ko" aria-current="true">KR</a><a href="../en/index.html" lang="en" hreflang="en">EN</a></div>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="메뉴 열기">
           <i aria-hidden="true"></i>
@@ -92,64 +102,68 @@
   </header>
 
   <main id="main">
+  <section class="post-hero">
+    <div class="wrap">
+      <nav class="crumb" aria-label="위치">
+        <a href="../index.html">홈</a>
+        <span class="sep" aria-hidden="true">›</span>
+        <a href="../category/culture.html">문화·행사</a>
+        <span class="sep" aria-hidden="true">›</span>
+        <span class="cur">인스파이어 식당 13곳…</span>
+      </nav>
+      <h1>인스파이어 식당 13곳 동선·영업시간, 4만원 결제하면 주차비 0원</h1>
+      <p class="lead">인스파이어 식당은 시그니처 레스토랑(1층)·오로라(2층)·인스파이어 몰 1층 푸드코트 세 구역에 13곳이 모여 있습니다. 아레나 공연 전이라면 오로라 2층 MJ23·하이파이가 자정까지 열고, 결제 4만원이면 당일 주차가 무료입니다. 2026년 12월 6일 공식 홈페이지 기준 위치·영업시간·브레이크 타임·예약 조건을 정리했습니다.</p>
+      <div class="badges"><span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.2 18 20 6.5"/></svg>확인일 2026.12.06</span><span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 7v5l3.2 2"/><circle cx="12" cy="12" r="9"/></svg>17분 읽기</span></div>
+      <div class="byline"><span class="av" aria-hidden="true">영</span><b>영종인포 편집부</b><span class="dot" aria-hidden="true"></span><span>2026년 12월 6일 (일) 기준 확인</span></div>
+    </div>
+  </section>
   <div class="wrap">
-    <nav class="breadcrumb" aria-label="위치">
-      <a href="../index.html">홈</a>
-      <span aria-hidden="true">›</span>
-      <a href="../category/culture.html">문화·행사</a>
-    </nav>
-    <article class="post">
-      <header class="post-head">
-        <div class="card-cats"><a class="chip chip-culture" href="../category/culture.html">문화·행사</a><a class="chip chip-life" href="../category/life.html">생활소식</a></div>
-        <h1>인스파이어 식당 13곳 동선·영업시간, 4만원 결제하면 주차비 0원</h1>
-        <p class="post-summary">인스파이어 식당은 시그니처 레스토랑(1층)·오로라(2층)·인스파이어 몰 1층 푸드코트 세 구역에 13곳이 모여 있습니다. 아레나 공연 전이라면 오로라 2층 MJ23·하이파이가 자정까지 열고, 결제 4만원이면 당일 주차가 무료입니다. 2026년 12월 6일 공식 홈페이지 기준 위치·영업시간·브레이크 타임·예약 조건을 정리했습니다.</p>
-        <div class="post-meta">
-          <time datetime="2026-12-06">2026년 12월 6일 (일)</time>
-          <span>읽기 약 17분</span>
-          <span>확인일 2026-12-06</span>
-        </div>
-        <dl class="fact-card">
-          <div><dt>분야</dt><dd>문화·행사</dd></div><div><dt>최초 발행</dt><dd><time datetime="2026-12-06">2026.12.06</time></dd></div><div><dt>최종 확인</dt><dd><time datetime="2026-12-06">2026.12.06</time></dd></div><div><dt>분량</dt><dd>약 17분</dd></div>
-          
-        </dl>
+    <div class="post-layout">
+      <article class="post">
         <section class="key-summary" aria-label="3줄 핵심 요약">
           <div class="key-summary-head">
-            <p class="key-summary-title">3줄 핵심 요약</p>
-            <button type="button" class="copy-btn" data-copy="key-summary">요약 복사</button>
+            <p class="key-summary-title">요약</p>
+            <button type="button" class="copy-btn" data-copy="key-summary">복사</button>
           </div>
+          <h2 class="key-summary-h">3줄 핵심 요약</h2>
           <ul><li>인스파이어 식당은 시그니처 레스토랑(1층), 오로라(2층), 인스파이어 몰 1층 오아시스 고메 빌리지 세 구역에 13곳이 모여 있습니다. 주소는 인천광역시 영종구 공항문화로 127, 대표 전화는 032-580-9000입니다(2026년 12월 6일 공식 홈페이지 기준)</li><li>아레나 공연 전후로 가장 늦게까지 여는 곳은 오로라 2층 MJ23 스포츠 바 앤 그릴과 하이파이 코리안 소울 푸드(디너 17:00~24:00, 주문 23:30까지), 오로라 바(12:00~24:00)입니다. 반대로 셰프스 키친 석식은 21:00, 홍반은 평일 21:00에 끝납니다</li><li>주차는 최초 10분 무료, 이후 최초 10분을 포함해 10분당 2,000원, 1일 최대 48,000원입니다. 레스토랑·부대시설에서 1만원 이상 1시간, 2만원 2시간, 3만원 3시간, 4만원 이상은 당일 1일 주차가 무료이고, 결제할 때 그 매장에 주차 등록을 요청해야 적용됩니다</li></ul>
         </section>
-      </header>
+        <dl class="fact-card"><div><dt>분야</dt><dd>문화·행사</dd></div><div><dt>발행</dt><dd><time datetime="2026-12-06">2026.12.06</time></dd></div><div><dt>확인</dt><dd><time datetime="2026-12-06">2026.12.06</time></dd></div><div><dt>분량</dt><dd>약 17분</dd></div></dl>
+      <div class="toc-mobile">
+        <button class="toc-toggle" type="button" data-toc-toggle aria-expanded="false" aria-controls="toc-box">
+          <span>목차</span><b>12개</b>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="toc-box" id="toc-box" hidden>
+          <ol><li><a href="#sec-1">1. 세 구역만 알면 길을 잃지 않습니다</a></li><li><a href="#sec-2">2. 13곳 위치·영업시간 한 표</a></li><li><a href="#sec-3">3. 공연 전 1시간, 어디로 가야 하나</a></li><li><a href="#sec-4">4. 실제 메뉴 가격 — 1인 얼마 잡아야 하나</a></li><li><a href="#sec-5">5. 브레이크 타임 15~17시, 이 시간에 가면 문이 닫혀 있습니다</a></li><li><a href="#sec-6">6. 예약이 필요한 곳, 필요 없는 곳</a></li><li><a href="#sec-7">7. 주차 48,000원 vs 0원 — 갈리는 기준은 딱 하나</a></li><li><a href="#sec-8">8. 차 없이 가기 — T2에서 30분마다 무료 셔틀</a></li><li><a href="#sec-9">9. 오로라 쇼는 매시 정각, 로툰다는 매시 30분</a></li><li><a href="#sec-10">10. 정리 — 오늘 결정할 세 가지</a></li><li class="toc-sub"><a href="#sec-11">함께 보면 좋은 글</a></li><li><a href="#sec-12">출처</a></li></ol>
+        </div>
+      </div>
         <!-- ===== 애드센스 광고 슬롯: 본문 상단 =====
              애드센스 승인 후 아래 주석 안에 광고 단위 코드를 붙여넣으세요.
              <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
                   data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
              <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
         ===== 애드센스 광고 슬롯 끝 ===== -->
-        <nav class="toc" aria-label="글 목차">
-          <p class="toc-title">목차</p>
-          <ol><li><a href="#sec-1">1. 세 구역만 알면 길을 잃지 않습니다</a></li><li><a href="#sec-2">2. 13곳 위치·영업시간 한 표</a></li><li><a href="#sec-3">3. 공연 전 1시간, 어디로 가야 하나</a></li><li><a href="#sec-4">4. 실제 메뉴 가격 — 1인 얼마 잡아야 하나</a></li><li><a href="#sec-5">5. 브레이크 타임 15~17시, 이 시간에 가면 문이 닫혀 있습니다</a></li><li><a href="#sec-6">6. 예약이 필요한 곳, 필요 없는 곳</a></li><li><a href="#sec-7">7. 주차 48,000원 vs 0원 — 갈리는 기준은 딱 하나</a></li><li><a href="#sec-8">8. 차 없이 가기 — T2에서 30분마다 무료 셔틀</a></li><li><a href="#sec-9">9. 오로라 쇼는 매시 정각, 로툰다는 매시 30분</a></li><li><a href="#sec-10">10. 정리 — 오늘 결정할 세 가지</a></li><li class="toc-sub"><a href="#sec-11">함께 보면 좋은 글</a></li><li><a href="#sec-12">출처</a></li></ol>
-        </nav>
-      <div class="post-body">
+        <div class="post-body">
 <p>토요일 저녁 7시 공연 티켓을 끊어 놓고, 5시에 인스파이어에 도착했습니다. 1층 시그니처 레스토랑은 예약이 없으면 한 시간 대기, 오로라 2층은 어디가 어디인지도 모르겠고, 결국 공연 시작 10분 전에 허겁지겁 입장했습니다. 공연은 좋았는데 저녁은 못 먹은 날이었습니다.</p>
 <p>답부터 정리합니다. <strong>인스파이어 식당은 시그니처 레스토랑(1층)·오로라(2층)·인스파이어 몰 1층 푸드코트, 세 구역에 13곳</strong>이 모여 있습니다. 공연이 있는 날이라면 <strong>오로라 2층</strong>으로 바로 올라가세요. MJ23과 하이파이는 밤 12시까지 열고, 1층 로툰다 셰프스 키친은 뷔페라 회전이 빠릅니다.</p>
 <ul><li><strong>공연 3시간 전 도착</strong> — 1층 시그니처 레스토랑에서 여유 있게 식사</li><li><strong>공연 1시간 전 도착</strong> — 오로라 2층에서 간단히, 쇼 보고 입장</li><li><strong>공연 끝난 뒤</strong> — MJ23·하이파이·오로라 바 세 곳뿐입니다</li></ul>
 <div class="callout callout-note"><p class="callout-title">한눈에 보기</p><ul><li><strong>이름</strong>: 인스파이어 엔터테인먼트 리조트</li><li><strong>주소</strong>: 인천광역시 영종구 공항문화로 127 (우 23358)</li><li><strong>전화</strong>: 032-580-9000</li><li><strong>식당</strong>: 13곳 (시그니처 1층·오로라 2층·몰 1층·로툰다 2층·메인로비 1층·카지노 3층)</li><li><strong>주차</strong>: 3,400여 대 / 최초 10분 무료, 10분당 2,000원, 1일 최대 48,000원</li><li><strong>주차 할인</strong>: 1만원=1시간, 2만원=2시간, 3만원=3시간, <strong>4만원 이상=1일 무료</strong></li><li><strong>셔틀</strong>: T2 05:00~23:00, T1 08:15~22:15 (30분 간격, 무료)</li><li><strong>오로라 쇼</strong>: 08:00~24:00, 매시 정각 / <strong>로툰다 원더트리</strong>: 매시 30분</li></ul></div>
 <h2 id="sec-1">1. 세 구역만 알면 길을 잃지 않습니다</h2>
 <p>인스파이어는 넓어서 &quot;식당이 어디 있냐&quot;가 첫 번째 문제입니다. 공식 홈페이지의 식당 안내를 구역별로 묶으면 이렇게 세 덩어리입니다.</p>
-<div class="table-wrap"><table><thead><tr><th>구역</th><th>층</th><th>성격</th><th>식당</th></tr></thead><tbody><tr><td>시그니처 레스토랑</td><td>1층</td><td>제대로 된 한 끼, 예약·코스 중심</td><td>마이클 조던 스테이크 하우스, 브라세리 1783, 가든 팜 카페</td></tr><tr><td>오로라</td><td>2층</td><td>쇼 보면서 먹는 캐주얼·술집</td><td>홍반, 미나기, 하이파이, MJ23, 오로라 바</td></tr><tr><td>인스파이어 몰</td><td>1층</td><td>푸드코트, 가장 빠르고 저렴</td><td>오아시스 고메 빌리지</td></tr><tr><td>로툰다</td><td>2층</td><td>뷔페·베이커리</td><td>셰프스 키친, 베이커스 키친</td></tr><tr><td>메인로비</td><td>1층</td><td>커피·라운지</td><td>호라이즌 라운지</td></tr><tr><td>카지노</td><td>3층</td><td>파인다이닝 중식</td><td>영사헌</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>구역</th><th>층</th><th>성격</th><th>식당</th></tr></thead><tbody><tr><td data-label="구역">시그니처 레스토랑</td><td data-label="층">1층</td><td data-label="성격">제대로 된 한 끼, 예약·코스 중심</td><td data-label="식당">마이클 조던 스테이크 하우스, 브라세리 1783, 가든 팜 카페</td></tr><tr><td data-label="구역">오로라</td><td data-label="층">2층</td><td data-label="성격">쇼 보면서 먹는 캐주얼·술집</td><td data-label="식당">홍반, 미나기, 하이파이, MJ23, 오로라 바</td></tr><tr><td data-label="구역">인스파이어 몰</td><td data-label="층">1층</td><td data-label="성격">푸드코트, 가장 빠르고 저렴</td><td data-label="식당">오아시스 고메 빌리지</td></tr><tr><td data-label="구역">로툰다</td><td data-label="층">2층</td><td data-label="성격">뷔페·베이커리</td><td data-label="식당">셰프스 키친, 베이커스 키친</td></tr><tr><td data-label="구역">메인로비</td><td data-label="층">1층</td><td data-label="성격">커피·라운지</td><td data-label="식당">호라이즌 라운지</td></tr><tr><td data-label="구역">카지노</td><td data-label="층">3층</td><td data-label="성격">파인다이닝 중식</td><td data-label="식당">영사헌</td></tr></tbody></table></div>
 <p>기억할 것은 하나입니다. <strong>1층은 &quot;식사&quot;, 2층은 &quot;공연 전후&quot;</strong>입니다. 아레나로 들어가는 길이 오로라 2층에서 로툰다를 거쳐 이어지기 때문입니다.</p>
 <figure class="post-figure">
-<img src="../static/assets/images/2026-12-06-inspire-dining/01-inspire-aurora-forest-ceiling.jpg" alt="초록빛 숲으로 덮인 오로라 2층 천장. 150m 길이 LED가 하늘처럼 이어져 식당 사이를 걸어 다니는 동안 계속 시선을 붙잡습니다" loading="lazy" decoding="async">
+<img src="../static/assets/images/2026-12-06-inspire-dining/01-inspire-aurora-forest-ceiling.jpg" alt="초록빛 숲으로 덮인 오로라 2층 천장. 150m 길이 LED가 하늘처럼 이어져 식당 사이를 걸어 다니는 동안 계속 시선을 붙잡습니다" width="1200" height="1600" loading="lazy" decoding="async">
 <figcaption>초록빛 숲으로 덮인 오로라 2층 천장. 150m 길이 LED가 하늘처럼 이어져 식당 사이를 걸어 다니는 동안 계속 시선을 붙잡습니다</figcaption>
 </figure>
 <blockquote><p><strong>👉 지금 할 일:</strong> 차를 세운 위치(구역·층)를 사진으로 찍어두세요. 리조트가 넓어 저녁에 나올 때 차 찾는 데 시간이 걸립니다.</p></blockquote>
 <h2 id="sec-2">2. 13곳 위치·영업시간 한 표</h2>
 <p>2026년 12월 6일 인스파이어 공식 홈페이지에 게시된 운영 시간 그대로입니다. 요일 표기를 그대로 옮겼으니 방문 요일을 먼저 확인하세요.</p>
-<div class="table-wrap"><table><thead><tr><th>식당</th><th>위치</th><th>음식</th><th>영업시간</th></tr></thead><tbody><tr><td>셰프스 키친</td><td>로툰다 2층</td><td>인터내셔널 뷔페</td><td>조식 06:30~08:30 / 2부 09:00~10:30(주말 11:00), 브런치 11:30~14:00(월~금), 중식 12:00~14:00(토·일·공휴일), 석식 18:00~21:00</td></tr><tr><td>마이클 조던 스테이크 하우스</td><td>시그니처 1층</td><td>모던 스테이크</td><td>일~목 17:00~22:00, 금·토 17:00~23:00, 주말·공휴일 중식 11:00~14:30</td></tr><tr><td>브라세리 1783</td><td>시그니처 1층</td><td>유러피안 캐주얼·베이커리</td><td>평일 베이커리 08:00~21:00, 중식 12:00~15:00, 석식 17:00~21:00 / 주말·공휴일 12:00~22:00</td></tr><tr><td>가든 팜 카페</td><td>시그니처 1층</td><td>양식·샐러드바</td><td>11:00~21:00 (중식 11:00~15:00, 석식 17:00~21:00, 평일 15:00~17:00 브레이크)</td></tr><tr><td>영사헌(INSPIRE Pavilion)</td><td>카지노 3층</td><td>광둥식 파인다이닝</td><td>금~일 19:00~23:00</td></tr><tr><td>홍반</td><td>오로라 2층</td><td>중식 캐주얼</td><td>일~목 11:00~21:00, 금·토 11:00~22:00 / 딤섬 평일 11:00~14:30, 주말·공휴일 11:00~16:00</td></tr><tr><td>미나기</td><td>오로라 2층</td><td>컨템포러리 일식</td><td>일~목 12:00~22:00, 금·토 12:00~23:00 / 코스 12:00~20:00</td></tr><tr><td>하이파이 코리안 소울 푸드</td><td>오로라 2층</td><td>한식·포차</td><td>런치 12:00~16:00, 디너 17:00~24:00</td></tr><tr><td>MJ23 스포츠 바 앤 그릴</td><td>오로라 2층</td><td>스포츠 펍</td><td>런치 12:00~16:00, 해피아워 17:00~18:00, 디너 17:00~24:00</td></tr><tr><td>오로라 바</td><td>오로라 2층</td><td>칵테일·커피</td><td>12:00~24:00 (음식 23:00, 음료 23:30까지)</td></tr><tr><td>베이커스 키친</td><td>로툰다 2층</td><td>델리·베이커리</td><td>07:00~21:00</td></tr><tr><td>호라이즌 라운지</td><td>메인로비 1층</td><td>라운지</td><td>07:00~22:00</td></tr><tr><td>오아시스 고메 빌리지</td><td>몰 1층</td><td>푸드코트 7개 브랜드</td><td>톤톤야·추수솥밥·진지·피자 피아짜·홍미루 평일·공휴일 11:00~20:00, 주말 11:00~21:00 / 서울동 11:00~21:30 / 콘타이 11:00~21:00</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>식당</th><th>위치</th><th>음식</th><th>영업시간</th></tr></thead><tbody><tr><td data-label="식당">셰프스 키친</td><td data-label="위치">로툰다 2층</td><td data-label="음식">인터내셔널 뷔페</td><td data-label="영업시간">조식 06:30~08:30 / 2부 09:00~10:30(주말 11:00), 브런치 11:30~14:00(월~금), 중식 12:00~14:00(토·일·공휴일), 석식 18:00~21:00</td></tr><tr><td data-label="식당">마이클 조던 스테이크 하우스</td><td data-label="위치">시그니처 1층</td><td data-label="음식">모던 스테이크</td><td data-label="영업시간">일~목 17:00~22:00, 금·토 17:00~23:00, 주말·공휴일 중식 11:00~14:30</td></tr><tr><td data-label="식당">브라세리 1783</td><td data-label="위치">시그니처 1층</td><td data-label="음식">유러피안 캐주얼·베이커리</td><td data-label="영업시간">평일 베이커리 08:00~21:00, 중식 12:00~15:00, 석식 17:00~21:00 / 주말·공휴일 12:00~22:00</td></tr><tr><td data-label="식당">가든 팜 카페</td><td data-label="위치">시그니처 1층</td><td data-label="음식">양식·샐러드바</td><td data-label="영업시간">11:00~21:00 (중식 11:00~15:00, 석식 17:00~21:00, 평일 15:00~17:00 브레이크)</td></tr><tr><td data-label="식당">영사헌(INSPIRE Pavilion)</td><td data-label="위치">카지노 3층</td><td data-label="음식">광둥식 파인다이닝</td><td data-label="영업시간">금~일 19:00~23:00</td></tr><tr><td data-label="식당">홍반</td><td data-label="위치">오로라 2층</td><td data-label="음식">중식 캐주얼</td><td data-label="영업시간">일~목 11:00~21:00, 금·토 11:00~22:00 / 딤섬 평일 11:00~14:30, 주말·공휴일 11:00~16:00</td></tr><tr><td data-label="식당">미나기</td><td data-label="위치">오로라 2층</td><td data-label="음식">컨템포러리 일식</td><td data-label="영업시간">일~목 12:00~22:00, 금·토 12:00~23:00 / 코스 12:00~20:00</td></tr><tr><td data-label="식당">하이파이 코리안 소울 푸드</td><td data-label="위치">오로라 2층</td><td data-label="음식">한식·포차</td><td data-label="영업시간">런치 12:00~16:00, 디너 17:00~24:00</td></tr><tr><td data-label="식당">MJ23 스포츠 바 앤 그릴</td><td data-label="위치">오로라 2층</td><td data-label="음식">스포츠 펍</td><td data-label="영업시간">런치 12:00~16:00, 해피아워 17:00~18:00, 디너 17:00~24:00</td></tr><tr><td data-label="식당">오로라 바</td><td data-label="위치">오로라 2층</td><td data-label="음식">칵테일·커피</td><td data-label="영업시간">12:00~24:00 (음식 23:00, 음료 23:30까지)</td></tr><tr><td data-label="식당">베이커스 키친</td><td data-label="위치">로툰다 2층</td><td data-label="음식">델리·베이커리</td><td data-label="영업시간">07:00~21:00</td></tr><tr><td data-label="식당">호라이즌 라운지</td><td data-label="위치">메인로비 1층</td><td data-label="음식">라운지</td><td data-label="영업시간">07:00~22:00</td></tr><tr><td data-label="식당">오아시스 고메 빌리지</td><td data-label="위치">몰 1층</td><td data-label="음식">푸드코트 7개 브랜드</td><td data-label="영업시간">톤톤야·추수솥밥·진지·피자 피아짜·홍미루 평일·공휴일 11:00~20:00, 주말 11:00~21:00 / 서울동 11:00~21:30 / 콘타이 11:00~21:00</td></tr></tbody></table></div>
 <p>푸드코트는 브랜드마다 문 닫는 시간이 다릅니다. 8시에 도착했다면 평일에는 톤톤야·피자 쪽이 이미 주문을 마감(19:50)했고, <strong>서울동(21:30)이나 콘타이(21:00)</strong>만 열려 있습니다.</p>
 <figure class="post-figure">
-<img src="../static/assets/images/2026-12-06-inspire-dining/05-inspire-hall-light-panel.jpg" alt="리조트 홀의 곡선 조명 패널과 벤치. 식당 사이 이동로가 비슷하게 생겨 처음 오면 방향을 잃기 쉽습니다" loading="lazy" decoding="async">
+<img src="../static/assets/images/2026-12-06-inspire-dining/05-inspire-hall-light-panel.jpg" alt="리조트 홀의 곡선 조명 패널과 벤치. 식당 사이 이동로가 비슷하게 생겨 처음 오면 방향을 잃기 쉽습니다" width="1200" height="1200" loading="lazy" decoding="async">
 <figcaption>리조트 홀의 곡선 조명 패널과 벤치. 식당 사이 이동로가 비슷하게 생겨 처음 오면 방향을 잃기 쉽습니다</figcaption>
 </figure>
 <blockquote><p><strong>👉 지금 할 일:</strong> 도착 시간이 20시를 넘는다면 오로라 2층 세 곳(홍반·미나기·MJ23)이나 푸드코트 서울동을 후보로 잡으세요.</p></blockquote>
@@ -158,26 +172,26 @@
 <ul><li><strong>오로라</strong>(2층, 08:00~24:00) — 식당 5곳이 늘어선 150m 거리</li><li><strong>로툰다</strong>(2층, 06:00~02:00) — 오로라에서 아레나로 이어지는 길목의 원형 홀</li><li><strong>아레나</strong> — 최대 15,000석 규모 실내 공연장</li></ul>
 <p>즉 <strong>오로라에서 먹고 → 로툰다를 지나 → 아레나로 들어가는</strong> 한 줄 동선입니다. 1층 시그니처 레스토랑에서 먹으면 엘리베이터로 2층까지 다시 올라와야 합니다.</p>
 <p>시간대별로 이렇게 나눠 보세요.</p>
-<div class="table-wrap"><table><thead><tr><th>도착 시각</th><th>추천</th><th>이유</th></tr></thead><tbody><tr><td>공연 3시간 전</td><td>1층 시그니처 레스토랑</td><td>코스 요리라 시간이 걸립니다. 여유가 있을 때만</td></tr><tr><td>공연 2시간 전</td><td>로툰다 셰프스 키친 뷔페</td><td>회전이 빨라 대기 위험이 적습니다</td></tr><tr><td>공연 1시간 전</td><td>오로라 2층 MJ23·하이파이·홍반</td><td>먹고 나와서 바로 입장</td></tr><tr><td>공연 30분 전</td><td>오아시스 고메 빌리지</td><td>푸드코트라 주문이 빠릅니다</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>도착 시각</th><th>추천</th><th>이유</th></tr></thead><tbody><tr><td data-label="도착 시각">공연 3시간 전</td><td data-label="추천">1층 시그니처 레스토랑</td><td data-label="이유">코스 요리라 시간이 걸립니다. 여유가 있을 때만</td></tr><tr><td data-label="도착 시각">공연 2시간 전</td><td data-label="추천">로툰다 셰프스 키친 뷔페</td><td data-label="이유">회전이 빨라 대기 위험이 적습니다</td></tr><tr><td data-label="도착 시각">공연 1시간 전</td><td data-label="추천">오로라 2층 MJ23·하이파이·홍반</td><td data-label="이유">먹고 나와서 바로 입장</td></tr><tr><td data-label="도착 시각">공연 30분 전</td><td data-label="추천">오아시스 고메 빌리지</td><td data-label="이유">푸드코트라 주문이 빠릅니다</td></tr></tbody></table></div>
 <p>주의할 점이 하나 있습니다. <strong>아레나는 공연마다 입장 마감과 대기 줄이 다릅니다.</strong> 15,000석이 한꺼번에 들어가므로, 22시 공연이라면 21시 30분에는 식사를 끝내는 편이 안전합니다.</p>
 <figure class="post-figure">
-<img src="../static/assets/images/2026-12-06-inspire-dining/04-inspire-arena-lobby-chandelier.jpg" alt="INSPIRE ARENA 입구 위로 매달린 원통형 LED 샹들리에. 공연이 끝나면 이 앞으로 인파가 한꺼번에 쏟아집니다" loading="lazy" decoding="async">
+<img src="../static/assets/images/2026-12-06-inspire-dining/04-inspire-arena-lobby-chandelier.jpg" alt="INSPIRE ARENA 입구 위로 매달린 원통형 LED 샹들리에. 공연이 끝나면 이 앞으로 인파가 한꺼번에 쏟아집니다" width="1200" height="1600" loading="lazy" decoding="async">
 <figcaption>INSPIRE ARENA 입구 위로 매달린 원통형 LED 샹들리에. 공연이 끝나면 이 앞으로 인파가 한꺼번에 쏟아집니다</figcaption>
 </figure>
 <blockquote><p><strong>👉 지금 할 일:</strong> 티켓에 적힌 입장 시간에서 40분을 빼고, 그 시각에 맞춰 식당을 고르세요. 공연 전 40분은 웨이팅이 아니라 이동과 보안검색에 쓰입니다.</p></blockquote>
 <h2 id="sec-4">4. 실제 메뉴 가격 — 1인 얼마 잡아야 하나</h2>
 <p>공식 홈페이지 &#x27;다이닝 시그니처 메뉴&#x27;에 가격이 공개된 메뉴만 모았습니다. 2026년 12월 6일 기준입니다.</p>
-<div class="table-wrap"><table><thead><tr><th>식당</th><th>메뉴</th><th>가격</th></tr></thead><tbody><tr><td>셰프스 키친</td><td>조식 뷔페 1부 / 2부(성인)</td><td>70,000원 / 85,000원</td></tr><tr><td>셰프스 키친</td><td>브런치 뷔페(성인)</td><td>98,000원</td></tr><tr><td>셰프스 키친</td><td>중식·석식 뷔페(성인)</td><td>180,000원</td></tr><tr><td>마이클 조던 스테이크 하우스</td><td>델모니코 450g (USDA 프라임)</td><td>240,000원</td></tr><tr><td>마이클 조던 스테이크 하우스</td><td>23 레이어 케이크</td><td>30,000원</td></tr><tr><td>홍반</td><td>북경오리 한 마리</td><td>150,000원</td></tr><tr><td>홍반</td><td>한우 쌀국수 볶음</td><td>33,000원</td></tr><tr><td>미나기</td><td>갯벌 장어 세트 (중식 한정)</td><td>48,000원</td></tr><tr><td>MJ23 스포츠 바 앤 그릴</td><td>빅 마이크 버거</td><td>27,000원</td></tr><tr><td>MJ23 스포츠 바 앤 그릴</td><td>머쉬룸 버거</td><td>29,000원</td></tr><tr><td>MJ23 스포츠 바 앤 그릴</td><td>바비큐 폭립</td><td>49,000원</td></tr><tr><td>하이파이</td><td>흑돼지 김치전 / 해물파전</td><td>24,000원 / 26,000원</td></tr><tr><td>하이파이</td><td>로제 떡볶이 / 김치볶음밥 / 돈까스</td><td>24,000원 / 18,000원 / 20,000원</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>식당</th><th>메뉴</th><th>가격</th></tr></thead><tbody><tr><td data-label="식당">셰프스 키친</td><td data-label="메뉴">조식 뷔페 1부 / 2부(성인)</td><td data-label="가격">70,000원 / 85,000원</td></tr><tr><td data-label="식당">셰프스 키친</td><td data-label="메뉴">브런치 뷔페(성인)</td><td data-label="가격">98,000원</td></tr><tr><td data-label="식당">셰프스 키친</td><td data-label="메뉴">중식·석식 뷔페(성인)</td><td data-label="가격">180,000원</td></tr><tr><td data-label="식당">마이클 조던 스테이크 하우스</td><td data-label="메뉴">델모니코 450g (USDA 프라임)</td><td data-label="가격">240,000원</td></tr><tr><td data-label="식당">마이클 조던 스테이크 하우스</td><td data-label="메뉴">23 레이어 케이크</td><td data-label="가격">30,000원</td></tr><tr><td data-label="식당">홍반</td><td data-label="메뉴">북경오리 한 마리</td><td data-label="가격">150,000원</td></tr><tr><td data-label="식당">홍반</td><td data-label="메뉴">한우 쌀국수 볶음</td><td data-label="가격">33,000원</td></tr><tr><td data-label="식당">미나기</td><td data-label="메뉴">갯벌 장어 세트 (중식 한정)</td><td data-label="가격">48,000원</td></tr><tr><td data-label="식당">MJ23 스포츠 바 앤 그릴</td><td data-label="메뉴">빅 마이크 버거</td><td data-label="가격">27,000원</td></tr><tr><td data-label="식당">MJ23 스포츠 바 앤 그릴</td><td data-label="메뉴">머쉬룸 버거</td><td data-label="가격">29,000원</td></tr><tr><td data-label="식당">MJ23 스포츠 바 앤 그릴</td><td data-label="메뉴">바비큐 폭립</td><td data-label="가격">49,000원</td></tr><tr><td data-label="식당">하이파이</td><td data-label="메뉴">흑돼지 김치전 / 해물파전</td><td data-label="가격">24,000원 / 26,000원</td></tr><tr><td data-label="식당">하이파이</td><td data-label="메뉴">로제 떡볶이 / 김치볶음밥 / 돈까스</td><td data-label="가격">24,000원 / 18,000원 / 20,000원</td></tr></tbody></table></div>
 <p>예를 들어 성인 두 명이 공연 전에 MJ23에서 버거 두 개와 음료를 시키면 6만원 안쪽, 하이파이에서 전 두 개와 볶음밥을 나눠 먹으면 7만원 안쪽입니다. 셰프스 키친 석식 뷔페는 1인 180,000원이라 두 명이면 36만원입니다.</p>
 <p><strong>참고로 셰프스 키친은 와인과 생맥주가 무제한</strong>이라고 공식 페이지에 적혀 있습니다. 술을 마실 계획이면 뷔페 가격에 그 값이 포함된 셈입니다.</p>
 <figure class="post-figure">
-<img src="../static/assets/images/2026-12-06-inspire-dining/02-inspire-aurora-jellyfish-ceiling.jpg" alt="오로라 2층 천장의 해파리·바다 미디어아트. 2층 식당들은 이 거리를 따라 늘어서 있습니다" loading="lazy" decoding="async">
+<img src="../static/assets/images/2026-12-06-inspire-dining/02-inspire-aurora-jellyfish-ceiling.jpg" alt="오로라 2층 천장의 해파리·바다 미디어아트. 2층 식당들은 이 거리를 따라 늘어서 있습니다" width="1200" height="1597" loading="lazy" decoding="async">
 <figcaption>오로라 2층 천장의 해파리·바다 미디어아트. 2층 식당들은 이 거리를 따라 늘어서 있습니다</figcaption>
 </figure>
 <blockquote><p><strong>👉 지금 할 일:</strong> 4만원 이상 결제하면 주차가 무료입니다. 두 명이 6만원을 쓰면 식사비와 주차비 48,000원을 따로 내는 것보다 훨씬 쌉니다.</p></blockquote>
 <h2 id="sec-5">5. 브레이크 타임 15~17시, 이 시간에 가면 문이 닫혀 있습니다</h2>
 <p>가장 많이 걸리는 함정입니다. 평일 낮에 방문한다면 이 표를 보세요.</p>
-<div class="table-wrap"><table><thead><tr><th>식당</th><th>평일 브레이크</th><th>주말·공휴일</th></tr></thead><tbody><tr><td>브라세리 1783</td><td>15:00~17:00</td><td>없음(12:00~22:00 계속)</td></tr><tr><td>가든 팜 카페</td><td>15:00~17:00</td><td>없음</td></tr><tr><td>홍반</td><td>15:00~16:00</td><td>없음</td></tr><tr><td>미나기</td><td>15:00~16:00</td><td>없음</td></tr><tr><td>MJ23·하이파이</td><td>16:00~17:00</td><td>없음</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>식당</th><th>평일 브레이크</th><th>주말·공휴일</th></tr></thead><tbody><tr><td data-label="식당">브라세리 1783</td><td data-label="평일 브레이크">15:00~17:00</td><td data-label="주말·공휴일">없음(12:00~22:00 계속)</td></tr><tr><td data-label="식당">가든 팜 카페</td><td data-label="평일 브레이크">15:00~17:00</td><td data-label="주말·공휴일">없음</td></tr><tr><td data-label="식당">홍반</td><td data-label="평일 브레이크">15:00~16:00</td><td data-label="주말·공휴일">없음</td></tr><tr><td data-label="식당">미나기</td><td data-label="평일 브레이크">15:00~16:00</td><td data-label="주말·공휴일">없음</td></tr><tr><td data-label="식당">MJ23·하이파이</td><td data-label="평일 브레이크">16:00~17:00</td><td data-label="주말·공휴일">없음</td></tr></tbody></table></div>
 <p>평일 오후 3시에 &quot;밥 먹으러&quot; 갔다가 문이 닫혀 있는 경우가 흔합니다. 이때는 <strong>베이커스 키친(07:00~21:00)</strong>이나 <strong>오아시스 고메 빌리지</strong>로 가면 됩니다. 둘 다 브레이크 타임이 없습니다.</p>
 <blockquote><p><strong>👉 지금 할 일:</strong> 평일 15~17시에 도착한다면 1층 푸드코트나 로툰다 베이커리로 바로 가세요. 2층 식당은 17시에 다시 엽니다.</p></blockquote>
 <h2 id="sec-6">6. 예약이 필요한 곳, 필요 없는 곳</h2>
@@ -185,16 +199,16 @@
 <ul><li><strong>예약제로 운영되는 것</strong>: 미나기 테판야끼 코스(12:00·13:30·16:00·18:00·20:00 다섯 타임), 영사헌(금~일만 운영), 마이클 조던 스테이크 하우스(주말·공휴일 중식만)</li><li><strong>네이버 예약 안내가 붙은 곳</strong>: 하이파이 코리안 소울 푸드</li><li><strong>예약 없이 이용</strong>: 오아시스 고메 빌리지, 베이커스 키친, 호라이즌 라운지, 오로라 바</li></ul>
 <p>공식 페이지에 예약 안내가 없는 곳도 주말 저녁에는 대기가 길어질 수 있습니다. 확실하게 하려면 <strong>032-580-9000</strong>으로 시간대를 물어보는 편이 낫습니다.</p>
 <figure class="post-figure">
-<img src="../static/assets/images/2026-12-06-inspire-dining/03-inspire-rotunda-chandelier.jpg" alt="로툰다 원형 홀의 키네틱 샹들리에. 거울 반사까지 겹쳐 공간이 두 배로 보입니다" loading="lazy" decoding="async">
+<img src="../static/assets/images/2026-12-06-inspire-dining/03-inspire-rotunda-chandelier.jpg" alt="로툰다 원형 홀의 키네틱 샹들리에. 거울 반사까지 겹쳐 공간이 두 배로 보입니다" width="1200" height="900" loading="lazy" decoding="async">
 <figcaption>로툰다 원형 홀의 키네틱 샹들리에. 거울 반사까지 겹쳐 공간이 두 배로 보입니다</figcaption>
 </figure>
 <blockquote><p><strong>👉 지금 할 일:</strong> 테판야끼를 원한다면 16:00이나 18:00 타임을 먼저 확인하세요. 공연 19시 기준으로는 16:00이 마지막 여유입니다.</p></blockquote>
 <h2 id="sec-7">7. 주차 48,000원 vs 0원 — 갈리는 기준은 딱 하나</h2>
 <p>인스파이어 주차는 싸지 않습니다. 공식 &#x27;오시는 길&#x27; 안내 기준입니다.</p>
-<div class="table-wrap"><table><thead><tr><th>구분</th><th>요금</th></tr></thead><tbody><tr><td>최초</td><td>10분 무료</td></tr><tr><td>10분 초과</td><td>최초 10분 포함 10분당 2,000원</td></tr><tr><td>1일 최대</td><td>48,000원</td></tr><tr><td>발렛파킹</td><td>30,000원 (회당), 이용 시 1일 무료 주차</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>구분</th><th>요금</th></tr></thead><tbody><tr><td data-label="구분">최초</td><td data-label="요금">10분 무료</td></tr><tr><td data-label="구분">10분 초과</td><td data-label="요금">최초 10분 포함 10분당 2,000원</td></tr><tr><td data-label="구분">1일 최대</td><td data-label="요금">48,000원</td></tr><tr><td data-label="구분">발렛파킹</td><td data-label="요금">30,000원 (회당), 이용 시 1일 무료 주차</td></tr></tbody></table></div>
 <p>3시간이면 36,000원, 4시간을 넘기면 하루 상한 48,000원입니다. <strong>식사만 하고 나와도 3~4만원</strong>이 나오는 구조입니다.</p>
 <p>그런데 같은 업장에서 결제하면 이렇게 깎입니다.</p>
-<div class="table-wrap"><table><thead><tr><th>결제 금액</th><th>주차 할인</th></tr></thead><tbody><tr><td>1만원 이상</td><td>1시간 무료</td></tr><tr><td>2만원 이상</td><td>2시간 무료</td></tr><tr><td>3만원 이상</td><td>3시간 무료</td></tr><tr><td>4만원 이상</td><td>당일 1일 주차 무료</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>결제 금액</th><th>주차 할인</th></tr></thead><tbody><tr><td data-label="결제 금액">1만원 이상</td><td data-label="주차 할인">1시간 무료</td></tr><tr><td data-label="결제 금액">2만원 이상</td><td data-label="주차 할인">2시간 무료</td></tr><tr><td data-label="결제 금액">3만원 이상</td><td data-label="주차 할인">3시간 무료</td></tr><tr><td data-label="결제 금액">4만원 이상</td><td data-label="주차 할인">당일 1일 주차 무료</td></tr></tbody></table></div>
 <p>즉 <strong>4만원 이상 먹으면 주차비가 0원</strong>입니다. MJ23에서 버거 두 개(54,000원), 하이파이에서 전 두 개(50,000원)면 조건을 넘깁니다. 셰프스 키친 석식(1인 180,000원)은 두 말할 것도 없습니다.</p>
 <p>세 가지만 주의하세요.</p>
 <ol><li><strong>결제할 때 그 매장에 주차 등록을 요청해야 합니다.</strong> 공식 안내도 &quot;반드시 주차등록을 요청&quot;이라고 못 박습니다. 요청을 잊으면 할인이 붙지 않습니다.</li><li><strong>무인 정산기와 출구 정산기는 카드만 됩니다.</strong> 현금은 안 됩니다.</li><li><strong>주차타워는 호텔 투숙객 전용</strong>입니다. 일반 차량이 들어가면 요금이 부과되고 할인도 안 됩니다.</li></ol>
@@ -202,7 +216,7 @@
 <blockquote><p><strong>👉 지금 할 일:</strong> 내 차가 몇 시간 세우는지 먼저 계산하세요. 영종인포의 <a href="../parking-calculator.html">주차요금 계산기</a>에 시간을 넣으면 인스파이어·공항 장기주차·운서역을 한 번에 비교할 수 있습니다.</p></blockquote>
 <h2 id="sec-8">8. 차 없이 가기 — T2에서 30분마다 무료 셔틀</h2>
 <p>공항에서 오는 사람이라면 셔틀이 답입니다. 2026년 11월 1일부터 인천공항 제1·2터미널 노선이 <strong>30분 간격</strong>으로 늘었습니다.</p>
-<div class="table-wrap"><table><thead><tr><th>노선</th><th>운행 시간</th><th>리조트 메인로비 출발</th><th>공항 도착</th></tr></thead><tbody><tr><td>T2행</td><td>05:00~23:00</td><td>매시 00분·30분</td><td>T2 1층 8A에 20분·50분</td></tr><tr><td>T1행</td><td>08:15~22:15</td><td>매시 15분·45분</td><td>T1 1층 2C에 30분·00분</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>노선</th><th>운행 시간</th><th>리조트 메인로비 출발</th><th>공항 도착</th></tr></thead><tbody><tr><td data-label="노선">T2행</td><td data-label="운행 시간">05:00~23:00</td><td data-label="리조트 메인로비 출발">매시 00분·30분</td><td data-label="공항 도착">T2 1층 8A에 20분·50분</td></tr><tr><td data-label="노선">T1행</td><td data-label="운행 시간">08:15~22:15</td><td data-label="리조트 메인로비 출발">매시 15분·45분</td><td data-label="공항 도착">T1 1층 2C에 30분·00분</td></tr></tbody></table></div>
 <p>표의 공항 시각은 리조트를 출발한 셔틀이 공항에 도착하는 시각입니다. 공항에서 리조트로 오는 편도 같은 30분 간격으로 왕복 운행합니다.</p>
 <ul><li><strong>무료</strong>이고, 40인승 선착순입니다. 만차면 못 탑니다.</li><li>공연·이벤트가 있는 날은 오션타워 정류장을 건너뛰는 시간대가 공지됩니다. 2026년 12월 6일은 18:00~20:30 미정차였습니다.</li><li>홍대·명동 노선은 2026년 11월 1일부터 <strong>호텔 투숙객 전용</strong>으로 바뀌었습니다. 당일치기라면 이용할 수 없습니다.</li></ul>
 <p>T2에서 내려 8A 출구로 나가면 되고, 공항철도를 타고 왔다면 T2역에서 같은 곳으로 올라오면 됩니다. 공항철도 요금과 시간표는 <a href="2026-12-05-incheon-airport-t2-arex-timetable-guide.html">인천공항 T2 공항철도 시간표·직통열차 할인</a>에 정리해 두었습니다.</p>
@@ -229,17 +243,30 @@
 <h2 id="sec-12">출처</h2>
 <ul><li>인스파이어 엔터테인먼트 리조트, EAT &amp; DRINK 식당 목록(구역·타입): <a href="https://www.inspireresorts.com/ko/eat-and-drink">https://www.inspireresorts.com/ko/eat-and-drink</a></li><li>셰프스 키친(로툰다 2층, 뷔페 세션·가격, 와인·생맥주 무제한): <a href="https://www.inspireresorts.com/ko/eat-and-drink/signature-dining/chefs-kitchen">https://www.inspireresorts.com/ko/eat-and-drink/signature-dining/chefs-kitchen</a></li><li>마이클 조던 스테이크 하우스(시그니처 1층, 운영시간): <a href="https://www.inspireresorts.com/ko/eat-and-drink/signature-dining/mj-steak-house">https://www.inspireresorts.com/ko/eat-and-drink/signature-dining/mj-steak-house</a></li><li>브라세리 1783(시그니처 1층, 브레이크 타임·라이브 음악): <a href="https://www.inspireresorts.com/ko/eat-and-drink/signature-dining/brasserie-1783">https://www.inspireresorts.com/ko/eat-and-drink/signature-dining/brasserie-1783</a></li><li>영사헌(카지노 3층, 금~일 19:00~23:00): <a href="https://www.inspireresorts.com/ko/eat-and-drink/signature-dining/inspire-pavilion">https://www.inspireresorts.com/ko/eat-and-drink/signature-dining/inspire-pavilion</a></li><li>가든 팜 카페(시그니처 1층, 크리스마스 시즌 77,000원): <a href="https://www.inspireresorts.com/ko/eat-and-drink/casual-dining/garden-farm-cafe">https://www.inspireresorts.com/ko/eat-and-drink/casual-dining/garden-farm-cafe</a></li><li>홍반(오로라 2층, 딤섬 시간·브레이크): <a href="https://www.inspireresorts.com/ko/eat-and-drink/casual-dining/hong-pan">https://www.inspireresorts.com/ko/eat-and-drink/casual-dining/hong-pan</a></li><li>미나기(오로라 2층, 테판야끼 5개 타임): <a href="https://www.inspireresorts.com/ko/eat-and-drink/casual-dining/minagi">https://www.inspireresorts.com/ko/eat-and-drink/casual-dining/minagi</a></li><li>MJ23 스포츠 바 앤 그릴(오로라 2층, 런치·해피아워·디너 24:00): <a href="https://www.inspireresorts.com/en/eat-and-drink/BAR-%26-CAFE/mj23-sports-bar-grill">https://www.inspireresorts.com/en/eat-and-drink/BAR-%26-CAFE/mj23-sports-bar-grill</a></li><li>오로라 바(12:00~24:00, 토요일 라이브 콘서트): <a href="https://www.inspireresorts.com/en/eat-and-drink/BAR-%26-CAFE/aurora-bar">https://www.inspireresorts.com/en/eat-and-drink/BAR-%26-CAFE/aurora-bar</a></li><li>베이커스 키친(로툰다 2층, 07:00~21:00): <a href="https://www.inspireresorts.com/en/eat-and-drink/BAR-%26-CAFE/bakers-kitchen">https://www.inspireresorts.com/en/eat-and-drink/BAR-%26-CAFE/bakers-kitchen</a></li><li>호라이즌 라운지(메인로비 1층, 07:00~22:00, 하프 연주): <a href="https://www.inspireresorts.com/en/eat-and-drink/lounges/horizon-lounge">https://www.inspireresorts.com/en/eat-and-drink/lounges/horizon-lounge</a></li><li>오아시스 고메 빌리지(몰 1층, 브랜드별 운영시간): <a href="https://www.inspireresorts.com/ko/eat-and-drink/food-court/oasis-gourmet-village">https://www.inspireresorts.com/ko/eat-and-drink/food-court/oasis-gourmet-village</a></li><li>다이닝 시그니처 메뉴(북경오리 150,000원·델모니코 240,000원·빅 마이크 버거 27,000원 등): <a href="https://www.inspireresorts.com/ko/offers/detail/INSPIRE-dining-signature-menus">https://www.inspireresorts.com/ko/offers/detail/INSPIRE-dining-signature-menus</a></li><li>오시는 길(주차 요금·할인 기준·발렛·무료 셔틀 시간표): <a href="https://www.inspireresorts.com/ko/about-us/getting-here">https://www.inspireresorts.com/ko/about-us/getting-here</a></li><li>오로라(2층, 08:00~24:00, 익스프레스 매시 정각): <a href="https://www.inspireresorts.com/ko/entertainment/attraction-venue/aurora">https://www.inspireresorts.com/ko/entertainment/attraction-venue/aurora</a></li><li>로툰다(2층, 06:00~02:00, 원더 트리 06:30~22:30 매시 30분, 156개 LED 패널): <a href="https://www.inspireresorts.com/ko/entertainment/attraction-venue/rotunda">https://www.inspireresorts.com/ko/entertainment/attraction-venue/rotunda</a></li><li>아레나 소개(최대 15,000석·연면적 16,136㎡): <a href="https://www.inspireresorts.com/ko/entertainment/inspire-arena/inspire-arena">https://www.inspireresorts.com/ko/entertainment/inspire-arena/inspire-arena</a></li><li>르 스페이스 전시 안내(1층, 10:00~21:00, 성인 28,000원, 사전 등록 시 3시간 무료 주차): <a href="https://lespace.co.kr/ice-planet/">https://lespace.co.kr/ice-planet/</a></li><li>인스파이어 리조트 내부 직접 촬영(오로라·로툰다·아레나, 2023-12-24·2024-01-30)</li></ul>
 <p><strong>확인일: 2026년 12월 6일.</strong> 영업시간·가격·주차 기준은 인스파이어 엔터테인먼트 리조트 공식 홈페이지 게시 내용을 그대로 옮겼습니다. 시즌 메뉴와 행사에 따라 달라질 수 있습니다.</p>
-      </div>
-      <div class="post-foot">
-        <p class="post-foot-note">이 글은 2026년 12월 6일 (일) 기준으로 공개된 자료를 확인해 정리했습니다. 일정·영업시간은 사정으로 바뀔 수 있으니 방문 전에 확인하세요.</p>
-        <div class="post-tags"><span class="tag">#인스파이어식당</span><span class="tag">#인스파이어맛집</span><span class="tag">#인스파이어아레나식당</span><span class="tag">#오아시스고메빌리지</span><span class="tag">#셰프스키친</span><span class="tag">#인스파이어주차</span><span class="tag">#오로라쇼</span><span class="tag">#영종도맛집</span></div>
-      </div>
-      <aside class="related">
-        <h2 class="side-title">함께 읽으면 좋은 글</h2>
-        <ul><li><a href="../posts/2026-12-02-yeongjong-legal-tax-counseling-culture.html">영종구 무료 법률·세무상담 12월 16일, 도서관·청년내일기지 행사</a><span>2026년 12월 2일 (수) · 생활소식</span></li><li><a href="../posts/2026-12-08-incheon-airport-t2-duty-free-pickup-location.html">인천공항 T2 면세품 인도장, 3층이 아니라 2층입니다 — 274·225번 게이트 에스컬레이터 내려가는 길</a><span>2026년 12월 8일 (화) · 교통·공고</span></li><li><a href="../posts/2026-12-07-strong-wind-flight-cancellation-compensation.html">강풍 비행기 결항 보상, 항공사 0원일 때 돈 받는 3곳</a><span>2026년 12월 7일 (월) · 교통·공고</span></li><li><a href="../posts/2026-12-07-seoul-kpop-demon-hunters-photo-route.html">케이팝 데몬 헌터스 서울 성지, 인천공항에서 세계 1위 종로3가·남산까지 하루 코스</a><span>2026년 12월 7일 (월) · 문화·행사</span></li><li><a href="../posts/2026-12-07-incheon-airport-coat-storage-fee.html">인천공항 외투보관 T1·T2 3박4일 1만원, KE 탑승권이면 0원</a><span>2026년 12월 7일 (월) · 교통·공고</span></li></ul>
+        </div>
+        <div class="post-foot">
+          <p class="post-foot-note">이 글은 2026년 12월 6일 (일) 기준으로 공개된 자료를 확인해 정리했습니다. 일정·영업시간은 사정으로 바뀔 수 있으니 방문 전에 확인하세요.</p>
+          <div class="post-tags"><span class="tag">#인스파이어식당</span><span class="tag">#인스파이어맛집</span><span class="tag">#인스파이어아레나식당</span><span class="tag">#오아시스고메빌리지</span><span class="tag">#셰프스키친</span><span class="tag">#인스파이어주차</span><span class="tag">#오로라쇼</span><span class="tag">#영종도맛집</span></div>
+        </div>
+        <aside class="related">
+          <h2 class="side-title">함께 읽으면 좋은 글</h2>
+          <ul><li><a href="../posts/2026-12-02-yeongjong-legal-tax-counseling-culture.html">영종구 무료 법률·세무상담 12월 16일, 도서관·청년내일기지 행사</a><span>2026년 12월 2일 (수) · 생활소식</span></li><li><a href="../posts/2026-12-08-incheon-airport-t2-duty-free-pickup-location.html">인천공항 T2 면세품 인도장, 3층이 아니라 2층입니다 — 274·225번 게이트 에스컬레이터 내려가는 길</a><span>2026년 12월 8일 (화) · 교통·공고</span></li><li><a href="../posts/2026-12-07-strong-wind-flight-cancellation-compensation.html">강풍 비행기 결항 보상, 항공사 0원일 때 돈 받는 3곳</a><span>2026년 12월 7일 (월) · 교통·공고</span></li><li><a href="../posts/2026-12-07-seoul-kpop-demon-hunters-photo-route.html">케이팝 데몬 헌터스 서울 성지, 인천공항에서 세계 1위 종로3가·남산까지 하루 코스</a><span>2026년 12월 7일 (월) · 문화·행사</span></li></ul>
+        </aside>
+        <nav class="prev-next" aria-label="이전·다음 글"><a class="pn-prev" href="../posts/2026-12-06-unnam-dong-daiso-travel-essentials.html"><span>최신 글</span>출국 전 인천공항 다이소, TSA 자물쇠 2,000원에 끝내는 준비물 20</a><a class="pn-next" href="../posts/2026-12-06-goodwill-yeongjong-store-guide.html"><span>이전 글</span>영종도 굿윌스토어 영업시간 10:30~19:30 주차·기부 총정리</a></nav>
+      </article>
+      <aside class="post-rail">
+        <nav class="toc" data-toc aria-label="글 목차">
+          <p class="toc-h">이 글에서</p>
+          <ol><li><a href="#sec-1">1. 세 구역만 알면 길을 잃지 않습니다</a></li><li><a href="#sec-2">2. 13곳 위치·영업시간 한 표</a></li><li><a href="#sec-3">3. 공연 전 1시간, 어디로 가야 하나</a></li><li><a href="#sec-4">4. 실제 메뉴 가격 — 1인 얼마 잡아야 하나</a></li><li><a href="#sec-5">5. 브레이크 타임 15~17시, 이 시간에 가면 문이 닫혀 있습니다</a></li><li><a href="#sec-6">6. 예약이 필요한 곳, 필요 없는 곳</a></li><li><a href="#sec-7">7. 주차 48,000원 vs 0원 — 갈리는 기준은 딱 하나</a></li><li><a href="#sec-8">8. 차 없이 가기 — T2에서 30분마다 무료 셔틀</a></li><li><a href="#sec-9">9. 오로라 쇼는 매시 정각, 로툰다는 매시 30분</a></li><li><a href="#sec-10">10. 정리 — 오늘 결정할 세 가지</a></li><li class="toc-sub"><a href="#sec-11">함께 보면 좋은 글</a></li><li><a href="#sec-12">출처</a></li></ol>
+        </nav>
+        <div class="rail-cta">
+          <h4>주차요금, 미리 계산해 두세요</h4>
+          <p>출차 시각만 넣으면 인천공항·운서역 요금과 감면액이 바로 나옵니다.</p>
+          <a class="btn-pri" href="../parking-calculator.html">주차요금 계산하기</a>
+          <a class="rail-link" href="../deadline.html">마감 캘린더 보기 →</a>
+        </div>
       </aside>
-      <nav class="prev-next" aria-label="이전·다음 글"><a class="pn-prev" href="../posts/2026-12-06-unnam-dong-daiso-travel-essentials.html"><span>최신 글</span>출국 전 인천공항 다이소, TSA 자물쇠 2,000원에 끝내는 준비물 20</a><a class="pn-next" href="../posts/2026-12-06-goodwill-yeongjong-store-guide.html"><span>이전 글</span>영종도 굿윌스토어 영업시간 10:30~19:30 주차·기부 총정리</a></nav>
-    </article>
+    </div>
   </div>
   </main>
 
@@ -395,6 +422,34 @@
         }
       });
     });
+
+    // 글 상세 목차: 모바일 접기/펴기 + 읽는 위치 표시
+    document.querySelectorAll('[data-toc-toggle]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var box = document.getElementById(btn.getAttribute('aria-controls'));
+        if (!box) { return; }
+        var open = box.hasAttribute('hidden');
+        if (open) { box.removeAttribute('hidden'); } else { box.setAttribute('hidden', ''); }
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    });
+
+    var tocLinks = Array.prototype.slice.call(document.querySelectorAll('[data-toc] a[href^="#"]'));
+    var headings = tocLinks.map(function (a) {
+      return document.getElementById(a.getAttribute('href').slice(1));
+    });
+    if (tocLinks.length && 'IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) { return; }
+          var id = entry.target.id;
+          tocLinks.forEach(function (a) {
+            a.classList.toggle('on', a.getAttribute('href') === '#' + id);
+          });
+        });
+      }, { rootMargin: '-96px 0px -70% 0px', threshold: 0 });
+      headings.forEach(function (h) { if (h) { io.observe(h); } });
+    }
   })();
   </script>
 </body>
