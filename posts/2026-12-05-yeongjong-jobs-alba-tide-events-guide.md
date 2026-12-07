@@ -254,6 +254,7 @@ image: "/static/assets/images/2026-12-05-hanagae-mudflat.jpg"
 
 ### 함께 보면 좋은 글
 
+- [실미도 바닷길·영종 물때 계산기](../tide-calculator.html) — 12월 10일 물때와 실미도 통행 시간을 시각으로 확인
 - [영종도·무의도 겨울 바다낚시 실전 가이드](2026-12-02-yeongjong-winter-sea-fishing-guide.html) — 물때·금어기·주차·안전을 한 번에
 - [영종도·소무의도 해루질 실전 가이드](2026-12-02-yeongjong-haerugil-fishing-guide.html) — 장비 목록과 갯벌 진입 요령
 - [인천공항 주차요금·예약주차·무료 셔틀 총정리](2026-12-02-incheon-airport-parking-guide.html) — 공항 근무지 출퇴근 주차비 아끼는 법

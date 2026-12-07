@@ -960,17 +960,29 @@ def nav_html(rel: str, active: str, lang: str = "ko") -> str:
 
 
 def header_tools_html(rel: str, root: str = "", lang: str = "ko") -> str:
-    """머리말 오른쪽 도구: 검색·주차 계산기 (알약 버튼 + 아이콘)."""
+    """머리말 오른쪽 도구: 검색·주차 계산기·물때 계산기 (알약 버튼 + 아이콘)."""
     if lang == "ko":
-        search, calc = "검색", "주차 계산기"
+        search, calc, tide = "검색", "주차 계산기", "물때 계산기"
     else:
-        search, calc = "Search", "Parking fee"
+        search, calc, tide = "Search", "Parking fee", "Tide calculator"
+    tide_link = (
+        f'<a class="tool-btn tool-btn-tide" href="{root}tide-calculator.html">'
+        '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+        'stroke-width="1.9" stroke-linecap="round" aria-hidden="true">'
+        '<path d="M2.5 8.5c2.4-2 4.4-2 6.5 0s4.1 2 6.5 0 4.4-2 6 0"/>'
+        '<path d="M2.5 13c2.4-2 4.4-2 6.5 0s4.1 2 6.5 0 4.4-2 6 0"/>'
+        '<path d="M2.5 17.5c2.4-2 4.4-2 6.5 0s4.1 2 6.5 0 4.4-2 6 0"/></svg>'
+        f'<span>{tide}</span></a>'
+        if lang == "ko"
+        else ""
+    )
     return (
         f'<a class="tool-btn" href="{rel}search.html">'
         '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
         'stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.6"/>'
         f'<path d="M16 16l4.6 4.6"/></svg><span>{search}</span></a>'
-        f'<a class="tool-btn tool-btn-calc" href="{root}parking-calculator.html">'
+        + tide_link
+        + f'<a class="tool-btn tool-btn-calc" href="{root}parking-calculator.html">'
         '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
         'stroke-width="1.9" stroke-linecap="round" aria-hidden="true">'
         '<rect x="4.5" y="2.8" width="15" height="18.4" rx="2.4"/>'
@@ -989,6 +1001,7 @@ def footer_cols_html(rel: str, root: str = "", lang: str = "ko") -> str:
         heads = ("카테고리", "바로가기", "영종인포")
         quick = [
             ("parking-calculator.html", "주차 계산기"),
+            ("tide-calculator.html", "물때 계산기"),
             ("routine.html", "매일 돈 버는 루틴"),
             ("deadline.html", "마감 캘린더"),
             ("search.html", "검색"),
@@ -1015,7 +1028,7 @@ def footer_cols_html(rel: str, root: str = "", lang: str = "ko") -> str:
         ]
     def link(href: str, text: str) -> str:
         # 한국어 루트에만 있는 특수 페이지와 한국어 홈은 root 로 찾아간다.
-        if href in ("parking-calculator.html", "routine.html", "index.html"):
+        if href in ("parking-calculator.html", "tide-calculator.html", "routine.html", "index.html"):
             return f'<li><a href="{root}{href}">{text}</a></li>'
         return f'<li><a href="{rel}{href}">{text}</a></li>'
 
@@ -1698,8 +1711,9 @@ def tiles_html(posts: list[dict], rel: str, root: str, lang: str = "ko") -> str:
         title, sub = "자주 찾는 것", "동네 이름이나 궁금한 것부터 바로 들어가세요"
         rows = [
             (f"{root}parking-calculator.html", "주차 계산기", "출차 시각만 넣으면"),
+            (f"{root}tide-calculator.html", "실미도 바닷길", "지금 건널 수 있나"),
             (f"{rel}deadline.html", "마감 캘린더", "신청 기한 모아보기"),
-            (post_href("haerugil"), "소무의도 물때", "간조·금어기 한눈에"),
+            (post_href("haerugil"), "소무의도 해루질", "물때·금어기 한눈에"),
             (post_href("daiso"), "다이소 준비물", "TSA 자물쇠 2,000원"),
             (post_href("coat-storage"), "외투보관", "T1·T2 요금 비교"),
             (post_href("arex-timetable"), "공항철도", "T2 시간표와 할인"),
@@ -1765,14 +1779,17 @@ def toc_mobile_html(toc: list[tuple[int, str, str]], lang: str = "ko") -> str:
 
 def tool_cards_html(posts: list[dict], rel: str, root: str, lang: str = "ko") -> str:
     """계산기·물때·루틴 바로가기 (Airbnb 소프트 카드 3장)."""
-    tide_post = next((p for p in posts if "haerugil" in p["slug"]), None)
-    tide_href = f"{rel}posts/{tide_post['slug']}.html" if tide_post else f"{rel}deadline.html"
+    tide_href = (
+        f"{root}tide-calculator.html"
+        if lang == "ko"
+        else f"{rel}posts/2026-12-02-yeongjong-haerugil-fishing-guide.html"
+    )
     if lang == "ko":
         title = "바로 쓰는 도구"
         sub = "글을 읽지 않아도 바로 쓸 수 있는 세 가지"
         items = [
             ("calc", "주차요금 계산기", "출차 시각만 넣으면 인천공항·운서역 요금이 나옵니다", "계산하기", f"{root}parking-calculator.html"),
-            ("tide", "소무의도 물때", "간조·조위·금어기를 한 화면에서 확인합니다", "확인하기", tide_href),
+            ("tide", "실미도 바닷길·물때", "지금 건널 수 있는지, 소무의도 간조는 언제인지", "확인하기", tide_href),
             ("coin", "매일 돈 버는 루틴", "네이버페이·출석체크를 하루 5분으로 끝냅니다", "루틴 보기", f"{root}routine.html"),
         ]
     else:
@@ -1854,10 +1871,15 @@ def topbar_html(posts: list[dict], rel: str, lang: str = "ko") -> str:
             f'<b>{headline}</b><span class="tb-item">'
             f'<a href="{rel}deadline.html">{fallback}</a></span>'
         )
-    tide_post = next((p for p in posts if "haerugil" in p["slug"]), None)
-    tide_href = f"{rel}posts/{tide_post['slug']}.html" if tide_post else f"{rel}deadline.html"
-    tide_label = "오늘" if lang == "ko" else "Today"
-    tide_default = "물때 보기" if lang == "ko" else "Tide chart"
+    if lang == "ko":
+        tide_href = f"{rel}tide-calculator.html"
+        tide_label = "오늘"
+        tide_default = "물때·바닷길"
+    else:
+        tide_post = next((p for p in posts if "haerugil" in p["slug"]), None)
+        tide_href = f"{rel}posts/{tide_post['slug']}.html" if tide_post else f"{rel}deadline.html"
+        tide_label = "Today"
+        tide_default = "Tide chart"
     return f"""  <div class="topbar">
     <div class="wrap topbar-inner">
       <span class="tb-date" data-today>—</span>
@@ -1879,12 +1901,15 @@ def topbar_html(posts: list[dict], rel: str, lang: str = "ko") -> str:
 
 def quickband_html(posts: list[dict], rel: str, root: str, lang: str = "ko") -> str:
     """계산기·물때·루틴 퀵배너 (히어로 아래)."""
-    tide_post = next((p for p in posts if "haerugil" in p["slug"]), None)
-    tide_href = f"{rel}posts/{tide_post['slug']}.html" if tide_post else f"{rel}deadline.html"
+    tide_href = (
+        f"{root}tide-calculator.html"
+        if lang == "ko"
+        else f"{rel}posts/2026-12-02-yeongjong-haerugil-fishing-guide.html"
+    )
     if lang == "ko":
         items = [
             ("🧮", "주차 계산기", "출차 시각을 넣으면 요금이 나옵니다", "계산", f"{root}parking-calculator.html"),
-            ("🌊", "소무의도 물때", "간조·조위·금어기 한눈에", "확인", tide_href),
+            ("🌊", "실미도 바닷길", "지금 건널 수 있는지 바로 확인", "확인", tide_href),
             ("💸", "돈 버는 루틴", "네이버페이·출석체크 하루 5분", "5분", f"{root}routine.html"),
         ]
     else:
@@ -2661,7 +2686,44 @@ def build_search_index(posts: list[dict]) -> str:
                 "l": post["lang"],
             }
         )
+    # 글은 아니지만 매일 찾는 도구 페이지도 검색에 걸리게 한다.
+    for title, path, summary, tags in SEARCH_TOOLS:
+        rows.append(
+            {
+                "t": title,
+                "s": summary,
+                "p": path,
+                "g": tags,
+                "c": ["도구"],
+                "d": TOOL_INDEX_DATE,
+                "l": "ko",
+            }
+        )
     return json.dumps(rows, ensure_ascii=False)
+
+
+# 검색 인덱스에 넣는 도구 페이지 (제목, 경로, 요약, 태그)
+SEARCH_TOOLS = [
+    (
+        "실미도 바닷길·영종 물때 계산기",
+        "tide-calculator.html",
+        "실미도 바닷길 통행 가능 시간과 소무의도·잠진도 만조·간조, 물때, 해루질 추천 시간, 금어기를 확인합니다.",
+        ["실미도", "물때", "바닷길", "소무의도", "잠진도", "해루질", "간조", "만조", "금어기"],
+    ),
+    (
+        "인천공항·운서역 주차요금 계산기",
+        "parking-calculator.html",
+        "출국·귀국 시각을 넣으면 인천공항 단기·장기·예약주차와 운서역 공영주차장 요금을 비교합니다.",
+        ["주차", "주차요금", "인천공항", "운서역", "감면"],
+    ),
+    (
+        "매일 돈 버는 루틴",
+        "routine.html",
+        "네이버페이·출석체크처럼 하루 5분으로 챙기는 포인트 루틴입니다.",
+        ["포인트", "출석체크", "루틴"],
+    ),
+]
+TOOL_INDEX_DATE = "2026-12-08"
 
 
 # 생성형 AI 검색·답변 크롤러. robots.txt 에 이름을 적어 두면
@@ -2725,6 +2787,7 @@ LLMS_FEATURED = [
     "2026-12-02-yeongjong-night-weekend-clinic-pharmacy",
 ]
 LLMS_UTILITIES = [
+    ("실미도 바닷길·영종 물때 계산기", "tide-calculator.html", "실미도 바다갈라짐 예보와 소무의도·잠진도 만조·간조, 물때, 해루질 추천 시간과 금어기를 한 화면에서 확인합니다."),
     ("주차요금 계산기", "parking-calculator.html", "입차·출차 시각을 넣으면 인천공항·영종구 주차 요금과 할인 적용액을 계산합니다."),
     ("마감 캘린더", "deadline.html", "영종구·인천의 신청 마감과 행사 종료일을 날짜순으로 모았습니다."),
     ("통합검색", "search.html", "제목·요약·태그로 사이트 전체 글을 찾습니다."),
@@ -2877,6 +2940,7 @@ def build_sitemap(
     entries.append(("en/deadline.html", latest_en, "daily", "0.7", deadline_alts))
     entries.append(("routine.html", latest_ko, "daily", "0.6", []))
     entries.append(("parking-calculator.html", latest_ko, "monthly", "0.8", []))
+    entries.append(("tide-calculator.html", latest_ko, "daily", "0.9", []))
     search_alts = sitemap_alternates("search.html", "en/search.html")
     entries.append(("search.html", latest_ko, "monthly", "0.4", search_alts))
     entries.append(("en/search.html", latest_en, "monthly", "0.4", search_alts))
@@ -3069,7 +3133,8 @@ def verify_output() -> tuple[int, list[str]]:
         "index.html", "about.html", "privacy.html", "contact.html",
         "robots.txt", "llms.txt", "sitemap.xml", "ads.txt", "feed.xml", "rss.xml",
         "deadline.html", "search.html", "search-index.json", "routine.html",
-        "parking-calculator.html",
+        "parking-calculator.html", "tide-calculator.html",
+        "static/data/tide-202612.json",
         "static/og/v2/default.png", "static/og/v2/logo.png",
         "favicon.ico", "favicon.svg", "apple-touch-icon.png", "icon-512.png",
         "en/index.html", "en/about.html", "en/privacy.html", "en/contact.html",
@@ -3158,6 +3223,9 @@ def build() -> tuple[int, int, int, int]:
     )
     (OUT / "parking-calculator.html").write_text(
         (SPECIAL / "parking-calculator.html").read_text(encoding="utf-8"), encoding="utf-8"
+    )
+    (OUT / "tide-calculator.html").write_text(
+        (SPECIAL / "tide-calculator.html").read_text(encoding="utf-8"), encoding="utf-8"
     )
     (OUT / "search.html").write_text(build_search("ko"), encoding="utf-8")
     (OUT / "search-index.json").write_text(

@@ -348,6 +348,13 @@ button {
   background: var(--surface-soft);
 }
 
+/* 물때 계산기: 좁은 화면에서는 숨긴다(홈 카드·바닥글로 닿는다). */
+@media (max-width: 640px) {
+  .tool-btn-tide {
+    display: none;
+  }
+}
+
 .lang-switch {
   display: inline-flex;
   align-items: center;
@@ -2970,7 +2977,8 @@ body.lang-en .tiles {
     padding: 0 16px;
   }
 
-  .tool-btn-calc {
+  .tool-btn-calc,
+  .tool-btn-tide {
     display: none;
   }
 

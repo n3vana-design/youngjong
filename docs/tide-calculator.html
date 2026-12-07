@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>실미도 바닷길·영종 물때 계산기 — 소무의도 간조·금어기 (2026년 12월) · 영종인포</title>
+<meta name="description" content="실미도 바닷길이 지금 열렸는지 3초 만에 확인합니다. 국립해양조사원 공식 예보로 통행 가능 시간·안전 복귀 마감·다음 열림 시각을 알려 주고, 소무의도·잠진도 만조·간조와 물때, 해루질 추천 시간과 12월 금어기까지 함께 봅니다.">
+<link rel="canonical" href="https://yeongjonginfo.com/tide-calculator.html">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/static/icon-512.png" sizes="512x512" type="image/png">
+<link rel="apple-touch-icon" sizes="180x180" href="/static/apple-touch-icon.png">
+<meta name="theme-color" content="#008254">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="naver-site-verification" content="af2b5a1df4f8321b1610701a13f3517334f77b49" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2269115436552694" crossorigin="anonymous"></script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="영종인포">
+<meta property="og:title" content="실미도 바닷길·영종 물때 계산기 · 영종인포">
+<meta property="og:description" content="날짜와 시각만 넣으면 실미도 바닷길 통행 가능 여부와 안전 복귀 마감, 소무의도 간조·물때·금어기가 바로 나옵니다.">
+<meta property="og:url" content="https://yeongjonginfo.com/tide-calculator.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://yeongjonginfo.com/static/og/v2/default.png">
+<meta property="og:image:alt" content="영종인포 실미도 바닷길·영종 물때 계산기">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="실미도 바닷길·영종 물때 계산기 · 영종인포">
+<meta name="twitter:description" content="지금 실미도로 건널 수 있는지, 물은 언제 빠지는지 한 화면에서 확인하세요.">
+<meta name="twitter:image" content="https://yeongjonginfo.com/static/og/v2/default.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"실미도 바닷길·영종 물때 계산기","url":"https://yeongjonginfo.com/tide-calculator.html","description":"국립해양조사원 공식 예보로 실미도 바닷길 통행 가능 시간과 소무의도·잠진도 물때, 해루질 추천 시간, 금어기를 확인하는 무료 계산기","applicationCategory":"UtilityApplication","operatingSystem":"모든 웹 브라우저","inLanguage":"ko","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isPartOf":{"@type":"WebSite","name":"영종인포","url":"https://yeongjonginfo.com/"},"dateModified":"2026-12-08","about":[{"@type":"Place","name":"실미도","address":{"@type":"PostalAddress","addressLocality":"인천광역시 중구 무의동","addressCountry":"KR"}},{"@type":"Place","name":"소무의도","address":{"@type":"PostalAddress","addressLocality":"인천광역시 중구 무의동","addressCountry":"KR"}}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"실미도 바닷길은 언제 열리나요?","acceptedAnswer":{"@type":"Answer","text":"실미도 바닷길은 하루에 두 번, 물이 빠진 시간에 열립니다. 열리는 시각은 날마다 약 30분~1시간씩 늦어지기 때문에 국립해양조사원 바다갈라짐 예보에서 그날 날짜로 확인해야 합니다. 이 계산기는 그 예보 값을 그대로 넣어 열림·닫힘 시각과 안전 복귀 마감을 보여 줍니다."}},{"@type":"Question","name":"실미도 물때표는 어디서 보나요?","acceptedAnswer":{"@type":"Answer","text":"국립해양조사원 누리집의 '바다갈라짐 예보'에서 실미도를 고르면 한 달치 통행 가능 시간이 나옵니다. 영종인포는 같은 자료를 2026년 12월과 2027년 1월로 정리해 이 페이지 아래 표에 그대로 옮겨 두었습니다."}},{"@type":"Question","name":"실미도 바닷길 시간, 몇 분 전에 나와야 하나요?","acceptedAnswer":{"@type":"Answer","text":"공식 예보의 닫힘 시각 1시간 전을 안전 복귀 마감으로 계산합니다. 물이 들어오기 시작하면 갯골부터 빠르게 차오르기 때문에, 닫힘 시각에 맞춰 움직이면 이미 발이 잠기는 구간이 생깁니다. 최소 30분, 가능하면 1시간의 여유를 두세요."}},{"@type":"Question","name":"영종도 물때 계산기는 어떻게 쓰나요?","acceptedAnswer":{"@type":"Answer","text":"날짜와 방문 시각을 넣으면 소무의도·잠진도의 만조와 간조, 조위(cm), 그날의 물때 이름이 나옵니다. 해루질은 간조 2시간 전에 들어가 간조 직후 나오는 일정이 안전합니다. 12월에는 도다리와 쥐노래미가 금어기입니다."}},{"@type":"Question","name":"소무의도 물때와 인천 물때가 다른가요?","acceptedAnswer":{"@type":"Answer","text":"조금 다릅니다. 소무의도 예보지점은 인천(연안부두) 지점보다 만조·간조가 몇 분 빠르고 조위도 조금 낮게 나옵니다. 소무의도나 실미도로 나갈 때는 인천 값이 아니라 소무의도 지점 값을 기준으로 보세요."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://yeongjonginfo.com/"},{"@type":"ListItem","position":2,"name":"실미도 바닷길·영종 물때 계산기","item":"https://yeongjonginfo.com/tide-calculator.html"}]}]}</script>
+<style>
+  :root{
+    --bg:#eef1f4;
+    --card:#ffffff;
+    --card2:#f6f8f9;
+    --text:#13181b;
+    --sub:#5b6672;
+    --line:rgba(19,24,27,.09);
+    --accent:#008254;
+    --accent-ink:#ffffff;
+    --accent-soft:rgba(0,130,84,.1);
+    --mint:#effcf8;
+    --mint-line:#b7ecda;
+    --ok:#0f7a4d;
+    --ok-soft:rgba(15,122,77,.12);
+    --warn:#b06a1f;
+    --warn-soft:rgba(176,106,31,.14);
+    --stop:#c0392b;
+    --stop-soft:rgba(192,57,43,.12);
+    --shadow:0 1px 2px rgba(16,24,32,.05),0 10px 26px -16px rgba(16,24,32,.28);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0c1012;
+      --card:#161c20;
+      --card2:#1b2328;
+      --text:#e9eef1;
+      --sub:#9aa7b1;
+      --line:rgba(233,238,241,.1);
+      --accent:#37d29c;
+      --accent-ink:#052018;
+      --accent-soft:rgba(55,210,156,.14);
+      --mint:#11221c;
+      --mint-line:#1f4a3c;
+      --ok:#37d29c;
+      --ok-soft:rgba(55,210,156,.16);
+      --warn:#f0b64b;
+      --warn-soft:rgba(240,182,75,.16);
+      --stop:#ff8b7a;
+      --stop-soft:rgba(255,139,122,.16);
+      --shadow:0 1px 2px rgba(0,0,0,.45),0 12px 30px -20px rgba(0,0,0,.9);
+    }
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;background:var(--bg);color:var(--text);
+    font-family:Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    font-size:15px;line-height:1.5;letter-spacing:-.01em;
+    padding:14px 13px calc(30px + env(safe-area-inset-bottom));
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:980px;margin:0 auto;}
+  h1,h2,h3,h4,p,ul,ol,dl,dd,dt,figure{margin:0;padding:0;}
+  ul,ol{list-style:none;}
+  a{color:inherit;text-decoration:none;}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);}
+  .cols{display:grid;gap:13px;}
+  @media (min-width:820px){
+    body{padding:22px 22px calc(36px + env(safe-area-inset-bottom));font-size:15.5px;}
+    .cols{grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:16px;align-items:start;}
+    .card{border-radius:20px;}
+  }
+
+  /* 상단 */
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:9px;padding:2px 3px 0;}
+  .brand{display:inline-flex;align-items:center;gap:9px;min-width:0;}
+  .brand-mark{flex:0 0 auto;width:34px;height:34px;border-radius:10px;background:#090b0e;color:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;letter-spacing:-.04em;
+    box-shadow:inset 0 0 0 1.5px rgba(20,184,166,.6);}
+  .brand-text{display:flex;flex-direction:column;min-width:0;line-height:1.2;}
+  .brand-text strong{font-size:15px;font-weight:800;letter-spacing:-.02em;}
+  .brand-text small{font-size:10.5px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .topnav{display:flex;align-items:center;gap:6px;flex:0 0 auto;}
+  .topnav a{font-size:12.5px;font-weight:700;color:var(--sub);padding:7px 10px;border-radius:999px;
+    border:1px solid var(--line);min-height:34px;display:inline-flex;align-items:center;}
+  .topnav a:active{transform:scale(.97);}
+  .crumb{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;color:var(--sub);margin:0 3px 11px;}
+  .crumb a{color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:2px;}
+  .crumb .sep{opacity:.55;}
+  .crumb [aria-current]{color:var(--text);font-weight:700;}
+
+  /* 요약 */
+  .summary{padding:18px 16px 16px;margin-bottom:13px;}
+  @media (min-width:820px){ .summary{padding:24px 26px 22px;} }
+  .kicker{font-size:12.5px;font-weight:800;color:var(--accent);letter-spacing:.02em;}
+  h1{font-size:26px;line-height:1.25;letter-spacing:-.035em;font-weight:900;margin-top:7px;}
+  @media (min-width:820px){ h1{font-size:34px;} }
+  .lead{font-size:14px;color:var(--sub);margin-top:9px;line-height:1.62;}
+  @media (min-width:820px){ .lead{font-size:15px;} }
+  .head-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;}
+  .head-chips span{font-size:11.5px;font-weight:700;color:var(--accent);background:var(--accent-soft);
+    border:1px solid var(--mint-line);border-radius:999px;padding:5px 10px;}
+
+  .sec{padding:16px;}
+  @media (min-width:820px){ .sec{padding:20px;} }
+  .sec h2{font-size:15.5px;font-weight:800;letter-spacing:-.025em;display:flex;align-items:center;gap:8px;}
+  .sec h2 .num{flex:0 0 auto;width:22px;height:22px;border-radius:7px;background:var(--accent);color:var(--accent-ink);
+    display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;letter-spacing:0;}
+  .sec-note{font-size:12px;color:var(--sub);line-height:1.65;margin-top:9px;}
+  .field-label{font-size:12.5px;font-weight:800;color:var(--sub);letter-spacing:.01em;}
+
+  /* 입력 */
+  .quick{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-top:11px;}
+  .quick button{
+    min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--text);
+    font-size:13px;font-weight:800;letter-spacing:-.02em;cursor:pointer;padding:8px 4px;line-height:1.25;
+  }
+  .quick button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);}
+  .quick button:active{transform:scale(.985);}
+  .dt-grid{display:grid;gap:9px;margin-top:10px;}
+  @media (min-width:520px){ .dt-grid{grid-template-columns:1fr 1fr;} }
+  .dt-box{background:var(--card2);border:1px solid var(--line);border-radius:13px;padding:10px 12px;}
+  .dt-box label{display:block;font-size:11.5px;font-weight:800;color:var(--sub);margin-bottom:4px;}
+  .dt-box input{
+    width:100%;border:0;background:transparent;color:var(--text);font:inherit;font-size:16px;font-weight:800;
+    letter-spacing:-.02em;padding:2px 0;min-height:30px;
+  }
+  .dt-box input:focus{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px;}
+
+  .seg{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px;}
+  .seg-btn{min-height:50px;border-radius:13px;border:1px solid var(--line);background:var(--card2);color:var(--text);
+    text-align:left;padding:9px 11px;cursor:pointer;display:flex;flex-direction:column;gap:2px;}
+  .seg-btn[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent);}
+  .seg-name{font-size:13.5px;font-weight:800;letter-spacing:-.02em;}
+  .seg-sub{font-size:11px;color:var(--sub);}
+
+  .nowline{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;
+    background:var(--mint);border:1px solid var(--mint-line);border-radius:13px;padding:11px 12px;font-size:12.5px;}
+  .nowline b{font-size:14px;font-weight:900;letter-spacing:-.02em;}
+  .nowline button{flex:0 0 auto;border:1px solid var(--accent);background:var(--card);color:var(--accent);
+    font-size:11.5px;font-weight:800;border-radius:999px;padding:7px 11px;min-height:34px;cursor:pointer;}
+
+  /* 결과 */
+  .result{padding:16px;}
+  @media (min-width:820px){ .result{padding:20px;} }
+  .verdict{display:flex;align-items:center;gap:9px;font-size:12.5px;font-weight:800;color:var(--sub);}
+  .dot{width:10px;height:10px;border-radius:50%;background:var(--sub);}
+  .result.is-open .dot{background:var(--ok);}
+  .result.is-soon .dot{background:var(--warn);}
+  .result.is-stop .dot{background:var(--stop);}
+  .verdict-badge{margin-left:auto;font-size:11.5px;font-weight:900;border-radius:999px;padding:5px 11px;
+    background:var(--card2);border:1px solid var(--line);color:var(--sub);}
+  .result.is-open .verdict-badge{background:var(--ok-soft);border-color:transparent;color:var(--ok);}
+  .result.is-soon .verdict-badge{background:var(--warn-soft);border-color:transparent;color:var(--warn);}
+  .result.is-stop .verdict-badge{background:var(--stop-soft);border-color:transparent;color:var(--stop);}
+  .verdict-h{font-size:22px;font-weight:900;letter-spacing:-.035em;line-height:1.28;margin-top:9px;}
+  @media (min-width:820px){ .verdict-h{font-size:25px;} }
+  .verdict-sub{font-size:13px;color:var(--sub);margin-top:6px;line-height:1.6;}
+  .bigtime{font-variant-numeric:tabular-nums;}
+
+  .res-rows{display:grid;gap:8px;margin-top:14px;}
+  .res-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+    background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;}
+  .res-row dt{font-size:12px;font-weight:700;color:var(--sub);}
+  .res-row dd{font-size:14px;font-weight:800;letter-spacing:-.02em;text-align:right;}
+  .res-row dd small{font-size:11.5px;font-weight:700;color:var(--sub);margin-left:4px;}
+  .res-row.hot{background:var(--mint);border-color:var(--mint-line);}
+  .res-row.hot dd{color:var(--accent);}
+
+  .alert{display:flex;gap:9px;border-radius:12px;padding:11px 12px;font-size:12.5px;line-height:1.6;margin-top:10px;}
+  .alert b{font-weight:900;}
+  .alert.night{background:var(--warn-soft);color:var(--warn);}
+  .alert.stop{background:var(--stop-soft);color:var(--stop);}
+  .alert.info{background:var(--accent-soft);color:var(--accent);}
+  .alert .ico{flex:0 0 auto;}
+
+  .windows{display:grid;gap:7px;margin-top:12px;}
+  .win{display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:12px;padding:9px 11px;
+    background:var(--card);font-size:12.5px;}
+  .win.is-now{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:var(--mint);}
+  .win .tag{flex:0 0 auto;font-size:10.5px;font-weight:900;border-radius:6px;padding:3px 6px;background:var(--card2);color:var(--sub);}
+  .win.is-now .tag{background:var(--accent);color:var(--accent-ink);}
+  .win .t{font-weight:900;font-size:13.5px;font-variant-numeric:tabular-nums;letter-spacing:-.02em;}
+  .win .m{margin-left:auto;color:var(--sub);font-size:11.5px;font-weight:700;}
+
+  /* 해루질 */
+  .tide-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+  .mool{font-size:12px;font-weight:900;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:4px 9px;}
+  .tide-list{display:grid;gap:6px;margin-top:11px;}
+  .tide-row{display:flex;align-items:center;gap:8px;font-size:12.5px;border:1px solid var(--line);border-radius:11px;
+    padding:8px 10px;background:var(--card2);}
+  .tide-row .kind{flex:0 0 auto;width:40px;font-size:11px;font-weight:900;color:var(--sub);}
+  .tide-row .clock{font-weight:900;font-size:13.5px;font-variant-numeric:tabular-nums;}
+  .tide-row .cm{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:800;font-size:12.5px;}
+  .tide-row .when{font-size:11px;font-weight:800;color:var(--sub);}
+  .tide-row.low .kind{color:#1668a8;}
+  .tide-row.high .kind{color:var(--accent);}
+  .rec{margin-top:11px;background:var(--mint);border:1px solid var(--mint-line);border-radius:13px;padding:12px;}
+  .rec p{font-size:12.5px;color:var(--sub);line-height:1.6;}
+  .rec b{font-size:15px;font-weight:900;color:var(--text);letter-spacing:-.02em;font-variant-numeric:tabular-nums;}
+
+  /* 표 */
+  .month-nav{display:flex;gap:7px;margin-top:11px;}
+  .month-nav button{flex:1;min-height:42px;border-radius:11px;border:1px solid var(--line);background:var(--card2);
+    color:var(--text);font-size:12.5px;font-weight:800;cursor:pointer;}
+  .month-nav button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);}
+  .tbl-wrap{overflow-x:auto;margin-top:11px;-webkit-overflow-scrolling:touch;}
+  table{border-collapse:collapse;width:100%;font-size:12px;min-width:560px;}
+  th,td{padding:8px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;}
+  thead th{font-size:11px;font-weight:800;color:var(--sub);background:var(--card2);white-space:nowrap;}
+  tbody tr.is-today{background:var(--mint);}
+  tbody tr.is-today td{font-weight:800;}
+  td.num,th.num{font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .date-btn{border:0;background:transparent;color:inherit;font:inherit;font-weight:800;cursor:pointer;padding:0;
+    text-decoration:underline;text-underline-offset:2px;text-decoration-color:var(--mint-line);}
+  .date-btn:hover{color:var(--accent);}
+  .muted{color:var(--sub);}
+  .night-tag{font-size:10.5px;font-weight:800;color:var(--sub);margin-left:3px;}
+
+  /* 안내 · 링크 */
+  .notes{display:grid;gap:10px;margin-top:12px;}
+  .note-item{border-left:3px solid var(--mint-line);padding-left:11px;}
+  .note-item h3{font-size:13.5px;font-weight:800;letter-spacing:-.02em;}
+  .note-item p{font-size:12.5px;color:var(--sub);line-height:1.65;margin-top:3px;}
+  .note-item.warn{border-left-color:var(--stop);}
+  .rel-list{display:flex;flex-direction:column;gap:8px;margin-top:10px;}
+  .rel-list a{display:flex;flex-direction:column;gap:2px;padding:12px 13px;border-radius:13px;
+    background:var(--card2);border:1px solid var(--line);}
+  .rel-list a strong{font-size:13.5px;font-weight:800;letter-spacing:-.02em;}
+  .rel-list a span{font-size:11.5px;color:var(--sub);}
+  .rel-list a:active{transform:scale(.995);}
+  .src{font-size:11.5px;color:var(--sub);line-height:1.7;margin-top:8px;word-break:break-all;}
+  .src a{text-decoration:underline;text-underline-offset:2px;color:var(--accent);}
+  .faq{margin-top:12px;}
+  .faq details{border-bottom:1px solid var(--line);padding:11px 0;}
+  .faq summary{font-size:13.5px;font-weight:800;cursor:pointer;list-style:none;display:flex;gap:8px;align-items:flex-start;}
+  .faq summary::-webkit-details-marker{display:none;}
+  .faq summary::before{content:"Q";flex:0 0 auto;font-size:11px;font-weight:900;color:var(--accent);
+    background:var(--accent-soft);border-radius:5px;width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;margin-top:2px;}
+  .faq details p{font-size:12.5px;color:var(--sub);line-height:1.7;margin-top:7px;padding-left:26px;}
+  .foot{margin-top:13px;}
+  .foot-links{display:grid;gap:9px;}
+  @media (min-width:560px){ .foot-links{grid-template-columns:1fr 1fr;} }
+  .foot-btn{display:flex;align-items:center;justify-content:center;gap:7px;min-height:52px;border-radius:16px;
+    padding:14px;font-size:14.5px;font-weight:800;letter-spacing:-.02em;background:var(--card);
+    color:var(--text);border:1px solid var(--line);box-shadow:var(--shadow);text-align:center;}
+  .foot-btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);}
+  .stamp{text-align:center;font-size:11px;color:var(--sub);line-height:1.6;margin-top:12px;padding:0 6px;}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="영종인포 홈">
+      <span class="brand-mark" aria-hidden="true">YJ</span>
+      <span class="brand-text">
+        <strong>영종인포</strong>
+        <small>영종구·인천 생활소식과 지원금</small>
+      </span>
+    </a>
+    <nav class="topnav" aria-label="영종인포 메뉴">
+      <a href="parking-calculator.html">주차</a>
+      <a href="deadline.html">마감</a>
+      <a href="search.html">검색</a>
+    </nav>
+  </header>
+
+  <nav class="crumb" aria-label="위치">
+    <a href="index.html">홈</a>
+    <span class="sep" aria-hidden="true">›</span>
+    <span aria-current="page">실미도 바닷길·물때 계산기</span>
+  </nav>
+
+  <header class="card summary">
+    <p class="kicker">🌊 실미도 바닷길·영종 물때 계산기</p>
+    <h1>실미도 바닷길,<br>지금 건널 수 있을까?</h1>
+    <p class="lead">날짜와 시각을 넣으면 국립해양조사원 공식 예보로 <b>통행 가능 여부</b>와 <b>안전 복귀 마감</b>, <b>다음에 열리는 시각</b>이 바로 나옵니다. 같은 화면에서 소무의도·잠진도 만조·간조, 물때, 해루질 추천 시간과 12월 금어기까지 확인하세요.</p>
+    <div class="head-chips">
+      <span>국립해양조사원 공식 예보</span>
+      <span>2026년 12월 ~ 2027년 1월</span>
+      <span>회원가입 없음</span>
+    </div>
+  </header>
+
+  <div class="cols">
+
+    <!-- 왼쪽: 입력 -->
+    <div>
+      <section class="card sec" aria-labelledby="step1">
+        <h2 id="step1"><span class="num" aria-hidden="true">1</span>언제 갈까요</h2>
+
+        <div class="quick" role="group" aria-label="빠른 선택">
+          <button type="button" data-quick="now" aria-pressed="true">지금 바로</button>
+          <button type="button" data-quick="noon" aria-pressed="false">오늘 낮</button>
+          <button type="button" data-quick="weekend" aria-pressed="false">이번 주말</button>
+        </div>
+
+        <div class="dt-grid">
+          <div class="dt-box">
+            <label for="dateInput">방문 날짜</label>
+            <input type="date" id="dateInput" min="2026-12-01" max="2027-01-31">
+          </div>
+          <div class="dt-box">
+            <label for="timeInput">입도·입갯 시각</label>
+            <input type="time" id="timeInput" step="60">
+          </div>
+        </div>
+        <p class="sec-note" id="rangeNote">주말 버튼은 가장 가까운 토요일 낮 12시로 맞춥니다. 날짜 칸에서 토·일을 바꿀 수 있어요.</p>
+
+        <div class="nowline">
+          <span>화면 시계 <b id="nowClock">—</b></span>
+          <button type="button" id="syncNow">지금 시각으로</button>
+        </div>
+
+        <h2 id="step2" style="margin-top:18px;"><span class="num" aria-hidden="true">2</span>물때 지점</h2>
+        <div class="seg" role="group" aria-label="조석예보 지점 선택">
+          <button type="button" class="seg-btn" data-station="somuido" aria-pressed="true">
+            <span class="seg-name">소무의도</span>
+            <span class="seg-sub">해루질·갯벌 기준</span>
+          </button>
+          <button type="button" class="seg-btn" data-station="jamjindo" aria-pressed="false">
+            <span class="seg-name">잠진도</span>
+            <span class="seg-sub">잠진도 선착장 기준</span>
+          </button>
+        </div>
+        <p class="sec-note">실미도 바닷길은 바다갈라짐 예보(실미도)를, 물때는 고른 지점의 스마트 조석예보를 씁니다.</p>
+      </section>
+    </div>
+
+    <!-- 오른쪽: 결과 -->
+    <div>
+      <section class="card result is-stop" id="verdictCard" aria-labelledby="verdictTitle" aria-live="polite">
+        <div class="verdict">
+          <span class="dot" aria-hidden="true"></span>
+          <span id="verdictDate">—</span>
+          <span class="verdict-badge" id="verdictBadge">확인 중</span>
+        </div>
+        <h2 class="verdict-h" id="verdictTitle">실미도 바닷길 상태를 확인하고 있어요</h2>
+        <p class="verdict-sub" id="verdictSub">잠시만 기다려 주세요.</p>
+
+        <dl class="res-rows" id="resRows"></dl>
+        <div id="alerts"></div>
+
+        <h3 class="field-label" style="margin-top:15px;">이날 실미도 통행 시간대</h3>
+        <div class="windows" id="windows"></div>
+      </section>
+
+      <section class="card sec" id="tideCard" aria-labelledby="tideTitle" style="margin-top:13px;">
+        <h2 id="tideTitle"><span class="num" aria-hidden="true">3</span>물때와 해루질</h2>
+        <div class="tide-head" style="margin-top:10px;">
+          <b id="stationName" style="font-size:14px;font-weight:900;letter-spacing:-.02em;">소무의도</b>
+          <span class="mool" id="moolBadge">—</span>
+          <span class="muted" id="lunarBadge" style="font-size:11.5px;font-weight:700;"></span>
+        </div>
+        <div class="tide-list" id="tideList"></div>
+        <div class="rec" id="recBox"></div>
+        <p class="sec-note" id="seasonNote"></p>
+      </section>
+    </div>
+  </div>
+
+  <!-- 월별 표 -->
+  <section class="card sec" aria-labelledby="tableTitle" style="margin-top:13px;">
+    <h2 id="tableTitle"><span class="num" aria-hidden="true">📅</span>한 달 전체 시간표</h2>
+    <p class="sec-note">국립해양조사원 예보를 그대로 옮겼습니다. 날짜를 누르면 위 계산기가 그날로 바뀝니다. 오늘 날짜는 민트색으로 표시됩니다.</p>
+    <div class="month-nav" id="monthNav" role="group" aria-label="월 선택"></div>
+    <div class="tbl-wrap">
+      <table id="monthTable">
+        <thead>
+          <tr>
+            <th scope="col">날짜</th>
+            <th scope="col">물때</th>
+            <th scope="col">실미도 바닷길</th>
+            <th scope="col" id="lowHead">간조 (낮/밤)</th>
+            <th scope="col" id="highHead">만조</th>
+          </tr>
+        </thead>
+        <tbody id="monthBody"></tbody>
+      </table>
+    </div>
+    <p class="sec-note">🌙 는 일몰 뒤(밤) 시각입니다. 통행 시간대는 그날 자정 기준으로 잘라 표시했고, 전날 밤에 시작해 다음 날로 넘어가는 구간은 다음 날 00:00부터로 적었습니다.</p>
+  </section>
+
+  <!-- 안전 안내 -->
+  <section class="card sec" aria-labelledby="safeTitle" style="margin-top:13px;">
+    <h2 id="safeTitle"><span class="num" aria-hidden="true">!</span>건너기 전에 꼭 확인하세요</h2>
+    <div class="notes">
+      <div class="note-item warn">
+        <h3>닫힘 시각은 “나오기 시작할 시각”입니다</h3>
+        <p>공식 예보의 닫힘 시각은 물이 길을 덮는 시각입니다. 그때 갯벌에 있으면 발이 잠깁니다. 이 계산기는 <b>닫힘 1시간 전</b>을 안전 복귀 마감으로, <b>30분 전</b>을 최후 한계로 안내합니다. 알람은 30분 전에 맞춰 두세요.</p>
+      </div>
+      <div class="note-item warn">
+        <h3>가장 안전한 때는 간조 무렵입니다</h3>
+        <p>국립해양조사원은 같은 날을 두 화면에서 다르게 보여 줄 때가 있습니다. 바다갈라짐 예보 페이지는 물이 빠진 구간 전체를, 스마트 조석예보의 ‘인근 바다갈라짐’ 표시는 더 좁은 구간을 적습니다(예: 12월 8일 06:24~13:40 대 09:00~13:40). 이 계산기는 <b>바다갈라짐 예보 페이지</b>를 기준으로 하고, 그날의 <b>간조 무렵</b>을 가장 안전한 시간으로 함께 보여 줍니다. 열림 시작과 닫힘 끝은 피하세요.</p>
+      </div>
+      <div class="note-item">
+        <h3>날마다 시각이 밀립니다</h3>
+        <p>바닷길이 열리는 시각은 하루에 약 30분~1시간씩 늦어집니다. 지난주에 건넜던 시간에 그대로 가면 이미 물이 들어와 있을 수 있습니다. 출발 전에 이 화면에서 그날 날짜로 다시 확인하세요.</p>
+      </div>
+      <div class="note-item">
+        <h3>해 지고 나서는 가지 마세요</h3>
+        <p>겨울 일몰은 17시 15분 무렵입니다. 어두우면 갯골과 물길을 구분하지 못하고, 조수도 눈에 띄지 않게 차오릅니다. 계산기가 밤 시간대에 경고를 띄우면 낮 시간대로 일정을 옮기세요.</p>
+      </div>
+      <div class="note-item">
+        <h3>조류·기상 특보가 있으면 예보와 달라집니다</h3>
+        <p>이 화면은 조석 예보만 반영합니다. 강풍·풍랑 특보나 안갯길이 있으면 통행 시간이라도 들어가지 마세요. 현장 안내판과 무의동 주민센터·해경 안내를 우선합니다.</p>
+      </div>
+      <div class="note-item">
+        <h3>12월 금어기 — 도다리·쥐노래미</h3>
+        <p>문치가자미(도다리)는 12월 1일~1월 31일, 쥐노래미는 11월 1일~12월 31일이 금어기입니다. 크기와 관계없이 잡으면 안 되고, 해루질 도구도 종류당 1개만 쓸 수 있습니다. 낙지는 인천 기준 6월 21일~7월 20일이라 12월에는 금어기가 아닙니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 데이터 범위 · 출처 -->
+  <section class="card sec" aria-labelledby="srcTitle" style="margin-top:13px;">
+    <h2 id="srcTitle"><span class="num" aria-hidden="true">↗</span>자료 범위와 출처</h2>
+    <p class="sec-note" id="coverageNote">이 계산기는 <b>2026년 12월 1일 ~ 2027년 1월 31일</b>만 계산합니다.</p>
+    <p class="sec-note">그 밖의 날짜를 고르면 추측해서 계산하지 않고, 공식 사이트에서 직접 확인할 수 있게 안내만 해 드립니다.</p>
+    <p class="src">
+      해양수산부 국립해양조사원(KHOA) <a href="https://www.khoa.go.kr/kcom/cnt/sub.do?cmsCd=CM1059&amp;rid=6" rel="noopener">바다갈라짐 예보 — 실미도</a> ·
+      <a href="https://www.khoa.go.kr/swtc/main.do" rel="noopener">스마트 조석예보</a> (공공누리 제1유형)<br>
+      실미도: 인천광역시 중구 무의동 · 소무의도 예보지점 DT_0093 · 잠진도 예보지점 SO_1258<br>
+      <b>확인일 2026년 12월 8일.</b> 예보는 기관 사정으로 바뀔 수 있습니다. 이 화면은 참고용이며, 실제 통행 가능 여부는 현장 안내와 당일 기상을 함께 확인하세요.
+    </p>
+  </section>
+
+  <!-- FAQ -->
+  <section class="card sec" aria-labelledby="faqTitle" style="margin-top:13px;">
+    <h2 id="faqTitle"><span class="num" aria-hidden="true">?</span>자주 묻는 질문</h2>
+    <div class="faq">
+      <details>
+        <summary>실미도 바닷길은 언제 열리나요?</summary>
+        <p>하루에 두 번, 물이 빠진 시간에 열립니다. 시각은 날마다 약 30분~1시간씩 늦어지므로 국립해양조사원 바다갈라짐 예보에서 그날 날짜로 확인해야 합니다. 이 계산기는 그 예보 값을 그대로 넣어 열림·닫힘과 안전 복귀 마감을 보여 줍니다.</p>
+      </details>
+      <details>
+        <summary>실미도 물때표는 어디서 보나요?</summary>
+        <p>국립해양조사원 누리집의 ‘바다갈라짐 예보’에서 실미도를 고르면 한 달치 통행 가능 시간이 나옵니다. 이 페이지 아래 표에 2026년 12월과 2027년 1월 값을 그대로 옮겨 두었습니다.</p>
+      </details>
+      <details>
+        <summary>실미도 바닷길 시간, 몇 분 전에 나와야 하나요?</summary>
+        <p>공식 예보의 닫힘 1시간 전을 안전 복귀 마감으로 계산합니다. 물이 들어오기 시작하면 갯골부터 빠르게 차오릅니다. 최소 30분, 가능하면 1시간 여유를 두세요.</p>
+      </details>
+      <details>
+        <summary>영종도 물때 계산기는 어떻게 쓰나요?</summary>
+        <p>날짜와 시각을 넣으면 소무의도·잠진도의 만조·간조, 조위(cm), 물때 이름이 나옵니다. 해루질은 간조 2시간 전에 들어가 간조 직후 나오는 일정이 안전합니다.</p>
+      </details>
+      <details>
+        <summary>소무의도 물때와 인천 물때가 다른가요?</summary>
+        <p>조금 다릅니다. 소무의도 지점은 인천(연안부두) 지점보다 만조·간조가 몇 분 빠르고 조위도 조금 낮게 나옵니다. 실미도·소무의도로 나갈 때는 인천 값이 아니라 소무의도 지점 값을 보세요.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- 관련 글 -->
+  <section class="card sec" aria-labelledby="relTitle" style="margin-top:13px;">
+    <h2 id="relTitle"><span class="num" aria-hidden="true">📖</span>함께 보면 좋은 글</h2>
+    <div class="rel-list">
+      <a href="posts/2026-12-02-yeongjong-haerugil-fishing-guide.html">
+        <strong>영종도 해루질 물때 보는 법 — 소무의도·금어기·주차·안전</strong>
+        <span>물때 읽는 법과 금어기 표, 하나개·을왕리 주차 요금까지 한 번에 정리했습니다.</span>
+      </a>
+      <a href="posts/2026-12-02-yeongjong-winter-sea-fishing-guide.html">
+        <strong>영종도 겨울 바다낚시 — 방파제·갯바위 포인트와 안전</strong>
+        <span>12월에 열리는 포인트와 바람·물때 조건을 정리했습니다.</span>
+      </a>
+      <a href="posts/2026-12-03-yeongjong-local-things-to-do.html">
+        <strong>영종도에서 할 만한 것 — 무의도·실미도·하나개 코스</strong>
+        <span>실미도 바닷길을 낄 수 있는 당일 코스를 순서대로 담았습니다.</span>
+      </a>
+      <a href="posts/2026-12-05-yeongjong-jobs-alba-tide-events-guide.html">
+        <strong>영종구 채용·알바와 12월 물때·행사 한 번에 보기</strong>
+        <span>이번 달 일정과 물때를 같이 확인할 때 쓰는 정리입니다.</span>
+      </a>
+      <a href="parking-calculator.html">
+        <strong>인천공항·운서역 주차요금 계산기</strong>
+        <span>무의도로 출발하기 전에 공항 주차비를 비교해 보세요.</span>
+      </a>
+    </div>
+  </section>
+
+  <div class="foot">
+    <div class="foot-links">
+      <a class="foot-btn primary" href="posts/2026-12-02-yeongjong-haerugil-fishing-guide.html">📖 해루질 물때 읽는 법</a>
+      <a class="foot-btn" href="index.html">🏠 영종인포 홈으로</a>
+    </div>
+    <p class="stamp">기준일 2026년 12월 8일(화) · 국립해양조사원 바다갈라짐 예보·스마트 조석예보<br>영종인포 · 영종구·인천 생활소식과 지원금</p>
+  </div>
+
+</div>
+
+<noscript>
+  <div class="wrap">
+    <p style="text-align:center;font-size:12.5px;color:#c0392b;margin-top:12px;">계산기는 자바스크립트가 필요합니다. 아래 공식 사이트에서 날짜를 직접 확인하세요.</p>
+    <p style="text-align:center;font-size:12.5px;margin-top:6px;"><a href="https://www.khoa.go.kr/kcom/cnt/sub.do?cmsCd=CM1059&amp;rid=6" style="text-decoration:underline;">실미도 바다갈라짐 예보</a> · <a href="https://www.khoa.go.kr/swtc/main.do" style="text-decoration:underline;">스마트 조석예보</a></p>
+  </div>
+</noscript>
+
+<script>
+(function(){
+  'use strict';
+
+  var DATA_URL = 'static/data/tide-202612.json';
+  var WEEK = ['일','월','화','수','목','금','토'];
+  var data = null;
+  var stationKey = 'somuido';
+  var monthTag = '2026-12';
+  var quickMode = 'now';
+  var todayISO = null;
+
+  var $ = function(id){ return document.getElementById(id); };
+  var dateInput = $('dateInput');
+  var timeInput = $('timeInput');
+
+  /* ── 시각 도우미 ───────────────────────────── */
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+  function toMin(s){
+    var parts = String(s).split(':');
+    return parseInt(parts[0], 10) * 60 + parseInt(parts[1], 10);
+  }
+  function hm(m){
+    if (m === 1440) return '24:00';
+    m = Math.max(0, Math.min(1439, Math.round(m)));
+    return pad(Math.floor(m / 60)) + ':' + pad(m % 60);
+  }
+  function isoOf(d){ return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function parseISO(s){ var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function dateLabel(iso){
+    var d = parseISO(iso);
+    return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + WEEK[d.getDay()] + ')';
+  }
+  function kstNow(){
+    /* 기기 시계의 시간대와 상관없이 한국 시간 기준 날짜·시각을 돌려준다. */
+    var now = new Date();
+    var y = now.getFullYear(), mo = now.getMonth() + 1, d = now.getDate();
+    var h = now.getHours(), mi = now.getMinutes();
+    try {
+      var parts = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit',
+        day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false
+      }).formatToParts(now);
+      var map = {};
+      parts.forEach(function(p){ map[p.type] = p.value; });
+      y = +map.year; mo = +map.month; d = +map.day;
+      h = +map.hour % 24; mi = +map.minute;
+    } catch (e) { /* Intl 을 못 쓰면 기기 시계를 그대로 쓴다 */ }
+    return {
+      iso: y + '-' + pad(mo) + '-' + pad(d),
+      hour: h,
+      minute: mi,
+      minutes: h * 60 + mi
+    };
+  }
+
+  /* ── 데이터 접근 ───────────────────────────── */
+  function monthOf(iso){ return iso.slice(0, 7); }
+  function silmidoWindows(iso){
+    var months = data.silmido.months;
+    var key = monthOf(iso);
+    if (!months[key] || !months[key][iso]) return null;
+    return months[key][iso];
+  }
+  function stationDay(iso){
+    var days = data.stations[stationKey].days;
+    return days[iso] || null;
+  }
+  function nextOpen(iso, afterMin){
+    /* 오늘 남은 구간 → 다음 날부터 최대 45일까지 */
+    var d = parseISO(iso);
+    var first = true;
+    for (var i = 0; i < 46; i++){
+      var key = isoOf(d);
+      var ws = silmidoWindows(key);
+      if (ws && ws.length){
+        for (var j = 0; j < ws.length; j++){
+          if (!first || ws[j][0] > afterMin){
+            return { date: key, start: ws[j][0], end: ws[j][1] };
+          }
+        }
+      }
+      first = false;
+      d.setDate(d.getDate() + 1);
+    }
+    return null;
+  }
+
+  /* ── 결과 계산 ─────────────────────────────── */
+  function compute(iso, minutes){
+    var ws = silmidoWindows(iso);
+    if (!ws) return { outOfRange: true };
+    var day = stationDay(iso);
+    var current = null;
+    for (var i = 0; i < ws.length; i++){
+      if (minutes >= ws[i][0] && minutes < ws[i][1]) { current = ws[i]; break; }
+    }
+    var state, remaining = 0;
+    if (current){
+      remaining = current[1] - minutes;
+      state = remaining > 60 ? 'open' : 'soon';
+    } else {
+      state = 'stop';
+    }
+    return {
+      windows: ws,
+      current: current,
+      remaining: remaining,
+      state: state,
+      next: current ? null : nextOpen(iso, minutes),
+      day: day
+    };
+  }
+
+  function safeBack(endMin){ return Math.max(0, endMin - 60); }
+
+  function renderVerdict(iso, minutes){
+    var result = compute(iso, minutes);
+    var card = $('verdictCard');
+    var badge = $('verdictBadge');
+    var title = $('verdictTitle');
+    var sub = $('verdictSub');
+    var rows = $('resRows');
+    var alerts = $('alerts');
+    var windows = $('windows');
+    $('verdictDate').textContent = dateLabel(iso) + ' ' + hm(minutes);
+
+    card.className = 'card result';
+    rows.innerHTML = '';
+    alerts.innerHTML = '';
+    windows.innerHTML = '';
+
+    if (result.outOfRange){
+      card.classList.add('is-stop');
+      badge.textContent = '자료 없음';
+      title.textContent = '이 날짜는 예보 자료가 없습니다';
+      sub.textContent = '실미도 바다갈라짐 예보는 2026년 12월과 2027년 1월만 넣어 두었습니다. 그 밖의 날짜는 추측하지 않고 국립해양조사원에서 직접 확인하도록 안내합니다.';
+      alerts.innerHTML = '<div class="alert info"><span class="ico" aria-hidden="true">↗</span><span>'
+        + '<a href="https://www.khoa.go.kr/kcom/cnt/sub.do?cmsCd=CM1059&amp;rid=6" style="text-decoration:underline;font-weight:800;">실미도 바다갈라짐 예보 바로가기</a> · '
+        + '<a href="https://www.khoa.go.kr/swtc/main.do" style="text-decoration:underline;font-weight:800;">스마트 조석예보 바로가기</a></span></div>';
+      renderTide(iso, minutes);
+      return;
+    }
+
+    var day = result.day;
+    var sunset = day && day.sunset ? toMin(day.sunset) : 1035;   /* 17:15 무렵 */
+    var sunrise = day && day.sunrise ? toMin(day.sunrise) : 435;
+    var isNight = minutes < sunrise || minutes >= sunset;
+
+    if (result.state === 'open'){
+      card.classList.add('is-open');
+      badge.textContent = '🟢 통행 가능';
+      title.innerHTML = '지금은 건널 수 있어요';
+      sub.innerHTML = '닫히기까지 <b class="bigtime">' + Math.floor(result.remaining / 60) + '시간 ' + (result.remaining % 60) + '분</b> 남았습니다. '
+        + '안전하게 돌아오려면 <b>' + hm(safeBack(result.current[1])) + '</b>까지 나오세요.';
+    } else if (result.state === 'soon'){
+      card.classList.add('is-soon');
+      badge.textContent = '🟡 마감 임박';
+      title.innerHTML = '지금 들어가면 위험해요';
+      sub.innerHTML = '닫히기까지 <b class="bigtime">' + result.remaining + '분</b> 남았습니다. 이 시간에 들어가면 복귀가 늦어집니다. 다음 통행 시간을 보세요.';
+    } else {
+      card.classList.add('is-stop');
+      badge.textContent = '🔴 통제·물 참';
+      title.innerHTML = '지금은 물이 길을 덮고 있어요';
+      var nextText = '자료 범위 안에서 다음 통행 시간을 찾지 못했습니다.';
+      if (result.next){
+        var sameDay = result.next.date === iso;
+        nextText = '다음에 열리는 때는 <b>' + (sameDay ? '' : dateLabel(result.next.date) + ' ') + hm(result.next.start) + '</b>입니다.';
+      }
+      sub.innerHTML = nextText;
+    }
+
+    var rowsHtml = '';
+    if (result.current){
+      rowsHtml += '<div class="res-row hot"><dt>안전 복귀 마감</dt><dd>' + hm(safeBack(result.current[1]))
+        + '<small>닫힘 ' + hm(result.current[1]) + ' · 최후 ' + hm(Math.max(result.current[0], result.current[1] - 30)) + '</small></dd></div>';
+      rowsHtml += '<div class="res-row"><dt>이번 통행 시간</dt><dd>' + hm(result.current[0]) + ' ~ ' + hm(result.current[1]) + '</dd></div>';
+    } else if (result.next){
+      var same = result.next.date === iso;
+      rowsHtml += '<div class="res-row hot"><dt>다음 통행 시작</dt><dd>' + (same ? '' : dateLabel(result.next.date) + ' ')
+        + hm(result.next.start) + '<small>~ ' + hm(result.next.end) + '</small></dd></div>';
+      rowsHtml += '<div class="res-row"><dt>그때 안전 복귀 마감</dt><dd>' + hm(safeBack(result.next.end)) + '</dd></div>';
+    }
+    if (day){
+      rowsHtml += '<div class="res-row"><dt>' + data.stations[stationKey].name + ' 간조</dt><dd>'
+        + lowText(day, sunset) + '</dd></div>';
+      rowsHtml += '<div class="res-row"><dt>일몰</dt><dd>' + (day.sunset || '—') + '<small>일출 ' + (day.sunrise || '—') + '</small></dd></div>';
+    }
+    rows.innerHTML = rowsHtml;
+
+    if (isNight){
+      alerts.innerHTML += '<div class="alert night"><span class="ico" aria-hidden="true">🌙</span><span><b>밤 시간대입니다.</b> '
+        + '일출 ' + (day ? day.sunrise : '—') + '·일몰 ' + (day ? day.sunset : '—') + ' 기준으로 계산했어요. 갯골과 물길이 보이지 않으니 낮 시간대로 옮기는 것을 권합니다.</span></div>';
+    }
+    if (result.current && result.current[1] > sunset + 30){
+      alerts.innerHTML += '<div class="alert night"><span class="ico" aria-hidden="true">🌇</span><span>이 통행 시간대는 <b>일몰(' + (day ? day.sunset : '—') + ') 이후</b>까지 이어집니다. 돌아올 때는 어두워집니다.</span></div>';
+    }
+    if (result.state === 'stop'){
+      alerts.innerHTML += '<div class="alert stop"><span class="ico" aria-hidden="true">⛔</span><span>물이 빠진 시간에만 길이 드러납니다. 지금 들어가면 고립될 수 있습니다.</span></div>';
+    }
+
+    if (result.windows.length){
+      windows.innerHTML = result.windows.map(function(w){
+        var now = result.current === w;
+        var length = w[1] - w[0];
+        return '<div class="win' + (now ? ' is-now' : '') + '">'
+          + '<span class="tag">' + (now ? '지금' : '통행') + '</span>'
+          + '<span class="t">' + hm(w[0]) + ' ~ ' + hm(w[1]) + '</span>'
+          + '<span class="m">' + Math.floor(length / 60) + '시간 ' + (length % 60) + '분 · 복귀 ' + hm(safeBack(w[1])) + '</span>'
+          + '</div>';
+      }).join('');
+    } else {
+      windows.innerHTML = '<p class="sec-note">이날은 통행 가능 시간이 없습니다.</p>';
+    }
+
+    renderTide(iso, minutes);
+  }
+
+  function lowText(day, sunset){
+    var lows = (day.tides || []).filter(function(t){ return t.type === '저'; });
+    if (!lows.length) return '—';
+    return lows.map(function(t){
+      var night = toMin(t.time) >= sunset;
+      return t.time + (night ? '<span class="night-tag">🌙</span>' : '') + '<small>' + (t.cm === null ? '—' : t.cm + 'cm') + '</small>';
+    }).join(' · ');
+  }
+
+  /* ── 물때 · 해루질 ─────────────────────────── */
+  function renderTide(iso, minutes){
+    var station = data.stations[stationKey];
+    var day = station.days[iso] || null;
+    $('stationName').textContent = station.name;
+    $('lowHead').textContent = station.name + ' 간조';
+    $('highHead').textContent = station.name + ' 만조';
+    var badge = $('moolBadge'), lunar = $('lunarBadge'), list = $('tideList'), rec = $('recBox');
+    var season = $('seasonNote');
+
+    if (!day){
+      badge.textContent = '자료 없음';
+      lunar.textContent = '';
+      list.innerHTML = '<p class="sec-note">이 날짜의 조석예보는 넣어 두지 않았습니다. 스마트 조석예보에서 직접 확인하세요.</p>';
+      rec.innerHTML = '<p>자료 범위(2026년 12월 ~ 2027년 1월) 밖이라 추측하지 않습니다.</p>';
+      season.textContent = '';
+      return;
+    }
+
+    badge.textContent = day.mool || '—';
+    lunar.textContent = (day.lunar ? '음력 ' + day.lunar : '') + (day.phase ? ' · ' + day.phase : '');
+    var sunset = day.sunset ? toMin(day.sunset) : 1035;
+    var sunrise = day.sunrise ? toMin(day.sunrise) : 435;
+
+    list.innerHTML = (day.tides || []).map(function(t){
+      var m = toMin(t.time);
+      var night = m < sunrise || m >= sunset;
+      var cls = t.type === '저' ? 'low' : 'high';
+      return '<div class="tide-row ' + cls + '">'
+        + '<span class="kind">' + (t.type === '저' ? '간조' : '만조') + '</span>'
+        + '<span class="clock">' + t.time + '</span>'
+        + '<span class="when">' + (night ? '밤' : '낮') + '</span>'
+        + '<span class="cm">' + (t.cm === null ? '—' : t.cm + ' cm') + '</span>'
+        + '</div>';
+    }).join('');
+
+    var lows = (day.tides || []).filter(function(t){ return t.type === '저'; });
+    if (!lows.length){
+      rec.innerHTML = '<p>이날 간조 값이 없습니다.</p>';
+    } else {
+      var best = lows[0];
+      for (var i = 1; i < lows.length; i++){
+        if (Math.abs(toMin(lows[i].time) - minutes) < Math.abs(toMin(best.time) - minutes)) best = lows[i];
+      }
+      var lowMin = toMin(best.time);
+      var from = Math.max(0, lowMin - 120), to = Math.min(1440, lowMin + 120);
+      var open = minutes >= from && minutes <= to;
+      rec.innerHTML = '<p>해루질 추천 시간 <b>' + hm(from) + ' ~ ' + hm(to) + '</b> (간조 ' + hm(lowMin) + ' 전후 2시간)</p>'
+        + '<p style="margin-top:5px;">가장 가까운 간조는 <b>' + best.time + '</b> ' + (best.cm === null ? '' : '(' + best.cm + 'cm)') + '. '
+        + '들어갈 때는 간조 1~2시간 전, 나올 때는 늦어도 간조 직후입니다. '
+        + (open ? '고른 시각은 이 구간 안에 있습니다.' : '고른 시각은 추천 구간 밖입니다.') + '</p>';
+    }
+
+    var closed = [];
+    var month = parseInt(iso.slice(5, 7), 10);
+    /* 도다리(문치가자미): 12/1~1/31, 쥐노래미: 11/1~12/31 */
+    if (month === 12 || month === 1) closed.push('문치가자미(도다리) 12월 1일~1월 31일');
+    if (month === 12) closed.push('쥐노래미 11월 1일~12월 31일');
+    season.textContent = closed.length
+      ? '이 날은 ' + closed.join(', ') + '가 금어기입니다. 크기와 관계없이 잡으면 안 됩니다.'
+      : '';
+  }
+
+  /* ── 월별 표 ───────────────────────────────── */
+  function renderMonths(){
+    var months = Object.keys(data.silmido.months).sort();
+    $('monthNav').innerHTML = months.map(function(key){
+      var y = key.slice(0, 4), m = parseInt(key.slice(5, 7), 10);
+      return '<button type="button" data-month="' + key + '" aria-pressed="' + (key === monthTag) + '">'
+        + y + '년 ' + m + '월</button>';
+    }).join('');
+    Array.prototype.forEach.call($('monthNav').querySelectorAll('button'), function(btn){
+      btn.addEventListener('click', function(){
+        monthTag = btn.getAttribute('data-month');
+        renderMonths();
+      });
+    });
+    renderTable();
+  }
+
+  function renderTable(){
+    var rows = data.silmido.months[monthTag] || {};
+    var station = data.stations[stationKey];
+    var body = $('monthBody');
+    var html = '';
+    Object.keys(rows).sort().forEach(function(iso){
+      var d = parseISO(iso);
+      var day = station.days[iso];
+      var sunset = day && day.sunset ? toMin(day.sunset) : 1035;
+      var windows = rows[iso].map(function(w){ return hm(w[0]) + '~' + hm(w[1]); }).join(', ');
+      var lows = day ? (day.tides || []).filter(function(t){ return t.type === '저'; }) : [];
+      var highs = day ? (day.tides || []).filter(function(t){ return t.type === '고'; }) : [];
+      var lowHtml = lows.map(function(t){
+        var night = toMin(t.time) >= sunset;
+        return t.time + (night ? '<span class="night-tag">🌙</span>' : '') + ' <span class="muted">' + (t.cm === null ? '' : t.cm) + '</span>';
+      }).join('<br>');
+      var highHtml = highs.map(function(t){ return t.time + ' <span class="muted">' + (t.cm === null ? '' : t.cm) + '</span>'; }).join('<br>');
+      html += '<tr' + (iso === todayISO ? ' class="is-today"' : '') + ' data-row="' + iso + '">'
+        + '<td class="num"><button type="button" class="date-btn" data-date="' + iso + '">'
+        + (d.getMonth() + 1) + '/' + d.getDate() + ' (' + WEEK[d.getDay()] + ')</button></td>'
+        + '<td>' + (day ? day.mool : '—') + '<br><span class="muted">' + (day ? day.lunar : '') + '</span></td>'
+        + '<td class="num">' + (windows || '없음') + '</td>'
+        + '<td class="num">' + (lowHtml || '—') + '</td>'
+        + '<td class="num">' + (highHtml || '—') + '</td>'
+        + '</tr>';
+    });
+    body.innerHTML = html;
+    Array.prototype.forEach.call(body.querySelectorAll('[data-date]'), function(btn){
+      btn.addEventListener('click', function(){
+        dateInput.value = btn.getAttribute('data-date');
+        quickMode = null;
+        markQuick();
+        renderAll();
+        $('verdictCard').scrollIntoView({behavior:'smooth', block:'start'});
+      });
+    });
+  }
+
+  /* ── 입력 처리 ─────────────────────────────── */
+  function markQuick(){
+    Array.prototype.forEach.call(document.querySelectorAll('[data-quick]'), function(btn){
+      btn.setAttribute('aria-pressed', String(btn.getAttribute('data-quick') === quickMode));
+    });
+  }
+
+  function setStation(key){
+    stationKey = key;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-station]'), function(btn){
+      btn.setAttribute('aria-pressed', String(btn.getAttribute('data-station') === key));
+    });
+  }
+
+  function renderAll(){
+    var iso = dateInput.value;
+    var raw = timeInput.value;
+    if (!iso || !raw || raw.length < 4) return;
+    var minutes = toMin(raw);
+    if (isNaN(minutes)) return;
+    if (monthOf(iso) !== monthTag && data.silmido.months[monthOf(iso)]) monthTag = monthOf(iso);
+    if (data.silmido.months[monthTag]) renderMonths();
+    renderVerdict(iso, minutes);
+  }
+
+  function applyQuick(mode){
+    quickMode = mode;
+    var now = kstNow();
+    if (mode === 'now'){
+      dateInput.value = now.iso;
+      timeInput.value = pad(now.hour) + ':' + pad(now.minute);
+    } else if (mode === 'noon'){
+      dateInput.value = now.iso;
+      timeInput.value = '12:00';
+    } else if (mode === 'weekend'){
+      var d = parseISO(now.iso);
+      var dow = d.getDay();
+      var add = (6 - dow + 7) % 7;      /* 다가오는 토요일 (오늘이 토요일이면 오늘) */
+      d.setDate(d.getDate() + add);
+      dateInput.value = isoOf(d);
+      timeInput.value = '12:00';
+    }
+    clampDate();
+    markQuick();
+    renderAll();
+  }
+
+  function clampDate(){
+    var iso = dateInput.value;
+    if (!iso) return;
+    var min = dateInput.min, max = dateInput.max;
+    if (iso < min) dateInput.value = min;
+    if (iso > max) dateInput.value = max;
+  }
+
+  function tickClock(){
+    var now = kstNow();
+    var d = parseISO(now.iso);
+    $('nowClock').textContent = pad(now.hour) + ':' + pad(now.minute)
+      + ' (' + (d.getMonth() + 1) + '/' + d.getDate() + ' ' + WEEK[d.getDay()] + ')';
+  }
+
+  function bind(){
+    Array.prototype.forEach.call(document.querySelectorAll('[data-quick]'), function(btn){
+      btn.addEventListener('click', function(){ applyQuick(btn.getAttribute('data-quick')); });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-station]'), function(btn){
+      btn.addEventListener('click', function(){
+        setStation(btn.getAttribute('data-station'));
+        renderMonths();
+        renderAll();
+      });
+    });
+    dateInput.addEventListener('change', function(){
+      quickMode = null; markQuick(); clampDate(); renderAll();
+    });
+    timeInput.addEventListener('input', function(){ quickMode = null; markQuick(); renderAll(); });
+    $('syncNow').addEventListener('click', function(){ applyQuick('now'); });
+  }
+
+  function init(){
+    todayISO = kstNow().iso;
+    tickClock();
+    setInterval(tickClock, 30000);
+    fetch(DATA_URL).then(function(r){
+      if (!r.ok) throw new Error('data');
+      return r.json();
+    }).then(function(json){
+      data = json;
+      var months = Object.keys(data.silmido.months).sort();
+      var first = months[0], lastMonth = months[months.length - 1];
+      var lastDay = Object.keys(data.silmido.months[lastMonth]).sort().pop();
+      dateInput.min = first + '-01';
+      dateInput.max = lastDay;
+      monthTag = months.indexOf(monthOf(todayISO)) >= 0 ? monthOf(todayISO) : first;
+      $('coverageNote').innerHTML = '이 계산기는 <b>' + first + ' 1일 ~ ' + lastDay + '</b>만 계산합니다.';
+      applyQuick('now');
+      renderMonths();
+      bind();
+    }).catch(function(){
+      $('verdictTitle').textContent = '예보 자료를 불러오지 못했습니다';
+      $('verdictSub').innerHTML = '잠시 뒤 새로고침하거나 <a href="https://www.khoa.go.kr/kcom/cnt/sub.do?cmsCd=CM1059&amp;rid=6" style="text-decoration:underline;font-weight:800;">국립해양조사원 바다갈라짐 예보</a>에서 확인하세요.';
+    });
+  }
+
+  if (document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>

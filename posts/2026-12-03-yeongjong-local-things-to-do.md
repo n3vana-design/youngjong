@@ -259,6 +259,7 @@ faq:
 - **바닷바람은 체감을 5도 이상 떨어뜨립니다.** 12월 영종도 바다 쪽은 방풍 재킷과 장갑이 필수입니다
 
 ::: note 함께 보면 좋은 글
+- [실미도 바닷길·영종 물때 계산기](../tide-calculator.html) — 실미도·소무의도 물때를 시각으로 바로 확인
 - [영종도·무의도·연안부두 겨울 바다낚시 실전 가이드 — 물때·금어기·주차·안전](2026-12-02-yeongjong-winter-sea-fishing-guide.html)
 - [영종도·소무의도 해루질 실전 가이드](2026-12-02-yeongjong-haerugil-fishing-guide.html)
 - [운서동 바다회집 — 공항운서역에서 걸어 10분](2026-12-02-unseo-badahoejip-sashimi.html)
