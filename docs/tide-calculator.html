@@ -919,17 +919,8 @@
       dateInput.value = isoOf(d);
       timeInput.value = '12:00';
     }
-    clampDate();
     markQuick();
     renderAll();
-  }
-
-  function clampDate(){
-    var iso = dateInput.value;
-    if (!iso) return;
-    var min = dateInput.min, max = dateInput.max;
-    if (iso < min) dateInput.value = min;
-    if (iso > max) dateInput.value = max;
   }
 
   function tickClock(){
