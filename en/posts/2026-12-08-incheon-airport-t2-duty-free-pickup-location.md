@@ -72,7 +72,7 @@ These three photos were taken on the morning of 8 December 2026 on Level 3 of Te
 Three things to read in the photo:
 
 1. **`← 면세품인도장 Duty Free Pick up`** on the blue panel points left, while the nursing room is to the right. That arrow is the direction of the escalator down to the counters.
-2. **`↑ Gates 272-291` and `↑ Gates 254-270`** split at this point. This is where the east and west halves of the terminal divide, which is why the pickup signs cluster here.
+2. **`Gates 272-291` and `Gates 254-270`** split at this point. This is where the east and west halves of the terminal divide, which is why the pickup signs cluster here.
 3. **The green `Transfer Lounge · BODY CARE SHOWER` sign** marks the transfer lounge. If you can see it, you are close to the escalator.
 
 ![In front of the Korean Traditional Culture Center SARANG. Under the wooden slat wall, a panel reads '↑ Gates 254-270 / ← Gates 272-291'. The escalator down to the pickup counters is opposite this point](/static/assets/images/2026-12-08-t2-duty-free-pickup/02-sarang-culture-center-gate-sign.jpg)
