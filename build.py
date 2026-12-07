@@ -1991,12 +1991,15 @@ def portal_home_body(posts: list[dict], rel: str, root: str, lang: str = "ko") -
     # 위 최신 글과 사진이 겹치지 않게, 앞에서 쓴 글은 다음 띠에서 빼고 고른다.
     used = set(shown)
     band_blocks = []
-    for cat in order:
+    # 글 수가 적은 영문판은 위 격자와 겹치므로 분야 띠를 두지 않는다.
+    for cat in (order if (lang == "ko" or len(posts) > 12) else []):
         in_cat = [p for p in posts if cat["name"] in p["categories"]]
-        fresh = [p for p in in_cat if p["slug"] not in used]
-        chosen = fresh[:3] if len(fresh) >= 2 else in_cat[:3]
-        used.update(p["slug"] for p in chosen)
-        band_blocks.append(catband_html(cat, chosen, len(in_cat), rel, root, lang))
+        fresh = [p for p in in_cat if p["slug"] not in used][:3]
+        if not fresh:
+            # 위 격자에 이미 다 나온 분야, 또는 영문판처럼 글이 없는 분야는 띠를 만들지 않는다.
+            continue
+        used.update(p["slug"] for p in fresh)
+        band_blocks.append(catband_html(cat, fresh, len(in_cat), rel, root, lang))
     bands = "\n".join(band_blocks)
     return f"""  <div class="search-zone">
     <div class="wrap">
