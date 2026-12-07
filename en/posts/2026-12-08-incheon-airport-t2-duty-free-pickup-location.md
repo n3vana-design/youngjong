@@ -20,7 +20,7 @@ faq:
   - "Are the counters open for a dawn flight? | Lotte and Shilla list 05:00 until the last departure, and the airport's facility listing shows the east counter as 24 hours and the west as 00:00-24:00. Shilla says the counter opens for the first departure of the day. If you fly before 03:00, call the operator to be sure."
   - "Can I use a passport copy or a mobile passport? | No. Staff match your physical passport, boarding pass and voucher, and the order details must match the passport and flight. If you renewed your passport or your flight changed, tell the operator before departure."
   - "Can I carry duty free liquids through a transfer? | Only in a sealed tamper-evident bag (STEB). Incheon Airport's transfer security notice says duty free purchases may be carried only if packed in the liquids security bag. Do not open it or detach the receipt before your final destination, and check the rules of any country you transit."
-image: "/static/assets/images/2026-12-08-t2-duty-free-pickup/01-t2-duty-free-pickup-sign-transfer-lounge.jpg"
+image: "/static/assets/images/2026-12-08-t2-duty-free-pickup/01-t2-3f-hall-duty-free-pickup-signs.jpg"
 ---
 
 You ordered perfume and a sunscreen set online, cleared immigration at Terminal 2, and then spent twenty minutes walking the Level 3 concourse around Gates 267-273 looking for a counter that is not there.
@@ -31,6 +31,7 @@ Here is the answer first. **The duty free pickup counters at Incheon Airport Ter
 - **Gates 227-230** — use the west counter, near Gate 225
 - **Between those numbers (231-266)** — follow the designated counter on your voucher; both sides are about the same distance
 - **Looking for a sign** — a blue panel reading `← 면세품인도장 Duty Free Pick up` marks the way. The photos below show it
+- **Two sets of stairs or lifts?** — follow the one marked `3F↘2F`, which goes down to the counters. The escalator going up leads to the Level 4 food court
 - **Short on time** — arrive one to two hours before departure. Queue tickets can take 10-20 minutes
 
 ::: note At a glance
@@ -65,19 +66,23 @@ So Level 2 is the newer arrangement, and only the airport's facility listing sti
 
 ## 2. What the signs actually look like
 
-These three photos were taken on the morning of 8 December 2026 on Level 3 of Terminal 2, at the moving walkway that leads to Gates 272-291, with the Korean Traditional Culture Center **SARANG** and the Transfer Lounge in view.
+These five photos were taken on the morning of 8 December 2026 on Level 3 of Terminal 2, at the moving walkway that leads to Gates 272-291, with the Korean Traditional Culture Center **SARANG** and the Transfer Lounge in view. The last one is the glass lift and escalator that people mistake for the way down.
 
-![Level 3, Terminal 2. The blue panel on the left reads '← 면세품인도장 Duty Free Pick up' next to '→ 유아휴게실 Nursing Room'. The green 'Transfer Lounge BODY CARE SHOWER' sign on the right is the landmark to aim for](/static/assets/images/2026-12-08-t2-duty-free-pickup/01-t2-duty-free-pickup-sign-transfer-lounge.jpg)
+![Level 3 of Terminal 2. The vertical banner on the left column reads 'DUTY FREE PICK UP' with a '3F↘2F' stair mark; the blue panel in the middle reads '← 면세품인도장 Duty Free Pick up'; the green 'Transfer Lounge BODY CARE SHOWER' sign hangs on the right](/static/assets/images/2026-12-08-t2-duty-free-pickup/01-t2-3f-hall-duty-free-pickup-signs.jpg)
 
-Three things to read in the photo:
+Three things to read in the photos:
 
-1. **`← 면세품인도장 Duty Free Pick up`** on the blue panel points left, while the nursing room is to the right. That arrow is the direction of the escalator down to the counters.
-2. **`Gates 272-291` and `Gates 254-270`** split at this point. This is where the east and west halves of the terminal divide, which is why the pickup signs cluster here.
-3. **The green `Transfer Lounge · BODY CARE SHOWER` sign** marks the transfer lounge. If you can see it, you are close to the escalator.
+1. **`3F ↘ 2F` on the column banner** — the clearest signal that the counters are one floor down. It hangs on the same banner as `DUTY FREE PICK UP`.
+2. **`← 면세품인도장 Duty Free Pick up`** on the blue panel points left, while the nursing room is to the right. That arrow is the direction of the escalator down to the counters.
+3. **`Gates 272-291` and `Gates 254-270`** split at this point. This is where the east and west halves of the terminal divide, which is why the pickup signs cluster here.
 
-![In front of the Korean Traditional Culture Center SARANG. Under the wooden slat wall, a panel reads '↑ Gates 254-270 / ← Gates 272-291'. The escalator down to the pickup counters is opposite this point](/static/assets/images/2026-12-08-t2-duty-free-pickup/02-sarang-culture-center-gate-sign.jpg)
+![Close-up of the panel: '→ Nursing Room' on top, '← Duty Free Pick up' below, and 'Gates 272-291 ↑ / 254-270 →' to the right. The stand banner in front repeats 'DUTY FREE PICK UP' with a left arrow](/static/assets/images/2026-12-08-t2-duty-free-pickup/02-duty-free-pickup-sign-closeup.jpg)
 
-![The large panel at the moving walkway: 'Gates 272-291 ↑' and 'Family Lounge ↑' on one board, with checked baggage inspection B and the nursing room. Gates 274 and 275 are visible beyond it](/static/assets/images/2026-12-08-t2-duty-free-pickup/03-moving-walkway-gate-274-275.jpg)
+![The landmark opposite: 'KOREAN TRADITIONAL CULTURE CENTER' in white neon on a wooden slat wall, the green 'Transfer Lounge BODY CARE SHOWER' above right, and a panel reading '↑ Gates 254-270 / ← Gates 272-291' below right](/static/assets/images/2026-12-08-t2-duty-free-pickup/03-korean-traditional-culture-center-landmark.jpg)
+
+![The actual escalator entrance. A blue 'Duty Free Pick up' sign hangs from the ceiling and the column banner shows '3F↘2F' again. Ride this down one level to the counters](/static/assets/images/2026-12-08-t2-duty-free-pickup/04-duty-free-pickup-escalator-down-2f.jpg)
+
+![The one to avoid: this glass lift and the escalator going up lead to the Level 4 food court, not the counters. The pickup hall is the direction marked '3F↘2F'](/static/assets/images/2026-12-08-t2-duty-free-pickup/05-food-court-4f-elevator-reference.jpg)
 
 The route, in order:
 
@@ -179,7 +184,7 @@ Alcohol, tobacco and perfume are counted separately from the US$800. Under-19s g
 5. **Kiosk, queue ticket, counter** — passport, boarding pass, voucher.
 6. **Bag the liquids**, and leave the bag sealed until your destination.
 
-Yeongjong Info checked Incheon Airport's facility listing, the Lotte, Shilla, Shinsegae and Hyundai pickup guides, and Korea Customs Service traveller rules on **8 December 2026**, and confirmed the Level 3 signs with photos taken at Terminal 2 that morning. Everyone in the photos has been removed.
+Yeongjong Info checked Incheon Airport's facility listing, the Lotte, Shilla, Shinsegae and Hyundai pickup guides, and Korea Customs Service traveller rules on **8 December 2026**, and confirmed the Level 3 signs and the route with five photos taken at Terminal 2 that morning. Passers-by appear only in the distance, too far away to be recognised.
 
 Floor numbers and hours still differ between the airport and the operators. Check the counter named on your voucher and the operator's app before you fly.
 
@@ -201,6 +206,6 @@ Floor numbers and hours still differ between the airport and the operators. Chec
 - Shilla Duty Free, shopping guide — voucher, passport and boarding pass required, collect one to two hours before departure, no pickup on arrival: <https://www.shilladfs.com/comm/kr/ko/shoppingGuideStep3>
 - Korea Customs Service, traveller clearance — US$800 basic allowance, plus 2 litres of alcohol up to US$400, 200 cigarettes and 100 ml of perfume; 30% duty reduction on voluntary declaration: <https://customs.go.kr/kcs/cm/cntnts/cntntsView.do?cntntsId=829&mi=2837>
 - Korea Customs Service notice 2026-16 (in force 1 April 2026), Article 19 allowances: <https://www.law.go.kr/LSW/admRulInfoR.do?admRulSeq=2100000276768>
-- On-site: three photos taken on Level 3 of Terminal 2 on the morning of 8 December 2026, at the Korean Traditional Culture Center SARANG and Transfer Lounge — the blue '← Duty Free Pick up' panel, the '↑ Gates 254-270 / ← Gates 272-291' panel, and the 'Gates 272-291 ↑ / Family Lounge ↑' board with Gates 274-275 in view
+- On-site: five photos taken on Level 3 of Terminal 2 on the morning of 8 December 2026, at the Korean Traditional Culture Center SARANG and Transfer Lounge — the wide hall with the column banner 'DUTY FREE PICK UP 3F↘2F' and the blue '← Duty Free Pick up' panel, a close-up of the 'Nursing Room / Duty Free Pick up / Gates 272-291·254-270' panel, the Culture Center and Transfer Lounge facade, the escalator entrance down to Level 2, and the glass lift and escalator up to the Level 4 food court
 
 **Checked 8 December 2026.** The airport listing says Level 3 and the operators say Level 2, so this article follows the operator guides and records the difference. On the day, the signs in the terminal come first.
