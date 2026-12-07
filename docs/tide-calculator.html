@@ -666,7 +666,7 @@
     var day = result.day;
     var sunset = day && day.sunset ? toMin(day.sunset) : 1035;   /* 17:15 무렵 */
     var sunrise = day && day.sunrise ? toMin(day.sunrise) : 435;
-    var isNight = minutes < sunrise || minutes >= sunset;
+    var isNight = minutes >= sunset || minutes < sunrise - 30;
 
     if (result.state === 'open'){
       card.classList.add('is-open');
@@ -802,10 +802,10 @@
     var closed = [];
     var month = parseInt(iso.slice(5, 7), 10);
     /* 도다리(문치가자미): 12/1~1/31, 쥐노래미: 11/1~12/31 */
-    if (month === 12 || month === 1) closed.push('문치가자미(도다리) 12월 1일~1월 31일');
-    if (month === 12) closed.push('쥐노래미 11월 1일~12월 31일');
+    if (month === 12 || month === 1) closed.push('문치가자미(도다리, 12월 1일~1월 31일)');
+    if (month === 12) closed.push('쥐노래미(11월 1일~12월 31일)');
     season.textContent = closed.length
-      ? '이 날은 ' + closed.join(', ') + '가 금어기입니다. 크기와 관계없이 잡으면 안 됩니다.'
+      ? '이 날이 금어기인 어종: ' + closed.join(', ') + '. 크기와 관계없이 잡으면 안 됩니다.'
       : '';
   }
 
@@ -938,7 +938,7 @@
       });
     });
     dateInput.addEventListener('change', function(){
-      quickMode = null; markQuick(); clampDate(); renderAll();
+      quickMode = null; markQuick(); renderAll();
     });
     timeInput.addEventListener('input', function(){ quickMode = null; markQuick(); renderAll(); });
     $('syncNow').addEventListener('click', function(){ applyQuick('now'); });
@@ -959,7 +959,8 @@
       dateInput.min = first + '-01';
       dateInput.max = lastDay;
       monthTag = months.indexOf(monthOf(todayISO)) >= 0 ? monthOf(todayISO) : first;
-      $('coverageNote').innerHTML = '이 계산기는 <b>' + first + ' 1일 ~ ' + lastDay + '</b>만 계산합니다.';
+      $('coverageNote').innerHTML = '이 계산기는 <b>' + first.replace('-', '년 ') + '월 1일 ~ '
+        + lastDay.slice(0, 4) + '년 ' + parseInt(lastDay.slice(5, 7), 10) + '월 ' + parseInt(lastDay.slice(8, 10), 10) + '일</b>만 계산합니다.';
       applyQuick('now');
       renderMonths();
       bind();
