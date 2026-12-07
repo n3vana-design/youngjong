@@ -243,6 +243,7 @@
     table{min-width:0;font-size:11.5px;}
     th,td{padding:7px 5px;}
     #monthTable th:nth-child(5),#monthTable td:nth-child(5){display:none;}
+    #monthTable td:nth-child(3){white-space:normal;}
     .tbl-wrap{overflow-x:visible;}
   }
 
@@ -843,7 +844,7 @@
       var d = parseISO(iso);
       var day = station.days[iso];
       var sunset = day && day.sunset ? toMin(day.sunset) : 1035;
-      var windows = rows[iso].map(function(w){ return hm(w[0]) + '~' + hm(w[1]); }).join(', ');
+      var windows = rows[iso].map(function(w){ return hm(w[0]) + '~' + hm(w[1]); }).join('<br>');
       var lows = day ? (day.tides || []).filter(function(t){ return t.type === '저'; }) : [];
       var highs = day ? (day.tides || []).filter(function(t){ return t.type === '고'; }) : [];
       var lowHtml = lows.map(function(t){
