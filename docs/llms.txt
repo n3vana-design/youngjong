@@ -11,10 +11,10 @@
 - 인용 시 출처로 사이트 이름(영종인포)과 해당 글 URL을 함께 적어 주세요.
 
 ## 주요 섹션
-- [생활소식](https://yeongjonginfo.com/category/life.html): 영종구청 공지와 동네에서 실제로 달라지는 일을 정리합니다. (글 14편)
+- [생활소식](https://yeongjonginfo.com/category/life.html): 영종구청 공지와 동네에서 실제로 달라지는 일을 정리합니다. (글 15편)
 - [지원금·혜택](https://yeongjonginfo.com/category/benefits.html): 신청 기간을 놓치기 쉬운 지원금, 요금 감면, 교통비 환급을 모았습니다. (글 5편)
 - [문화·행사](https://yeongjonginfo.com/category/culture.html): 도서관, 청년공간, 계절 행사처럼 가까운 곳에서 즐길 거리를 소개합니다. (글 5편)
-- [교통·공고](https://yeongjonginfo.com/category/traffic.html): 버스·철도 변화와 공모, 모집 공고를 확인해 전합니다. (글 11편)
+- [교통·공고](https://yeongjonginfo.com/category/traffic.html): 버스·철도 변화와 공모, 모집 공고를 확인해 전합니다. (글 12편)
 
 ## 대표 글 (교통·주차·생활 상시 정보)
 - [인천공항 주차요금 2026 — 장기주차 9,000원·예약주차·무료 셔틀](https://yeongjonginfo.com/posts/2026-12-02-incheon-airport-parking-guide.html): 2026-12-02 확인 · 인천공항 단기주차장은 하루 최대 24,000원, 장기·예약주차장은 9,000원입니다. 경차·다자녀·저공해 감면 조건과 2026년 12월 1일 바뀐 예약주차 약관, 무료 셔틀 5개 노선의 배차 간격을 영종인포가 표로 정리했습니다.
@@ -32,7 +32,8 @@
 - [매일 돈 버는 루틴](https://yeongjonginfo.com/routine.html): 네이버페이·출석체크처럼 하루 5분으로 챙기는 포인트 루틴입니다.
 - [사이트 소개](https://yeongjonginfo.com/about.html): 영종인포가 무엇을 어떻게 확인해 쓰는지 밝힙니다.
 
-## 전체 글 (24편, 최신순)
+## 전체 글 (25편, 최신순)
+- [인천공항 T2 면세품 인도장, 3층이 아니라 2층입니다 — 274·225번 게이트 에스컬레이터 내려가는 길](https://yeongjonginfo.com/posts/2026-12-08-incheon-airport-t2-duty-free-pickup-location.html): 2026-12-08 · 교통·공고 · 인천공항 제2터미널 면세품 인도장은 출국장 3층이 아니라 한국전통문화센터 맞은편 에스컬레이터로 한 층 내려간 2층에 있습니다.
 - [강풍 비행기 결항 보상, 항공사 0원일 때 돈 받는 3곳](https://yeongjonginfo.com/posts/2026-12-07-strong-wind-flight-cancellation-compensation.html): 2026-12-07 · 교통·공고 · 강풍·폭설 결항은 불가항력이라 항공사의 배상금·숙박비 의무가 없습니다. 수수료 없는 전액 환불과 대체편은 받을 수 있고, 실제 비용은 여행자보험 지연·결항 특약(2시간부터 10만~20만원), 항공권을 결제한 카드 부가보험, EU·미국 규정에서…
 - [케이팝 데몬 헌터스 서울 성지, 인천공항에서 세계 1위 종로3가·남산까지 하루 코스](https://yeongjonginfo.com/posts/2026-12-07-seoul-kpop-demon-hunters-photo-route.html): 2026-12-07 · 문화·행사 · 인천공항 T2에서 서울역까지 직통열차 51분·13,000원입니다. 2026년 타임아웃이 뽑은 '세계에서 가장 쿨한 동네' 1위는 종로3가로, 돈화문로 11길 포차 거리가 매일 17시부터 열립니다.
 - [인천공항 외투보관 T1·T2 3박4일 1만원, KE 탑승권이면 0원](https://yeongjonginfo.com/posts/2026-12-07-incheon-airport-coat-storage-fee.html): 2026-12-07 · 교통·공고 · 인천공항 외투보관은 T1·T2 지하 1층 클린업에어에서 1벌 3박 4일 10,000원, 1일 추가 2,500원이고 예약 없이 현장 접수합니다. 대한항공 KE 탑승권이면 T2 코트룸에서 1인 1벌 5일 무료라 3박 4일 여행은 0원입니다.
@@ -58,8 +59,9 @@
 - [인천공항 주차요금 2026 — 장기주차 9,000원·예약주차·무료 셔틀](https://yeongjonginfo.com/posts/2026-12-02-incheon-airport-parking-guide.html): 2026-12-02 · 교통·공고 · 인천공항 단기주차장은 하루 최대 24,000원, 장기·예약주차장은 9,000원입니다. 경차·다자녀·저공해 감면 조건과 2026년 12월 1일 바뀐 예약주차 약관, 무료 셔틀 5개 노선의 배차 간격을 영종인포가 표로 정리했습니다.
 - [영종구 DRT 이름 공모 12월 15일까지, 크리스마스 조명 9곳](https://yeongjonginfo.com/posts/2026-12-02-drt-naming-christmas-lights.html): 2026-12-02 · 교통·공고 · 영종구 DRT 이름 공모가 2026년 12월 15일까지입니다. 최우수 30만 원 등 6명을 뽑고, 크리스마스 경관조명은 2027년 1월 31일까지 9곳에서 켜집니다. 응모 자격·접수처와 조명 9곳 위치를 영종인포가 정리했습니다.
 
-## English edition (10 guides)
+## English edition (11 guides)
 - [Yeongjong Info](https://yeongjonginfo.com/en/): A local guide for English-speaking residents and visitors on Yeongjong Island, Incheon: airport parking, night and weekend medical care, and safe shore fishing on the west coast.
+- [Incheon Airport T2 Duty Free Pickup Is on Level 2, Not Level 3 — Down the Escalator by Gate 274 or 225](https://yeongjonginfo.com/en/posts/2026-12-08-incheon-airport-t2-duty-free-pickup-location.html): 2026-12-08 checked · At Incheon Airport Terminal 2 the duty free pickup counters are not on the Level 3 departure floor.
 - [KPop Demon Hunters Seoul Spots: Incheon Airport to Jongno 3-ga, the World's Coolest Neighbourhood](https://yeongjonginfo.com/en/posts/2026-12-07-seoul-kpop-demon-hunters-photo-route.html): 2026-12-07 checked · The AREX express from Incheon Airport T2 to Seoul Station takes 51 minutes for 13,000 won, and Line 4 adds 8 minutes to the National Museum…
 - [Goodwill Store on Yeongjong Island: Hours, Address and Secondhand Clothes Near Incheon Airport](https://yeongjonginfo.com/en/posts/2026-12-06-goodwill-yeongjong-store-guide.html): 2026-12-06 checked · The Goodwill Store at 4 Yeongjong-daero 327beon-gil (Unseo-dong 2927-1) opens Monday to Saturday, 10:30–19:30, and closes on Sundays.
 - [Incheon Airport to Gangneung and Sokcho: Bus Times, KTX and the 15:10 Trap](https://yeongjonginfo.com/en/posts/2026-12-05-incheon-airport-to-gangneung-sokcho-ktx-bus.html): 2026-12-06 checked · Buses from Terminal 2 reach Gangneung in about 3 hours 50 minutes for 41,000 won, nine times a day between 07:20 and 21:10.
