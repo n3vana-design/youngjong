@@ -699,7 +699,7 @@
     } else if (result.next){
       var same = result.next.date === iso;
       rowsHtml += '<div class="res-row hot"><dt>다음 통행 시작</dt><dd>' + (same ? '' : dateLabel(result.next.date) + ' ')
-        + hm(result.next.start) + '<small>~ ' + hm(result.next.end) + '</small></dd></div>';
+        + hm(result.next.start) + ' ~ ' + hm(result.next.end) + '</dd></div>';
       rowsHtml += '<div class="res-row"><dt>그때 안전 복귀 마감</dt><dd>' + hm(safeBack(result.next.end)) + '</dd></div>';
     }
     if (day){
