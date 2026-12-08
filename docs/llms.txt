@@ -27,6 +27,7 @@
 
 ## 유틸리티
 - [실미도 바닷길·영종 물때 계산기](https://yeongjonginfo.com/tide-calculator.html): 실미도 바다갈라짐 예보와 소무의도·잠진도 만조·간조, 물때, 해루질 추천 시간과 금어기를 한 화면에서 확인합니다.
+- [낚시용품 할인 특가 보드](https://yeongjonginfo.com/fishing-deals.html): 서해 낚시·해루질 장비를 쿠팡 평점·리뷰와 함께 골랐습니다. 방한 장갑·핫팩, 낚싯대·릴, 메탈지그, 갯벌 스파이크 장화, 헤드랜턴, 태클박스, 구명조끼.
 - [주차요금 계산기](https://yeongjonginfo.com/parking-calculator.html): 입차·출차 시각을 넣으면 인천공항·영종구 주차 요금과 할인 적용액을 계산합니다.
 - [마감 캘린더](https://yeongjonginfo.com/deadline.html): 영종구·인천의 신청 마감과 행사 종료일을 날짜순으로 모았습니다.
 - [통합검색](https://yeongjonginfo.com/search.html): 제목·요약·태그로 사이트 전체 글을 찾습니다.
