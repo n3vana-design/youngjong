@@ -1721,6 +1721,7 @@ def tiles_html(posts: list[dict], rel: str, root: str, lang: str = "ko") -> str:
             (post_href("bridge-toll"), "영종대교 통행료", "감면 대상과 금액"),
             (post_href("clinic-pharmacy"), "야간 약국", "주말 진료·심야 약국"),
             (post_href("airport-parking-guide"), "공항 주차", "단기·장기·예약"),
+            (f"{root}fishing-deals.html", "낚시용품 특가", "겨울 장비 할인 모음"),
             (f"{root}routine.html", "돈 버는 루틴", "하루 5분 적립"),
             (f"{root}en/index.html", "English", "영문 안내 모음"),
         ]
@@ -2672,6 +2673,223 @@ def build_search(lang: str = "ko") -> str:
     )
 
 
+# ---------------------------------------------------------------------------
+# 낚시용품 특가 보드 (special/fishing-deals.html + static/data/fishing-deals.json)
+#   상품 값은 JSON 만 고치고 다시 빌드하면 카드·JSON-LD 가 같이 갱신됩니다.
+# ---------------------------------------------------------------------------
+DEALS_JSON = STATIC / "data" / "fishing-deals.json"
+DEALS_TEMPLATE = SPECIAL / "fishing-deals.html"
+
+# 카테고리별 카드 띠 색 (special 페이지 <style> 의 --c-* 와 맞춘다).
+DEAL_COLORS = {
+    "winter": "var(--c-winter)",
+    "rod": "var(--c-rod)",
+    "lure": "var(--c-lure)",
+    "haerugil": "var(--c-haerugil)",
+    "storage": "var(--c-storage)",
+    "safety": "var(--c-safety)",
+}
+
+DEALS_FAQ = [
+    (
+        "가격이 페이지에 적힌 것과 다릅니다.",
+        "이 페이지의 가격은 마지막 확인 시점의 쿠팡 표시가입니다. 쿠팡은 쿠폰·카드 할인·와우 멤버십·"
+        "판매자 변경에 따라 수시로 값을 바꿉니다. 결제 직전 상품 페이지의 최종 금액이 기준입니다.",
+    ),
+    (
+        "링크에 수수료가 붙는다고 들었습니다.",
+        "네. 이 페이지의 상품 링크는 쿠팡 파트너스 제휴 링크로, 이 링크를 통해 구매가 이뤄지면 "
+        "영종인포가 쿠팡으로부터 일정액의 수수료를 받습니다. 구매자가 내는 가격은 달라지지 않습니다.",
+    ),
+    (
+        "반품·교환은 어디에 문의하나요?",
+        "배송·반품·교환은 모두 쿠팡 정책을 따릅니다. 상품 페이지의 반품·교환 안내와 쿠팡 고객센터를 "
+        "이용하세요. 영종인포는 판매자가 아니어서 주문을 취소하거나 환불해 드릴 수 없습니다.",
+    ),
+    (
+        "겨울에 꼭 필요한 것만 고르라면?",
+        "밤·새벽 조과라면 방한 장갑과 핫팩, 갯벌·방파프라면 스파이크 신발과 헤드랜턴입니다. "
+        "갯바위나 선상 낚시를 한다면 구명조끼를 먼저 사고 나머지를 맞추는 편이 안전합니다.",
+    ),
+    (
+        "이 목록은 언제 갱신되나요?",
+        "값과 재고가 바뀌면 목록을 다시 확인해 교체합니다. 페이지 위의 '마지막 확인' 시각이 "
+        "실제로 확인한 시점입니다. 품절이거나 값이 크게 오른 상품은 다음 갱신 때 빠집니다.",
+    ),
+]
+
+
+def won(value: int) -> str:
+    return f"{int(value):,}원"
+
+
+def data_deals_updated() -> str:
+    """특가 보드 JSON 의 확인일 (사이트맵 lastmod)."""
+    try:
+        data = json.loads(DEALS_JSON.read_text(encoding="utf-8"))
+        value = str(data.get("checked_date") or data.get("checked_at", "")[:10])
+        if re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
+            return value
+    except (OSError, ValueError):
+        pass
+    return dt.date.today().isoformat()
+
+
+def deal_card(item: dict, cat_name: str) -> str:
+    color = DEAL_COLORS.get(item.get("category", ""), "var(--accent)")
+    off = (
+        f'<span class="off">{int(item["discount"])}% 할인</span>'
+        if item.get("discount")
+        else ""
+    )
+    origin = (
+        f'<del>{won(item["origin_price"])}</del>' if item.get("origin_price") else ""
+    )
+    rating = float(item.get("rating") or 0)
+    reviews = int(item.get("reviews") or 0)
+    rate = ""
+    if rating:
+        rate = (
+            '<div class="rate"><span class="star" aria-hidden="true">★</span>'
+            f'<b>{rating:.1f}</b><span class="rev">리뷰 {reviews:,}</span></div>'
+        )
+    return f"""        <article class="deal" style="--cc:{color}">
+          <div class="deal-top"><span class="tag">{esc(cat_name)}</span>{off}</div>
+          <h3>{esc(item['name'])}</h3>
+          <p class="why">{esc(item.get('note', ''))}</p>
+          {rate}
+          <div class="price"><strong>{int(item['price']):,}<em>원</em></strong>{origin}</div>
+          <a class="cta" href="{esc(item['link'])}" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 보기 ↗</a>
+          <span class="stamp">{esc(item.get('checked', ''))} 확인</span>
+        </article>"""
+
+
+def fishing_deals_jsonld(data: dict) -> str:
+    items = data["items"]
+    graph = [
+        {
+            "@type": "ItemList",
+            "name": "낚시용품 할인 특가 보드",
+            "numberOfItems": len(items),
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": index + 1,
+                    "item": {
+                        "@type": "Product",
+                        "name": item["name"],
+                        "url": item["link"],
+                        "offers": {
+                            "@type": "Offer",
+                            "price": int(item["price"]),
+                            "priceCurrency": "KRW",
+                            "availability": "https://schema.org/InStock",
+                            "url": item["link"],
+                        },
+                    },
+                }
+                for index, item in enumerate(items)
+            ],
+        },
+        {
+            "@type": "FAQPage",
+            "mainEntity": [
+                {
+                    "@type": "Question",
+                    "name": question,
+                    "acceptedAnswer": {"@type": "Answer", "text": answer},
+                }
+                for question, answer in DEALS_FAQ
+            ],
+        },
+        {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "홈", "item": BASE_URL + "/"},
+                {
+                    "@type": "ListItem",
+                    "position": 2,
+                    "name": "낚시용품 특가",
+                    "item": url_for("fishing-deals.html"),
+                },
+            ],
+        },
+    ]
+    return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False).replace("</", "<\\/")
+
+
+def build_fishing_deals() -> str:
+    data = json.loads(DEALS_JSON.read_text(encoding="utf-8"))
+    cats = data["categories"]
+    items = data["items"]
+    cat_by_slug = {c["slug"]: c for c in cats}
+    checked_at = str(data["checked_at"])
+    checked_day = str(data.get("checked_date", checked_at[:10]))
+    checked_label = fmt_date(checked_day) if re.fullmatch(r"\d{4}-\d{2}-\d{2}", checked_day) else checked_day
+
+    chips = [
+        f'<button type="button" data-cat="all" aria-pressed="true">전체<span class="n">{len(items)}</span></button>'
+    ]
+    for cat in cats:
+        n = sum(1 for item in items if item["category"] == cat["slug"])
+        if not n:
+            continue
+        chips.append(
+            f'<button type="button" data-cat="{esc(cat["slug"])}" aria-pressed="false">'
+            f'{esc(cat["name"])}<span class="n">{n}</span></button>'
+        )
+
+    sections = []
+    for cat in cats:
+        picked = [item for item in items if item["category"] == cat["slug"]]
+        if not picked:
+            continue
+        cards = "\n".join(deal_card(item, cat["name"]) for item in picked)
+        sections.append(
+            f"""    <section class="cat" data-cat="{esc(cat['slug'])}" style="--cc:{DEAL_COLORS.get(cat['slug'], 'var(--accent)')}">
+      <div class="cat-head">
+        <h2><i aria-hidden="true"></i>{esc(cat['name'])}</h2>
+        <span class="sub">{esc(cat.get('desc', ''))}</span>
+        <span class="count">{len(picked)}개</span>
+      </div>
+      <div class="cards">
+{cards}
+      </div>
+    </section>"""
+        )
+
+    title = f"낚시용품 할인 특가 {len(items)}선 (12월 쿠팡 특가·평점 확인) — 영종인포"
+    description = (
+        f"서해 낚시·해루질 장비 {len(items)}개의 쿠팡 특가를 평점·리뷰와 함께 정리했습니다. "
+        f"방한 장갑·핫팩, 낚싯대·릴, 메탈지그, 갯벌 스파이크 장화, 헤드랜턴, 태클박스, 구명조끼. "
+        f"{checked_at} 기준 가격입니다."
+    )
+    og_description = (
+        f"겨울 서해 낚시·해루질 장비 {len(items)}선. 평점 4.3 이상, 리뷰 확인한 상품만 골랐습니다. "
+        f"{checked_at} 기준."
+    )
+
+    tpl = DEALS_TEMPLATE.read_text(encoding="utf-8")
+    replacements = {
+        "TITLE": esc(title),
+        "DESCRIPTION": esc(meta_description(description)),
+        "OG_TITLE": esc("낚시용품 할인 특가 보드 — 영종인포"),
+        "OG_DESCRIPTION": esc(og_description),
+        "JSONLD": fishing_deals_jsonld(data),
+        "ITEM_COUNT": str(len(items)),
+        "CHECKED_AT": esc(checked_at),
+        "CHECKED_DAY": esc(checked_label),
+        "FILTER_CHIPS": "\n    ".join(chips),
+        "DEAL_SECTIONS": "\n".join(sections),
+    }
+    for key, value in replacements.items():
+        tpl = tpl.replace("{{" + key + "}}", value)
+    leftovers = sorted(set(re.findall(r"\{\{[A-Z0-9_]+\}\}", tpl)))
+    if leftovers:
+        raise RuntimeError(f"fishing-deals.html: 채워지지 않은 자리표시자 {leftovers}")
+    return tpl
+
+
 def build_search_index(posts: list[dict]) -> str:
     rows = []
     for post in posts:
@@ -2721,6 +2939,12 @@ SEARCH_TOOLS = [
         "routine.html",
         "네이버페이·출석체크처럼 하루 5분으로 챙기는 포인트 루틴입니다.",
         ["포인트", "출석체크", "루틴"],
+    ),
+    (
+        "낚시용품 할인 특가 보드",
+        "fishing-deals.html",
+        "서해 낚시·해루질 장비를 쿠팡 평점·리뷰와 함께 골랐습니다. 방한 장갑·핫팩, 낚싯대·릴, 메탈지그, 갯벌 스파이크 장화, 헤드랜턴, 태클박스, 구명조끼.",
+        ["낚시용품", "할인", "특가", "쿠팡", "해루질", "겨울", "낚시대", "릴", "구명조끼"],
     ),
 ]
 TOOL_INDEX_DATE = "2026-12-08"
@@ -2788,6 +3012,7 @@ LLMS_FEATURED = [
 ]
 LLMS_UTILITIES = [
     ("실미도 바닷길·영종 물때 계산기", "tide-calculator.html", "실미도 바다갈라짐 예보와 소무의도·잠진도 만조·간조, 물때, 해루질 추천 시간과 금어기를 한 화면에서 확인합니다."),
+    ("낚시용품 할인 특가 보드", "fishing-deals.html", "서해 낚시·해루질 장비를 쿠팡 평점·리뷰와 함께 골랐습니다. 방한 장갑·핫팩, 낚싯대·릴, 메탈지그, 갯벌 스파이크 장화, 헤드랜턴, 태클박스, 구명조끼."),
     ("주차요금 계산기", "parking-calculator.html", "입차·출차 시각을 넣으면 인천공항·영종구 주차 요금과 할인 적용액을 계산합니다."),
     ("마감 캘린더", "deadline.html", "영종구·인천의 신청 마감과 행사 종료일을 날짜순으로 모았습니다."),
     ("통합검색", "search.html", "제목·요약·태그로 사이트 전체 글을 찾습니다."),
@@ -2941,6 +3166,15 @@ def build_sitemap(
     entries.append(("routine.html", latest_ko, "daily", "0.6", []))
     entries.append(("parking-calculator.html", latest_ko, "monthly", "0.8", []))
     entries.append(("tide-calculator.html", latest_ko, "daily", "0.9", []))
+    entries.append(
+        (
+            "fishing-deals.html",
+            str(data_deals_updated()),
+            "daily",
+            "0.8",
+            [],
+        )
+    )
     search_alts = sitemap_alternates("search.html", "en/search.html")
     entries.append(("search.html", latest_ko, "monthly", "0.4", search_alts))
     entries.append(("en/search.html", latest_en, "monthly", "0.4", search_alts))
@@ -3133,7 +3367,8 @@ def verify_output() -> tuple[int, list[str]]:
         "index.html", "about.html", "privacy.html", "contact.html",
         "robots.txt", "llms.txt", "sitemap.xml", "ads.txt", "feed.xml", "rss.xml",
         "deadline.html", "search.html", "search-index.json", "routine.html",
-        "parking-calculator.html", "tide-calculator.html",
+        "parking-calculator.html", "tide-calculator.html", "fishing-deals.html",
+        "static/data/fishing-deals.json",
         "static/data/tide-202612.json",
         "static/og/v2/default.png", "static/og/v2/logo.png",
         "favicon.ico", "favicon.svg", "apple-touch-icon.png", "icon-512.png",
@@ -3227,6 +3462,7 @@ def build() -> tuple[int, int, int, int]:
     (OUT / "tide-calculator.html").write_text(
         (SPECIAL / "tide-calculator.html").read_text(encoding="utf-8"), encoding="utf-8"
     )
+    (OUT / "fishing-deals.html").write_text(build_fishing_deals(), encoding="utf-8")
     (OUT / "search.html").write_text(build_search("ko"), encoding="utf-8")
     (OUT / "search-index.json").write_text(
         build_search_index(posts + en_posts), encoding="utf-8"
