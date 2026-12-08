@@ -13,8 +13,8 @@
 ## 주요 섹션
 - [생활소식](https://yeongjonginfo.com/category/life.html): 영종구청 공지와 동네에서 실제로 달라지는 일을 정리합니다. (글 16편)
 - [지원금·혜택](https://yeongjonginfo.com/category/benefits.html): 신청 기간을 놓치기 쉬운 지원금, 요금 감면, 교통비 환급을 모았습니다. (글 6편)
-- [문화·행사](https://yeongjonginfo.com/category/culture.html): 도서관, 청년공간, 계절 행사처럼 가까운 곳에서 즐길 거리를 소개합니다. (글 5편)
-- [교통·공고](https://yeongjonginfo.com/category/traffic.html): 버스·철도 변화와 공모, 모집 공고를 확인해 전합니다. (글 12편)
+- [문화·행사](https://yeongjonginfo.com/category/culture.html): 도서관, 청년공간, 계절 행사처럼 가까운 곳에서 즐길 거리를 소개합니다. (글 6편)
+- [교통·공고](https://yeongjonginfo.com/category/traffic.html): 버스·철도 변화와 공모, 모집 공고를 확인해 전합니다. (글 13편)
 
 ## 대표 글 (교통·주차·생활 상시 정보)
 - [인천공항 주차요금 2026 — 장기주차 9,000원·예약주차·무료 셔틀](https://yeongjonginfo.com/posts/2026-12-02-incheon-airport-parking-guide.html): 2026-12-02 확인 · 인천공항 단기주차장은 하루 최대 24,000원, 장기·예약주차장은 9,000원입니다. 경차·다자녀·저공해 감면 조건과 2026년 12월 1일 바뀐 예약주차 약관, 무료 셔틀 5개 노선의 배차 간격을 영종인포가 표로 정리했습니다.
@@ -33,7 +33,8 @@
 - [매일 돈 버는 루틴](https://yeongjonginfo.com/routine.html): 네이버페이·출석체크처럼 하루 5분으로 챙기는 포인트 루틴입니다.
 - [사이트 소개](https://yeongjonginfo.com/about.html): 영종인포가 무엇을 어떻게 확인해 쓰는지 밝힙니다.
 
-## 전체 글 (26편, 최신순)
+## 전체 글 (27편, 최신순)
+- [인천공항 전망대 강동석관, T2 5층에서 탑승권 없이 비행기 보기](https://yeongjonginfo.com/posts/2026-12-09-incheon-airport-t2-observation-deck-gangdongseokgwan.html): 2026-12-09 · 교통·공고 · 인천공항 전망대 '강동석관, 하늘길을 열다'는 T2 일반지역 5층 중앙에 있습니다. 07:00~20:00 연중무휴 무료이고, 3층 출국장 파리바게뜨 맞은편 에스컬레이터로 4층을 거쳐 5층에 오릅니다.
 - [인천공항 T2 면세품 인도장, 3층이 아니라 2층입니다 — 274·225번 게이트 에스컬레이터 내려가는 길](https://yeongjonginfo.com/posts/2026-12-08-incheon-airport-t2-duty-free-pickup-location.html): 2026-12-08 · 교통·공고 · 인천공항 제2터미널 면세품 인도장은 출국장 3층이 아니라 한국전통문화센터 맞은편 에스컬레이터로 한 층 내려간 2층에 있습니다.
 - [2027년 출산지원금 1000만원, 2026년생은 아동수당 10만원 그대로](https://yeongjonginfo.com/posts/2026-12-08-birth-support-1000-man-child-allowance-2027.html): 2026-12-08 · 지원금·혜택 · 2027년 출산지원금 1,000만원은 2027년 1월 1일 이후 태어난 아이만 받습니다. 2026년 이하 출생아는 아동수당 월 10만원 그대로입니다.
 - [강풍 비행기 결항 보상, 항공사 0원일 때 돈 받는 3곳](https://yeongjonginfo.com/posts/2026-12-07-strong-wind-flight-cancellation-compensation.html): 2026-12-07 · 교통·공고 · 강풍·폭설 결항은 불가항력이라 항공사의 배상금·숙박비 의무가 없습니다. 수수료 없는 전액 환불과 대체편은 받을 수 있고, 실제 비용은 여행자보험 지연·결항 특약(2시간부터 10만~20만원), 항공권을 결제한 카드 부가보험, EU·미국 규정에서…
