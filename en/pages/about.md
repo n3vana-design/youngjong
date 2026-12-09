@@ -1,7 +1,7 @@
 ---
 title: "About Yeongjong Info"
 description: "Yeongjong Info is a local magazine for Yeongjong Island and Incheon, written by a former backpacker who settled here and walks the island himself. Every article records the date checked and its sources."
-updated: "2026-12-04"
+updated: "2026-12-10"
 ---
 
 ## Only what is actually useful here
@@ -16,6 +16,7 @@ Local information is scattered and hard to find at the moment you need it. The w
 - **Grants and benefits**: payments and fee reductions with an application window, and transport refunds
 - **Culture and events**: libraries, youth spaces, seasonal events and how to register
 - **Transport and notices**: bus and rail changes, tenders and recruitment notices
+- **Local food**: neighbourhood tables and seafood cooked from the catch, with no paid placements
 
 ## How an article is made
 

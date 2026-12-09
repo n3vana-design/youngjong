@@ -18,7 +18,7 @@ yeongjong-site/
 ├── docs/                생성된 사이트 — 이 폴더를 배포합니다
 │   ├── index.html
 │   ├── posts/*.html
-│   ├── category/{life,benefits,culture,traffic}.html
+│   ├── category/{life,benefits,culture,traffic,food}.html
 │   ├── about.html privacy.html contact.html 404.html
 │   ├── robots.txt sitemap.xml ads.txt feed.xml .nojekyll
 │   ├── static/
@@ -72,7 +72,7 @@ pick: 1                  # (선택) 홈 '주요 안내' 게재 순서 (1~4)
 ---
 ```
 
-- `categories` 는 `생활소식`, `지원금·혜택`, `문화·행사`, `교통·공고` 중에서 고릅니다. 두 개 이상도 됩니다.
+- `categories` 는 `생활소식`, `지원금·혜택`, `문화·행사`, `교통·공고`, `로컬 식도락` 중에서 고릅니다. 두 개 이상도 됩니다.
 - **첫 화면(포털형)은 글이 올라오는 대로 자동으로 바뀝니다.** 가장 최근 글이 히어로 기사(사진·제목·요약·팩트 3칸)가 되고, 오른쪽 '주요 안내'는 `pick: 1~4` 를 붙인 글, '최신 글'은 최근 4편, 아래 네 갈래 카드 띠는 카테고리별 최근 3편으로 채워집니다. 히어로에 올라간 글은 같은 사진이 반복되지 않도록 카드 띠에서 한 번 빠집니다.
 - **`facts`** 는 히어로 아래 큰 숫자 3칸(`라벨 | 값 | 덧붙임`), **`stat`/`stat_label`** 은 사진이 없는 글이 목록·홈 카드 위에 크게 보여 줄 숫자입니다. 비워 두면 `facts` 는 분야·확인일·분량, `stat` 은 확인일로 대신합니다.
 - 옛 `featured: true` 표시는 이제 쓰지 않습니다(남아 있어도 무해).
@@ -106,7 +106,7 @@ pick: 1                  # (선택) 홈 '주요 안내' 게재 순서 (1~4)
   `KR / EN` 버튼과 `<link rel="alternate" hreflang>` 이 서로의 글을 가리킵니다.
   짝이 없는 글은 반대 언어의 홈(`/` 또는 `/en/`)으로 갑니다.
 - **카테고리**: 영문 글의 머리말에는 카테고리를 슬러그로 적습니다(`life`, `benefits`, `culture`,
-  `traffic`). 한국어 이름(`생활소식` 등)으로 적어도 됩니다.
+  `traffic`, `food`). 한국어 이름(`생활소식` 등)으로 적어도 됩니다.
 - **머리말**: 한국어 글과 같은 형식(`title`, `date`, `updated`, `summary`, `categories`, `tags`)을 쓰고,
   제목·요약은 영문으로 적습니다. 요약은 그대로 `<meta name="description">` 과 목록 카드에 나갑니다.
 - **사이트 문구**: `site.json` 의 `name_en`, `tagline_en`, `description_en`, `author_en`,

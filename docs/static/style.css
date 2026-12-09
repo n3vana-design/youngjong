@@ -1091,6 +1091,11 @@ button {
   color: #1a5c96;
 }
 
+.chip-food {
+  background: #fbeee9;
+  color: #93321f;
+}
+
 .card-dday {
   margin-top: 10px;
 }

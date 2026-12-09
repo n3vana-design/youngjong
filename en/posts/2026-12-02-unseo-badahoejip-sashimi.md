@@ -3,7 +3,7 @@ title: "Bada Hoejip in Unseo-dong: a sashimi house 10 minutes on foot from Unseo
 date: 2026-12-02
 updated: 2026-12-02
 summary: "Bada Hoejip sits in a side street of Unseo-dong, a 10-minute walk from Unseo Station Exit 2 and a 10-15 minute drive from Incheon Airport. Here is what arrives on the table — six side dishes, a spicy raw-fish salad, egg porridge, assorted sashimi and a whole grilled mackerel — plus the conflicting opening hours and parking notes to check before you go."
-categories: [life]
+categories: [life, food]
 tags: [Unseo-dong restaurant, Bada Hoejip, Yeongjong sashimi, Incheon Airport food, Korean seafood]
 featured: false
 image: "/static/assets/images/2026-12-02-badahoejip/04-assorted-sashimi.jpg"

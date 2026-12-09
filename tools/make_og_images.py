@@ -74,6 +74,13 @@ CARDS = [
         "label_en": "Transport & Notices",
         "sub_en": "Bus, rail and road changes, public notices",
     },
+    {
+        "slug": "food",
+        "label_ko": "로컬 식도락",
+        "sub_ko": "광고 없이 적는 단골 밥상과 바다 음식",
+        "label_en": "Local Food",
+        "sub_en": "Neighbourhood tables and seafood from the catch",
+    },
 ]
 
 

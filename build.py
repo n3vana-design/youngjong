@@ -12,7 +12,7 @@
        title: "글 제목"
        date: 2026-12-05
        summary: "목록과 검색 결과에 나갈 한두 문장 요약"
-       categories: [생활소식, 문화·행사]   # 생활소식 / 지원금·혜택 / 문화·행사 / 교통·공고
+       categories: [생활소식, 문화·행사]   # 생활소식 / 지원금·혜택 / 문화·행사 / 교통·공고 / 로컬 식도락
        tags: [영종구, 무료행사]
        keyfacts:
          - "3줄 핵심 요약(선택)"
@@ -33,7 +33,7 @@
     손으로 고치는 정적 페이지라 docs/ 를 지우는 빌드에 지워지지 않게 여기에 둡니다.
     한국어 글과 파일 이름(슬러그)이 같으면 서로 번역 짝으로 보고 KR/EN 버튼과
     hreflang 을 연결합니다. 영문 글의 categories 는 슬러그(life, benefits, culture,
-    traffic)로 적습니다.
+    traffic, food)로 적습니다.
 """
 
 from __future__ import annotations
@@ -96,6 +96,13 @@ CATEGORIES = [
         "desc": "버스·철도 변화와 공모, 모집 공고를 확인해 전합니다.",
         "desc_en": "Bus and rail changes, tenders and recruitment notices.",
     },
+    {
+        "slug": "food",
+        "name": "로컬 식도락",
+        "name_en": "Local Food",
+        "desc": "광고·협찬 없이 영종도 현지인이 찾는 단골 밥상과 직접 잡아 요리한 바다 식도락을 담습니다.",
+        "desc_en": "Ad-free local dining spots in Yeongjong and seafood cooked straight from the catch.",
+    },
 ]
 CAT_BY_NAME = {c["name"]: c for c in CATEGORIES}
 CAT_BY_SLUG = {c["slug"]: c for c in CATEGORIES}
@@ -110,9 +117,10 @@ CAT_COLORS = {
     "benefits": ("#b06a1f", "#d99a55"),
     "culture": ("#8a4f8f", "#a86aad"),
     "traffic": ("#1f6fb2", "#4a8fc7"),
+    "food": ("#a33f2d", "#d3705a"),
 }
-# 홈에서 보여 주는 순서 (지면 우선순위: 교통 → 지원금 → 생활 → 문화)
-PORTAL_ORDER = ["traffic", "benefits", "life", "culture"]
+# 홈에서 보여 주는 순서 (지면 우선순위: 교통 → 지원금 → 생활 → 문화 → 식도락)
+PORTAL_ORDER = ["traffic", "benefits", "life", "culture", "food"]
 
 TAB_ICONS = {
     "traffic": (
@@ -134,6 +142,13 @@ TAB_ICONS = {
     "culture": (
         '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">'
         '<path d="M12 2.8l2.7 5.5 6 .9-4.4 4.3 1 6-5.3-2.8-5.3 2.8 1-6L3.3 9.2l6-.9z"/></svg>'
+    ),
+    "food": (
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" '
+        'stroke-linecap="round" aria-hidden="true" focusable="false">'
+        '<path d="M7 2.8v6.2a2.2 2.2 0 0 0 4.4 0V2.8"/><path d="M9.2 9.2V21"/>'
+        '<path d="M16.4 2.8c1.7 1.1 2.7 3 2.7 5.3 0 1.5-.8 2.5-2 2.9"/>'
+        '<path d="M16.4 11V21"/></svg>'
     ),
 }
 
@@ -790,8 +805,12 @@ def fmt_date_short(value: str) -> str:
 
 
 def category_og_path(cat: dict, lang: str = "ko") -> str:
+    """카테고리 공유 카드. 그 카테고리 전용 그림이 없으면 공용 카드로 안전하게 대신한다."""
     folder = "static/og/v2/en/" if lang == "en" else "static/og/v2/"
-    return f"/{folder}{cat['slug']}.png"
+    rel = f"{folder}{cat['slug']}.png"
+    if (ROOT / rel).is_file():
+        return "/" + rel
+    return default_og_path(lang)
 
 
 def default_og_path(lang: str = "ko") -> str:
@@ -936,6 +955,7 @@ EN_NAV_SHORT = {
     "benefits": "Benefits",
     "culture": "Culture",
     "traffic": "Transport",
+    "food": "Food",
 }
 
 
@@ -2278,7 +2298,11 @@ def build_page(
 
 def build_404() -> str:
     rel = ""
-    body = """  <div class="wrap page-wrap">
+    cat_links = "\n".join(
+        f'        <li><a href="category/{c["slug"]}.html">{esc(c["name"])}</a></li>'
+        for c in CATEGORIES
+    )
+    body = f"""  <div class="wrap page-wrap">
     <header class="page-head">
       <p class="eyebrow">404</p>
       <h1>찾는 쪽이 없습니다</h1>
@@ -2287,10 +2311,7 @@ def build_404() -> str:
     <div class="prose">
       <p><a class="button" href="index.html">홈으로</a></p>
       <ul>
-        <li><a href="category/life.html">생활소식</a></li>
-        <li><a href="category/benefits.html">지원금·혜택</a></li>
-        <li><a href="category/culture.html">문화·행사</a></li>
-        <li><a href="category/traffic.html">교통·공고</a></li>
+{cat_links}
       </ul>
     </div>
   </div>"""
@@ -3471,6 +3492,7 @@ def verify_output() -> tuple[int, list[str]]:
         "favicon.ico", "favicon.svg", "apple-touch-icon.png", "icon-512.png",
         "en/index.html", "en/about.html", "en/privacy.html", "en/contact.html",
         "en/feed.xml", "en/category/life.html", "en/deadline.html", "en/search.html",
+        "category/food.html", "en/category/food.html",
     ):
         if not (OUT / required).exists():
             problems.append(f"필수 파일 누락: {required}")
