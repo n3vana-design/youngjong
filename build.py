@@ -2877,31 +2877,14 @@ def extra_sections_html(data: dict) -> str:
 
 
 def fishing_deals_jsonld(data: dict) -> str:
-    items = data["items"]
     graph = [
         {
-            "@type": "ItemList",
+            "@type": "CollectionPage",
             "name": "낚시용품 할인 특가 보드",
-            "numberOfItems": len(items),
-            "itemListElement": [
-                {
-                    "@type": "ListItem",
-                    "position": index + 1,
-                    "item": {
-                        "@type": "Product",
-                        "name": item["name"],
-                        "url": item["link"],
-                        "offers": {
-                            "@type": "Offer",
-                            "price": int(item["price"]),
-                            "priceCurrency": "KRW",
-                            "availability": "https://schema.org/InStock",
-                            "url": item["link"],
-                        },
-                    },
-                }
-                for index, item in enumerate(items)
-            ],
+            "description": "겨울 서해 낚시·해루질 장비 12선, 국내 전문몰 특가, 알리익스프레스 할인코드, 일본 직구 정보 모음",
+            "url": url_for("fishing-deals.html"),
+            "inLanguage": "ko",
+            "dateModified": data.get("checked_date", ""),
         },
         {
             "@type": "FAQPage",
