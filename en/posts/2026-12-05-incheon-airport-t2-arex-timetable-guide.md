@@ -213,6 +213,6 @@ Yeongjong Info checked the timetable against the board at Terminal 2 station (re
 - Airport Railroad (AREX), T2 station timetable revised 23 October 2026 — 28 express trains a day, 05:16–22:40, 51 minutes to Seoul Station: <https://www.airportrailroad.com/>
 - Incheon Airport, terminal directions and recommended arrival times (three hours before departure): <https://www.airport.kr/ap/en/dep/process/passInfo.do>
 - Klook, AREX Incheon Airport Express Voucher — 11,500 won displayed against 13,000 won retail, child tickets at the adult price (checked 6 December 2026, affiliate link): <https://www.klook.com/en-US/activity/1163-airport-to-seoul-city-center-arex-train-incheon/?aid=146616>
-- Photographs taken at Terminal 2 station, B1 transport centre (December 2026)
+- Timetable posted at Terminal 2 station, B1 transport centre (December 2026)
 
 **Checked 6 December 2026.** Timetables and fares are those published for the 23 October 2026 revision. Services can be adjusted, so confirm at the station or on airportrailroad.com on the day you travel.

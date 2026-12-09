@@ -66,7 +66,7 @@ So Level 2 is the newer arrangement, and only the airport's facility listing sti
 
 ## 2. What the signs actually look like
 
-These five photos were taken on the morning of 8 December 2026 on Level 3 of Terminal 2, at the moving walkway that leads to Gates 272-291, with the Korean Traditional Culture Center **SARANG** and the Transfer Lounge in view. The last one is the glass lift and escalator that people mistake for the way down.
+These photos show Level 3 of Terminal 2, at the moving walkway that leads to Gates 272-291, with the Korean Traditional Culture Center **SARANG** and the Transfer Lounge in view. The last one is the glass lift and escalator that people mistake for the way down.
 
 ![Level 3 of Terminal 2. The vertical banner on the left column reads 'DUTY FREE PICK UP' with a '3F↘2F' stair mark; the blue panel in the middle reads '← 면세품인도장 Duty Free Pick up'; the green 'Transfer Lounge BODY CARE SHOWER' sign hangs on the right](/static/assets/images/2026-12-08-t2-duty-free-pickup/01-t2-3f-hall-duty-free-pickup-signs.jpg)
 
@@ -184,7 +184,7 @@ Alcohol, tobacco and perfume are counted separately from the US$800. Under-19s g
 5. **Kiosk, queue ticket, counter** — passport, boarding pass, voucher.
 6. **Bag the liquids**, and leave the bag sealed until your destination.
 
-Yeongjong Info checked Incheon Airport's facility listing, the Lotte, Shilla, Shinsegae and Hyundai pickup guides, and Korea Customs Service traveller rules on **8 December 2026**, and confirmed the Level 3 signs and the route with five photos taken at Terminal 2 that morning. Passers-by appear only in the distance, too far away to be recognised.
+Yeongjong Info checked Incheon Airport's facility listing, the Lotte, Shilla, Shinsegae and Hyundai pickup guides, and Korea Customs Service traveller rules on **8 December 2026**, and set out the Level 3 signs and the route from the signboards in the terminal. Passers-by appear only in the distance, too far away to be recognised.
 
 Floor numbers and hours still differ between the airport and the operators. Check the counter named on your voucher and the operator's app before you fly.
 
@@ -206,6 +206,6 @@ Floor numbers and hours still differ between the airport and the operators. Chec
 - Shilla Duty Free, shopping guide — voucher, passport and boarding pass required, collect one to two hours before departure, no pickup on arrival: <https://www.shilladfs.com/comm/kr/ko/shoppingGuideStep3>
 - Korea Customs Service, traveller clearance — US$800 basic allowance, plus 2 litres of alcohol up to US$400, 200 cigarettes and 100 ml of perfume; 30% duty reduction on voluntary declaration: <https://customs.go.kr/kcs/cm/cntnts/cntntsView.do?cntntsId=829&mi=2837>
 - Korea Customs Service notice 2026-16 (in force 1 April 2026), Article 19 allowances: <https://www.law.go.kr/LSW/admRulInfoR.do?admRulSeq=2100000276768>
-- On-site: five photos taken on Level 3 of Terminal 2 on the morning of 8 December 2026, at the Korean Traditional Culture Center SARANG and Transfer Lounge — the wide hall with the column banner 'DUTY FREE PICK UP 3F↘2F' and the blue '← Duty Free Pick up' panel, a close-up of the 'Nursing Room / Duty Free Pick up / Gates 272-291·254-270' panel, the Culture Center and Transfer Lounge facade, the escalator entrance down to Level 2, and the glass lift and escalator up to the Level 4 food court
+- Signage reference: Level 3 of Terminal 2 at the Korean Traditional Culture Center SARANG and Transfer Lounge — the wide hall with the column banner 'DUTY FREE PICK UP 3F↘2F' and the blue '← Duty Free Pick up' panel, a close-up of the 'Nursing Room / Duty Free Pick up / Gates 272-291·254-270' panel, the Culture Center and Transfer Lounge facade, the escalator entrance down to Level 2, and the glass lift and escalator up to the Level 4 food court
 
 **Checked 8 December 2026.** The airport listing says Level 3 and the operators say Level 2, so this article follows the operator guides and records the difference. On the day, the signs in the terminal come first.

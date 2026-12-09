@@ -181,6 +181,6 @@ Yeongjong Info checked bus times and fares against Incheon Airport's intercity b
 - Seorak Cable Car, fares and operating notices (adult 16,000 won return, child 12,000 won, no one-way, no advance booking): <https://www.sorakcablecar.co.kr/>
 - Airport Railroad (AREX) timetable, revised 23 October 2026: <https://www.airportrailroad.com/>
 - Klook, AREX express 11,500 won, Gangneung day tour 122,000 won, Seorak private tour 132,000 won, Arte Museum 11,800 won (checked 6 December 2026, affiliate links)
-- Photographs taken at Terminal 2 B1 transport centre, December 2026
+- Signage for the AREX platforms and regional buses at the Terminal 2 B1 transport centre (December 2026)
 
 **Checked 6 December 2026.** Bus times come from the airport and TAGO; KTX fares are post-integration prices. Winter weather can close the coastal road or stop the cable car, so check on the day.

@@ -183,6 +183,6 @@ Yeongjong Info checked bus times and fares against Incheon Airport's bus informa
 - Korea Rail Network Authority and Korail notices: Incheon Airport KTX withdrawal (March 2018); Incheon (Songdo) KTX line not open as of December 2026
 - Airport Railroad (AREX) timetable, revised 23 October 2026: <https://www.airportrailroad.com/>
 - Klook, AREX express 11,500 won, Haeundae Blueline Park Sky Capsule 47,500 won and Beach Train 9,800 won, SpaLand 18,800 won, Haeundae yacht tour 26,400 won (checked 6 December 2026, affiliate links)
-- Photographs taken at Terminal 2 B1 transport centre, December 2026
+- Signage and ticket machines at the Terminal 2 B1 transport centre (December 2026)
 
 **Checked 6 December 2026.** Bus times and fares come from the airport's bus information and TAGO; KTX fares are the post-integration prices. Schedules change with the season, so confirm on the day.
