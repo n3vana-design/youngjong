@@ -960,17 +960,17 @@
   }
 
   function closedSoonCount(){
-    var order = [], byDate = {};
+    var order = [];
     EVENTS.forEach(function(ev){
       if (dayDiff(TODAY, ev.deadline) < 0) { return; }
-      if (!byDate[ev.deadline]) { byDate[ev.deadline] = 0; order.push(ev.deadline); }
-      byDate[ev.deadline]++;
+      if (order.indexOf(ev.deadline) < 0) { order.push(ev.deadline); }
     });
     order.sort();
+    if (!order.length) { return '마감 임박 없음'; }
     return order.map(function(k){
       var p = k.split('-');
-      return (+p[1]) + '/' + (+p[2]) + ' 마감 ' + byDate[k] + '건';
-    }).join(' · ');
+      return (+p[1]) + '/' + (+p[2]);
+    }).join('·') + ' 마감';
   }
 
   function paintHeadline(){
