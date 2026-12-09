@@ -2764,6 +2764,118 @@ def deal_card(item: dict, cat_name: str) -> str:
         </article>"""
 
 
+def mall_card_html(mall: dict) -> str:
+    rows = []
+    for item in mall.get("items", []):
+        was = f'<s>{won(item["was"])}</s>' if item.get("was") else ""
+        rows.append(
+            f'<li><span class="nm">{esc(item["name"])}</span>'
+            f'<span class="pr">{int(item["price"]):,}원{was}</span></li>'
+        )
+    items_html = "\n".join(rows)
+    link = ""
+    if mall.get("url"):
+        link = (
+            f'<a class="go-btn" href="{esc(mall["url"])}" target="_blank" rel="noopener nofollow">'
+            f'{esc(mall.get("url_label") or "사이트 열기")} ↗</a>'
+        )
+    fine = f'<p class="fine">{esc(mall["fine"])}</p>' if mall.get("fine") else ""
+    return f"""        <article class="mall">
+          <div class="mall-head"><h3>{esc(mall['name'])}</h3><span class="where">{esc(mall.get('where', ''))}</span></div>
+          <p class="desc">{esc(mall.get('desc', ''))}</p>
+          <ul class="items">
+{items_html}
+          </ul>
+          {fine}
+          {link}
+        </article>"""
+
+
+def jp_card_html(store: dict) -> str:
+    facts = "".join(f"<span>{esc(fact)}</span>" for fact in store.get("facts", []))
+    return f"""        <article class="mall">
+          <div class="mall-head"><h3>{esc(store['name'])}</h3><span class="where">{esc(store.get('where', ''))}</span></div>
+          <p class="desc">{esc(store.get('desc', ''))}</p>
+          <div class="facts">{facts}</div>
+          <a class="go-btn" href="{esc(store['url'])}" target="_blank" rel="noopener nofollow">사이트 열기 ↗</a>
+        </article>"""
+
+
+def extra_sections_html(data: dict) -> str:
+    """쿠팡 12선 아래에 붙는 전문몰·알리 할인코드·일본직구 섹션."""
+    malls = data.get("malls") or []
+    ali = data.get("ali_codes") or {}
+    jp = data.get("jp_direct") or {}
+    if not malls and not ali and not jp:
+        return ""
+
+    parts = []
+    if malls:
+        cards = "\n".join(mall_card_html(mall) for mall in malls)
+        parts.append(
+            f"""  <section class="panel" id="malls" aria-labelledby="malls-title">
+    <h2 id="malls-title">국내 낚시 전문몰 특가·기획전</h2>
+    <p class="sub">쿠팡 말고 전문몰에서 직접 고를 때. 특가 화면에서 확인한 상품만 가격과 함께 적었습니다.</p>
+    <div class="mall-grid">
+{cards}
+    </div>
+    <p class="sec-note">표시가는 확인한 시점의 판매가이고, 옵션·쿠폰·재고에 따라 바뀝니다. 이 전문몰 링크들은 제휴 링크가 아니어서 영종인포가 수수료를 받지 않습니다.</p>
+  </section>"""
+        )
+
+    if ali.get("codes"):
+        rows = "\n".join(
+            f'      <div class="code-row"><code>{esc(c["code"])}</code>'
+            f'<span class="cond">{esc(c["min"])}</span>'
+            f'<span class="benefit">{esc(c["off"])}</span></div>'
+            for c in ali["codes"]
+        )
+        tips = "\n".join(f"      <li>{esc(tip)}</li>" for tip in ali.get("tips", []))
+        link = (
+            f'<a class="go-btn" href="{esc(ali["link"])}" target="_blank" rel="noopener nofollow">알리익스프레스 열기 ↗</a>'
+            if ali.get("link")
+            else ""
+        )
+        parts.append(
+            f"""  <section class="panel" id="ali" aria-labelledby="ali-title">
+    <h2 id="ali-title">알리익스프레스 12월 할인코드</h2>
+    <p class="sub">낚시 소품·라이트·태클박스를 알리에서 살 때 쓰는 코드입니다.</p>
+    <span class="period">{esc(ali.get('title', ''))} · {esc(ali.get('period', ''))}</span>
+    <div class="codes">
+{rows}
+    </div>
+    <ul class="tips">
+{tips}
+    </ul>
+    {link}
+  </section>"""
+        )
+
+    if jp.get("stores"):
+        cards = "\n".join(jp_card_html(store) for store in jp["stores"])
+        tips = "\n".join(f"      <li>{esc(tip)}</li>" for tip in jp.get("tips", []))
+        rate = (
+            f'<span class="period">{esc(jp["rate_note"])}</span>'
+            if jp.get("rate_note")
+            else ""
+        )
+        parts.append(
+            f"""  <section class="panel" id="jp" aria-labelledby="jp-title">
+    <h2 id="jp-title">일본 낚시 직구 (엔저 활용)</h2>
+    <p class="sub">같은 JDM 릴·에기를 국내 정식가보다 싸게 사는 길. 영어 주문이 되는 곳만 골랐습니다.</p>
+    {rate}
+    <div class="mall-grid">
+{cards}
+    </div>
+    <ul class="tips">
+{tips}
+    </ul>
+  </section>"""
+        )
+
+    return "\n\n".join(parts)
+
+
 def fishing_deals_jsonld(data: dict) -> str:
     items = data["items"]
     graph = [
@@ -2858,15 +2970,16 @@ def build_fishing_deals() -> str:
     </section>"""
         )
 
-    title = f"낚시용품 할인 특가 {len(items)}선 (12월 쿠팡 특가·평점 확인) — 영종인포"
+    title = f"낚시용품 할인 특가 {len(items)}선 + 전문몰·알리·일본직구 (12월) — 영종인포"
     description = (
         f"서해 낚시·해루질 장비 {len(items)}개의 쿠팡 특가를 평점·리뷰와 함께 정리했습니다. "
         f"방한 장갑·핫팩, 낚싯대·릴, 메탈지그, 갯벌 스파이크 장화, 헤드랜턴, 태클박스, 구명조끼. "
+        f"머털낚시·루어짱·베리잼·신신낚시 특가와 알리익스프레스 12월 할인코드, 일본 직구몰까지 담았습니다. "
         f"{checked_at} 기준 가격입니다."
     )
     og_description = (
         f"겨울 서해 낚시·해루질 장비 {len(items)}선. 평점 4.3 이상, 리뷰 확인한 상품만 골랐습니다. "
-        f"{checked_at} 기준."
+        f"{checked_at} 기준. 전문몰 특가·알리 할인코드·일본 직구까지 함께 정리했습니다."
     )
 
     tpl = DEALS_TEMPLATE.read_text(encoding="utf-8")
@@ -2881,6 +2994,7 @@ def build_fishing_deals() -> str:
         "CHECKED_DAY": esc(checked_label),
         "FILTER_CHIPS": "\n    ".join(chips),
         "DEAL_SECTIONS": "\n".join(sections),
+        "EXTRA_SECTIONS": extra_sections_html(data),
     }
     for key, value in replacements.items():
         tpl = tpl.replace("{{" + key + "}}", value)
@@ -2943,8 +3057,8 @@ SEARCH_TOOLS = [
     (
         "낚시용품 할인 특가 보드",
         "fishing-deals.html",
-        "서해 낚시·해루질 장비를 쿠팡 평점·리뷰와 함께 골랐습니다. 방한 장갑·핫팩, 낚싯대·릴, 메탈지그, 갯벌 스파이크 장화, 헤드랜턴, 태클박스, 구명조끼.",
-        ["낚시용품", "할인", "특가", "쿠팡", "해루질", "겨울", "낚시대", "릴", "구명조끼"],
+        "서해 낚시·해루질 장비를 쿠팡 평점·리뷰와 함께 골랐습니다. 방한 장갑·핫팩, 낚싯대·릴, 메탈지그, 갯벌 스파이크 장화, 헤드랜턴, 태클박스, 구명조끼. 머털낚시·루어짱·베리잼·신신낚시 전문몰 특가, 알리익스프레스 12월 할인코드, 일본 직구몰 안내.",
+        ["낚시용품", "할인", "특가", "쿠팡", "해루질", "겨울", "낚시대", "릴", "구명조끼", "머털낚시", "알리익스프레스", "할인코드", "일본직구"],
     ),
 ]
 TOOL_INDEX_DATE = "2026-12-08"
@@ -3012,7 +3126,7 @@ LLMS_FEATURED = [
 ]
 LLMS_UTILITIES = [
     ("실미도 바닷길·영종 물때 계산기", "tide-calculator.html", "실미도 바다갈라짐 예보와 소무의도·잠진도 만조·간조, 물때, 해루질 추천 시간과 금어기를 한 화면에서 확인합니다."),
-    ("낚시용품 할인 특가 보드", "fishing-deals.html", "서해 낚시·해루질 장비를 쿠팡 평점·리뷰와 함께 골랐습니다. 방한 장갑·핫팩, 낚싯대·릴, 메탈지그, 갯벌 스파이크 장화, 헤드랜턴, 태클박스, 구명조끼."),
+    ("낚시용품 할인 특가 보드", "fishing-deals.html", "서해 낚시·해루질 장비를 쿠팡 평점·리뷰와 함께 골랐습니다. 방한 장갑·핫팩, 낚싯대·릴, 메탈지그, 갯벌 스파이크 장화, 헤드랜턴, 태클박스, 구명조끼. 머털낚시·루어짱·베리잼·신신낚시 특가, 알리익스프레스 12월 할인코드, 일본 직구몰."),
     ("주차요금 계산기", "parking-calculator.html", "입차·출차 시각을 넣으면 인천공항·영종구 주차 요금과 할인 적용액을 계산합니다."),
     ("마감 캘린더", "deadline.html", "영종구·인천의 신청 마감과 행사 종료일을 날짜순으로 모았습니다."),
     ("통합검색", "search.html", "제목·요약·태그로 사이트 전체 글을 찾습니다."),
