@@ -299,8 +299,8 @@
 
     function addPin(s) {
       var size = s.station ? [52,22] : [30,30];
-      var anchor = s.station ? [52,11] : [15,15];
-      var popupAnchor = s.station ? [26,-2] : [0, -anchor[1] + 2];
+      var anchor = s.station ? [26,-20] : [15,15];
+      var popupAnchor = s.station ? [0,20] : [0, -anchor[1] + 2];
       var cls = 'sgg-pin' + (s.station ? ' is-station' : '');
       var html = s.station ? '<span class="' + cls + '">운서역</span>'
                            : '<span class="' + cls + '">' + s.n + '</span>';
