@@ -1,0 +1,205 @@
+<div class="sgg" id="sgg-map-widget">
+  <style>
+    .sgg{--sgg-accent:#a33f2d;--sgg-accent-2:#d3705a;--sgg-ink:#1f2937;--sgg-line:#e6e1da;
+      position:relative;isolation:isolate;margin:26px 0 30px;padding:16px 16px 14px;
+      border:1px solid var(--sgg-line);border-radius:16px;background:#fdfbf8}
+    .sgg-head{margin:0 0 12px}
+    .sgg-eyebrow{margin:0 0 4px;font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--sgg-accent)}
+    .sgg-title{margin:0;font-size:16px;font-weight:800;line-height:1.45;color:var(--sgg-ink)}
+    .sgg-canvas{height:400px;border-radius:12px;background:#eef0ee;overflow:hidden}
+    .sgg-chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+    .sgg-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 11px 6px 6px;
+      border:1px solid var(--sgg-line);border-radius:999px;background:#fff;color:var(--sgg-ink);
+      font:inherit;font-size:13px;font-weight:600;line-height:1.2;cursor:pointer;transition:.15s}
+    .sgg-chip:hover,.sgg-chip:focus-visible{border-color:var(--sgg-accent);color:var(--sgg-accent);outline:none}
+    .sgg-chip.is-on{border-color:var(--sgg-accent);background:var(--sgg-accent);color:#fff}
+    .sgg-chip-n{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;
+      padding:0 5px;border-radius:999px;background:var(--sgg-accent);color:#fff;font-size:12px;font-weight:800}
+    .sgg-chip.is-on .sgg-chip-n{background:#fff;color:var(--sgg-accent)}
+    .sgg-chip.is-station{border-style:dashed;padding-left:9px}
+    .sgg-chip.is-station .sgg-chip-n{background:#0e1b2c;font-size:11px}
+    .sgg-chip.is-station.is-on{border-style:solid;background:#0e1b2c;border-color:#0e1b2c;color:#fff}
+    .sgg-note{margin:10px 2px 0;font-size:12.5px;line-height:1.6;color:#6b7280}
+    .sgg-pin{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;
+      border:2px solid #fff;background:var(--sgg-accent);color:#fff;font-size:13px;font-weight:800;
+      box-shadow:0 2px 7px rgba(15,23,42,.35)}
+    .sgg-pin.is-on{background:#111827;transform:scale(1.12)}
+    .sgg-pin.is-station{width:60px;height:26px;border-radius:8px;background:#0e1b2c;font-size:11.5px;letter-spacing:.02em}
+    .sgg .leaflet-container{font:inherit;border-radius:12px}
+    .sgg .leaflet-popup-content-wrapper{border-radius:12px;box-shadow:0 8px 24px rgba(15,23,42,.18)}
+    .sgg .leaflet-popup-content{margin:12px 14px 13px;width:238px!important;line-height:1.5}
+    .sgg-pop-n{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 6px;
+      margin-bottom:5px;border-radius:999px;background:var(--sgg-accent);color:#fff;font-size:12px;font-weight:800}
+    .sgg-pop-name{display:block;font-size:15px;font-weight:800;color:var(--sgg-ink)}
+    .sgg-pop-feat{margin:4px 0 0;font-size:13px;color:#4b5563}
+    .sgg-pop-hours{margin:6px 0 0;font-size:12.5px;color:#4b5563}
+    .sgg-pop-hours b{color:var(--sgg-ink)}
+    .sgg-pop-btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+    .sgg-pop-btns a{display:inline-block;padding:7px 11px;border-radius:8px;background:var(--sgg-accent);
+      color:#fff!important;font-size:12.5px;font-weight:700;text-decoration:none;line-height:1.2}
+    .sgg-pop-btns a.is-naver{background:#03c75a}
+    .sgg-pop-btns a:hover{filter:brightness(.94)}
+    .sgg-fallback{margin:0;padding:18px;font-size:13.5px;color:#4b5563}
+    @media (max-width:560px){
+      .sgg{padding:13px 12px 12px;border-radius:14px}
+      .sgg-canvas{height:380px}
+      .sgg-title{font-size:15px}
+      .sgg-chip{font-size:12.5px;padding:5px 10px 5px 5px}
+      .sgg .leaflet-popup-content{width:206px!important;margin:11px 12px}
+    }
+  </style>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <div class="sgg-head">
+    <p class="sgg-eyebrow">운서역·운남동 로컬 식도락</p>
+    <p class="sgg-title">순대국 6곳 한눈에 — 번호를 누르면 그 집으로 이동합니다</p>
+  </div>
+  <div class="sgg-canvas" id="sgg-map" role="application" aria-label="운서역과 운남동 순대국 6곳 위치 지도"></div>
+  <div class="sgg-chips" role="group" aria-label="매장 바로가기">
+    <button type="button" class="sgg-chip" data-sgg="1"><span class="sgg-chip-n">1</span>맛또아 운남점</button>
+    <button type="button" class="sgg-chip" data-sgg="2"><span class="sgg-chip-n">2</span>또와 5호점</button>
+    <button type="button" class="sgg-chip" data-sgg="3"><span class="sgg-chip-n">3</span>맛또아 3호점</button>
+    <button type="button" class="sgg-chip" data-sgg="4"><span class="sgg-chip-n">4</span>은골 운서점</button>
+    <button type="button" class="sgg-chip" data-sgg="5"><span class="sgg-chip-n">5</span>동남집 운서점</button>
+    <button type="button" class="sgg-chip" data-sgg="6"><span class="sgg-chip-n">6</span>유정집</button>
+    <button type="button" class="sgg-chip is-station" data-sgg="0"><span class="sgg-chip-n">역</span>운서역</button>
+  </div>
+  <p class="sgg-note">핀을 누르면 그 집의 영업시간과 카카오맵·네이버지도 바로가기가 열립니다. 지도는 OpenStreetMap 기준이라 실제 간판·출입구와 조금 다를 수 있습니다.</p>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+  (function () {
+    var box = document.getElementById('sgg-map');
+    if (!box) { return; }
+    var SHOPS = [
+      {n:1, name:'맛또아순대국 운남점', lat:37.4797414, lng:126.5021460,
+       feat:'수제돈까스·유아의자·무료주차', hours:'09:30~22:00 · 일요일 휴무', pid:'313708948'},
+      {n:2, name:'또와돌솥밥순대국 5호점', lat:37.4924304, lng:126.4953970,
+       feat:'운서역 2번 출구 83m', hours:'09:00~21:00 · 토요일 휴무', pid:'1799845908'},
+      {n:3, name:'맛또아순대국 3호점', lat:37.4951787, lng:126.4975723,
+       feat:'돌솥밥 순대국·곱창볶음', hours:'09:30~21:00 · 일요일 휴무', pid:'827353084'},
+      {n:4, name:'은골가마솥순대국 운서점', lat:37.4946253, lng:126.4987973,
+       feat:'새벽 06:00 오픈·키오스크', hours:'06:00~22:00 · 연중무휴', pid:'1079167183'},
+      {n:5, name:'동남집 운서점', lat:37.4932109, lng:126.4906933,
+       feat:'24시간 곰탕·단체석 20명', hours:'24시간(02:30~06:00 브레이크) · 일요일 21:00 마감', pid:null},
+      {n:6, name:'유정집', lat:37.4962124, lng:126.5008221,
+       feat:'멸치국수·하루 150그릇', hours:'11:00~15:00 · 일요일 휴무', pid:'1010197000'}
+    ];
+    var STATION = {n:0, name:'운서역 (공항철도)', lat:37.4928080, lng:126.4937288,
+       feat:'비교 기준점 · 1번·2번 출구', hours:'첫차·막차는 공항철도 시간표 확인', pid:'21160783', station:true};
+
+    function kakaoUrl(s) {
+      if (s.pid) { return 'http://place.map.kakao.com/' + s.pid; }
+      return 'https://map.kakao.com/link/map/' + encodeURIComponent(s.name) + ',' + s.lat + ',' + s.lng;
+    }
+    function naverUrl(s) {
+      return 'https://map.naver.com/p/search/' + encodeURIComponent(s.name);
+    }
+    function popupEl(s) {
+      var wrap = document.createElement('div');
+      wrap.className = 'sgg-pop';
+      var badge = document.createElement('span');
+      badge.className = 'sgg-pop-n';
+      badge.textContent = s.station ? '역' : String(s.n);
+      var name = document.createElement('strong');
+      name.className = 'sgg-pop-name';
+      name.textContent = s.name;
+      var feat = document.createElement('p');
+      feat.className = 'sgg-pop-feat';
+      feat.textContent = s.feat;
+      var hours = document.createElement('p');
+      hours.className = 'sgg-pop-hours';
+      var hoursLabel = document.createElement('b');
+      hoursLabel.textContent = '영업 ';
+      hours.appendChild(hoursLabel);
+      hours.appendChild(document.createTextNode(s.hours));
+      var btns = document.createElement('div');
+      btns.className = 'sgg-pop-btns';
+      var kakao = document.createElement('a');
+      kakao.href = kakaoUrl(s);
+      kakao.target = '_blank';
+      kakao.rel = 'noopener noreferrer';
+      kakao.textContent = '카카오맵에서 길찾기';
+      var naver = document.createElement('a');
+      naver.className = 'is-naver';
+      naver.href = naverUrl(s);
+      naver.target = '_blank';
+      naver.rel = 'noopener noreferrer';
+      naver.textContent = '네이버지도 검색';
+      btns.appendChild(kakao);
+      btns.appendChild(naver);
+      [badge, name, feat, hours, btns].forEach(function (el) { wrap.appendChild(el); });
+      return wrap;
+    }
+
+    if (!window.L) {
+      box.innerHTML = '<p class="sgg-fallback">지도를 불러오지 못했습니다. 아래 번호 버튼의 매장 이름으로 카카오맵이나 네이버지도에서 검색하시면 됩니다.</p>';
+      return;
+    }
+
+    var map = L.map(box, {scrollWheelZoom:false, center:[37.4926,126.4958], zoom:15, zoomControl:true});
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom:19,
+      attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> 기여자'
+    }).addTo(map);
+
+    var pins = {};
+    var bounds = [];
+
+    function addPin(s) {
+      var size = s.station ? [60,26] : [30,30];
+      var anchor = s.station ? [30,13] : [15,15];
+      var cls = 'sgg-pin' + (s.station ? ' is-station' : '');
+      var html = s.station ? '<span class="' + cls + '">운서역</span>'
+                           : '<span class="' + cls + '">' + s.n + '</span>';
+      var icon = L.divIcon({className:'sgg-pin-wrap', html:html, iconSize:size, iconAnchor:anchor, popupAnchor:[0, -anchor[1] + 2]});
+      var marker = L.marker([s.lat, s.lng], {icon:icon, title:s.name, alt:s.name, keyboard:true, riseOnHover:true});
+      marker.bindPopup(popupEl(s), {maxWidth:280, minWidth:180, autoPanPadding:[28,28]});
+      marker.on('popupopen', function () { highlight(s.n); });
+      marker.on('popupclose', function () { highlight(-1); });
+      marker.addTo(map);
+      pins[s.n] = marker;
+      bounds.push([s.lat, s.lng]);
+    }
+
+    addPin(STATION);
+    SHOPS.forEach(addPin);
+    map.fitBounds(bounds, {padding:[34,34], maxZoom:16});
+
+    function highlight(n) {
+      Object.keys(pins).forEach(function (key) {
+        var el = pins[key].getElement();
+        if (!el) { return; }
+        var pin = el.querySelector('.sgg-pin');
+        if (pin) { pin.classList.toggle('is-on', Number(key) === n); }
+      });
+      document.querySelectorAll('.sgg-chip').forEach(function (chip) {
+        chip.classList.toggle('is-on', Number(chip.dataset.sgg) === n);
+      });
+    }
+
+    function focusPin(n) {
+      var marker = pins[n];
+      if (!marker) { return; }
+      var opened = false;
+      function open() {
+        if (opened) { return; }
+        opened = true;
+        marker.openPopup();
+        highlight(n);
+      }
+      map.flyTo(marker.getLatLng(), Math.max(map.getZoom(), 17), {duration:0.7});
+      map.once('moveend', open);
+      setTimeout(open, 950);
+    }
+
+    document.querySelectorAll('.sgg-chip').forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        focusPin(Number(chip.dataset.sgg));
+      });
+    });
+
+    // 지도는 스크롤을 잡아먹지 않게 두고, 한 번 눌러 들어온 뒤에만 휠 확대를 켠다.
+    map.on('click', function () { map.scrollWheelZoom.enable(); });
+    map.on('mouseout', function () { map.scrollWheelZoom.disable(); });
+  })();
+  </script>
+</div>

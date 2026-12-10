@@ -53,6 +53,7 @@ from urllib.parse import urljoin, urlparse
 
 ROOT = Path(__file__).resolve().parent
 TEMPLATES = ROOT / "templates"
+PARTIALS = ROOT / "partials"
 STATIC = ROOT / "static"
 POSTS_DIR = ROOT / "posts"
 PAGES_DIR = ROOT / "pages"
@@ -392,6 +393,22 @@ def md_inline(text: str) -> str:
     return TOKEN_RE.sub(restore, text)
 
 
+# 본문에 손으로 쓴 HTML 조각(지도 위젯 등)을 끼워 넣는 표식.
+#   <!--include:unseo-sundaeguk-map.html-->
+# 마크다운 변환기는 보안을 위해 본문의 생 HTML 을 그대로 통과시키지 않으므로,
+# partials/ 안의 파일만 이 표식으로 넣는다.
+INCLUDE_RE = re.compile(r"^<!--\s*include:([A-Za-z0-9._/-]+)\s*-->$")
+
+
+def include_partial(name: str) -> str:
+    path = (PARTIALS / name).resolve()
+    if PARTIALS.resolve() not in path.parents or path.suffix != ".html":
+        raise SystemExit(f"include: 잘못된 조각 이름입니다: {name!r}")
+    if not path.is_file():
+        raise SystemExit(f"include: partials/{name} 파일이 없습니다.")
+    return path.read_text(encoding="utf-8").strip()
+
+
 def image_size(src: str) -> tuple[int, int] | None:
     """본문 사진의 실제 크기. width/height 를 넣어 두면 사진이 늦게 떠도 화면이 밀리지 않는다."""
     path = src.split("?")[0]
@@ -459,6 +476,13 @@ def render_markdown(md: str) -> tuple[str, list[tuple[int, str, str]]]:
         if line == "<!--AD-->":
             flush_para()
             out.append(AD_MID)
+            i += 1
+            continue
+
+        include = INCLUDE_RE.match(line)
+        if include:
+            flush_para()
+            out.append(include_partial(include.group(1)))
             i += 1
             continue
 
@@ -599,6 +623,7 @@ def render_markdown(md: str) -> tuple[str, list[tuple[int, str, str]]]:
 
 def plain_text(md: str) -> str:
     text = re.sub(r"```.*?```", "", md, flags=re.S)
+    text = re.sub(r"<!--\s*include:[^>]*-->", "", text)
     text = re.sub(r"^:::.*$", "", text, flags=re.M)
     text = re.sub(r"[#>*`|\-]", "", text)
     text = re.sub(r"!\[([^\]]*)\]\([^)]+\)", r"\1", text)
