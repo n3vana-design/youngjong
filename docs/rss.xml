@@ -188,11 +188,12 @@
 
     function addPin(s) {
       var size = s.station ? [60,26] : [30,30];
-      var anchor = s.station ? [30,13] : [15,15];
+      var anchor = s.station ? [30,-12] : [15,15];
+      var popupAnchor = s.station ? [0,-2] : [0, -anchor[1] + 2];
       var cls = &#x27;sgg-pin&#x27; + (s.station ? &#x27; is-station&#x27; : &#x27;&#x27;);
       var html = s.station ? &#x27;&lt;span class=&quot;&#x27; + cls + &#x27;&quot;&gt;운서역&lt;/span&gt;&#x27;
                            : &#x27;&lt;span class=&quot;&#x27; + cls + &#x27;&quot;&gt;&#x27; + s.n + &#x27;&lt;/span&gt;&#x27;;
-      var icon = L.divIcon({className:&#x27;sgg-pin-wrap&#x27;, html:html, iconSize:size, iconAnchor:anchor, popupAnchor:[0, -anchor[1] + 2]});
+      var icon = L.divIcon({className:&#x27;sgg-pin-wrap&#x27;, html:html, iconSize:size, iconAnchor:anchor, popupAnchor:popupAnchor});
       var marker = L.marker([s.lat, s.lng], {icon:icon, title:s.name, alt:s.name, keyboard:true, riseOnHover:true,
         zIndexOffset: s.station ? -200 : 0});
       marker.bindPopup(popupEl(s), {maxWidth:280, minWidth:180, autoPanPadding:[28,28]});
