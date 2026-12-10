@@ -160,6 +160,10 @@ Inside the main gate is the **Reflection Pond (거울못)**, about 100 m from th
 
 ## 4. Namsan: N Seoul Tower, the cable car, and the 2027 closure
 
+![N Seoul Tower rising between the high-rises of downtown Seoul](/static/assets/images/2026-12-07-seoul-kpop-demon-hunters-photo-route/01-namsan-tower-over-seoul.jpg)
+
+From street level the tower shows up small between the office towers, giving you a bearing from almost anywhere in the city. Ride the cable car up and the whole of Seoul drops away beneath you.
+
 ### Three ways up
 
 | Method | Fare (2026) | Hours and location | Notes |
