@@ -151,7 +151,8 @@
       var html = s.station ? '<span class="' + cls + '">운서역</span>'
                            : '<span class="' + cls + '">' + s.n + '</span>';
       var icon = L.divIcon({className:'sgg-pin-wrap', html:html, iconSize:size, iconAnchor:anchor, popupAnchor:[0, -anchor[1] + 2]});
-      var marker = L.marker([s.lat, s.lng], {icon:icon, title:s.name, alt:s.name, keyboard:true, riseOnHover:true});
+      var marker = L.marker([s.lat, s.lng], {icon:icon, title:s.name, alt:s.name, keyboard:true, riseOnHover:true,
+        zIndexOffset: s.station ? -200 : 0});
       marker.bindPopup(popupEl(s), {maxWidth:280, minWidth:180, autoPanPadding:[28,28]});
       marker.on('popupopen', function () { highlight(s.n); });
       marker.on('popupclose', function () { highlight(-1); });
