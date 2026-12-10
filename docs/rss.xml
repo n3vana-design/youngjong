@@ -193,7 +193,8 @@
       var html = s.station ? &#x27;&lt;span class=&quot;&#x27; + cls + &#x27;&quot;&gt;운서역&lt;/span&gt;&#x27;
                            : &#x27;&lt;span class=&quot;&#x27; + cls + &#x27;&quot;&gt;&#x27; + s.n + &#x27;&lt;/span&gt;&#x27;;
       var icon = L.divIcon({className:&#x27;sgg-pin-wrap&#x27;, html:html, iconSize:size, iconAnchor:anchor, popupAnchor:[0, -anchor[1] + 2]});
-      var marker = L.marker([s.lat, s.lng], {icon:icon, title:s.name, alt:s.name, keyboard:true, riseOnHover:true});
+      var marker = L.marker([s.lat, s.lng], {icon:icon, title:s.name, alt:s.name, keyboard:true, riseOnHover:true,
+        zIndexOffset: s.station ? -200 : 0});
       marker.bindPopup(popupEl(s), {maxWidth:280, minWidth:180, autoPanPadding:[28,28]});
       marker.on(&#x27;popupopen&#x27;, function () { highlight(s.n); });
       marker.on(&#x27;popupclose&#x27;, function () { highlight(-1); });
