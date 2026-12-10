@@ -11,8 +11,8 @@
 - 인용 시 출처로 사이트 이름(영종인포)과 해당 글 URL을 함께 적어 주세요.
 
 ## 주요 섹션
-- [생활소식](https://yeongjonginfo.com/category/life.html): 영종구청 공지와 동네에서 실제로 달라지는 일을 정리합니다. (글 16편)
-- [지원금·혜택](https://yeongjonginfo.com/category/benefits.html): 신청 기간을 놓치기 쉬운 지원금, 요금 감면, 교통비 환급을 모았습니다. (글 6편)
+- [생활소식](https://yeongjonginfo.com/category/life.html): 영종구청 공지와 동네에서 실제로 달라지는 일을 정리합니다. (글 17편)
+- [지원금·혜택](https://yeongjonginfo.com/category/benefits.html): 신청 기간을 놓치기 쉬운 지원금, 요금 감면, 교통비 환급을 모았습니다. (글 7편)
 - [문화·행사](https://yeongjonginfo.com/category/culture.html): 도서관, 청년공간, 계절 행사처럼 가까운 곳에서 즐길 거리를 소개합니다. (글 6편)
 - [교통·공고](https://yeongjonginfo.com/category/traffic.html): 버스·철도 변화와 공모, 모집 공고를 확인해 전합니다. (글 13편)
 - [로컬 식도락](https://yeongjonginfo.com/category/food.html): 광고·협찬 없이 영종도 현지인이 찾는 단골 밥상과 직접 잡아 요리한 바다 식도락을 담습니다. (글 2편)
@@ -35,8 +35,9 @@
 - [매일 돈 버는 루틴](https://yeongjonginfo.com/routine.html): 네이버페이·출석체크처럼 하루 5분으로 챙기는 포인트 루틴입니다.
 - [사이트 소개](https://yeongjonginfo.com/about.html): 영종인포가 무엇을 어떻게 확인해 쓰는지 밝힙니다.
 
-## 전체 글 (28편, 최신순)
+## 전체 글 (29편, 최신순)
 - [운서역·운남동 순대국 5곳, 소주 한잔과 수제돈까스](https://yeongjonginfo.com/posts/2026-12-10-unseo-unnam-sundaeguk-5.html): 2026-12-10 · 로컬 식도락 · 운서역 도보권 순대국 4곳과 운남동 맛또아순대국, 24시간 동남집 곰탕까지 6곳을 정리했습니다.
+- [온누리상품권 10% 특별할인 17만원, 2027년 개편 전에 채울 이유](https://yeongjonginfo.com/posts/2026-12-10-onnuri-10-percent-17-man-discount-2027.html): 2026-12-10 · 지원금·혜택 · 디지털 온누리상품권 10% 특별할인은 12월 10일 0시 30분~31일 23시 30분, 1인 100만원까지입니다. 12월 일반 할인 7%(100만원)와 별도 한도라 200만원어치를 183만원에 사 17만원을 아낍니다.
 - [인천공항 전망대 강동석관, T2 5층에서 탑승권 없이 비행기 보기](https://yeongjonginfo.com/posts/2026-12-09-incheon-airport-t2-observation-deck-gangdongseokgwan.html): 2026-12-09 · 교통·공고 · 인천공항 전망대 '강동석관, 하늘길을 열다'는 T2 일반지역 5층 중앙에 있습니다. 07:00~20:00 연중무휴 무료이고, 3층 출국장 파리바게뜨 맞은편 에스컬레이터로 4층을 거쳐 5층에 오릅니다.
 - [인천공항 T2 면세품 인도장, 3층이 아니라 2층입니다 — 274·225번 게이트 에스컬레이터 내려가는 길](https://yeongjonginfo.com/posts/2026-12-08-incheon-airport-t2-duty-free-pickup-location.html): 2026-12-08 · 교통·공고 · 인천공항 제2터미널 면세품 인도장은 출국장 3층이 아니라 한국전통문화센터 맞은편 에스컬레이터로 한 층 내려간 2층에 있습니다.
 - [2027년 출산지원금 1000만원, 2026년생은 아동수당 10만원 그대로](https://yeongjonginfo.com/posts/2026-12-08-birth-support-1000-man-child-allowance-2027.html): 2026-12-08 · 지원금·혜택 · 2027년 출산지원금 1,000만원은 2027년 1월 1일 이후 태어난 아이만 받습니다. 2026년 이하 출생아는 아동수당 월 10만원 그대로입니다.
