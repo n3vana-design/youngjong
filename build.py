@@ -1046,6 +1046,7 @@ def footer_cols_html(rel: str, root: str = "", lang: str = "ko") -> str:
         heads = ("카테고리", "바로가기", "영종인포")
         quick = [
             ("parking-calculator.html", "주차 계산기"),
+            ("duty-free-calculator.html", "면세한도 계산기"),
             ("tide-calculator.html", "물때 계산기"),
             ("routine.html", "매일 돈 버는 루틴"),
             ("deadline.html", "마감 캘린더"),
@@ -1073,7 +1074,7 @@ def footer_cols_html(rel: str, root: str = "", lang: str = "ko") -> str:
         ]
     def link(href: str, text: str) -> str:
         # 한국어 루트에만 있는 특수 페이지와 한국어 홈은 root 로 찾아간다.
-        if href in ("parking-calculator.html", "tide-calculator.html", "routine.html", "index.html"):
+        if href in ("parking-calculator.html", "duty-free-calculator.html", "tide-calculator.html", "routine.html", "index.html"):
             return f'<li><a href="{root}{href}">{text}</a></li>'
         return f'<li><a href="{rel}{href}">{text}</a></li>'
 
@@ -1756,6 +1757,7 @@ def tiles_html(posts: list[dict], rel: str, root: str, lang: str = "ko") -> str:
         title, sub = "자주 찾는 것", "동네 이름이나 궁금한 것부터 바로 들어가세요"
         rows = [
             (f"{root}parking-calculator.html", "주차 계산기", "출차 시각만 넣으면"),
+            (f"{root}duty-free-calculator.html", "면세한도 계산기", "입국 세금 미리"),
             (f"{root}tide-calculator.html", "실미도 바닷길", "지금 건널 수 있나"),
             (f"{rel}deadline.html", "마감 캘린더", "신청 기한 모아보기"),
             (post_href("haerugil"), "소무의도 해루질", "물때·금어기 한눈에"),
@@ -3078,6 +3080,12 @@ SEARCH_TOOLS = [
         ["주차", "주차요금", "인천공항", "운서역", "감면"],
     ),
     (
+        "인천공항 입국 면세한도 계산기",
+        "duty-free-calculator.html",
+        "기본 면세 800달러와 주류 2L·400달러, 담배 200개비, 향수 100ml를 넘었는지 확인하고 예상 세액과 자진신고 감면액을 계산합니다.",
+        ["면세", "면세한도", "주류", "담배", "향수", "자진신고", "관세", "인천공항"],
+    ),
+    (
         "매일 돈 버는 루틴",
         "routine.html",
         "네이버페이·출석체크처럼 하루 5분으로 챙기는 포인트 루틴입니다.",
@@ -3157,6 +3165,7 @@ LLMS_UTILITIES = [
     ("실미도 바닷길·영종 물때 계산기", "tide-calculator.html", "실미도 바다갈라짐 예보와 소무의도·잠진도 만조·간조, 물때, 해루질 추천 시간과 금어기를 한 화면에서 확인합니다."),
     ("낚시용품 할인 특가 보드", "fishing-deals.html", "서해 낚시·해루질 장비를 쿠팡 평점·리뷰와 함께 골랐습니다. 방한 장갑·핫팩, 낚싯대·릴, 메탈지그, 갯벌 스파이크 장화, 헤드랜턴, 태클박스, 구명조끼. 머털낚시·루어짱·베리잼·신신낚시 특가, 알리익스프레스 12월 할인코드, 일본 직구몰."),
     ("주차요금 계산기", "parking-calculator.html", "입차·출차 시각을 넣으면 인천공항·영종구 주차 요금과 할인 적용액을 계산합니다."),
+    ("면세한도 계산기", "duty-free-calculator.html", "입국할 때 기본 면세 800달러와 주류 2L·400달러, 담배 200개비, 향수 100ml를 넘었는지 확인하고 예상 세액과 자진신고 감면액을 계산합니다."),
     ("마감 캘린더", "deadline.html", "영종구·인천의 신청 마감과 행사 종료일을 날짜순으로 모았습니다."),
     ("통합검색", "search.html", "제목·요약·태그로 사이트 전체 글을 찾습니다."),
     ("매일 돈 버는 루틴", "routine.html", "네이버페이·출석체크처럼 하루 5분으로 챙기는 포인트 루틴입니다."),
@@ -3308,6 +3317,7 @@ def build_sitemap(
     entries.append(("en/deadline.html", latest_en, "daily", "0.7", deadline_alts))
     entries.append(("routine.html", latest_ko, "daily", "0.6", []))
     entries.append(("parking-calculator.html", latest_ko, "monthly", "0.8", []))
+    entries.append(("duty-free-calculator.html", latest_ko, "monthly", "0.8", []))
     entries.append(("tide-calculator.html", latest_ko, "daily", "0.9", []))
     entries.append(
         (
@@ -3511,6 +3521,7 @@ def verify_output() -> tuple[int, list[str]]:
         "robots.txt", "llms.txt", "sitemap.xml", "ads.txt", "feed.xml", "rss.xml",
         "deadline.html", "search.html", "search-index.json", "routine.html",
         "parking-calculator.html", "tide-calculator.html", "fishing-deals.html",
+        "duty-free-calculator.html",
         "static/data/fishing-deals.json",
         "static/data/tide-202612.json",
         "static/og/v2/default.png", "static/og/v2/logo.png",
@@ -3605,6 +3616,9 @@ def build() -> tuple[int, int, int, int]:
     )
     (OUT / "tide-calculator.html").write_text(
         (SPECIAL / "tide-calculator.html").read_text(encoding="utf-8"), encoding="utf-8"
+    )
+    (OUT / "duty-free-calculator.html").write_text(
+        (SPECIAL / "duty-free-calculator.html").read_text(encoding="utf-8"), encoding="utf-8"
     )
     (OUT / "fishing-deals.html").write_text(build_fishing_deals(), encoding="utf-8")
     (OUT / "search.html").write_text(build_search("ko"), encoding="utf-8")

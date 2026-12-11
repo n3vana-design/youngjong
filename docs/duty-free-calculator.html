@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f2f4f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
+<title>인천공항 입국 면세한도 계산기 — 주류 2L·자진신고 감면까지 · 영종인포</title>
+<meta name="description" content="해외에서 산 물품 금액만 넣으면 기본 면세 800달러를 넘는 과세 대상 금액과 예상 세액, 자진신고 30% 감면(최대 20만 원)까지 바로 계산합니다. 주류 2L·400달러, 담배 200개비, 향수 100ml 별도 면세 기준을 반영했습니다.">
+<link rel="canonical" href="https://yeongjonginfo.com/duty-free-calculator.html">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/static/icon-512.png" sizes="512x512" type="image/png">
+<link rel="apple-touch-icon" sizes="180x180" href="/static/apple-touch-icon.png">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="naver-site-verification" content="af2b5a1df4f8321b1610701a13f3517334f77b49" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2269115436552694" crossorigin="anonymous"></script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="영종인포">
+<meta property="og:title" content="인천공항 입국 면세한도 계산기 · 영종인포">
+<meta property="og:description" content="기본 면세 800달러, 주류 2L·400달러, 담배 200개비, 향수 100ml. 넘는 순간의 예상 세액과 자진신고 감면까지 바로 계산합니다.">
+<meta property="og:url" content="https://yeongjonginfo.com/duty-free-calculator.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://yeongjonginfo.com/static/og/v2/traffic.png">
+<meta property="og:image:alt" content="영종인포 면세한도 계산기">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="인천공항 입국 면세한도 계산기 · 영종인포">
+<meta name="twitter:description" content="입국할 때 면세 한도를 넘었는지, 넘으면 세금이 얼마인지 바로 계산합니다.">
+<meta name="twitter:image" content="https://yeongjonginfo.com/static/og/v2/traffic.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"인천공항 입국 면세한도 계산기","url":"https://yeongjonginfo.com/duty-free-calculator.html","description":"해외에서 산 물품과 주류·담배·향수를 넣으면 여행자 휴대품 면세 한도 초과 여부와 예상 세액, 자진신고 감면액을 계산하는 무료 계산기","applicationCategory":"UtilityApplication","operatingSystem":"모든 웹 브라우저","inLanguage":"ko","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isPartOf":{"@type":"WebSite","name":"영종인포","url":"https://yeongjonginfo.com/"},"dateModified":"2026-12-11"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"면세 주류 '2병' 제한이 없어졌다는데 몇 병까지 되나요?","acceptedAnswer":{"@type":"Answer","text":"2025년 3월 21일부터 여행자 휴대 면세주류의 병 수 제한이 폐지됐습니다. 이제 병 수와 상관없이 1인당 전체 용량 2L 이하, 총 가격 미화 400달러 이하이면 면세입니다. 750ml 위스키 2병에 500ml 한 병을 더 담아도 2L 안이면 됩니다."}},{"@type":"Question","name":"술·담배·향수도 800달러에 포함되나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 술 2L·400달러 이하, 담배 200개비, 향수 100ml는 기본 면세 800달러와 별도로 면세됩니다. 800달러는 그 밖의 물품(해외 구매와 국내·해외 면세점 구매) 합계 기준입니다."}},{"@type":"Question","name":"자진신고하면 세금을 얼마나 감면받나요?","acceptedAnswer":{"@type":"Answer","text":"낼 세액의 30%, 1인당 최대 20만 원까지 감면됩니다. 입국할 때 세관 신고서를 내거나 모바일 '여행자 세관신고'로 신고하면 됩니다."}},{"@type":"Question","name":"신고하지 않으면 어떻게 되나요?","acceptedAnswer":{"@type":"Answer","text":"적발되면 낼 세액의 40%가 가산세로 붙고, 2년 안에 두 번 이상이면 60%가 붙습니다."}},{"@type":"Question","name":"가족이 함께 입국하면 한도가 늘어나나요?","acceptedAnswer":{"@type":"Answer","text":"면세 한도는 1인당이라 4인 가족이면 800달러씩 모두 3,200달러입니다. 가족 대표가 합산해 신고할 수 있고, 술과 담배는 만 19세 이상만 자기 몫이 생깁니다."}}]}</script>
+<style>
+  :root{
+    --bg:#f2f4f6; --card:#ffffff; --text:#191f28; --sub:#6b7684; --line:#e5e8eb;
+    --input:#f2f4f6; --primary:#3182f6; --primary-press:#1b64da;
+    --ok:#00a661; --ok-bg:#e6f8ef; --bad:#f04452; --bad-bg:#fdecee; --warn:#ff9f00;
+    --shadow:0 2px 12px rgba(0,0,0,.05);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#101114; --card:#1c1d22; --text:#f2f4f6; --sub:#9ea6b0; --line:#2c2e35;
+      --input:#26282e; --primary:#4c93ff; --primary-press:#3182f6;
+      --ok:#33c17f; --ok-bg:#12301f; --bad:#ff6470; --bad-bg:#3a1a1e; --warn:#ffb340;
+      --shadow:none;
+    }
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:var(--bg);color:var(--text)}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;
+    font-size:16px;line-height:1.5;
+    padding:env(safe-area-inset-top) 0 calc(env(safe-area-inset-bottom) + 24px);
+  }
+  a{color:inherit}
+  .wrap{max-width:520px;margin:0 auto;padding:14px 16px 20px}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;padding:2px 2px 0}
+  .brand{display:inline-flex;align-items:center;gap:9px;min-width:0;text-decoration:none}
+  .brand-mark{flex:none;width:30px;height:30px;border-radius:9px;background:#090b0e;color:#fff;display:grid;place-items:center;font-size:11px;font-weight:800;letter-spacing:-.02em;box-shadow:inset 0 0 0 1.5px rgba(20,184,166,.55)}
+  .brand-text{display:flex;flex-direction:column;min-width:0;line-height:1.2}
+  .brand-text strong{font-size:15px;font-weight:800;letter-spacing:-.02em}
+  .brand-text small{font-size:10.5px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .topnav{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+  .topnav a{font-size:12px;font-weight:600;color:var(--sub);text-decoration:none;background:var(--card);border:1px solid var(--line);padding:6px 10px;border-radius:999px}
+  .topnav a:active{transform:scale(.97)}
+  .hero{padding:6px 4px 18px}
+  .hero .badge{display:inline-block;font-size:12px;font-weight:600;color:var(--primary);background:color-mix(in srgb,var(--primary) 12%,transparent);padding:4px 10px;border-radius:999px}
+  h1{font-size:24px;line-height:1.35;margin:10px 0 6px;letter-spacing:-.5px}
+  .hero p{margin:0;color:var(--sub);font-size:14px}
+  .card{background:var(--card);border-radius:20px;padding:20px;margin-bottom:12px;box-shadow:var(--shadow)}
+  .card h2{font-size:17px;margin:0 0 4px;letter-spacing:-.3px}
+  .card .hint{font-size:13px;color:var(--sub);margin:0 0 14px}
+  label.field{display:block;margin-bottom:12px}
+  label.field:last-child{margin-bottom:0}
+  .field span{display:block;font-size:13px;color:var(--sub);margin-bottom:6px;font-weight:500}
+  .inbox{display:flex;align-items:center;background:var(--input);border-radius:12px;padding:0 14px;border:2px solid transparent;transition:border-color .15s}
+  .inbox:focus-within{border-color:var(--primary)}
+  .inbox input{flex:1;min-width:0;border:0;background:transparent;color:var(--text);font-size:17px;font-weight:600;padding:13px 0;outline:none;font-family:inherit}
+  .inbox em{font-style:normal;color:var(--sub);font-size:15px;margin-left:6px;white-space:nowrap}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .grid2 .inbox{padding:0 12px}
+  .grid2 .inbox input{font-size:16px}
+  select.sel{
+    width:100%;appearance:none;-webkit-appearance:none;border:2px solid transparent;
+    background:var(--input) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%236b7684' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E") no-repeat right 14px center;
+    color:var(--text);font-family:inherit;font-size:16px;font-weight:700;
+    padding:13px 34px 13px 14px;border-radius:12px;outline:none;cursor:pointer
+  }
+  select.sel:focus{border-color:var(--primary)}
+  .toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+  .toggle:first-of-type{border-top:0;padding-top:0}
+  .toggle .t{font-weight:600;font-size:15px}
+  .toggle .d{font-size:13px;color:var(--sub)}
+  .switch{position:relative;flex:none;width:50px;height:30px}
+  .switch input{opacity:0;width:0;height:0;position:absolute}
+  .switch i{position:absolute;inset:0;background:var(--line);border-radius:999px;transition:.2s}
+  .switch i::after{content:"";position:absolute;width:26px;height:26px;left:2px;top:2px;background:#fff;border-radius:50%;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:.2s}
+  .switch input:checked + i{background:var(--bad)}
+  .switch input:checked + i::after{transform:translateX(20px)}
+  .status{border-radius:20px;padding:18px 20px;margin-bottom:12px;display:flex;gap:14px;align-items:center;transition:background .2s}
+  .status .ico{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:22px;font-weight:800;color:#fff}
+  .status .big{font-size:20px;font-weight:800;letter-spacing:-.4px}
+  .status .small{font-size:13px;opacity:.85}
+  .status.ok{background:var(--ok-bg);color:var(--ok)} .status.ok .ico{background:var(--ok)}
+  .status.bad{background:var(--bad-bg);color:var(--bad)} .status.bad .ico{background:var(--bad)}
+  .receipt{background:var(--card);border-radius:20px 20px 0 0;padding:22px 20px 18px;position:relative;box-shadow:var(--shadow);margin-bottom:22px;font-variant-numeric:tabular-nums}
+  .receipt::after{
+    content:"";position:absolute;left:0;right:0;bottom:-10px;height:10px;
+    background:
+      linear-gradient(-45deg,transparent 7px,var(--card) 0) 0 0/14px 10px repeat-x,
+      linear-gradient(45deg,transparent 7px,var(--card) 0) 0 0/14px 10px repeat-x;
+  }
+  .receipt .head{text-align:center;padding-bottom:14px;border-bottom:1px dashed var(--line);margin-bottom:12px}
+  .receipt .head b{display:block;font-size:15px;letter-spacing:2px}
+  .receipt .head small{color:var(--sub);font-size:12px}
+  .row{display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:5px 0}
+  .row .k{color:var(--sub)}
+  .row .v{font-weight:600;text-align:right}
+  .row.minus .v{color:var(--primary)}
+  .row.sep{border-top:1px dashed var(--line);margin-top:8px;padding-top:12px}
+  .total{display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid var(--text);margin-top:12px;padding-top:14px}
+  .total .k{font-weight:700;font-size:15px}
+  .total .v{font-size:26px;font-weight:800;letter-spacing:-.6px}
+  .notes{margin:12px 0 0;padding:0;list-style:none}
+  .notes li{font-size:13px;color:var(--warn);padding:3px 0 3px 18px;position:relative}
+  .notes li::before{content:"!";position:absolute;left:0;top:3px;width:13px;height:13px;border-radius:50%;background:var(--warn);color:#fff;font-size:10px;font-weight:800;display:grid;place-items:center;line-height:13px;text-align:center}
+  .btns{display:grid;grid-template-columns:1fr 2fr;gap:8px;margin-bottom:16px}
+  button{font-family:inherit;font-size:16px;font-weight:700;border:0;border-radius:14px;padding:16px;cursor:pointer;transition:transform .1s,background .15s}
+  button:active{transform:scale(.97)}
+  .btn-sub{background:var(--input);color:var(--text)}
+  .btn-main{background:var(--primary);color:#fff}
+  .btn-main:active{background:var(--primary-press)}
+  .faq{background:var(--card);border-radius:20px;padding:6px 20px;margin-bottom:12px;box-shadow:var(--shadow)}
+  .faq h2{font-size:17px;margin:14px 0 2px;letter-spacing:-.3px}
+  .faq details{border-top:1px solid var(--line);padding:13px 0}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:12px;align-items:flex-start;font-size:14.5px;font-weight:700;line-height:1.45}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;color:var(--sub);font-weight:800;font-size:16px;line-height:1.3}
+  .faq details[open] summary::after{content:"−"}
+  .faq p{margin:8px 0 0;font-size:13.5px;color:var(--sub);line-height:1.7}
+  .foot-links{display:grid;gap:8px;margin:4px 0 16px}
+  .foot-btn{display:block;text-align:center;text-decoration:none;font-size:15px;font-weight:700;padding:15px 14px;border-radius:14px;background:var(--card);color:var(--text);border:1px solid var(--line)}
+  .foot-btn.primary{background:var(--primary);color:#fff;border-color:transparent}
+  .foot{font-size:12px;color:var(--sub);line-height:1.65;padding:0 4px}
+  .foot p{margin:0 0 7px}
+  .foot .stamp{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);color:var(--sub)}
+  .toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 28px);transform:translate(-50%,20px);background:#191f28;color:#fff;font-size:14px;font-weight:600;padding:12px 18px;border-radius:12px;opacity:0;pointer-events:none;transition:.25s;white-space:nowrap}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  @media (prefers-color-scheme: dark){
+    .toast{background:#f2f4f6;color:#191f28}
+    .brand-mark{box-shadow:inset 0 0 0 1.5px rgba(20,184,166,.75)}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="영종인포 홈">
+      <span class="brand-mark" aria-hidden="true">YJ</span>
+      <span class="brand-text">
+        <strong>영종인포</strong>
+        <small>영종구·인천 생활소식과 지원금</small>
+      </span>
+    </a>
+    <nav class="topnav" aria-label="영종인포 도구">
+      <a href="parking-calculator.html">주차 계산기</a>
+      <a href="deadline.html">마감·일정</a>
+    </nav>
+  </header>
+
+  <header class="hero">
+    <span class="badge">해외여행 입국자용 · 1인 기준</span>
+    <h1>면세한도 넘었을까?<br>예상 세금 미리 계산</h1>
+    <p>입력하는 즉시 결과가 바뀝니다. 실제 세액은 세관 심사에 따라 달라질 수 있어요.</p>
+  </header>
+
+  <section class="card">
+    <h2>환율</h2>
+    <p class="hint">미화 1달러당 원화 (기본 1,450원, 직접 수정 가능)</p>
+    <label class="field">
+      <div class="inbox"><input id="rate" type="number" inputmode="decimal" min="0" step="1" value="1450" aria-label="환율"><em>원 / $1</em></div>
+    </label>
+  </section>
+
+  <section class="card">
+    <h2>일반 구매 물품</h2>
+    <p class="hint">해외 구매 + 국내·해외 면세점 구매 합계 (기본 면세 $800, 술·담배·향수는 빼고)</p>
+    <label class="field">
+      <div class="inbox"><input id="goods" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0" aria-label="일반 구매 물품 금액"><em>USD</em></div>
+    </label>
+  </section>
+
+  <section class="card">
+    <h2>주류</h2>
+    <p class="hint">별도 면세: 병 수 제한 없음 · 합산 2L 이하 · 합산 $400 이하</p>
+    <div class="grid2">
+      <label class="field"><span>총 용량</span><div class="inbox"><input id="lqVol" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0" aria-label="주류 총 용량"><em>L</em></div></label>
+      <label class="field"><span>총 금액</span><div class="inbox"><input id="lqUsd" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0" aria-label="주류 총 금액"><em>$</em></div></label>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>담배 · 향수</h2>
+    <p class="hint">면세 범위를 넘으면 켜 주세요</p>
+    <label class="toggle">
+      <div><div class="t">담배 1보루(200개비) 초과</div><div class="d">궐련 기준</div></div>
+      <span class="switch"><input id="tob" type="checkbox"><i></i></span>
+    </label>
+    <label class="toggle">
+      <div><div class="t">향수 100ml 초과</div><div class="d">합산 용량 기준</div></div>
+      <span class="switch"><input id="per" type="checkbox"><i></i></span>
+    </label>
+  </section>
+
+  <section class="card">
+    <h2>세율</h2>
+    <p class="hint">간이세율은 품목마다 달라요. 해당하는 것을 골라 주세요</p>
+    <label class="field">
+      <span>물품 종류</span>
+      <select id="kind" class="sel" aria-label="물품 종류별 간이세율">
+        <option value="0.15" selected>생활용품·전자·화장품·식품 (15%)</option>
+        <option value="0.18">가죽·섬유 의류, 신발, 가방 (18%)</option>
+        <option value="0.19">모피제품 (19%)</option>
+      </select>
+    </label>
+  </section>
+
+  <div id="status" class="status ok" role="status" aria-live="polite">
+    <div class="ico" id="statusIco">✓</div>
+    <div><div class="big" id="statusBig">면세 통과</div><div class="small" id="statusSmall">신고할 물품이 없어요</div></div>
+  </div>
+
+  <section class="receipt" aria-live="polite">
+    <div class="head"><b>예상 세액 영수증</b><small id="rDate"></small></div>
+    <div class="row"><span class="k">일반 물품 합계</span><span class="v" id="rGoods">$0</span></div>
+    <div class="row"><span class="k">기본 면세 공제</span><span class="v" id="rExempt">−$0</span></div>
+    <div class="row"><span class="k">과세 대상 금액</span><span class="v" id="rTaxable">$0</span></div>
+    <div class="row"><span class="k">원화 환산 (환율 <span id="rRate">1,450</span>원)</span><span class="v" id="rTaxableKrw">0원</span></div>
+    <div class="row sep"><span class="k">간이세율 <span id="rRatePct">15</span>% 적용 세액</span><span class="v" id="rTax">0원</span></div>
+    <div class="row minus"><span class="k">자진신고 감면 30% (최대 20만 원)</span><span class="v" id="rCut">−0원</span></div>
+    <div class="total"><span class="k">최종 예상 납부액</span><span class="v" id="rFinal">0원</span></div>
+    <ul class="notes" id="notes"></ul>
+  </section>
+
+  <div class="btns">
+    <button class="btn-sub" id="resetBtn" type="button">초기화</button>
+    <button class="btn-main" id="copyBtn" type="button">결과 링크 복사</button>
+  </div>
+
+  <section class="faq">
+    <h2>자주 묻는 것</h2>
+    <details>
+      <summary>주류 '2병' 제한이 없어졌다는데, 몇 병까지 되나요?</summary>
+      <p>2025년 3월 21일부터 여행자 휴대 면세주류의 병 수 제한이 폐지됐습니다. 이제 병 수와 상관없이 1인당 전체 용량 2L 이하, 총 가격 미화 400달러 이하이면 면세입니다. 750ml 위스키 2병에 500ml 한 병을 더 담아도 2L 안이면 됩니다.</p>
+    </details>
+    <details>
+      <summary>술·담배·향수도 800달러에 포함되나요?</summary>
+      <p>아니요. 술 2L·400달러 이하, 담배 200개비, 향수 100ml는 기본 면세 800달러와 별도로 면세됩니다. 800달러는 그 밖의 물품(해외 구매와 국내·해외 면세점 구매) 합계 기준입니다.</p>
+    </details>
+    <details>
+      <summary>자진신고하면 세금을 얼마나 감면받나요?</summary>
+      <p>낼 세액의 30%, 1인당 최대 20만 원까지 감면됩니다. 입국할 때 세관 신고서를 내거나 모바일 '여행자 세관신고'로 신고하면 됩니다.</p>
+    </details>
+    <details>
+      <summary>신고하지 않으면 어떻게 되나요?</summary>
+      <p>적발되면 낼 세액의 40%가 가산세로 붙고, 2년 안에 두 번 이상이면 60%가 붙습니다.</p>
+    </details>
+    <details>
+      <summary>가족이 함께 입국하면 한도가 늘어나나요?</summary>
+      <p>면세 한도는 1인당이라 4인 가족이면 800달러씩 모두 3,200달러입니다. 가족 대표가 합산해 신고할 수 있고, 술과 담배는 만 19세 이상만 자기 몫이 생깁니다.</p>
+    </details>
+  </section>
+
+  <div class="foot-links">
+    <a class="foot-btn primary" href="index.html">🏠 영종인포 홈으로</a>
+    <a class="foot-btn" href="parking-calculator.html">🧮 인천공항 주차요금 계산기</a>
+    <a class="foot-btn" href="posts/2026-12-08-incheon-airport-t2-duty-free-pickup-location.html">📖 T2 면세품 인도장 위치 읽기</a>
+  </div>
+
+  <div class="foot">
+    <p>· 기준: 기본 면세 미화 800달러(1인), 주류 전체 용량 2L 이하·총 미화 400달러 이하(병 수 제한 없음), 담배 200개비, 향수 100ml 별도 면세. 자진신고 시 세액 30% 감면(1인당 최대 20만 원).</p>
+    <p>· 근거: 관세법 제96조, 같은 법 시행규칙 제48조(2025. 3. 21. 개정으로 주류 병 수 제한 폐지), 여행자 및 승무원 휴대품 통관에 관한 고시(2026. 4. 1. 시행).</p>
+    <p>· 간이세율은 품목마다 다릅니다. 대부분의 생활용품 15%, 가죽·섬유 의류와 신발·가방 18%, 모피제품 19%이고, 개당 200만 원이 넘는 고급 시계·가방과 500만 원이 넘는 귀금속은 개별소비세가 붙어 45%대(고정금액+초과분)로 훨씬 높습니다. 이 계산기는 고른 세율 하나를 과세 대상 금액 전체에 적용한 모의 계산입니다.</p>
+    <p>· 실제 통관에서는 세율이 높은 물품부터, 입국장 인도장에서 받은 내국물품(술·담배·향수)은 별도 면세 수량에서 먼저 공제됩니다. 주류·담배는 관세 외에 주세·담배소비세·개별소비세·교육세·부가세가 함께 붙어 이 계산에 넣지 않았습니다.</p>
+    <p>· 만 19세 미만(출생연도 기준)은 주류·담배 면세가 없습니다. 미신고 적발 시 세액의 40%(2년 내 2회 이상 60%) 가산세가 붙습니다.</p>
+    <p class="stamp">기준일 2026년 12월 11일(금) · 관세청 여행자 휴대품 통관 안내 확인<br>영종인포 · 영종구·인천 생활소식과 지원금</p>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  var BASE_USD = 800, LQ_LITERS = 2, LQ_USD = 400;
+  var CUT_RATE = 0.30, CUT_MAX = 200000, DEFAULT_RATE = 1450, DEFAULT_KIND = '0.15';
+
+  var $ = function(id){ return document.getElementById(id); };
+  var el = {
+    rate:$('rate'), goods:$('goods'), lqVol:$('lqVol'), lqUsd:$('lqUsd'), kind:$('kind'),
+    tob:$('tob'), per:$('per')
+  };
+  var keys = ['rate','goods','lqVol','lqUsd','kind'];
+
+  function num(v){ var n = parseFloat(v); return isFinite(n) && n > 0 ? n : 0; }
+  function krw(n){ return Math.round(n).toLocaleString('ko-KR') + '원'; }
+  function usd(n){ return '$' + n.toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:2}); }
+
+  function calc(){
+    var rate = num(el.rate.value) || DEFAULT_RATE;
+    var goods = num(el.goods.value);
+    var lqVol = num(el.lqVol.value), lqUsd = num(el.lqUsd.value);
+    var kindRate = parseFloat(el.kind.value) || 0.15;
+    var tob = el.tob.checked, per = el.per.checked;
+
+    var exempt = Math.min(goods, BASE_USD);
+    var taxableUsd = Math.max(0, goods - BASE_USD);
+    var taxableKrw = taxableUsd * rate;
+    var tax = Math.floor(taxableKrw * kindRate / 10) * 10;
+    var cut = Math.min(Math.floor(tax * CUT_RATE / 10) * 10, CUT_MAX);
+    var final = tax - cut;
+
+    var notes = [];
+    var lqOver = lqVol > LQ_LITERS || lqUsd > LQ_USD;
+    if (lqOver){
+      var why = [];
+      if (lqVol > LQ_LITERS) why.push(lqVol + 'L');
+      if (lqUsd > LQ_USD) why.push(usd(lqUsd));
+      notes.push('주류 면세 기준(2L·$400) 초과(' + why.join(' · ') + ') — 주류는 주종별 세율이 따로 붙어 위 세액에 넣지 않았습니다.');
+    }
+    if (tob) notes.push('담배 200개비 초과 — 담배소비세·개별소비세까지 따로 붙어 위 세액에 넣지 않았습니다.');
+    if (per) notes.push('향수 100ml 초과 — 초과분은 따로 과세됩니다. 위 세액에 넣지 않았습니다.');
+    if (tax > 0 && cut === CUT_MAX) notes.push('감면액이 한도(20만 원)에 도달했어요.');
+
+    var taxed = taxableUsd > 0 || lqOver || tob || per;
+    var st = $('status');
+    st.className = 'status ' + (taxed ? 'bad' : 'ok');
+    $('statusIco').textContent = taxed ? '!' : '✓';
+    $('statusBig').textContent = taxed ? '과세 대상' : '면세 통과';
+    $('statusSmall').textContent = taxed
+      ? (taxableUsd > 0 ? '800달러를 ' + usd(taxableUsd) + ' 넘었어요 · 자진신고하세요' : '별도 면세 품목이 범위를 넘었어요 · 자진신고하세요')
+      : (goods > 0 ? '800달러까지 ' + usd(BASE_USD - goods) + ' 남았어요' : '신고할 물품이 없어요');
+
+    $('rGoods').textContent = usd(goods);
+    $('rExempt').textContent = '−' + usd(exempt);
+    $('rTaxable').textContent = usd(taxableUsd);
+    $('rRate').textContent = rate.toLocaleString('ko-KR');
+    $('rRatePct').textContent = Math.round(kindRate * 100);
+    $('rTaxableKrw').textContent = krw(taxableKrw);
+    $('rTax').textContent = krw(tax);
+    $('rCut').textContent = '−' + krw(cut);
+    $('rFinal').textContent = krw(final);
+    var ul = $('notes'); ul.innerHTML = '';
+    notes.forEach(function(t){ var li = document.createElement('li'); li.textContent = t; ul.appendChild(li); });
+  }
+
+  function buildUrl(){
+    var p = new URLSearchParams();
+    keys.forEach(function(k){
+      var v = el[k].value;
+      if (v === '') return;
+      if (k === 'rate' && num(v) === DEFAULT_RATE) return;
+      if (k === 'kind' && v === DEFAULT_KIND) return;
+      p.set(k, v);
+    });
+    if (el.tob.checked) p.set('tob','1');
+    if (el.per.checked) p.set('per','1');
+    var q = p.toString();
+    return location.origin + location.pathname + (q ? '?' + q : '');
+  }
+
+  function loadFromUrl(){
+    var p = new URLSearchParams(location.search);
+    keys.forEach(function(k){ if (p.has(k)) el[k].value = p.get(k); });
+    if (!el.rate.value) el.rate.value = DEFAULT_RATE;
+    if (!el.kind.value) el.kind.value = DEFAULT_KIND;
+    el.tob.checked = p.get('tob') === '1';
+    el.per.checked = p.get('per') === '1';
+  }
+
+  function toast(msg){
+    var t = $('toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(toast._t); toast._t = setTimeout(function(){ t.classList.remove('show'); }, 1800);
+  }
+
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly',''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+    var ok = false; try { ok = document.execCommand('copy'); } catch(e){}
+    document.body.removeChild(ta); return ok;
+  }
+
+  $('copyBtn').addEventListener('click', function(){
+    var url = buildUrl();
+    try { history.replaceState(null, '', url); } catch(e){}
+    if (navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(url).then(function(){ toast('결과 링크를 복사했어요'); },
+        function(){ toast(fallbackCopy(url) ? '결과 링크를 복사했어요' : '복사에 실패했어요'); });
+    } else {
+      toast(fallbackCopy(url) ? '결과 링크를 복사했어요' : '복사에 실패했어요');
+    }
+  });
+
+  $('resetBtn').addEventListener('click', function(){
+    el.goods.value = ''; el.lqVol.value = ''; el.lqUsd.value = '';
+    el.rate.value = DEFAULT_RATE; el.kind.value = DEFAULT_KIND;
+    el.tob.checked = false; el.per.checked = false;
+    try { history.replaceState(null, '', location.pathname); } catch(e){}
+    calc(); toast('초기화했어요');
+  });
+
+  Object.keys(el).forEach(function(k){
+    el[k].addEventListener('input', calc);
+    el[k].addEventListener('change', calc);
+  });
+
+  var d = new Date();
+  $('rDate').textContent = d.getFullYear() + '.' + String(d.getMonth()+1).padStart(2,'0') + '.' + String(d.getDate()).padStart(2,'0') + ' 기준 모의 계산';
+
+  loadFromUrl();
+  calc();
+})();
+</script>
+</body>
+</html>
