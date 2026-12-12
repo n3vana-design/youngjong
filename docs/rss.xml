@@ -48,6 +48,22 @@
 &lt;blockquote&gt;&lt;p&gt;&lt;strong&gt;👉 지금 할 일:&lt;/strong&gt; 휴대폰 달력에 2027년 1월 1일 오전 6시 30분 알람을 넣고, 메모에 &amp;quot;일출 7:48 / 도착 6:50&amp;quot;을 적어 두세요. 그 한 줄이 새해 아침을 결정합니다.&lt;/p&gt;&lt;/blockquote&gt;
 &lt;h2 id=&quot;sec-4&quot;&gt;2. 영종도 해돋이 5곳, 실제로 해가 뜨는 곳은 3곳&lt;/h2&gt;
 &lt;p&gt;영종도 해돋이로 검색하면 늘 같은 이름이 나옵니다. 그중 셋은 그대로 가도 되고, 둘은 목적과 맞지 않습니다.&lt;/p&gt;
+&lt;figure class=&quot;ysm-fig&quot;&gt;
+  
+  &lt;figcaption class=&quot;ysm-head&quot;&gt;
+    &lt;p class=&quot;ysm-eyebrow&quot;&gt;2027 새해 해돋이 지도&lt;/p&gt;
+    &lt;p class=&quot;ysm-title&quot;&gt;해가 뜨는 쪽은 동남동 119°, 바다 위 일출은 세 곳입니다&lt;/p&gt;
+  &lt;/figcaption&gt;
+  &lt;div class=&quot;ysm-canvas&quot;&gt;&lt;/div&gt;
+  &lt;ul class=&quot;ysm-legend&quot;&gt;
+    &lt;li&gt;&lt;span class=&quot;ysm-num&quot;&gt;1&lt;/span&gt;&lt;span&gt;&lt;span class=&quot;ysm-name&quot;&gt;거잠포해변&lt;/span&gt; &lt;span class=&quot;ysm-meta&quot;&gt;매도랑 너머 동쪽 바다&lt;/span&gt;&lt;/span&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;span class=&quot;ysm-num&quot;&gt;2&lt;/span&gt;&lt;span&gt;&lt;span class=&quot;ysm-name&quot;&gt;씨사이드파크 하늘구름광장&lt;/span&gt; &lt;span class=&quot;ysm-meta&quot;&gt;평지·인천대교 뷰&lt;/span&gt;&lt;/span&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;span class=&quot;ysm-num&quot;&gt;3&lt;/span&gt;&lt;span&gt;&lt;span class=&quot;ysm-name&quot;&gt;구읍뱃터·영종진공원&lt;/span&gt; &lt;span class=&quot;ysm-meta&quot;&gt;동남동 바다, 사람 적음&lt;/span&gt;&lt;/span&gt;&lt;/li&gt;
+    &lt;li class=&quot;is-no&quot;&gt;&lt;span class=&quot;ysm-num&quot;&gt;4&lt;/span&gt;&lt;span&gt;&lt;span class=&quot;ysm-name&quot;&gt;마시안해변&lt;/span&gt; &lt;span class=&quot;ysm-meta&quot;&gt;해넘이 명소, 일출은 등 뒤&lt;/span&gt;&lt;/span&gt;&lt;/li&gt;
+    &lt;li class=&quot;is-no&quot;&gt;&lt;span class=&quot;ysm-num&quot;&gt;5&lt;/span&gt;&lt;span&gt;&lt;span class=&quot;ysm-name&quot;&gt;오성산 전망대&lt;/span&gt; &lt;span class=&quot;ysm-meta&quot;&gt;10:00 개장, 일출 불가&lt;/span&gt;&lt;/span&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+  &lt;p class=&quot;ysm-note&quot;&gt;해 뜨는 방향과 상대 위치를 보여주는 개략도이며 실제 길찾기는 주소로 확인하세요.&lt;/p&gt;
+&lt;/figure&gt;
 &lt;div class=&quot;table-wrap&quot;&gt;&lt;table class=&quot;is-wide&quot;&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;장소&lt;/th&gt;&lt;th&gt;주소&lt;/th&gt;&lt;th&gt;해가 뜨는 방향&lt;/th&gt;&lt;th&gt;주차·화장실&lt;/th&gt;&lt;th&gt;새해 일출&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td data-label=&quot;장소&quot;&gt;거잠포해변(선착장)&lt;/td&gt;&lt;td data-label=&quot;주소&quot;&gt;영종구 잠진도길 11&lt;/td&gt;&lt;td data-label=&quot;해가 뜨는 방향&quot;&gt;동쪽 바다, 매도랑 너머&lt;/td&gt;&lt;td data-label=&quot;주차·화장실&quot;&gt;무료 주차·공중화장실&lt;/td&gt;&lt;td data-label=&quot;새해 일출&quot;&gt;◎ 가장 확실&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td data-label=&quot;장소&quot;&gt;씨사이드파크 하늘구름광장&lt;/td&gt;&lt;td data-label=&quot;주소&quot;&gt;영종구 하늘달빛로2번길 6&lt;/td&gt;&lt;td data-label=&quot;해가 뜨는 방향&quot;&gt;동남동 바다, 인천대교&lt;/td&gt;&lt;td data-label=&quot;주차·화장실&quot;&gt;무료 주차·화장실&lt;/td&gt;&lt;td data-label=&quot;새해 일출&quot;&gt;◎ 평지·아이 동반&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td data-label=&quot;장소&quot;&gt;구읍뱃터·영종진공원&lt;/td&gt;&lt;td data-label=&quot;주소&quot;&gt;영종구 구읍로 63&lt;/td&gt;&lt;td data-label=&quot;해가 뜨는 방향&quot;&gt;동남동 바다, 송도 방향&lt;/td&gt;&lt;td data-label=&quot;주차·화장실&quot;&gt;임시 무료 주차·화장실&lt;/td&gt;&lt;td data-label=&quot;새해 일출&quot;&gt;○ 사람 적음&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td data-label=&quot;장소&quot;&gt;마시안해변&lt;/td&gt;&lt;td data-label=&quot;주소&quot;&gt;영종구 마시란로 118&lt;/td&gt;&lt;td data-label=&quot;해가 뜨는 방향&quot;&gt;내륙(동남동=등 뒤)&lt;/td&gt;&lt;td data-label=&quot;주차·화장실&quot;&gt;주차 유료·화장실&lt;/td&gt;&lt;td data-label=&quot;새해 일출&quot;&gt;△ 해넘이 명소&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td data-label=&quot;장소&quot;&gt;오성산 전망대&lt;/td&gt;&lt;td data-label=&quot;주소&quot;&gt;영종구 공항서로 279&lt;/td&gt;&lt;td data-label=&quot;해가 뜨는 방향&quot;&gt;10:00 개장&lt;/td&gt;&lt;td data-label=&quot;주차·화장실&quot;&gt;무료 주차·화장실&lt;/td&gt;&lt;td data-label=&quot;새해 일출&quot;&gt;✕ 일출 불가&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;
 &lt;h3 id=&quot;sec-5&quot;&gt;① 거잠포해변 — 매도랑(샤크섬) 너머로 뜨는 해&lt;/h3&gt;
 &lt;p&gt;영종구청 관광안내는 거잠포해변을 &lt;strong&gt;&amp;quot;영종도에 있는 해돋이 명소&amp;quot;&lt;/strong&gt; 로 소개합니다. 해변 앞에 상어 지느러미 모양의 섬 &lt;strong&gt;매도랑&lt;/strong&gt;이 떠 있고, 그 너머로 붉은 해가 오르는 장면이 대표 풍경입니다. 인천투어 설명도 분명합니다. &lt;strong&gt;&amp;quot;포구가 동쪽 바다를 향하고 있어 서해이면서 수도권에서 유일하게 바다 위 일몰과 일출을 볼 수 있는 포구&amp;quot;&lt;/strong&gt; 입니다.&lt;/p&gt;
@@ -267,55 +283,7 @@
 &lt;div class=&quot;table-wrap&quot;&gt;&lt;table class=&quot;is-wide&quot;&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;매장&lt;/th&gt;&lt;th&gt;주소&lt;/th&gt;&lt;th&gt;영업시간·휴무&lt;/th&gt;&lt;th&gt;한 끼 값&lt;/th&gt;&lt;th&gt;운서역에서&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td data-label=&quot;매장&quot;&gt;&lt;strong&gt;&lt;a href=&quot;http://place.map.kakao.com/1799845908&quot;&gt;또와돌솥밥순대국 5호점&lt;/a&gt;&lt;/strong&gt;&lt;/td&gt;&lt;td data-label=&quot;주소&quot;&gt;영종대로162번길 20 1층&lt;/td&gt;&lt;td data-label=&quot;영업시간·휴무&quot;&gt;09:00~21:00, 브레이크 15:00~16:30, &lt;strong&gt;토요일 휴무&lt;/strong&gt;&lt;/td&gt;&lt;td data-label=&quot;한 끼 값&quot;&gt;돌솥밥 순대국 11,000원&lt;/td&gt;&lt;td data-label=&quot;운서역에서&quot;&gt;2번 출구 1분(83m)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td data-label=&quot;매장&quot;&gt;&lt;strong&gt;&lt;a href=&quot;http://place.map.kakao.com/827353084&quot;&gt;맛또아순대국 3호점&lt;/a&gt;&lt;/strong&gt;&lt;/td&gt;&lt;td data-label=&quot;주소&quot;&gt;화랑목로 40-18&lt;/td&gt;&lt;td data-label=&quot;영업시간·휴무&quot;&gt;09:30~21:00, &lt;strong&gt;일요일 휴무&lt;/strong&gt;&lt;/td&gt;&lt;td data-label=&quot;한 끼 값&quot;&gt;돌솥밥 순대국 11,000원&lt;/td&gt;&lt;td data-label=&quot;운서역에서&quot;&gt;도보 10분(0.6km)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td data-label=&quot;매장&quot;&gt;&lt;strong&gt;&lt;a href=&quot;http://place.map.kakao.com/1079167183&quot;&gt;은골가마솥순대국 운서점&lt;/a&gt;&lt;/strong&gt;&lt;/td&gt;&lt;td data-label=&quot;주소&quot;&gt;화랑목로100번길 70 1층&lt;/td&gt;&lt;td data-label=&quot;영업시간·휴무&quot;&gt;&lt;strong&gt;06:00~22:00 연중무휴&lt;/strong&gt;&lt;/td&gt;&lt;td data-label=&quot;한 끼 값&quot;&gt;순대국 1만~1만1천원대&lt;/td&gt;&lt;td data-label=&quot;운서역에서&quot;&gt;도보 14분(0.8km)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td data-label=&quot;매장&quot;&gt;&lt;strong&gt;&lt;a href=&quot;http://place.map.kakao.com/313708948&quot;&gt;맛또아순대국 운남점&lt;/a&gt;&lt;/strong&gt;&lt;/td&gt;&lt;td data-label=&quot;주소&quot;&gt;흰바위로 236 202호&lt;/td&gt;&lt;td data-label=&quot;영업시간·휴무&quot;&gt;09:30~22:00, &lt;strong&gt;일요일 휴무&lt;/strong&gt;&lt;/td&gt;&lt;td data-label=&quot;한 끼 값&quot;&gt;솥밥 순대국 11,000원&lt;/td&gt;&lt;td data-label=&quot;운서역에서&quot;&gt;도보 28분(1.9km)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td data-label=&quot;매장&quot;&gt;&lt;strong&gt;&lt;a href=&quot;https://map.kakao.com/link/map/%EB%8F%99%EB%82%A8%EC%A7%91%20%EC%9A%B4%EC%84%9C%EC%A0%90,37.4932109,126.4906933&quot;&gt;동남집 운서점&lt;/a&gt;&lt;/strong&gt;&lt;/td&gt;&lt;td data-label=&quot;주소&quot;&gt;신도시남로142번길 6 1층 146호&lt;/td&gt;&lt;td data-label=&quot;영업시간·휴무&quot;&gt;&lt;strong&gt;24시간&lt;/strong&gt;(새벽 02:30~06:00 브레이크, 일요일 21:00 마감)&lt;/td&gt;&lt;td data-label=&quot;한 끼 값&quot;&gt;양지곰탕 11,000원&lt;/td&gt;&lt;td data-label=&quot;운서역에서&quot;&gt;1번 출구 3분(146m)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td data-label=&quot;매장&quot;&gt;&lt;strong&gt;&lt;a href=&quot;http://place.map.kakao.com/1010197000&quot;&gt;유정집&lt;/a&gt;&lt;/strong&gt;&lt;/td&gt;&lt;td data-label=&quot;주소&quot;&gt;화랑목로100번길 39&lt;/td&gt;&lt;td data-label=&quot;영업시간·휴무&quot;&gt;&lt;strong&gt;11:00~15:00&lt;/strong&gt;, 라스트오더 14:00, &lt;strong&gt;일요일 휴무&lt;/strong&gt;&lt;/td&gt;&lt;td data-label=&quot;한 끼 값&quot;&gt;멸치국수 7,000원&lt;/td&gt;&lt;td data-label=&quot;운서역에서&quot;&gt;도보 15분 안팎(약 1km)&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;
 &lt;p&gt;표의 값은 2026년 12월 10일 카카오맵·구글 지도 등록 정보와 각 매장 메뉴판·방문기로 맞춰 본 것입니다. 같은 집인데 지도마다 영업시간이 30분씩 다르게 적힌 곳이 있어서, 아래에서 하나씩 짚습니다.&lt;/p&gt;
 &lt;div class=&quot;sgg&quot; id=&quot;sgg-map-widget&quot;&gt;
-  &lt;style&gt;
-    .sgg{--sgg-accent:#a33f2d;--sgg-accent-2:#d3705a;--sgg-ink:#1f2937;--sgg-line:#e6e1da;
-      position:relative;isolation:isolate;margin:26px 0 30px;padding:16px 16px 14px;
-      border:1px solid var(--sgg-line);border-radius:16px;background:#fdfbf8}
-    .sgg-head{margin:0 0 12px}
-    .sgg-eyebrow{margin:0 0 4px;font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--sgg-accent)}
-    .sgg-title{margin:0;font-size:16px;font-weight:800;line-height:1.45;color:var(--sgg-ink)}
-    .sgg-canvas{height:400px;border-radius:12px;background:#eef0ee;overflow:hidden}
-    .sgg-chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
-    .sgg-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 11px 6px 6px;
-      border:1px solid var(--sgg-line);border-radius:999px;background:#fff;color:var(--sgg-ink);
-      font:inherit;font-size:13px;font-weight:600;line-height:1.2;cursor:pointer;transition:.15s}
-    .sgg-chip:hover,.sgg-chip:focus-visible{border-color:var(--sgg-accent);color:var(--sgg-accent);outline:none}
-    .sgg-chip.is-on{border-color:var(--sgg-accent);background:var(--sgg-accent);color:#fff}
-    .sgg-chip-n{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;
-      padding:0 5px;border-radius:999px;background:var(--sgg-accent);color:#fff;font-size:12px;font-weight:800}
-    .sgg-chip.is-on .sgg-chip-n{background:#fff;color:var(--sgg-accent)}
-    .sgg-chip.is-station{border-style:dashed;padding-left:9px}
-    .sgg-chip.is-station .sgg-chip-n{background:#0e1b2c;font-size:11px}
-    .sgg-chip.is-station.is-on{border-style:solid;background:#0e1b2c;border-color:#0e1b2c;color:#fff}
-    .sgg-note{margin:10px 2px 0;font-size:12.5px;line-height:1.6;color:#6b7280}
-    .sgg-pin{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;
-      border:2px solid #fff;background:var(--sgg-accent);color:#fff;font-size:13px;font-weight:800;
-      box-shadow:0 2px 7px rgba(15,23,42,.35)}
-    .sgg-pin.is-on{background:#111827;transform:scale(1.12)}
-    .sgg-pin.is-station{width:52px;height:22px;border-radius:7px;background:#0e1b2c;font-size:11px;letter-spacing:.02em}
-    .sgg .leaflet-container{font:inherit;border-radius:12px}
-    .sgg .leaflet-popup-content-wrapper{border-radius:12px;box-shadow:0 8px 24px rgba(15,23,42,.18)}
-    .sgg .leaflet-popup-content{margin:12px 14px 13px;width:238px!important;line-height:1.5}
-    .sgg-pop-n{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 6px;
-      margin-bottom:5px;border-radius:999px;background:var(--sgg-accent);color:#fff;font-size:12px;font-weight:800}
-    .sgg-pop-name{display:block;font-size:15px;font-weight:800;color:var(--sgg-ink)}
-    .sgg-pop-feat{margin:4px 0 0;font-size:13px;color:#4b5563}
-    .sgg-pop-hours{margin:6px 0 0;font-size:12.5px;color:#4b5563}
-    .sgg-pop-hours b{color:var(--sgg-ink)}
-    .sgg-pop-btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-    .sgg-pop-btns a{display:inline-block;padding:7px 11px;border-radius:8px;background:var(--sgg-accent);
-      color:#fff!important;font-size:12.5px;font-weight:700;text-decoration:none;line-height:1.2}
-    .sgg-pop-btns a.is-naver{background:#03c75a}
-    .sgg-pop-btns a:hover{filter:brightness(.94)}
-    .sgg-fallback{margin:0;padding:18px;font-size:13.5px;color:#4b5563}
-    @media (max-width:560px){
-      .sgg{padding:13px 12px 12px;border-radius:14px}
-      .sgg-canvas{height:380px}
-      .sgg-title{font-size:15px}
-      .sgg-chip{font-size:12.5px;padding:5px 10px 5px 5px}
-      .sgg .leaflet-popup-content{width:206px!important;margin:11px 12px}
-    }
-  &lt;/style&gt;
+  
   &lt;link rel=&quot;stylesheet&quot; href=&quot;https://unpkg.com/leaflet@1.9.4/dist/leaflet.css&quot;&gt;
   &lt;div class=&quot;sgg-head&quot;&gt;
     &lt;p class=&quot;sgg-eyebrow&quot;&gt;운서역·운남동 로컬 식도락&lt;/p&gt;

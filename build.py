@@ -3443,6 +3443,13 @@ def absolutize_html(body: str, base: str) -> str:
     return re.sub(r'(href|src)="([^"]+)"', repl, body)
 
 
+def feed_light_html(body: str) -> str:
+    """RSS 본문에서 인라인 스타일·SVG 같은 무거운 조각을 덜어 냅니다."""
+    body = re.sub(r"<style\b.*?</style>", "", body, flags=re.S)
+    body = re.sub(r'<svg\b[^>]*role="img"[^>]*>.*?</svg>', "", body, flags=re.S)
+    return re.sub(r"\n{3,}", "\n\n", body).strip()
+
+
 def build_rss(posts: list[dict], lang: str = "ko") -> str:
     if lang == "ko":
         name, tagline = CONFIG["name"], CONFIG["tagline"]
@@ -3463,7 +3470,9 @@ def build_rss(posts: list[dict], lang: str = "ko") -> str:
                 re.S,
             )
             if match:
-                body = absolutize_html(match.group(1).strip(), link)
+                body = feed_light_html(
+                    absolutize_html(match.group(1).strip(), link)
+                )
         description = f"{post['summary']}\n{body}" if body else post["summary"]
         items.append(
             "    <item>\n"
