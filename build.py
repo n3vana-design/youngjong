@@ -1623,9 +1623,13 @@ def card_badge_html(post: dict, lang: str = "ko") -> str:
         return f'<span class="badge">{"새 글" if lang == "ko" else "NEW"}</span>'
     return ""
 
-def home_card_html(post: dict, rel: str, root: str, lang: str = "ko") -> str:
-    """Airbnb 스타일 사진 카드 한 장 (홈 격자·카테고리 띠 공용)."""
-    cat = CAT_BY_NAME[post["categories"][0]]
+def home_card_html(post: dict, rel: str, root: str, lang: str = "ko", cat: dict | None = None) -> str:
+    """Airbnb 스타일 사진 카드 한 장 (홈 격자·카테고리 띠 공용).
+
+    cat 을 넣으면 그 분야 기준으로 카드의 분야 표시·색을 그린다(홈 카테고리 띠).
+    넣지 않으면 글의 대표 카테고리(categories[0])를 쓴다.
+    """
+    cat = cat or CAT_BY_NAME[post["categories"][0]]
     href = f"{rel}posts/{post['slug']}.html"
     d = dt.date.fromisoformat(post["updated"])
     checked = (
@@ -1636,7 +1640,7 @@ def home_card_html(post: dict, rel: str, root: str, lang: str = "ko") -> str:
     read_text = f"{post['minutes']}분" if lang == "ko" else f"{post['minutes']} min"
     cat_label = EN_NAV_SHORT[cat["slug"]] if lang == "en" else category_name(cat, lang)
     return f"""        <a class="hcard" href="{href}">
-          {thumb_html(post, root, lang, card_badge_html(post, lang))}
+          {thumb_html(post, root, lang, card_badge_html(post, lang), cat)}
           <h3>{esc(post['title'])}</h3>
           <div class="meta"><span class="where">{esc(cat_label)} · {checked}</span><span class="time">{read_text}</span></div>
         </a>"""
@@ -1765,7 +1769,7 @@ def tab_nav_html(rel: str, lang: str = "ko", active: str = "") -> str:
         + "\n    </nav>"
     )
 
-def thumb_html(post: dict, root: str, lang: str = "ko", extra: str = "") -> str:
+def thumb_html(post: dict, root: str, lang: str = "ko", extra: str = "", cat: dict | None = None) -> str:
     """카드 썸네일. 대표 사진이 없으면 카테고리 색 타이포 카드로 대신한다."""
     image = str(post.get("image", "")).strip()
     if image:
@@ -1773,7 +1777,7 @@ def thumb_html(post: dict, root: str, lang: str = "ko", extra: str = "") -> str:
             f'<div class="thumb"><img src="{esc(root + image.lstrip("/"))}" alt="" '
             f'width="640" height="640" loading="lazy" decoding="async">{extra}</div>'
         )
-    cat = CAT_BY_NAME[post["categories"][0]]
+    cat = cat or CAT_BY_NAME[post["categories"][0]]
     c1, c2 = CAT_COLORS[cat["slug"]]
     attr = ""
     if post.get("apply_end") and dday_of(post["apply_end"]) <= 60:
@@ -2083,7 +2087,7 @@ def catband_html(
     lang: str = "ko",
 ) -> str:
     """카테고리 띠 — 홈 위쪽과 사진이 겹치지 않게 고른 카드만 받는다."""
-    cards = "".join(home_card_html(p, rel, root, lang) for p in chosen)
+    cards = "".join(home_card_html(p, rel, root, lang, cat) for p in chosen)
     if not cards:
         empty_text = "아직 이 카테고리에 글이 없습니다." if lang == "ko" else "No articles in this section yet."
         cards = f'<p class="empty">{empty_text}</p>'
@@ -2146,6 +2150,9 @@ def deadline_banner_html(posts: list[dict], rel: str, lang: str = "ko") -> str:
 
 
 def portal_home_body(posts: list[dict], rel: str, root: str, lang: str = "ko") -> str:
+    # 홈 목록에는 색인에서 빼 둔 글(NOINDEX_POST_SLUGS)을 싣지 않는다.
+    #   글 페이지·영문 짝·개별 URL 은 그대로 만들어 두므로 주소로 직접 들어가면 열린다.
+    posts = [p for p in posts if not post_noindex(p)]
     latest = posts[:8]
     shown = {p["slug"] for p in latest}
     if lang == "ko":
@@ -2161,6 +2168,9 @@ def portal_home_body(posts: list[dict], rel: str, root: str, lang: str = "ko") -
     band_blocks = []
     # 글 수가 적은 영문판은 위 격자와 겹치므로 분야 띠를 두지 않는다.
     for cat in (order if (lang == "ko" or len(posts) > 12) else []):
+        # 홈 카테고리 띠에는 그 카테고리를 가진 글을 넣고, 카드의 카테고리 표시·색도
+        #   그 섹션 기준(catband_html → home_card_html cat=)으로 그린다. 글의 categories 에
+        #   두 분야가 들어 있으면 두 띠에 각각 나도, 카드에 적히는 배지는 그 띠의 분야다.
         in_cat = [p for p in posts if cat["name"] in p["categories"]]
         fresh = [p for p in in_cat if p["slug"] not in used][:3]
         if not fresh:
