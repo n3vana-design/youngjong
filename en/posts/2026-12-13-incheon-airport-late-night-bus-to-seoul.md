@@ -93,7 +93,7 @@ The rule: **if a page lists five night routes, it is out of date.** The airport'
 
 ## 5. When the bus has gone: the first train
 
-The AREX all-stop train from Terminal 2 starts at **05:08** and reaches Seoul Station at **06:28** for **5,350 won** with a T-money card. The express starts at **05:16**, takes 51 minutes, and costs **13,000 won** at the desk or **11,500 won** bought in advance through Klook.
+The AREX all-stop train from Terminal 2 starts at **05:08** and reaches Seoul Station at **06:28** for **5,350 won** with a T-money card. The express starts at **05:16**, takes 51 minutes, and costs **13,000 won** at the desk or on the operator's website; children aged 6 to 12 pay 9,500 won.
 
 In the other direction, the last trains are just as unforgiving: the last Seoul-bound all-stop leaves Terminal 2 at **23:32** (a 23:50 train terminates at Digital Media City) and the last express at **22:40**. Landing at 23:00 gives you no realistic chance at the 23:32.
 

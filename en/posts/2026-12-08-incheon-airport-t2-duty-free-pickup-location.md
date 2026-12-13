@@ -193,7 +193,7 @@ Floor numbers and hours still differ between the airport and the operators. Chec
 - [Incheon Airport T2 AREX timetable and express train discounts](2026-12-05-incheon-airport-t2-arex-timetable-guide.html) — timing the first train to the counter's opening
 - [Incheon Airport parking fees and reserved parking](2026-12-02-incheon-airport-parking-guide.html) — planning the morning of departure
 - [Things to do in Yeongjongdo](2026-12-03-yeongjong-local-things-to-do.html) — a spare afternoon before a late flight
-- [Incheon Airport to Busan by train, bus or Klook](2026-12-05-incheon-airport-to-busan-transport-klook.html) — onward travel after pickup
+- [Incheon Airport to Busan by train or bus](2026-12-05-incheon-airport-to-busan-transport-klook.html) — onward travel after pickup
 
 ## Sources
 

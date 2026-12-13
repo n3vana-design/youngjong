@@ -197,7 +197,7 @@ T1이든 T2든 순서는 같습니다. 줄부터 서면 시간을 놓칩니다.
 
 ### 함께 보면 좋은 글
 
-- [인천공항 T2 공항철도 시간표·직통열차 예매 할인](2026-12-05-incheon-airport-t2-arex-timetable-guide.html) — 결항으로 밤을 새울 때 막차·첫차 계산
+- [인천공항 T2 공항철도 시간표·직통열차 요금 정리](2026-12-05-incheon-airport-t2-arex-timetable-guide.html) — 결항으로 밤을 새울 때 막차·첫차 계산
 - [운서역 공영주차장 2일 20,000원, 공항 장기주차보다 비싸다](2026-12-06-unseo-station-public-parking-fee.html) — 차로 공항에 왔다가 발이 묶였을 때 주차비
 - [인스파이어 식당 13곳 동선·영업시간, 4만원 결제하면 주차비 0원](2026-12-06-inspire-resort-dining-guide.html) — 하루 더 머물게 됐을 때 근처 식사와 무료 셔틀
 - [인천공항 주차요금 2026 — 장기주차 9,000원·예약주차·무료 셔틀](2026-12-02-incheon-airport-parking-guide.html) — 예정보다 늦게 출차할 때 추가 요금

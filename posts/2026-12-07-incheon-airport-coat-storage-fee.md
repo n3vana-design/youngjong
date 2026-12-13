@@ -154,7 +154,7 @@ T1에는 한 곳이 더 있습니다. 지하 1층 동편 사우나 **SPA ON AIR*
 
 ### 함께 보면 좋은 글
 
-- [인천공항 T2 공항철도 시간표·직통열차 예매 할인](2026-12-05-incheon-airport-t2-arex-timetable-guide.html) — 지하 1층에서 외투 맡기고 바로 열차 타는 동선
+- [인천공항 T2 공항철도 시간표·직통열차 요금 정리](2026-12-05-incheon-airport-t2-arex-timetable-guide.html) — 지하 1층에서 외투 맡기고 바로 열차 타는 동선
 - [출국 전 인천공항 다이소, TSA 자물쇠 2,000원에 끝내는 준비물 20](2026-12-06-unnam-dong-daiso-travel-essentials.html) — 외투 맡기기 전에 사야 할 것들
 - [강풍 비행기 결항 보상, 항공사 0원일 때 돈 받는 3곳](2026-12-07-strong-wind-flight-cancellation-compensation.html) — 일정이 밀려 5일을 넘길 때 보관료 계산
 

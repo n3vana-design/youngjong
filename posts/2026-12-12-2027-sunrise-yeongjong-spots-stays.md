@@ -173,13 +173,11 @@ deadline_label: "새해 일출 · 2027.01.01 07:48"
 
 **공항철도**는 T1역까지 온 뒤 버스나 택시로 10분 안팎입니다. 서울역에서 오는 직통열차와 일반열차 시간표는 아래 글에 정리해 두었습니다.
 
-[인천공항 T2 공항철도 시간표·직통열차 예매 할인 정리](2026-12-05-incheon-airport-t2-arex-timetable-guide.html) — 첫차·막차와 요금, 직통열차 13,000원·일반열차 5,350원 비교
+[인천공항 T2 공항철도 시간표·직통열차 요금 정리](2026-12-05-incheon-airport-t2-arex-timetable-guide.html) — 첫차·막차와 요금, 직통열차 13,000원·일반열차 5,350원 비교
 
-차 없이 가면서 공항철도를 미리 예매하려면 제휴 링크를 쓸 수 있습니다.
+공항철도 표는 공식 홈페이지에서 미리 예매하고 좌석을 지정해 둘 수 있습니다. 새해 첫차는 사람이 몰리니 비행기·기차 시각이 정해졌다면 자리부터 잡아 두는 편이 안전합니다.
 
-[AREX 인천공항 공항철도 바우처 — 클룩에서 11,500원 확인하기](https://www.klook.com/ko/activity/1163-airport-to-seoul-city-center-arex-train-incheon/?aid=146616)
-
-> 이 글에는 클룩 제휴 링크가 포함되어 있으며, 링크를 통해 구매하면 영종인포가 일정액의 수수료를 받을 수 있습니다. 상품 가격과 이용 조건은 클룩에서 확인하세요. (공정거래위원회 추천보증 심사기준 고지)
+[공항철도 직통열차 운임·온라인 예매 안내](https://www.airportrailroad.com/train/express/introduce)
 
 ## 7. 새벽 바다에서 조심할 것
 
@@ -230,6 +228,6 @@ deadline_label: "새해 일출 · 2027.01.01 07:48"
 - 인스파이어 엔터테인먼트 리조트 공식, 「셰프스 키친」 — 조식 1부 06:30~08:30, 2부 09:00~10:30(주말·공휴일 11:00까지): <https://www.inspireresorts.com/ko/eat-and-drink/signature-dining/chefs-kitchen>
 - 인스파이어 엔터테인먼트 리조트 공식, 「인스파이어 리조트」 — 1,275객실 3개 타워, 공항문화로 127: <https://www.inspireresorts.com/ko/about-us/inspire-resort>
 - 인천광역시 버스 노선 정보(공공데이터포털 기반), 306번 — 십정동차고지 04:40 첫차, 거잠포회센터 경유(2026.11.9. 기준): <https://makka.co.kr/bus/region/incheon/ICB365000068>
-- 클룩, AREX 인천공항 공항철도 바우처(제휴 링크, 2026.12.12. 확인): <https://www.klook.com/ko/activity/1163-airport-to-seoul-city-center-arex-train-incheon/?aid=146616>
+- 공항철도(AREX), 직통열차 운임·할인(어른 13,000원·어린이 9,500원): <https://www.airportrailroad.com/train/express/introduce>
 
 **확인일: 2026년 12월 12일.** 일출·조석은 기관 계산값이고, 새해 당일 임시주차·교통통제·특별 운행은 공지가 확인되지 않아 단정하지 않았습니다. 출발 전 영종구청(032-760-7497)과 각 시설에 한 번 더 확인하세요.

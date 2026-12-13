@@ -165,7 +165,7 @@ image: "/static/assets/images/2026-12-06-goodwill-yeongjong/01-goodwill-technici
 ### 함께 보면 좋은 글
 
 - [인천공항 주차요금·예약주차·무료 셔틀 총정리](2026-12-02-incheon-airport-parking-guide.html) — 차로 갈 때 주차비부터 비교
-- [인천공항 T2 공항철도 시간표·직통열차 예매 할인 총정리](2026-12-05-incheon-airport-t2-arex-timetable-guide.html) — 운서역까지 14분, 열차 시각 전부
+- [인천공항 T2 공항철도 시간표·직통열차 요금 정리](2026-12-05-incheon-airport-t2-arex-timetable-guide.html) — 운서역까지 14분, 열차 시각 전부
 - [운서동 바다회집 상차림·영업시간·주차 안내](2026-12-02-unseo-badahoejip-sashimi.html) — 이 매장에서 5분 거리 식사
 - [영종도 로컬 즐길거리 총정리](2026-12-03-yeongjong-local-things-to-do.html) — 쇼핑 후 반나절 코스
 - [2026 연말정산 12월 마감 전 필수 체크리스트](2026-12-04-year-end-tax-checklist.html) — 기부금영수증 반영 시점

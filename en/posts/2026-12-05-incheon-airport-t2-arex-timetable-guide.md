@@ -1,29 +1,29 @@
 ---
-title: "Incheon Airport T2 to Seoul by AREX: Timetable, Fares and the 1,500 Won Discount"
+title: "Incheon Airport T2 to Seoul by AREX: Timetables and Fares"
 date: 2026-12-05
-updated: 2026-12-06
-summary: "The AREX express train runs from Incheon Airport Terminal 2 between 05:16 and 22:40, 28 times a day, and takes 51 minutes to Seoul Station for 13,000 won. The all-stop train takes 66 minutes for 5,350 won. Tickets bought online through Klook cost 11,500 won, 1,500 won less than the counter."
+updated: 2026-12-14
+summary: "The AREX express train runs from Incheon Airport Terminal 2 between 05:16 and 22:40, 28 times a day, and takes 51 minutes to Seoul Station for 13,000 won. The all-stop train takes 66 minutes for 5,350 won. The express fare is discounted from a standard 19,100 won, and children aged 6 to 12 pay 9,500 won."
 categories: [traffic]
-tags: [AREX, Incheon Airport train, Seoul Station, airport railroad timetable, Korea travel, Klook AREX, airport transfer]
+tags: [AREX, Incheon Airport train, Seoul Station, airport railroad timetable, Korea travel, child fare, airport transfer]
 facts:
   - "Express train | 51 min | 13,000 won, T2 to Seoul Station"
   - "All-stop train | 66 min | 5,350 won with T-money"
-  - "Klook ticket | 11,500 won | 1,500 won below counter price"
+  - "Child express fare | 9,500 won | ages 6 to 12"
 keyfacts:
   - "From Incheon Airport Terminal 2 the AREX express train runs 05:16 to 22:40, 28 departures a day in each direction, and reaches Seoul Station in 51 minutes. The adult fare is 13,000 won and the timetable is the same on weekdays and weekends (revised 23 October 2026)"
   - "The all-stop train starts at 05:08 and the last Seoul-bound service leaves T2 at 23:32, with a 23:50 train terminating at Digital Media City. It takes 66 minutes to Seoul Station and costs 5,350 won with a T-money card"
-  - "On Klook an express ticket is 11,500 won against 13,000 won at the counter, a saving of 1,500 won. Children aged 6 to 12 pay 9,500 won at the counter but the same 11,500 won on Klook, so buy child tickets on site"
+  - "The official express fare is 13,000 won for adults and 9,500 won for children aged 6 to 12, both at the counter and online. AREX also lists partner discounts that apply online only and vary by partner, so compare the final amount on the payment screen"
 faq:
   - "How long does the train take from Terminal 2 to Seoul Station? | 51 minutes on the express train and 66 minutes on the all-stop train. The express stops only at Terminal 1 before Seoul Station, while the all-stop calls at 13 stations including Gimpo Airport, Hongik University and Gongdeok. They use the same tracks but separate ticket gates."
   - "Can I reach Seoul if I land after 10 pm? | Check the clock before you count on the train. The last express leaves T2 at 22:40 and the last all-stop Seoul service at 23:32 (23:50 terminates at Digital Media City). Immigration and baggage reclaim usually take 40 to 60 minutes, so a landing after 21:30 is tight. Night buses and taxis are the fallback."
   - "Is the Seoul Station City Airport Terminal worth using? | Only if you hold an express train ticket. Check-in runs 05:20 to 19:00 and closes three hours before departure from Terminal 1 and three hours 20 minutes before Terminal 2. Flights to the Americas, including Guam and Saipan, cannot be checked in there."
-  - "Where do I buy the ticket at Terminal 2? | Go to the B1 transport centre. The express ticket desk and the machines are next to the AREX gates; a T-money card is enough for the all-stop train. Klook vouchers are activated in the app and shown at the gate."
+  - "Where do I buy the ticket at Terminal 2? | Go to the B1 transport centre. The express ticket desk and the machines are next to the AREX gates; a T-money card is enough for the all-stop train. Tickets bought on the operator's website are exchanged or shown at the desk before the gate."
 image: "/static/assets/images/2026-12-05-icn-t2-arex/01-t2-station-timetable-2026-10-23.jpg"
 ---
 
 You land at Incheon Airport at 10 pm with two suitcases, walk down to B1 and find a timetable you cannot read. Or you queue at the express counter, see 13,000 won on the board and wonder whether the slower train is good enough. Both questions have a short answer.
 
-Here it is. **The AREX express train from Terminal 2 runs 05:16 to 22:40, 28 times a day, and reaches Seoul Station in 51 minutes for 13,000 won.** The all-stop train takes **66 minutes for 5,350 won**. Booking the express online through Klook brings it to **11,500 won**, a saving of 1,500 won.
+Here it is. **The AREX express train from Terminal 2 runs 05:16 to 22:40, 28 times a day, and reaches Seoul Station in 51 minutes for 13,000 won.** The all-stop train takes **66 minutes for 5,350 won**. The 13,000 won is already a discount on the standard 19,100 won fare, and buying on the operator's website does not change it.
 
 - **Fastest** — express, 51 minutes, Seoul Station only, 13,000 won.
 - **Cheapest** — all-stop, 66 minutes, 5,350 won with T-money.
@@ -34,7 +34,7 @@ Here it is. **The AREX express train from Terminal 2 runs 05:16 to 22:40, 28 tim
 - **All-stop**: T2 05:08–23:50 / 66 min to Seoul Station / 5,350 won with T-money
 - **Timetable revised**: 23 October 2026, four more trains a day, average midday gap 39 → 35 minutes
 - **Buy**: B1 transport centre at T2, Seoul Station B2, or online
-- **Online**: Klook 11,500 won (adult); children stay 9,500 won at the counter
+- **Online**: AREX website — 13,000 won adult, 9,500 won child 6–12; choose your seat when you book
 :::
 
 ## 1. Express or all-stop: 15 minutes for 7,650 won
@@ -50,7 +50,7 @@ Both trains use the same track. The difference is where they stop and whether yo
 | Where to buy | Ticket desk, machines, online | T-money tap-in |
 | On board | Wi-Fi, bottled water on request, staff | — |
 
-The gap is 7,650 won per adult for 15 minutes saved. One person travelling alone usually takes the all-stop. A family of four with three suitcases is a different calculation: express return tickets cost 104,000 won at the counter or 92,000 won on Klook, against 42,800 won on the all-stop, a difference of 49,200 won for one hour saved across the family.
+The gap is 7,650 won per adult for 15 minutes saved. One person travelling alone usually takes the all-stop. A family of four with three suitcases is a different calculation: express return tickets cost 104,000 won, against 42,800 won on the all-stop, a difference of 61,200 won for one hour saved across the family.
 
 The rule that works: **luggage and children, take the express; a backpack and time to spare, take the all-stop.** If your hotel is in Hongik or Gongdeok, the all-stop drops you closer anyway.
 
@@ -146,16 +146,13 @@ For a flight from Terminal 2, arrive at the station at least three hours 20 minu
 | --- | --- | --- |
 | T2 desk and machines | 13,000 won | 9,500 won |
 | AREX official online | 13,000 won | 9,500 won |
-| Klook (affiliate) | **11,500 won** | 11,500 won |
 | Under 6 | Free | Free |
 
-Children are the trap. Klook charges the adult price of 11,500 won for a child ticket, so a 6 to 12 year old is 2,000 won cheaper at the counter. Buy adults online and children on site.
+The fare is the same at the counter and on the operator's website. AREX also lists **partner discounts**: they apply only through a partner's online channel and the amount varies by partner, so nothing is guaranteed. Check the final amount on the payment screen rather than the headline figure.
 
-[Check the 11,500 won AREX express ticket on Klook](https://www.klook.com/en-US/activity/1163-airport-to-seoul-city-center-arex-train-incheon/?aid=146616)
+[Fares and discounts on the AREX website](https://www.airportrailroad.com/train/express/introduce)
 
-::: warn Affiliate links in this article
-If you book through the Klook links in this article, Yeongjong Info receives a small commission. It is not added to the price you pay. Fares and discounts change, so check the final amount on the payment screen.
-:::
+Children aged 6 to 12 pay 9,500 won. Enter adults and children separately when you book, or the child fare will not be applied.
 
 ## 5. All-stop train fares to the main stations
 
@@ -196,10 +193,10 @@ If you land after 22:00, do the arithmetic before choosing the train. Immigratio
 ## 7. In short
 
 1. **Express or all-stop** — 15 minutes and 7,650 won apart. Luggage decides.
-2. **Buy adults on Klook, children at the counter** — 11,500 won against 9,500 won.
+2. **Book online if you want a seat** — 13,000 won adult, 9,500 won for ages 6 to 12, the same as the counter.
 3. **Check the last train against your landing time** — 22:40 express, 23:32 all-stop.
 
-Yeongjong Info checked the timetable against the board at Terminal 2 station (revised 23 October 2026), the airport railway's published fares and the Klook product page.
+Yeongjong Info checked the timetable against the board at Terminal 2 station (revised 23 October 2026) and the fares published by the airport railway operator.
 
 ### Related reading
 
@@ -212,7 +209,6 @@ Yeongjong Info checked the timetable against the board at Terminal 2 station (re
 
 - Airport Railroad (AREX), T2 station timetable revised 23 October 2026 — 28 express trains a day, 05:16–22:40, 51 minutes to Seoul Station: <https://www.airportrailroad.com/>
 - Incheon Airport, terminal directions and recommended arrival times (three hours before departure): <https://www.airport.kr/ap/en/dep/process/passInfo.do>
-- Klook, AREX Incheon Airport Express Voucher — 11,500 won displayed against 13,000 won retail, child tickets at the adult price (checked 6 December 2026, affiliate link): <https://www.klook.com/en-US/activity/1163-airport-to-seoul-city-center-arex-train-incheon/?aid=146616>
 - Timetable posted at Terminal 2 station, B1 transport centre (December 2026)
 
-**Checked 6 December 2026.** Timetables and fares are those published for the 23 October 2026 revision. Services can be adjusted, so confirm at the station or on airportrailroad.com on the day you travel.
+**Checked 14 December 2026.** Timetables and fares are those published for the 23 October 2026 revision. Services can be adjusted, so confirm at the station or on airportrailroad.com on the day you travel.

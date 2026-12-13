@@ -430,7 +430,7 @@ N서울타워 주소는 **서울 용산구 남산공원길 105**입니다. 타�
 
 ### 함께 보면 좋은 글
 
-- [인천공항 T2 공항철도 시간표·직통열차 예매 할인](2026-12-05-incheon-airport-t2-arex-timetable-guide.html) — 서울역까지 51분, 열차 시각 전부
+- [인천공항 T2 공항철도 시간표·직통열차 요금 정리](2026-12-05-incheon-airport-t2-arex-timetable-guide.html) — 서울역까지 51분, 열차 시각 전부
 - [인천공항 부산 가는 법 KTX·고속버스 비교](2026-12-05-incheon-airport-to-busan-transport-klook.html) — 서울을 건너뛰고 지방으로
 - [인천공항 주차요금·예약주차·무료 셔틀](2026-12-02-incheon-airport-parking-guide.html) — 차로 공항에 갈 때
 - [영종도 로컬 즐길거리](2026-12-03-yeongjong-local-things-to-do.html) — 공항 도착 후 반나절 코스

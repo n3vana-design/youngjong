@@ -216,7 +216,7 @@ T2에서 내려 8A 출구로 나가면 되고, 공항철도를 타고 왔다면 
 
 - [영종도 로컬 즐길거리 총정리 — 경유·당일·1박 코스](2026-12-03-yeongjong-local-things-to-do.html) — 인스파이어 전후로 영종도에서 할 것
 - [인천공항 주차요금 2026 — 장기주차 9,000원·예약주차·무료 셔틀](2026-12-02-incheon-airport-parking-guide.html) — 차로 올 때 비교할 기준
-- [인천공항 T2 공항철도 시간표·직통열차 예매 할인](2026-12-05-incheon-airport-t2-arex-timetable-guide.html) — 셔틀 타고 오는 방법
+- [인천공항 T2 공항철도 시간표·직통열차 요금 정리](2026-12-05-incheon-airport-t2-arex-timetable-guide.html) — 셔틀 타고 오는 방법
 - [운서동 바다회집 상차림·영업시간·주차 안내](2026-12-02-unseo-badahoejip-sashimi.html) — 리조트 밖에서 먹고 싶다면
 
 ## 출처

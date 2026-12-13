@@ -1,10 +1,10 @@
 ---
 title: "Incheon Airport to Gangneung and Sokcho: Bus Times, KTX and the 15:10 Trap"
 date: 2026-12-05
-updated: 2026-12-06
+updated: 2026-12-14
 summary: "Buses from Terminal 2 reach Gangneung in about 3 hours 50 minutes for 41,000 won, nine times a day between 07:20 and 21:10. Sokcho has only four buses a day and the last leaves T2 at 15:10. The AREX plus Seoul Station KTX reaches Gangneung in about three hours for 40,600 won."
 categories: [traffic]
-tags: [Incheon Airport to Gangneung, Sokcho bus, Gangneung KTX, Seorak cable car, Korea east coast, Klook Gangneung]
+tags: [Incheon Airport to Gangneung, Sokcho bus, Gangneung KTX, Seorak cable car, Korea east coast, KTX-Eum]
 facts:
   - "Bus to Gangneung | 3 h 50 min | 41,000 won, 9 a day"
   - "AREX + KTX | about 3 h | 40,600 won"
@@ -77,7 +77,7 @@ Boarding: **T2 B1 transport centre gate 10**, or **T1 arrivals floor gate 13**.
 
 | Leg | Time | Fare |
 | --- | --- | --- |
-| T2 to Seoul Station (AREX express) | 51 min | 13,000 won (Klook 11,500) |
+| T2 to Seoul Station (AREX express) | 51 min | 13,000 won |
 | Transfer inside Seoul Station | 10–15 min | — |
 | Seoul Station to Gangneung (KTX-Eum standard) | 1 h 51 min – 2 h 11 min | 27,600 won |
 | **Total** | **about 3 h** | **40,600 won** |
@@ -91,7 +91,7 @@ Swap the express for the all-stop train and the total falls to **32,950 won** fo
 
 Seoul to Gangneung runs 14 times a day, first at 05:06 and last at 22:14. The last train is late enough that even an evening landing can reach Gangneung the same night, provided you clear customs by 21:00.
 
-[Check the 11,500 won AREX ticket on Klook](https://www.klook.com/en-US/activity/1163-airport-to-seoul-city-center-arex-train-incheon/?aid=146616)
+[AREX express fares and timetables on the operator's website](https://www.airportrailroad.com/train/express/introduce) — 13,000 won to Seoul Station, 9,500 won for ages 6 to 12
 
 > **👉 What to do now:** Book the Seoul to Gangneung KTX as soon as your date is fixed. Weekend trains fill up first.
 
@@ -133,19 +133,7 @@ The Seorak cable car takes you to Gwongeumseong, the ridge above Sinheungsa Temp
 
 Two things catch visitors out. **There is no online booking** — tickets are sold at the counter on the day, so arrive early in peak season. And **there is no walking trail down from Gwongeumseong**; it is the cable car both ways or nothing. In high wind or snow the cable car stops, so check the operator's website on the morning you plan to go.
 
-If you would rather have the transport and the mountain arranged, day tours run from Seoul.
-
-[Gangneung full-day tour: BTS and Goblin filming sites with Seoraksan](https://www.klook.com/en-US/activity/216811-gangneung-full-day-tour-bts-goblin-seoraksan/?aid=146616)
-
-[Seoul to Seoraksan cable car private tour](https://www.klook.com/en-US/activity/210769-seoul-seoraksan-cable-car-goblin-filming-site-full-day-private-tour/?aid=146616)
-
-[Arte Museum Gangneung admission](https://www.klook.com/en-US/activity/67029-arte-museum-gangneung-admission/?aid=146616)
-
-Prices seen on Klook on 6 December 2026: the Gangneung day tour at 122,000 won, the Seorak private tour at 132,000 won and Arte Museum at 11,800 won. A private tour is worth it only for a group of three or more; a solo traveller pays far more than the bus and cable car combined.
-
-::: warn Affiliate links in this article
-If you book through the Klook links above, Yeongjong Info receives a small commission. It is not added to the price you pay.
-:::
+If wind stops the cable car, the indoor fallback is **Arte Museum Gangneung** on the Gyeongpo side (Nanseolheon-ro 131). It is open daily 10:00 to 20:00 with last entry at 19:00; adult admission is 19,000 won, teenagers 15,000 won and children 12,000 won. It is about a 15 minute taxi ride from Gangneung Station.
 
 > **👉 What to do now:** Decide whether you are going up the mountain. If yes, put the cable car on the morning of your second day and keep the afternoon free in case it closes.
 
@@ -180,7 +168,7 @@ Yeongjong Info checked bus times and fares against Incheon Airport's intercity b
 - Korail, Seoul to Gangneung KTX-Eum timetable and fares (14 trains a day, 05:06–22:14, 27,600 won standard): <https://www.letskorail.com/>
 - Seorak Cable Car, fares and operating notices (adult 16,000 won return, child 12,000 won, no one-way, no advance booking): <https://www.sorakcablecar.co.kr/>
 - Airport Railroad (AREX) timetable, revised 23 October 2026: <https://www.airportrailroad.com/>
-- Klook, AREX express 11,500 won, Gangneung day tour 122,000 won, Seorak private tour 132,000 won, Arte Museum 11,800 won (checked 6 December 2026, affiliate links)
+- Arte Museum Gangneung, hours and admission (official): <https://kr.artemuseum.com/gangneung>
 - Signage for the AREX platforms and regional buses at the Terminal 2 B1 transport centre (December 2026)
 
-**Checked 6 December 2026.** Bus times come from the airport and TAGO; KTX fares are post-integration prices. Winter weather can close the coastal road or stop the cable car, so check on the day.
+**Checked 14 December 2026.** Bus times come from the airport and TAGO; KTX fares are post-integration prices. Winter weather can close the coastal road or stop the cable car, so check on the day.

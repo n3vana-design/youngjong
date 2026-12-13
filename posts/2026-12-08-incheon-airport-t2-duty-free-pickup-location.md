@@ -174,7 +174,7 @@ image: "/static/assets/images/2026-12-08-t2-duty-free-pickup/01-t2-3f-hall-duty-
 
 - [인천공항 외투보관 T1·T2 3박4일 1만원, KE 탑승권이면 0원](2026-12-07-incheon-airport-coat-storage-fee.html) — 면세품 받기 전에 패딩부터 맡기는 동선
 - [출국 전 인천공항 다이소, TSA 자물쇠 2,000원에 끝내는 준비물 20](2026-12-06-unnam-dong-daiso-travel-essentials.html) — 액체류 100ml 용기와 지퍼백 사는 곳
-- [인천공항 T2 공항철도 시간표·직통열차 예매 할인](2026-12-05-incheon-airport-t2-arex-timetable-guide.html) — 새벽 첫 열차로 인도장 오픈 시간 맞추기
+- [인천공항 T2 공항철도 시간표·직통열차 요금 정리](2026-12-05-incheon-airport-t2-arex-timetable-guide.html) — 새벽 첫 열차로 인도장 오픈 시간 맞추기
 - [강풍 비행기 결항 보상, 항공사 0원일 때 돈 받는 3곳](2026-12-07-strong-wind-flight-cancellation-compensation.html) — 항공편이 바뀌면 인도장 지정도 바뀝니다
 - [인천공항 주차요금·예약주차 총정리](2026-12-02-incheon-airport-parking-guide.html) — 출국일 아침 주차까지 계산한 시간표
 

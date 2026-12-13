@@ -37,6 +37,11 @@ NOINDEX_PAGES = (
     "search.html",
     "en/search.html",
     "en/category/benefits.html",
+    # 얇은 목록 페이지(글 수가 적은 카테고리·마감 캘린더) — build.py NOINDEX_LISTING_PAGES.
+    # 빈 목록 페이지는 글 수가 0이 되는 순간 자동으로 여기 해당한다.
+    "category/food.html",
+    "en/category/food.html",
+    "en/deadline.html",
     # 심사 기간에 색인에서 빼 둔 글(build.py NOINDEX_POST_SLUGS). 복원하면 여기서도 지운다.
     "posts/2026-12-07-seoul-kpop-demon-hunters-photo-route.html",
     "en/posts/2026-12-07-seoul-kpop-demon-hunters-photo-route.html",

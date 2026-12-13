@@ -95,6 +95,26 @@ def post_noindex(post: dict) -> bool:
     return post["slug"] in NOINDEX_POST_SLUGS
 
 
+# 애드센스 심사 기간에 색인에서 빼 두는 목록 페이지(경로 기준).
+#   글 수가 적은 카테고리·마감 캘린더처럼 얇은 목록 페이지가 '가치가 별로 없는 콘텐츠'로
+#   보이지 않게, 머리에 noindex, follow 를 붙이고 사이트맵에서 뺀다.
+#   페이지 파일 자체는 그대로 만들어 두므로 메뉴로 들어가면 열린다(404 방지).
+#   글 0개인 카테고리·마감 페이지는 이 집합과 상관없이 자동으로 빠진다(listing_noindex).
+#   승인 후 → 아래 집합을 비우고 python3 build.py 를 한 번 돌리면 전부 원래대로 돌아온다.
+NOINDEX_LISTING_PAGES = {
+    # 로컬 식도락(국문 2편·영문 1편) — 글 수가 적어 심사 중 색인 제외.
+    "category/food.html",
+    "en/category/food.html",
+    # 영문 마감 캘린더 — 항목이 1건뿐인 얇은 목록.
+    "en/deadline.html",
+}
+
+
+def listing_noindex(path: str, has_items: bool) -> bool:
+    """목록 페이지를 noindex 로 둘지 정한다(글 0개이거나 심사 기간에 빼 둔 페이지)."""
+    return (not has_items) or path in NOINDEX_LISTING_PAGES
+
+
 WEEKDAYS = ["월", "화", "수", "목", "금", "토", "일"]
 MONTHS_EN = [
     "January", "February", "March", "April", "May", "June",
@@ -161,7 +181,7 @@ PORTAL_ORDER = ["traffic", "benefits", "life", "culture", "food"]
 #   이름과 안내 문구는 해당 글의 제목·요약에 있는 값만 적는다.
 HOME_TOP_GUIDES = [
     ("2026-12-07-incheon-airport-coat-storage-fee", "인천공항 외투보관", "T1·T2 3박 4일 10,000원, KE 탑승권이면 0원"),
-    ("2026-12-05-incheon-airport-t2-arex-timetable-guide", "T2 공항철도 시간표", "직통열차 28편, 1,500원 이상 덜 내는 공식 할인 루트"),
+    ("2026-12-05-incheon-airport-t2-arex-timetable-guide", "T2 공항철도 시간표", "직통열차 28편, 13,000원·어린이 9,500원"),
     ("2026-12-02-yeongjong-haerugil-fishing-guide", "소무의도 해루질 물때", "금어기·주차·고립 사고까지 한 번에"),
     ("2026-12-06-unseo-station-public-parking-fee", "운서역 공영주차장", "2일 20,000원, 공항 장기주차보다 비쌉니다"),
     ("2026-12-11-incheon-child-dream-allowance-deadline", "인천 아이 꿈 수당", "12월 24일 18시 신청 마감, 2016년생만"),
@@ -2263,6 +2283,7 @@ def build_category(cat: dict, posts: list[dict]) -> str:
         jsonld=collection_jsonld(cat, posts, "ko"),
         active=cat["slug"],
         og_image=absolute_asset(category_og_path(cat, "ko")),
+        robots=NOINDEX_ROBOTS if listing_noindex(f"category/{cat['slug']}.html", bool(selected)) else "",
         ko_path=f"category/{cat['slug']}.html",
         en_path=f"en/category/{cat['slug']}.html",
     )
@@ -2510,7 +2531,7 @@ def build_category_en(cat: dict, posts: list[dict]) -> str:
         jsonld=collection_jsonld(cat, posts, "en"),
         active=cat["slug"],
         og_image=absolute_asset(category_og_path(cat, "en")),
-        robots="" if selected else NOINDEX_ROBOTS,
+        robots=NOINDEX_ROBOTS if listing_noindex(path, bool(selected)) else "",
         lang="en",
         ko_path=f"category/{cat['slug']}.html",
         en_path=path,
@@ -2700,6 +2721,11 @@ def build_deadline(posts: list[dict], lang: str = "ko") -> str:
         jsonld=web_page_jsonld(title, desc, "deadline.html" if lang == "ko" else "en/deadline.html", "CollectionPage", lang),
         active="deadline",
         og_image=absolute_asset(default_og_path(lang)),
+        robots=(
+            NOINDEX_ROBOTS
+            if listing_noindex("deadline.html" if lang == "ko" else "en/deadline.html", bool(dated))
+            else ""
+        ),
         lang=lang,
         ko_path="deadline.html",
         en_path="en/deadline.html",
@@ -3473,6 +3499,26 @@ def sitemap_alternates(ko_path: str, en_path: str) -> list[tuple[str, str]]:
     ]
 
 
+def hidden_listing_paths(
+    posts: list[dict], en_posts: list[dict]
+) -> set[str]:
+    """noindex 로 둔 목록 페이지 경로를 모은다(사이트맵에서 빼기 위한 목록).
+
+    페이지를 만들 때(listing_noindex)와 같은 기준을 쓴다.
+    """
+    hidden = set(NOINDEX_LISTING_PAGES)
+    for cat in CATEGORIES:
+        if not any(cat["name"] in p["categories"] for p in posts):
+            hidden.add(f"category/{cat['slug']}.html")
+        if not any(cat["name"] in p["categories"] for p in en_posts):
+            hidden.add(f"en/category/{cat['slug']}.html")
+    if not any(p.get("apply_end") for p in posts):
+        hidden.add("deadline.html")
+    if not any(p.get("apply_end") for p in en_posts):
+        hidden.add("en/deadline.html")
+    return hidden
+
+
 def build_sitemap(
     posts: list[dict], pages: dict[str, dict], en_posts: list[dict], en_pages: dict[str, dict]
 ) -> str:
@@ -3559,6 +3605,16 @@ def build_sitemap(
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',
         '        xmlns:xhtml="http://www.w3.org/1999/xhtml">',
     ]
+    # noindex 목록 페이지는 사이트맵에서도 빠지고, 그 페이지를 가리키는 hreflang 도 함께 지운다.
+    hidden = hidden_listing_paths(posts, en_posts)
+    hidden_urls = {url_for(path) for path in hidden}
+    kept: list[tuple[str, str, str, str, list[tuple[str, str]]]] = []
+    for path, lastmod, changefreq, priority, alternates in entries:
+        if path in hidden:
+            continue
+        alts = [(hreflang, href) for hreflang, href in alternates if href not in hidden_urls]
+        kept.append((path, lastmod, changefreq, priority, alts))
+    entries = kept
     for path, lastmod, changefreq, priority, alternates in entries:
         block = ["  <url>", f"    <loc>{esc(url_for(path))}</loc>"]
         for hreflang, href in alternates:
@@ -3592,6 +3648,9 @@ def build_feed(posts: list[dict], lang: str = "ko") -> str:
     )
     entries = []
     for post in posts:
+        # 심사 중 색인에서 빼 둔 글(NOINDEX_POST_SLUGS)은 피드에도 싣지 않는다.
+        if post_noindex(post):
+            continue
         link = url_for(post.get("path") or f"posts/{post['slug']}.html")
         entries.append(
             "  <entry>\n"
@@ -3664,6 +3723,9 @@ def build_rss(posts: list[dict], lang: str = "ko") -> str:
         self_url, site_url = f"{BASE_URL}/en/rss.xml", f"{BASE_URL}/en/"
     items: list[str] = []
     for post in posts:
+        # 심사 중 색인에서 빼 둔 글(NOINDEX_POST_SLUGS)은 피드에도 싣지 않는다.
+        if post_noindex(post):
+            continue
         path = post.get("path") or f"posts/{post['slug']}.html"
         link = url_for(path)
         body = ""

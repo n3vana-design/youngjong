@@ -1,10 +1,10 @@
 ---
 title: "Incheon Airport to Busan: 18 Daily Buses or KTX via Seoul Station"
 date: 2026-12-05
-updated: 2026-12-06
+updated: 2026-12-14
 summary: "There is no direct KTX from Incheon Airport to Busan. Buses leave Terminal 2 18 times a day between 05:30 and 23:30 and reach Nopo in about 4 hours 40 minutes for 53,900 won. The faster route is the AREX to Seoul Station plus KTX: 67,400 won and about four hours."
 categories: [traffic]
-tags: [Incheon Airport to Busan, Busan bus, KTX, Seoul Station transfer, Korea travel, Klook Busan]
+tags: [Incheon Airport to Busan, Busan bus, KTX, Seoul Station transfer, Korea travel, night bus]
 facts:
   - "Direct bus | 4 h 40 min | 53,900 won to Nopo"
   - "AREX + KTX | about 4 h | 67,400 won"
@@ -57,11 +57,11 @@ One correction to a common assumption: "take the KTX from Incheon Airport to Bus
 
 ## 2. By KTX: AREX 51 minutes, then change at Seoul Station
 
-The AREX express runs from Terminal 2 to Seoul Station in 51 minutes for 13,000 won (11,500 won on Klook). The KTX to Busan leaves from the upper levels of the same station and takes 2 hours 18 minutes at the fastest.
+The AREX express runs from Terminal 2 to Seoul Station in 51 minutes for 13,000 won. The KTX to Busan leaves from the upper levels of the same station and takes 2 hours 18 minutes at the fastest.
 
 | Leg | Time | Fare |
 | --- | --- | --- |
-| T2 to Seoul Station (AREX express) | 51 min | 13,000 won (Klook 11,500) |
+| T2 to Seoul Station (AREX express) | 51 min | 13,000 won |
 | Transfer inside Seoul Station (B7 to KTX level) | 10–15 min | — |
 | Seoul Station to Busan Station (KTX standard) | 2 h 18 min – 2 h 50 min | 54,400 won |
 | **Total** | **about 3 h 30 min – 4 h** | **67,400 won** |
@@ -131,23 +131,9 @@ Paying to Haeundae rather than Nopo costs 4,500 to 7,300 won more. If your hotel
 
 Three ways to buy: the counter, the self-service machine, or the T-money GO app. The counter is easiest if you are not sure which route you need; machines are card-only and have an English menu.
 
-On the train side, Klook sells the AREX express at 11,500 won and Busan attraction tickets that let you skip the queue.
+On the train side, buy the AREX express from the airport railway operator — 13,000 won, or 9,500 won for a child aged 6 to 12 — and the KTX from Korail. Both let you choose a seat when you book online.
 
-[Check the 11,500 won AREX ticket on Klook](https://www.klook.com/en-US/activity/1163-airport-to-seoul-city-center-arex-train-incheon/?aid=146616)
-
-[Check Haeundae Blueline Park Sky Capsule and Beach Train tickets](https://www.klook.com/en-US/activity/133293-haeundae-blueline-park-ticket-in-busan/?aid=146616)
-
-[Check SpaLand Centum City tickets](https://www.klook.com/en-US/activity/33180-spa-land-centum-city-ticket-busan/?aid=146616)
-
-[Busan Haeundae yacht tour](https://www.klook.com/en-US/activity/210350-busan-haeundae-the-bay-101-yacht-tour/?aid=146616)
-
-Prices seen on Klook on 6 December 2026: Sky Capsule from 47,500 won (retail 50,000 won), Beach Train 9,800 won (retail 10,000 won), SpaLand 18,800 won, Haeundae yacht tour 26,400 won. The Sky Capsule is a fixed 2 to 4 person capsule, so the on-site price of 40,000 won for the 2-person capsule can be cheaper than Klook for a couple; for four people Klook wins.
-
-::: warn Affiliate links in this article
-If you book through the Klook links above, Yeongjong Info receives a small commission. It is not added to the price you pay, and it does not change which options are recommended here.
-:::
-
-> **👉 What to do now:** Buy the AREX ticket before you fly, and book any Sky Capsule slot a week ahead — time slots sell out on weekends.
+> **👉 What to do now:** Book the Seoul to Busan KTX as soon as your date is fixed, and if you plan to ride the Haeundae Sky Capsule, reserve a time slot on the operator's website — weekend slots go first.
 
 ## 6. If you land late
 
@@ -182,7 +168,7 @@ Yeongjong Info checked bus times and fares against Incheon Airport's bus informa
 - Korail, Seoul to Busan KTX timetable and fares (standard 54,400 won, 2 h 18 min fastest): <https://www.letskorail.com/>
 - Korea Rail Network Authority and Korail notices: Incheon Airport KTX withdrawal (March 2018); Incheon (Songdo) KTX line not open as of December 2026
 - Airport Railroad (AREX) timetable, revised 23 October 2026: <https://www.airportrailroad.com/>
-- Klook, AREX express 11,500 won, Haeundae Blueline Park Sky Capsule 47,500 won and Beach Train 9,800 won, SpaLand 18,800 won, Haeundae yacht tour 26,400 won (checked 6 December 2026, affiliate links)
+- Haeundae Blueline Park, Sky Capsule and Beach Train fares and booking (official): <https://www.bluelinepark.com>
 - Signage and ticket machines at the Terminal 2 B1 transport centre (December 2026)
 
-**Checked 6 December 2026.** Bus times and fares come from the airport's bus information and TAGO; KTX fares are the post-integration prices. Schedules change with the season, so confirm on the day.
+**Checked 14 December 2026.** Bus times and fares come from the airport's bus information and TAGO; KTX fares are the post-integration prices. Schedules change with the season, so confirm on the day.

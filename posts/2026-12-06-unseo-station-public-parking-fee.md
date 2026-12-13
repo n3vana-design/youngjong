@@ -207,7 +207,7 @@ image: "/static/assets/images/2026-12-06-unseo-parking/01-unseo-parking-building
 
 - [인천공항 주차요금 2026 — 장기주차 9,000원·예약주차·무료 셔틀](2026-12-02-incheon-airport-parking-guide.html) — 24시간을 넘길 때 비교할 기준
 - [인천공항·운서역 주차요금 계산기](../parking-calculator.html) — 출국·귀국 시각만 넣으면 세 곳을 한 번에
-- [인천공항 T2 공항철도 시간표·직통열차 예매 할인 총정리](2026-12-05-incheon-airport-t2-arex-timetable-guide.html) — 운서역에서 T2까지 14분·1,800원
+- [인천공항 T2 공항철도 시간표·직통열차 요금 정리](2026-12-05-incheon-airport-t2-arex-timetable-guide.html) — 운서역에서 T2까지 14분·1,800원
 - [운서동 바다회집 상차림·영업시간·주차 안내](2026-12-02-unseo-badahoejip-sashimi.html) — 운서역 근처 식사
 - [영종도 로컬 즐길거리 총정리](2026-12-03-yeongjong-local-things-to-do.html) — 차를 두고 다니는 코스
 

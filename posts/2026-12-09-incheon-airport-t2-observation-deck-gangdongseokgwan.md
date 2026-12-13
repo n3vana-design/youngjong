@@ -171,7 +171,7 @@ image: "/static/assets/images/2026-12-09-t2-observation-deck/03-t2-apron-rainy-w
 
 - [인천공항 T2 면세품 인도장, 3층이 아니라 2층입니다](2026-12-08-incheon-airport-t2-duty-free-pickup-location.html) — 5층에서 내려와 출국심사를 마친 뒤 들르는 곳
 - [인천공항 외투보관 T1·T2 3박4일 1만원, KE 탑승권이면 0원](2026-12-07-incheon-airport-coat-storage-fee.html) — 전망대 올라가기 전에 패딩부터 맡기는 동선
-- [인천공항 T2 공항철도 시간표·직통열차 예매 할인](2026-12-05-incheon-airport-t2-arex-timetable-guide.html) — 5층 관람 시간을 역에 맞춰 계산하는 법
+- [인천공항 T2 공항철도 시간표·직통열차 요금 정리](2026-12-05-incheon-airport-t2-arex-timetable-guide.html) — 5층 관람 시간을 역에 맞춰 계산하는 법
 - [인천공항 주차요금·예약주차 총정리](2026-12-02-incheon-airport-parking-guide.html) — 차로 왔다면 5층 관람 시간만큼 요금이 붙습니다
 
 ## 출처
