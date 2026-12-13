@@ -323,6 +323,12 @@
   .foot-btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);}
   .stamp{text-align:center;font-size:11px;color:var(--sub);line-height:1.6;margin-top:12px;padding:0 6px;}
   .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+    .site-foot{margin-top:18px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--sub);text-align:left}
+  .site-foot-lead{margin:0 0 10px;font-size:12px;font-weight:800;letter-spacing:-.01em;color:var(--text)}
+  .site-foot-nav{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 11px}
+  .site-foot-nav a{display:inline-block;font-size:12.5px;font-weight:700;line-height:1.2;text-decoration:none;color:var(--text);background:var(--card2, var(--bg));border:1px solid var(--line);border-radius:999px;padding:7px 11px}
+  .site-foot-nav a:hover,.site-foot-nav a:focus{color:var(--accent, var(--primary, #0e5b53));border-color:currentColor}
+  .site-foot-note{margin:0;font-size:11.5px;line-height:1.6;color:var(--sub)}
 </style>
 </head>
 <body>
@@ -570,6 +576,17 @@
     </div>
     <p class="stamp">기준일 2026년 12월 4일(금) · 인천공항·운서역 공영주차장<br>영종인포 · 영종구·인천 생활소식과 지원금</p>
   </div>
+  <footer class="site-foot" aria-label="사이트 안내">
+    <p class="site-foot-lead">영종인포 · 영종구·인천 생활소식과 지원금</p>
+    <nav class="site-foot-nav" aria-label="영종인포 안내 링크">
+      <a href="about.html">사이트 소개</a>
+      <a href="contact.html">문의</a>
+      <a href="privacy.html">개인정보처리방침</a>
+      <a href="deadline.html">마감·일정</a>
+      <a href="index.html">영종인포 홈</a>
+    </nav>
+    <p class="site-foot-note">구청·공공기관 공개 자료를 직접 확인해 정리하고, 글마다 확인일과 근거를 남깁니다. 게시된 일정·금액은 기관 사정으로 달라질 수 있습니다.</p>
+  </footer>
 
 </div>
 

@@ -363,19 +363,7 @@
   </url>
   <url>
     <loc>https://yeongjonginfo.com/category/benefits.html</loc>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://yeongjonginfo.com/category/benefits.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://yeongjonginfo.com/en/category/benefits.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://yeongjonginfo.com/category/benefits.html"/>
     <lastmod>2026-12-11</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://yeongjonginfo.com/en/category/benefits.html</loc>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://yeongjonginfo.com/category/benefits.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://yeongjonginfo.com/en/category/benefits.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://yeongjonginfo.com/category/benefits.html"/>
-    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -480,24 +468,6 @@
     <lastmod>2026-12-10</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://yeongjonginfo.com/search.html</loc>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://yeongjonginfo.com/search.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://yeongjonginfo.com/en/search.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://yeongjonginfo.com/search.html"/>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.4</priority>
-  </url>
-  <url>
-    <loc>https://yeongjonginfo.com/en/search.html</loc>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://yeongjonginfo.com/search.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://yeongjonginfo.com/en/search.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://yeongjonginfo.com/search.html"/>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.4</priority>
   </url>
   <url>
     <loc>https://yeongjonginfo.com/about.html</loc>

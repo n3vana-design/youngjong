@@ -62,6 +62,11 @@ PAGES_EN_DIR = ROOT / "en" / "pages"
 SPECIAL = ROOT / "special"
 OUT = ROOT / "docs"
 
+# 검색엔진 수집 허용 범위. 얇은 페이지(통합검색·글 없는 영문 카테고리)는
+# 색인에서 빼고 링크만 따라가게 한다.
+DEFAULT_ROBOTS = "index, follow, max-image-preview:large"
+NOINDEX_ROBOTS = "noindex, follow"
+
 WEEKDAYS = ["월", "화", "수", "목", "금", "토", "일"]
 MONTHS_EN = [
     "January", "February", "March", "April", "May", "June",
@@ -1368,6 +1373,7 @@ def page_shell(
     og_image_type: str = "",
     article_times: tuple[str, str] | None = None,
     head_extra: str = "",
+    robots: str = "",
     lang: str = "ko",
     ko_path: str | None = None,
     en_path: str | None = None,
@@ -1440,6 +1446,7 @@ def page_shell(
     return render_template(
         "base.html",
         LANG=lang,
+        ROBOTS=esc(robots or DEFAULT_ROBOTS),
         TITLE=esc(title),
         DESCRIPTION=esc(description),
         META_DESCRIPTION=esc(meta_description(description)),
@@ -2401,6 +2408,7 @@ def build_category_en(cat: dict, posts: list[dict]) -> str:
         jsonld=collection_jsonld(cat, posts, "en"),
         active=cat["slug"],
         og_image=absolute_asset(category_og_path(cat, "en")),
+        robots="" if selected else NOINDEX_ROBOTS,
         lang="en",
         ko_path=f"category/{cat['slug']}.html",
         en_path=path,
@@ -2714,10 +2722,53 @@ def build_search(lang: str = "ko") -> str:
         body=body,
         jsonld=web_page_jsonld(title, desc, "search.html" if lang == "ko" else "en/search.html", "WebPage", lang),
         active="search",
+        robots=NOINDEX_ROBOTS,
         og_image=absolute_asset(default_og_path(lang)),
         lang=lang,
         ko_path="search.html",
         en_path="en/search.html",
+    )
+
+
+# ---------------------------------------------------------------------------
+# 특수 페이지(special/*.html) 공통 바닥글
+#   special/ 원본에는 표식만 두고, build.py 가 실제 바닥글·CSS 를 채워 docs/ 로 내보낸다.
+#   → 바닥글 링크(소개·문의·개인정보처리방침)를 한 곳에서 고치면 5개 페이지가 같이 바뀐다.
+# ---------------------------------------------------------------------------
+FOOTER_HTML_MARK = "<!--SITE-FOOTER-->"
+FOOTER_CSS_MARK = "/*SITE-FOOTER-CSS*/"
+
+SITE_FOOTER_HTML = f"""  <footer class="site-foot" aria-label="사이트 안내">
+    <p class="site-foot-lead">영종인포 · 영종구·인천 생활소식과 지원금</p>
+    <nav class="site-foot-nav" aria-label="영종인포 안내 링크">
+      <a href="about.html">사이트 소개</a>
+      <a href="contact.html">문의</a>
+      <a href="privacy.html">개인정보처리방침</a>
+      <a href="deadline.html">마감·일정</a>
+      <a href="index.html">영종인포 홈</a>
+    </nav>
+    <p class="site-foot-note">구청·공공기관 공개 자료를 직접 확인해 정리하고, 글마다 확인일과 근거를 남깁니다. 게시된 일정·금액은 기관 사정으로 달라질 수 있습니다.</p>
+  </footer>"""
+
+SITE_FOOTER_CSS = """  .site-foot{margin-top:18px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--sub);text-align:left}
+  .site-foot-lead{margin:0 0 10px;font-size:12px;font-weight:800;letter-spacing:-.01em;color:var(--text)}
+  .site-foot-nav{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 11px}
+  .site-foot-nav a{display:inline-block;font-size:12.5px;font-weight:700;line-height:1.2;text-decoration:none;color:var(--text);background:var(--card2, var(--bg));border:1px solid var(--line);border-radius:999px;padding:7px 11px}
+  .site-foot-nav a:hover,.site-foot-nav a:focus{color:var(--accent, var(--primary, #0e5b53));border-color:currentColor}
+  .site-foot-note{margin:0;font-size:11.5px;line-height:1.6;color:var(--sub)}"""
+
+
+def render_special(name: str) -> str:
+    """special/ 원본을 읽어 표식 자리에 공통 바닥글과 CSS 를 채운다."""
+    path = SPECIAL / name
+    text = path.read_text(encoding="utf-8")
+    for mark in (FOOTER_HTML_MARK, FOOTER_CSS_MARK):
+        if mark not in text:
+            raise SystemExit(f"special/{name}: {mark} 표식이 없습니다.")
+    if text.count(FOOTER_HTML_MARK) > 1 or text.count(FOOTER_CSS_MARK) > 1:
+        raise SystemExit(f"special/{name}: 바닥글 표식이 두 번 이상 있습니다.")
+    return text.replace(FOOTER_HTML_MARK, SITE_FOOTER_HTML).replace(
+        FOOTER_CSS_MARK, SITE_FOOTER_CSS
     )
 
 
@@ -3301,7 +3352,9 @@ def build_sitemap(
     for cat in CATEGORIES:
         ko_path = f"category/{cat['slug']}.html"
         en_path = f"en/category/{cat['slug']}.html"
-        alts = sitemap_alternates(ko_path, en_path)
+        # 영문 카테고리에 글이 없으면 그 페이지는 noindex 이므로 사이트맵에서도 뺀다.
+        en_has_posts = any(cat["name"] in p["categories"] for p in en_posts)
+        alts = sitemap_alternates(ko_path, en_path) if en_has_posts else []
         ko_mod = max(
             (iso_date(p["updated"]) for p in posts if cat["name"] in p["categories"]),
             default=latest_ko,
@@ -3311,7 +3364,8 @@ def build_sitemap(
             default=latest_en,
         )
         entries.append((ko_path, ko_mod, "weekly", "0.6", alts))
-        entries.append((en_path, en_mod, "weekly", "0.6", alts))
+        if en_has_posts:
+            entries.append((en_path, en_mod, "weekly", "0.6", alts))
     deadline_alts = sitemap_alternates("deadline.html", "en/deadline.html")
     entries.append(("deadline.html", latest_ko, "daily", "0.7", deadline_alts))
     entries.append(("en/deadline.html", latest_en, "daily", "0.7", deadline_alts))
@@ -3328,9 +3382,7 @@ def build_sitemap(
             [],
         )
     )
-    search_alts = sitemap_alternates("search.html", "en/search.html")
-    entries.append(("search.html", latest_ko, "monthly", "0.4", search_alts))
-    entries.append(("en/search.html", latest_en, "monthly", "0.4", search_alts))
+    # 통합검색 페이지는 noindex 라 사이트맵에 넣지 않는다.
     for slug, page in pages.items():
         ko_path = f"{slug}.html"
         en_path = f"en/{slug}.html"
@@ -3560,6 +3612,63 @@ def verify_output() -> tuple[int, list[str]]:
     return checked, problems
 
 
+# 애드센스 심사 대비 기술 점검 항목
+FOOTER_CHECK_PAGES = (
+    "duty-free-calculator.html",
+    "fishing-deals.html",
+    "parking-calculator.html",
+    "routine.html",
+    "tide-calculator.html",
+)
+FOOTER_CHECK_LINKS = (
+    ("about.html", "소개"),
+    ("contact.html", "문의"),
+    ("privacy.html", "개인정보처리방침"),
+)
+NOINDEX_PAGES = ("search.html", "en/search.html", "en/category/benefits.html")
+NOINDEX_META = '<meta name="robots" content="noindex, follow">'
+
+
+def verify_adsense_readiness() -> list[str]:
+    """애드센스 심사에서 보는 기술 항목을 확인한다.
+
+    - 특수 페이지 5곳에 소개·문의·개인정보처리방침 링크가 있는가
+    - 얇은 페이지 3곳이 noindex 이고 사이트맵에서 빠졌는가
+    - 모든 HTML 에 애드센스 게시자 ID 가 들어 있는가
+    """
+    problems: list[str] = []
+    for rel in FOOTER_CHECK_PAGES:
+        target = OUT / rel
+        if not target.exists():
+            problems.append(f"바닥글 점검: {rel} 파일이 없습니다")
+            continue
+        text = target.read_text(encoding="utf-8")
+        for href, label in FOOTER_CHECK_LINKS:
+            if f'href="{href}"' not in text:
+                problems.append(f"{rel}: 바닥글 {label} 링크 누락")
+    sitemap_path = OUT / "sitemap.xml"
+    sitemap_text = sitemap_path.read_text(encoding="utf-8") if sitemap_path.exists() else ""
+    noindex_meta = NOINDEX_META.replace('"', '&quot;')
+    for rel in NOINDEX_PAGES:
+        target = OUT / rel
+        if not target.exists():
+            problems.append(f"noindex 점검: {rel} 파일이 없습니다")
+            continue
+        text = target.read_text(encoding="utf-8")
+        if NOINDEX_META not in text and noindex_meta not in text:
+            problems.append(f"{rel}: noindex 메타태그 누락")
+        if f"{BASE_URL}/{rel}</loc>" in sitemap_text:
+            problems.append(f"{rel}: noindex 페이지가 sitemap.xml 에 들어 있습니다")
+    client = str(CONFIG.get("adsense_client", "")).strip()
+    if client:
+        for path in sorted(OUT.rglob("*.html")):
+            if f"client={client}" not in path.read_text(encoding="utf-8"):
+                problems.append(
+                    f"{path.relative_to(OUT)}: 애드센스 게시자 ID({client}) 누락"
+                )
+    return problems
+
+
 # ---------------------------------------------------------------------------
 # 실행
 # ---------------------------------------------------------------------------
@@ -3617,17 +3726,15 @@ def build() -> tuple[int, int, int, int]:
         )
     (OUT / "404.html").write_text(build_404(), encoding="utf-8")
     (OUT / "deadline.html").write_text(build_deadline(posts, "ko"), encoding="utf-8")
-    (OUT / "routine.html").write_text(
-        (SPECIAL / "routine.html").read_text(encoding="utf-8"), encoding="utf-8"
-    )
+    (OUT / "routine.html").write_text(render_special("routine.html"), encoding="utf-8")
     (OUT / "parking-calculator.html").write_text(
-        (SPECIAL / "parking-calculator.html").read_text(encoding="utf-8"), encoding="utf-8"
+        render_special("parking-calculator.html"), encoding="utf-8"
     )
     (OUT / "tide-calculator.html").write_text(
-        (SPECIAL / "tide-calculator.html").read_text(encoding="utf-8"), encoding="utf-8"
+        render_special("tide-calculator.html"), encoding="utf-8"
     )
     (OUT / "duty-free-calculator.html").write_text(
-        (SPECIAL / "duty-free-calculator.html").read_text(encoding="utf-8"), encoding="utf-8"
+        render_special("duty-free-calculator.html"), encoding="utf-8"
     )
     (OUT / "fishing-deals.html").write_text(build_fishing_deals(), encoding="utf-8")
     (OUT / "search.html").write_text(build_search("ko"), encoding="utf-8")
@@ -3675,6 +3782,7 @@ def main() -> None:
 
     post_count, page_count, cat_count, en_post_count = build()
     checked, problems = verify_output()
+    problems += verify_adsense_readiness()
     print(
         f"빌드 완료: 한국어 글 {post_count}편, 페이지 {page_count}개, 카테고리 {cat_count}개, "
         f"영문 글 {en_post_count}편 → {OUT}"
