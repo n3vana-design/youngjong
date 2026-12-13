@@ -48,13 +48,13 @@ If you arrive by airport railroad or by bus you are already on B1, so you never 
 | --- | --- |
 | Base price | 10,000 won for 3 nights 4 days |
 | Extra day | 2,500 won |
-| Hours | 07:00-22:00 |
+| Hours | 07:00-22:00 on the airport's facility listing; the airport's FAQ says 08:00-20:00 on weekdays and 08:00-18:00 at weekends |
 | Phone | 032-743-1532 |
 | Booking | None - walk-in only |
 | Also does | Dry cleaning, shoe and luggage repair |
 | Where | Terminal 2, B1 Transportation Centre east, next to the Darakhyu capsule hotel |
 
-One warning about the price. **The airport's own FAQ still says "4 nights 5 days, 10,000 won, 2,000 won for each extra day."** The board in front of the shop says 3 nights 4 days and 2,500 won. The shop's own board is the one to plan around, and a quick call to 032-743-1532 settles it if the difference matters for your trip.
+One warning about the price. **The airport's own FAQ still says "4 nights 5 days, 10,000 won, 2,000 won for each extra day."** The board in front of the shop says 3 nights 4 days and 2,500 won. The shop's own board is the one to plan around, and a quick call to 032-743-1532 settles it if the difference matters for your trip. The hours disagree too: the facility listing has 07:00-22:00, while the FAQ gives 08:00-20:00 on weekdays and 08:00-18:00 at weekends. Treat 07:00-22:00 as the widest window and 20:00 as the safe evening cut-off.
 
 Because the base price covers three nights, a two-night trip costs the same 10,000 won. There is no cheaper short-stay rate here.
 
@@ -111,6 +111,8 @@ The coat room is for coats. The moment you hand over a suitcase, a golf bag or a
 Frozen and refrigerated items cannot be stored. If your bag sits on the line between two sizes, ask the counter which band applies before you pay: a 28-inch case with wheels can come out as M at one counter and L at another depending on how it is measured.
 
 There is a second Hanjin counter on **Level 1, east end near Entrance 10**, open 07:00-21:00, and the Level 1 counter beside Gate 1 is where Korean Air and Asiana coats are released. Only the Level 3 counter is 24 hours, so a 23:30 arrival should go upstairs for storage.
+
+Hanjin also runs a **coat counter of its own** for anyone without an airline deal: Level 3 behind Counter H and the centre of Level 1, open 06:30-22:30, at **2,500 won per coat per day**. For a two-night trip that is cheaper than the coat room's 10,000 won base price; for three nights it is about the same.
 
 ## 5. The collection problem nobody plans for
 

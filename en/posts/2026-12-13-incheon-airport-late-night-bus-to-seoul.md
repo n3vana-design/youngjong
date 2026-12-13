@@ -77,7 +77,7 @@ All four routes leave from **B1 of the Terminal 2 Transportation Centre**, the s
 - **Ticket booth or automated machine** — required for N6000 and N6002, and available for all four
 - **T-money GO app** — N6701 and N6703 only
 - **T-money card tap** — not accepted on the night buses; they are reserved-seat coaches with a ticket
-- **Stand numbers** — the platforms are numbered and signposted. N6701 and N6703 pick up at stands 18 and 19; N6000 and N6002 use the stands in the high 20s near the ticket booths. Follow the number over the platform rather than the crowd
+- **Stand numbers** — the platforms are numbered and signposted. N6701 loads at stand 18 and N6703 at 19; N6002 at 24 and N6000 from a stand in the same 20s block near the ticket booths. Follow the number over the platform rather than the crowd
 
 The coach has assigned seating in practice (people take the seat on their ticket), luggage goes in the hold under the bus, and there is no standing. If the coach is full, you take the next departure, which in the small hours can be an hour and a half away.
 
