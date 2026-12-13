@@ -3353,7 +3353,12 @@ LLMS_UTILITIES = [
 
 
 def llms_txt(posts: list[dict], en_posts: list[dict]) -> str:
-    """llmstxt.org 표준 형식의 /llms.txt. 글 목록은 빌드할 때마다 자동으로 갱신된다."""
+    """llmstxt.org 표준 형식의 /llms.txt. 글 목록은 빌드할 때마다 자동으로 갱신된다.
+
+    심사 중 색인에서 빼 둔 글(build.py NOINDEX_POST_SLUGS)은 AI 검색 목록에도 싣지 않는다.
+    """
+    posts = [p for p in posts if not post_noindex(p)]
+    en_posts = [p for p in en_posts if not post_noindex(p)]
     lines: list[str] = [
         "# 영종인포 (Yeongjong Info)",
         "",
