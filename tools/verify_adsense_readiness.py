@@ -8,6 +8,7 @@
    privacy.html·about.html·contact.html 링크가 있다.
 2. search.html, en/search.html, en/category/benefits.html 에
    <meta name="robots" content="noindex, follow"> 가 있고 sitemap.xml 에 없다.
+2-1. fishing-deals.html 이 noindex 상태이면(애드센스 승인 전) 사이트맵·llms·검색·사이트 내 링크에서 빠져 있다.
 3. docs/ 안의 내부 링크(href/src) 중 깨진 링크가 0건이다.
 4. 모든 HTML 에 애드센스 게시자 ID(ca-pub-2269115436552694)가 있다.
 5. ads.txt 가 있다.
@@ -71,6 +72,28 @@ def main() -> int:
         if f"{BASE_URL}/{rel}</loc>" in sitemap_text:
             problems.append(f"{rel}: sitemap.xml 에 남아 있음")
 
+    # 2-1) 애드센스 승인 전 감추는 낚시용품 특가 보드
+    #      (noindex 이면 사이트 안 어느 HTML 에서도 링크하지 않고, 사이트맵·llms·검색에서도 뺀다)
+    deals = OUT / "fishing-deals.html"
+    deals_hidden = False
+    if deals.is_file():
+        deals_hidden = bool(
+            re.search(r'<meta name="robots" content="noindex, follow">', deals.read_text(encoding="utf-8"))
+        )
+    if deals_hidden:
+        if "fishing-deals.html" in sitemap_text:
+            problems.append("fishing-deals.html: noindex 인데 sitemap.xml 에 남아 있음")
+        for rel in ("llms.txt", "search-index.json"):
+            path = OUT / rel
+            if path.is_file() and "fishing-deals.html" in path.read_text(encoding="utf-8"):
+                problems.append(f"{rel}: 숨긴 fishing-deals.html 이 남아 있음")
+        for path in sorted(OUT.rglob("*.html")):
+            rel = path.relative_to(OUT).as_posix()
+            if rel == "fishing-deals.html":
+                continue
+            if re.search(r'href="(?:\./|\.\./|\.\./\.\./)?fishing-deals\.html"', path.read_text(encoding="utf-8")):
+                problems.append(f"{rel}: 숨긴 fishing-deals.html 로 가는 링크가 있음")
+
     # 3) 내부 링크 + 4) 애드센스 ID + 6) lang/canonical
     checked_links = 0
     html_files = sorted(OUT.rglob("*.html"))
@@ -106,6 +129,8 @@ def main() -> int:
         print(f"  바닥글 링크 확인: {rel}")
     for rel in NOINDEX_PAGES:
         print(f"  noindex 확인: {rel}")
+    if deals_hidden:
+        print("  숨김 확인: fishing-deals.html (noindex · 사이트맵·홈·검색·llms·특수 페이지 링크 제외)")
     if problems:
         print(f"\n문제 {len(problems)}건:")
         for problem in problems:
