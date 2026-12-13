@@ -64,7 +64,7 @@ Two things about that table decide whether the price is fair.
 
 **Overnight is twelve hours from the moment you check in, not 20:00 to 08:00.** The hotel's own FAQ gives the example: a booking entered as 20:00 can be checked into at 16:00, and then runs until 04:00. For a 02:00 arrival that means paying 69,000 won for a room until 14:00, which is more than most people need.
 
-A single room is 4.39 square metres with a bed 2,000 mm long and 950 mm wide, a desk, a hanger and a lock. It is a pod, not a hotel room.
+A single room at Terminal 2 is 4.39 square metres with a bed 2,000 mm long and 950 mm wide, a desk, a hanger and a lock; the Terminal 1 single with shower is 5.8 square metres. It is a pod, not a hotel room.
 
 ## 3. Terminal 1 is closing for a refit
 
