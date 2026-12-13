@@ -86,24 +86,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://yeongjonginfo.com/posts/2026-12-07-seoul-kpop-demon-hunters-photo-route.html</loc>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://yeongjonginfo.com/posts/2026-12-07-seoul-kpop-demon-hunters-photo-route.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://yeongjonginfo.com/en/posts/2026-12-07-seoul-kpop-demon-hunters-photo-route.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://yeongjonginfo.com/posts/2026-12-07-seoul-kpop-demon-hunters-photo-route.html"/>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://yeongjonginfo.com/en/posts/2026-12-07-seoul-kpop-demon-hunters-photo-route.html</loc>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://yeongjonginfo.com/posts/2026-12-07-seoul-kpop-demon-hunters-photo-route.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://yeongjonginfo.com/en/posts/2026-12-07-seoul-kpop-demon-hunters-photo-route.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://yeongjonginfo.com/posts/2026-12-07-seoul-kpop-demon-hunters-photo-route.html"/>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://yeongjonginfo.com/posts/2026-12-07-incheon-airport-coat-storage-fee.html</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
@@ -468,7 +450,7 @@
     <xhtml:link rel="alternate" hreflang="ko" href="https://yeongjonginfo.com/about.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://yeongjonginfo.com/en/about.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://yeongjonginfo.com/about.html"/>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
@@ -504,7 +486,7 @@
     <xhtml:link rel="alternate" hreflang="ko" href="https://yeongjonginfo.com/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://yeongjonginfo.com/en/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://yeongjonginfo.com/privacy.html"/>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>

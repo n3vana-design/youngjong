@@ -6,7 +6,7 @@
 확인 항목
 1. 특수 페이지 5곳(duty-free·fishing-deals·parking·routine·tide)에
    privacy.html·about.html·contact.html 링크가 있다.
-2. search.html, en/search.html, en/category/benefits.html 에
+2. search.html, en/search.html, en/category/benefits.html, 심사 중 색인 제외한 글(국문·영문)에
    <meta name="robots" content="noindex, follow"> 가 있고 sitemap.xml 에 없다.
 2-1. fishing-deals.html 이 noindex 상태이면(애드센스 승인 전) 사이트맵·llms·검색·사이트 내 링크에서 빠져 있다.
 3. docs/ 안의 내부 링크(href/src) 중 깨진 링크가 0건이다.
@@ -33,7 +33,14 @@ FOOTER_PAGES = (
     "tide-calculator.html",
 )
 FOOTER_LINKS = ("about.html", "contact.html", "privacy.html")
-NOINDEX_PAGES = ("search.html", "en/search.html", "en/category/benefits.html")
+NOINDEX_PAGES = (
+    "search.html",
+    "en/search.html",
+    "en/category/benefits.html",
+    # 심사 기간에 색인에서 빼 둔 글(build.py NOINDEX_POST_SLUGS). 복원하면 여기서도 지운다.
+    "posts/2026-12-07-seoul-kpop-demon-hunters-photo-route.html",
+    "en/posts/2026-12-07-seoul-kpop-demon-hunters-photo-route.html",
+)
 BASE_URL = "https://yeongjonginfo.com"
 
 HREF_RE = re.compile(r'(?:href|src)="([^"]+)"')

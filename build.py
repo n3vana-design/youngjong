@@ -81,6 +81,20 @@ def deals_hidden(href: str) -> bool:
     return not SHOW_FISHING_DEALS and "fishing-deals.html" in href
 
 
+# 애드센스 심사 기간에 검색 색인에서 빼 두는 글(슬러그) 목록.
+#   국문·영문 페이지 모두 머리에 noindex, follow 가 붙고 사이트맵에서 빠진다.
+#   페이지 파일은 그대로 만들어 두므로 주소로 직접 들어가면 열린다(404 방지).
+#   심사가 끝나면 이 목록에서 슬러그를 지우고 python3 build.py 를 한 번 돌리면 원래대로 돌아온다.
+NOINDEX_POST_SLUGS = {
+    # 서울(종로3가·북촌·남산) 중심 동선이라 영종 주제와 거리가 있어 심사 중 색인 제외.
+    "2026-12-07-seoul-kpop-demon-hunters-photo-route",
+}
+
+
+def post_noindex(post: dict) -> bool:
+    return post["slug"] in NOINDEX_POST_SLUGS
+
+
 WEEKDAYS = ["월", "화", "수", "목", "금", "토", "일"]
 MONTHS_EN = [
     "January", "February", "March", "April", "May", "June",
@@ -2338,6 +2352,7 @@ def build_post(post: dict, posts: list[dict], en_slugs: frozenset[str] = frozens
         og_type="article",
         og_image=post_og_image(post, "ko"),
         article_times=(published, modified),
+        robots=NOINDEX_ROBOTS if post_noindex(post) else "",
         ko_path=f"posts/{post['slug']}.html",
         en_path=f"en/posts/{post['slug']}.html" if post["slug"] in en_slugs else None,
     )
@@ -2561,6 +2576,7 @@ def build_post_en(post: dict, posts: list[dict], ko_slugs: frozenset[str]) -> st
         og_type="article",
         og_image=post_og_image(post, "en"),
         article_times=(published, modified),
+        robots=NOINDEX_ROBOTS if post_noindex(post) else "",
         lang="en",
         ko_path=f"posts/{post['slug']}.html" if post["slug"] in ko_slugs else None,
         en_path=path,
@@ -3452,6 +3468,9 @@ def build_sitemap(
     entries.append(("index.html", latest_ko, "daily", "1.0", root_alts))
     entries.append(("en/index.html", latest_en, "daily", "1.0", root_alts))
     for post in posts:
+        # 심사 중 색인에서 빼 둔 글(build.py NOINDEX_POST_SLUGS)은 사이트맵에도 넣지 않는다.
+        if post_noindex(post):
+            continue
         ko_path = f"posts/{post['slug']}.html"
         en_path = f"en/posts/{post['slug']}.html"
         alts = sitemap_alternates(ko_path, en_path) if post["slug"] in en_post_by_slug else []
@@ -3460,7 +3479,7 @@ def build_sitemap(
             en_post = en_post_by_slug[post["slug"]]
             entries.append((en_path, iso_date(en_post["updated"]), "monthly", "0.8", alts))
     for post in en_posts:
-        if post["slug"] in ko_post_slugs:
+        if post["slug"] in ko_post_slugs or post_noindex(post):
             continue
         entries.append((post["path"], iso_date(post["updated"]), "monthly", "0.8", []))
     for cat in CATEGORIES:
@@ -3744,6 +3763,11 @@ FOOTER_CHECK_LINKS = (
 NOINDEX_PAGES = ("search.html", "en/search.html", "en/category/benefits.html") + (
     # 낚시용품 특가 보드는 승인 전까지 noindex·사이트맵 제외 대상이다.
     () if SHOW_FISHING_DEALS else ("fishing-deals.html",)
+) + tuple(
+    # 심사 중 색인에서 빼 둔 글(build.py NOINDEX_POST_SLUGS)도 noindex·사이트맵 제외 대상이다.
+    path
+    for slug in sorted(NOINDEX_POST_SLUGS)
+    for path in (f"posts/{slug}.html", f"en/posts/{slug}.html")
 )
 NOINDEX_META = '<meta name="robots" content="noindex, follow">'
 
