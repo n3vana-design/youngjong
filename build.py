@@ -2759,17 +2759,41 @@ SITE_FOOTER_CSS = """  .site-foot{margin-top:18px;padding:16px;border:1px solid 
 
 
 def render_special(name: str) -> str:
-    """special/ 원본을 읽어 표식 자리에 공통 바닥글과 CSS 를 채운다."""
+    """special/ 원본을 읽어 표식 자리에 공통 바닥글과 CSS 를 채운다.
+
+    - 표식(<!--SITE-FOOTER-->, /*SITE-FOOTER-CSS*/)이 있으면 그 자리에 넣는다.
+    - 매일 routine.html 을 다시 쓰는 작업이 표식을 지우고 저장해도 빌드가 멈추지 않도록,
+      표식이 없으면 .wrap 의 마지막 </div> 앞 · 마지막 </style> 앞에 넣고 경고만 남긴다.
+    """
     path = SPECIAL / name
     text = path.read_text(encoding="utf-8")
-    for mark in (FOOTER_HTML_MARK, FOOTER_CSS_MARK):
-        if mark not in text:
-            raise SystemExit(f"special/{name}: {mark} 표식이 없습니다.")
     if text.count(FOOTER_HTML_MARK) > 1 or text.count(FOOTER_CSS_MARK) > 1:
         raise SystemExit(f"special/{name}: 바닥글 표식이 두 번 이상 있습니다.")
-    return text.replace(FOOTER_HTML_MARK, SITE_FOOTER_HTML).replace(
-        FOOTER_CSS_MARK, SITE_FOOTER_CSS
-    )
+
+    if FOOTER_HTML_MARK in text:
+        text = text.replace(FOOTER_HTML_MARK, SITE_FOOTER_HTML)
+    elif "</body>" in text:
+        body_end = text.rindex("</body>")
+        wrap_end = text.rfind("</div>", 0, body_end)
+        at = wrap_end if wrap_end != -1 else body_end
+        print(f"주의: special/{name} 에 {FOOTER_HTML_MARK} 표식이 없어 본문 끝에 바닥글을 넣었습니다.")
+        text = text[:at] + SITE_FOOTER_HTML + "\n" + text[at:]
+    else:
+        raise SystemExit(f"special/{name}: {FOOTER_HTML_MARK} 표식도 </body> 도 없습니다.")
+
+    if FOOTER_CSS_MARK in text:
+        text = text.replace(FOOTER_CSS_MARK, SITE_FOOTER_CSS)
+    elif "</style>" in text:
+        at = text.rindex("</style>")
+        print(f"주의: special/{name} 에 {FOOTER_CSS_MARK} 표식이 없어 마지막 <style> 끝에 CSS 를 넣었습니다.")
+        text = text[:at] + SITE_FOOTER_CSS + "\n" + text[at:]
+    elif "</head>" in text:
+        at = text.rindex("</head>")
+        print(f"주의: special/{name} 에 {FOOTER_CSS_MARK} 표식과 <style> 이 없어 <style> 을 새로 넣었습니다.")
+        text = text[:at] + "<style>\n" + SITE_FOOTER_CSS + "\n</style>\n" + text[at:]
+    else:
+        raise SystemExit(f"special/{name}: {FOOTER_CSS_MARK} 표식도 </style> 도 없습니다.")
+    return text
 
 
 # ---------------------------------------------------------------------------
