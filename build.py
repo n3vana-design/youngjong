@@ -821,6 +821,7 @@ def load_posts(lang: str = "ko") -> list[dict]:
                 "tags": meta["tags"] if isinstance(meta.get("tags"), list) else [],
                 "featured": str(meta.get("featured", "")).lower() in ("true", "1", "yes"),
                 "keyfacts": [str(x).strip() for x in keyfacts if str(x).strip()],
+                "summary_title": str(meta.get("summary_title", "")).strip(),
                 "faqs": faqs,
                 "apply_start": str(meta.get("apply_start", "")).strip(),
                 "apply_end": apply_end,
@@ -936,7 +937,9 @@ def keyfacts_html(post: dict, lang: str = "ko") -> str:
         return ""
     items = "".join(f"<li>{md_inline(str(x))}</li>" for x in facts)
     title = "요약" if lang == "ko" else "Summary"
-    heading = "3줄 핵심 요약" if lang == "ko" else "The short version"
+    # 글마다 같은 제목이 반복되지 않도록 머리말에서 제목을 바꿀 수 있다(summary_title).
+    custom_heading = str(post.get("summary_title", "")).strip()
+    heading = custom_heading or ("3줄 핵심 요약" if lang == "ko" else "The short version")
     copy_label = "복사" if lang == "ko" else "Copy"
     return f"""        <section class="key-summary" aria-label="{esc(heading)}">
           <div class="key-summary-head">
