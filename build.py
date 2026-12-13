@@ -67,6 +67,20 @@ OUT = ROOT / "docs"
 DEFAULT_ROBOTS = "index, follow, max-image-preview:large"
 NOINDEX_ROBOTS = "noindex, follow"
 
+# 낚시용품 특가 보드(fishing-deals.html) 노출 스위치.
+#   제휴 상품 목록만 있는 페이지라 애드센스 승인 전에는 사이트 안에서 감춘다.
+#   False 이면 → 홈 '자주 찾는 것'·통합검색·llms.txt·사이트맵·특수 페이지 링크에서 빠지고,
+#                페이지 머리에 noindex 가 붙는다. 페이지 파일 자체는 그대로 만들어 두므로
+#                주소로 직접 들어가면 열린다(404 방지).
+#   승인 후 → 이 값을 True 로 바꾸고 python3 build.py 를 한 번 돌리면 전부 원래대로 돌아온다.
+SHOW_FISHING_DEALS = False
+
+
+def deals_hidden(href: str) -> bool:
+    """승인 전 감추는 링크인지 확인한다(낚시용품 특가 보드)."""
+    return not SHOW_FISHING_DEALS and "fishing-deals.html" in href
+
+
 WEEKDAYS = ["월", "화", "수", "목", "금", "토", "일"]
 MONTHS_EN = [
     "January", "February", "March", "April", "May", "June",
@@ -128,6 +142,17 @@ CAT_COLORS = {
 # 홈에서 보여 주는 순서 (지면 우선순위: 교통 → 지원금 → 생활 → 문화 → 식도락)
 PORTAL_ORDER = ["traffic", "benefits", "life", "culture", "food"]
 
+# 홈 '핵심 가이드 TOP 5' — 실제 발행된 글 슬러그와 (목록에 보일 이름, 한 줄 안내).
+#   슬러그가 posts/ 에 없으면 그 줄은 조용히 빠진다(글을 내려도 빌드가 멈추지 않게).
+#   이름과 안내 문구는 해당 글의 제목·요약에 있는 값만 적는다.
+HOME_TOP_GUIDES = [
+    ("2026-12-07-incheon-airport-coat-storage-fee", "인천공항 외투보관", "T1·T2 3박 4일 10,000원, KE 탑승권이면 0원"),
+    ("2026-12-05-incheon-airport-t2-arex-timetable-guide", "T2 공항철도 시간표", "직통열차 28편, 1,500원 이상 덜 내는 공식 할인 루트"),
+    ("2026-12-02-yeongjong-haerugil-fishing-guide", "소무의도 해루질 물때", "금어기·주차·고립 사고까지 한 번에"),
+    ("2026-12-06-unseo-station-public-parking-fee", "운서역 공영주차장", "2일 20,000원, 공항 장기주차보다 비쌉니다"),
+    ("2026-12-11-incheon-child-dream-allowance-deadline", "인천 아이 꿈 수당", "12월 24일 18시 신청 마감, 2016년생만"),
+]
+
 TAB_ICONS = {
     "traffic": (
         '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">'
@@ -179,6 +204,14 @@ TOOL_ICONS = {
         '<ellipse cx="12" cy="6.4" rx="7.4" ry="3.1"/>'
         '<path d="M4.6 6.4v5.2c0 1.7 3.3 3.1 7.4 3.1s7.4-1.4 7.4-3.1V6.4"/>'
         '<path d="M4.6 11.6v5.2c0 1.7 3.3 3.1 7.4 3.1s7.4-1.4 7.4-3.1v-5.2"/></svg>'
+    ),
+    # 면세한도 계산기 — 여행 가방
+    "bag": (
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" '
+        'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'
+        '<path d="M9 7V5.2C9 4 9.9 3 11.2 3h1.6C14.1 3 15 4 15 5.2V7"/>'
+        '<rect x="3.4" y="7" width="17.2" height="13.6" rx="2.8"/>'
+        '<path d="M3.4 12.6h17.2"/></svg>'
     ),
 }
 
@@ -1799,7 +1832,7 @@ def tiles_html(posts: list[dict], rel: str, root: str, lang: str = "ko") -> str:
         f'<a class="tile" href="{href}"><span class="n">{esc(name)}</span>'
         f'<span class="s">{esc(note)}</span></a>'
         for href, name, note in rows
-        if href
+        if href and not deals_hidden(href)
     )
     return f"""    <section class="sec">
       <div class="sec-head">
@@ -1833,7 +1866,7 @@ def toc_mobile_html(toc: list[tuple[int, str, str]], lang: str = "ko") -> str:
       </div>"""
 
 def tool_cards_html(posts: list[dict], rel: str, root: str, lang: str = "ko") -> str:
-    """계산기·물때·루틴 바로가기 (Airbnb 소프트 카드 3장)."""
+    """계산기·물때·루틴 바로가기 (Airbnb 소프트 카드)."""
     tide_href = (
         f"{root}tide-calculator.html"
         if lang == "ko"
@@ -1841,9 +1874,10 @@ def tool_cards_html(posts: list[dict], rel: str, root: str, lang: str = "ko") ->
     )
     if lang == "ko":
         title = "바로 쓰는 도구"
-        sub = "글을 읽지 않아도 바로 쓸 수 있는 세 가지"
+        sub = "글을 읽지 않아도 바로 쓸 수 있는 네 가지"
         items = [
             ("calc", "주차요금 계산기", "출차 시각만 넣으면 인천공항·운서역 요금이 나옵니다", "계산하기", f"{root}parking-calculator.html"),
+            ("bag", "면세한도 계산기", "입국 전 면세 800달러·주류·담배 초과 세금을 미리", "계산하기", f"{root}duty-free-calculator.html"),
             ("tide", "실미도 바닷길·물때", "지금 건널 수 있는지, 소무의도 간조는 언제인지", "확인하기", tide_href),
             ("coin", "매일 돈 버는 루틴", "네이버페이·출석체크를 하루 5분으로 끝냅니다", "루틴 보기", f"{root}routine.html"),
         ]
@@ -1855,6 +1889,9 @@ def tool_cards_html(posts: list[dict], rel: str, root: str, lang: str = "ko") ->
             ("tide", "Tide at Somuido", "Low tide, height and the closed season on one screen", "Check", tide_href),
             ("coin", "Daily rewards", "NAVER Pay and check-ins in five minutes a day", "Open", f"{root}routine.html"),
         ]
+    items = [row for row in items if not deals_hidden(row[4])]
+    # 카드 수에 맞춰 열 수를 정한다(3장→3열, 4장→4열).
+    grid_cls = "tool-grid" + (f" tool-grid-{len(items)}" if len(items) > 3 else "")
     cards = "".join(
         f"""        <a class="tool-card" href="{href}">
           <span class="t-ico" aria-hidden="true">{TOOL_ICONS[ico]}</span>
@@ -1868,9 +1905,43 @@ def tool_cards_html(posts: list[dict], rel: str, root: str, lang: str = "ko") ->
       <div class="sec-head">
         <h2>{title}<span class="sub">{sub}</span></h2>
       </div>
-      <div class="tool-grid">
+      <div class="{grid_cls}">
 {cards}
       </div>
+    </section>"""
+
+
+def home_top_guides_html(posts: list[dict], rel: str, lang: str = "ko") -> str:
+    """홈 '핵심 가이드 TOP 5' — 가장 많이 찾는 글 다섯 편으로 바로 들어가는 번호 목록.
+
+    HOME_TOP_GUIDES 의 슬러그를 실제 발행 글과 맞춰 그린다. 없는 글은 빠지고
+    번호는 남은 글끼리 1번부터 다시 매긴다.
+    """
+    if lang != "ko":
+        return ""
+    by_slug = {p["slug"]: p for p in posts}
+    rows = []
+    for slug, name, note in HOME_TOP_GUIDES:
+        if slug not in by_slug:
+            continue
+        no = f"{len(rows) + 1:02d}"
+        rows.append(
+            f'        <li><a href="{rel}posts/{slug}.html">'
+            f'<span class="g-no" aria-hidden="true">{no}</span>'
+            f'<span class="g-txt"><b>{esc(name)}</b>'
+            f'<span>{esc(note)}</span></span>'
+            f'<span class="g-go" aria-hidden="true">→</span></a></li>'
+        )
+    if not rows:
+        return ""
+    items = "\n".join(rows)
+    return f"""    <section class="sec sec-guides">
+      <div class="sec-head">
+        <h2>핵심 가이드 TOP 5<span class="sub">공항·물때·지원금, 가장 많이 찾는 다섯 편</span></h2>
+      </div>
+      <ol class="guide-list">
+{items}
+      </ol>
     </section>"""
 
 # ---------------------------------------------------------------------------
@@ -2081,6 +2152,9 @@ def portal_home_body(posts: list[dict], rel: str, root: str, lang: str = "ko") -
         used.update(p["slug"] for p in fresh)
         band_blocks.append(catband_html(cat, fresh, len(in_cat), rel, root, lang))
     bands = "\n".join(band_blocks)
+    # 영문판처럼 넣을 글이 없으면 빈 줄도 남기지 않는다.
+    guides = home_top_guides_html(posts, rel, lang)
+    guides_part = guides + "\n" if guides else ""
     return f"""  <div class="search-zone">
     <div class="wrap">
 {home_search_pill_html(rel, lang)}
@@ -2098,7 +2172,7 @@ def portal_home_body(posts: list[dict], rel: str, root: str, lang: str = "ko") -
     </section>
 {deadline_banner_html(posts, rel, lang)}
 {tool_cards_html(posts, rel, root, lang)}
-{bands}
+{guides_part}{bands}
 {tiles_html(posts, rel, root, lang)}
   </div>"""
 
@@ -2793,6 +2867,16 @@ def render_special(name: str) -> str:
         text = text[:at] + "<style>\n" + SITE_FOOTER_CSS + "\n</style>\n" + text[at:]
     else:
         raise SystemExit(f"special/{name}: {FOOTER_CSS_MARK} 표식도 </style> 도 없습니다.")
+
+    # 애드센스 승인 전에는 특수 페이지 안의 낚시용품 특가 보드 링크도 감춘다.
+    # (routine.html 을 매일 다시 쓰는 작업이 링크를 되살려도 빌드가 다시 걸러 낸다)
+    if not SHOW_FISHING_DEALS:
+        text = re.sub(
+            r"\n?\s*<a\b[^>]*href=\"(?:\./|\.\./)?fishing-deals\.html\"[^>]*>.*?</a>",
+            "",
+            text,
+            flags=re.S,
+        )
     return text
 
 
@@ -3095,6 +3179,8 @@ def build_fishing_deals() -> str:
         "OG_TITLE": esc("낚시용품 할인 특가 보드 — 영종인포"),
         "OG_DESCRIPTION": esc(og_description),
         "JSONLD": fishing_deals_jsonld(data),
+        # 승인 전에는 검색엔진에 색인하지 않고 링크만 따라가게 한다.
+        "ROBOTS": DEFAULT_ROBOTS if SHOW_FISHING_DEALS else NOINDEX_ROBOTS,
         "ITEM_COUNT": str(len(items)),
         "CHECKED_AT": esc(checked_at),
         "CHECKED_DAY": esc(checked_label),
@@ -3126,6 +3212,8 @@ def build_search_index(posts: list[dict]) -> str:
         )
     # 글은 아니지만 매일 찾는 도구 페이지도 검색에 걸리게 한다.
     for title, path, summary, tags in SEARCH_TOOLS:
+        if deals_hidden(path):
+            continue
         rows.append(
             {
                 "t": title,
@@ -3291,6 +3379,8 @@ def llms_txt(posts: list[dict], en_posts: list[dict]) -> str:
 
     lines += ["", "## 유틸리티"]
     for name, path, note in LLMS_UTILITIES:
+        if deals_hidden(path):
+            continue
         lines.append(f"- [{name}]({url_for(path)}): {note}")
 
     lines += ["", f"## 전체 글 ({len(posts)}편, 최신순)"]
@@ -3397,15 +3487,17 @@ def build_sitemap(
     entries.append(("parking-calculator.html", latest_ko, "monthly", "0.8", []))
     entries.append(("duty-free-calculator.html", latest_ko, "monthly", "0.8", []))
     entries.append(("tide-calculator.html", latest_ko, "daily", "0.9", []))
-    entries.append(
-        (
-            "fishing-deals.html",
-            str(data_deals_updated()),
-            "daily",
-            "0.8",
-            [],
+    # 낚시용품 특가 보드는 애드센스 승인 전까지 사이트맵에서 뺀다(build.py SHOW_FISHING_DEALS).
+    if SHOW_FISHING_DEALS:
+        entries.append(
+            (
+                "fishing-deals.html",
+                str(data_deals_updated()),
+                "daily",
+                "0.8",
+                [],
+            )
         )
-    )
     # 통합검색 페이지는 noindex 라 사이트맵에 넣지 않는다.
     for slug, page in pages.items():
         ko_path = f"{slug}.html"
@@ -3649,7 +3741,10 @@ FOOTER_CHECK_LINKS = (
     ("contact.html", "문의"),
     ("privacy.html", "개인정보처리방침"),
 )
-NOINDEX_PAGES = ("search.html", "en/search.html", "en/category/benefits.html")
+NOINDEX_PAGES = ("search.html", "en/search.html", "en/category/benefits.html") + (
+    # 낚시용품 특가 보드는 승인 전까지 noindex·사이트맵 제외 대상이다.
+    () if SHOW_FISHING_DEALS else ("fishing-deals.html",)
+)
 NOINDEX_META = '<meta name="robots" content="noindex, follow">'
 
 

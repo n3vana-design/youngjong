@@ -814,6 +814,73 @@ button {
   text-underline-offset: 4px;
 }
 
+/* 도구 카드가 4장일 때는 4열로 고르게 놓는다 */
+.sec-tools .tool-grid-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* ---------- 핵심 가이드 TOP 5 ---------- */
+.guide-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--hairline-soft);
+  counter-reset: none;
+}
+
+.guide-list li a {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) 18px;
+  align-items: center;
+  gap: 16px;
+  padding: 15px 2px;
+  border-bottom: 1px solid var(--hairline-soft);
+}
+
+.guide-list .g-no {
+  font-family: var(--num);
+  font-size: 15px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--rausch);
+}
+
+.guide-list .g-txt {
+  display: block;
+  min-width: 0;
+}
+
+.guide-list .g-txt b {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+}
+
+.guide-list .g-txt span {
+  display: block;
+  margin-top: 3px;
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.guide-list .g-go {
+  font-size: 15px;
+  color: var(--muted-soft);
+  text-align: right;
+}
+
+.guide-list li a:hover .g-txt b {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.guide-list li a:hover .g-go {
+  color: var(--rausch);
+}
+
 /* ---------- 자주 찾는 것 ---------- */
 .tiles {
   display: grid;
@@ -2463,6 +2530,10 @@ body.lang-en .tiles {
 @media (max-width: 1180px) {
   .grid-4 {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .sec-tools .tool-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .tiles {
