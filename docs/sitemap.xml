@@ -15,7 +15,7 @@
     <xhtml:link rel="alternate" hreflang="ko" href="https://yeongjonginfo.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://yeongjonginfo.com/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://yeongjonginfo.com/"/>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
@@ -326,6 +326,24 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://yeongjonginfo.com/en/posts/2026-12-13-incheon-airport-t2-coat-storage-luggage.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://yeongjonginfo.com/en/posts/2026-12-13-incheon-airport-late-night-bus-to-seoul.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://yeongjonginfo.com/en/posts/2026-12-13-incheon-airport-capsule-hotel-free-shower.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://yeongjonginfo.com/category/life.html</loc>
     <xhtml:link rel="alternate" hreflang="ko" href="https://yeongjonginfo.com/category/life.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://yeongjonginfo.com/en/category/life.html"/>
@@ -339,7 +357,7 @@
     <xhtml:link rel="alternate" hreflang="ko" href="https://yeongjonginfo.com/category/life.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://yeongjonginfo.com/en/category/life.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://yeongjonginfo.com/category/life.html"/>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -381,7 +399,7 @@
     <xhtml:link rel="alternate" hreflang="ko" href="https://yeongjonginfo.com/category/traffic.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://yeongjonginfo.com/en/category/traffic.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://yeongjonginfo.com/category/traffic.html"/>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -417,7 +435,7 @@
     <xhtml:link rel="alternate" hreflang="ko" href="https://yeongjonginfo.com/deadline.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://yeongjonginfo.com/en/deadline.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://yeongjonginfo.com/deadline.html"/>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
