@@ -1,9 +1,9 @@
 {
-  "checked_at": "2026-12-14 07:45",
+  "checked_at": "2026-12-14 09:01",
   "checked_date": "2026-12-14",
   "source": "coupang",
   "disclosure": "이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-  "extra_checked_at": "2026-12-14 07:45",
+  "extra_checked_at": "2026-12-14 09:01",
   "malls": [
     {
       "name": "머털낚시",
@@ -259,11 +259,11 @@
       "origin_price": 58000,
       "discount": 24,
       "rating": 4.5,
-      "reviews": 574,
+      "reviews": 641,
       "note": "서해 갯바위·방파제 원투용 25칸. 첫 대를 고르는 분께 무난합니다.",
       "link": "https://link.coupang.com/a/jknkWl3sGa",
       "url": "https://www.coupang.com/vp/products/4759346509?itemId=6170131044&vendorItemId=70044991639",
-      "checked": "2026-12-10"
+      "checked": "2026-12-14"
     },
     {
       "id": "shimano-sedona-c3000",
@@ -311,15 +311,15 @@
       "id": "boseng-spike-boots",
       "name": "보생 스파이크 낚시장화, 노랑, 265",
       "category": "haerugil",
-      "price": 31660,
+      "price": 31560,
       "origin_price": 0,
       "discount": 0,
       "rating": 4.5,
-      "reviews": 861,
+      "reviews": 862,
       "note": "갯벌·미끄러운 방파제에서 발이 잡힙니다. 사이즈는 평소 신발보다 크게 나옵니다.",
       "link": "https://link.coupang.com/a/jknqJMTd5o",
       "url": "https://www.coupang.com/vp/products/7102528857?itemId=17904543027&vendorItemId=85067301051",
-      "checked": "2026-12-10"
+      "checked": "2026-12-14"
     },
     {
       "id": "tapony-glove",
@@ -339,29 +339,29 @@
       "id": "energizer-headlamp",
       "name": "에너자이저 비전 HD+ LED 헤드랜턴 아마존팩, 1개",
       "category": "haerugil",
-      "price": 11560,
+      "price": 11140,
       "origin_price": 20900,
-      "discount": 44,
+      "discount": 46,
       "rating": 5.0,
       "reviews": 195,
-      "note": "손을 비우고 쓰는 헤드랜턴. 갯벌·방파제 야간 이동에 씁니다. 표시가는 와우쿠폰 적용가입니다.",
+      "note": "손을 비우고 쓰는 헤드랜턴. 갯벌·방파제 야간 이동에 씁니다. 표시가는 와우쿠폰 2,540원 할인을 받은 뒤 가격입니다.",
       "link": "https://link.coupang.com/a/jknKnJgSke",
       "url": "https://www.coupang.com/vp/products/8423435002?itemId=24366567371&vendorItemId=91381834896",
-      "checked": "2026-12-10"
+      "checked": "2026-12-14"
     },
     {
       "id": "oasis-tacklebox-705",
       "name": "오아시 다용도 태클박스 705, 그린, 1개",
       "category": "storage",
-      "price": 22800,
+      "price": 23900,
       "origin_price": 60000,
-      "discount": 62,
+      "discount": 60,
       "rating": 4.5,
-      "reviews": 990,
+      "reviews": 991,
       "note": "루어·바늘·소품을 칸별로 나눠 담습니다. 차 트렁크에 두기 좋은 크기입니다.",
       "link": "https://link.coupang.com/a/jknvQjE51M",
       "url": "https://www.coupang.com/vp/products/7116478119?itemId=17806257908&vendorItemId=90949026164",
-      "checked": "2026-12-10"
+      "checked": "2026-12-14"
     },
     {
       "id": "oliving-icebox-25l",
@@ -371,11 +371,11 @@
       "origin_price": 71250,
       "discount": 58,
       "rating": 4.5,
-      "reviews": 22695,
+      "reviews": 22710,
       "note": "조과 보관용 25L. 1~2인 낚시에 맞는 크기입니다.",
       "link": "https://link.coupang.com/a/jknxuFjkbY",
       "url": "https://www.coupang.com/vp/products/5264028363?itemId=10506861291&vendorItemId=77788522889",
-      "checked": "2026-12-10"
+      "checked": "2026-12-14"
     },
     {
       "id": "timos-auto-lifejacket",
@@ -385,11 +385,11 @@
       "origin_price": 145000,
       "discount": 41,
       "rating": 5.0,
-      "reviews": 971,
+      "reviews": 981,
       "note": "물에 닿으면 부풀어 오르는 허리벨트형. 갯바위·선상에서 허리에 찹니다.",
       "link": "https://link.coupang.com/a/jknH08SbEy",
       "url": "https://www.coupang.com/vp/products/7478109609?itemId=19527612227&vendorItemId=86636122705",
-      "checked": "2026-12-10"
+      "checked": "2026-12-14"
     }
   ]
 }
