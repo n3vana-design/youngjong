@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>매일 돈 버는 루틴 · 영종인포</title>
-<meta name="description" content="네이버페이 클릭·스크롤 적립, 앱테크 퀴즈, 지마켓 출석체크까지 매일 5분 루틴과 12/14~24 마감 무료 커피·포인트 이벤트 12건, 영종구·공항 채용 7건, 소무의도 물때(12/14~20), 12/15 수산대전 잔액 소멸·영종구 DRT 공모 마감, 온누리상품권 10% 특별할인·인천e음 혜택을 한 장에 정리했습니다.">
+<meta name="description" content="네이버페이 클릭·스크롤 적립, 앱테크 퀴즈, 지마켓 출석체크까지 매일 5분 루틴과 12/15~27 마감 무료 커피·포인트 이벤트, 영종구·공항 채용 7건, 소무의도 물때(12/15~20), 오늘 23:30 수산대전 잔액 소멸·영종 DRT 공모 마감, 12/16~31 자동차세, 온누리상품권 10% 특별할인·인천e음 혜택을 한 장에 정리했습니다.">
 <link rel="canonical" href="https://yeongjonginfo.com/routine.html">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
@@ -18,16 +18,16 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="영종인포">
 <meta property="og:title" content="매일 돈 버는 루틴 · 영종인포">
-<meta property="og:description" content="네이버페이·앱테크 퀴즈·지마켓 출석체크 매일 루틴과 12/14~24 마감 무료 커피 이벤트 12건, 채용 7건, 소무의도 물때(12/14~20), 수산대전 잔액 12/15 소멸·DRT 공모 12/15 마감 정리.">
+<meta property="og:description" content="네이버페이·앱테크 퀴즈·지마켓 출석체크 매일 루틴과 12/15~27 마감 무료 커피 이벤트, 채용 7건, 소무의도 물때(12/15~20), 수산대전 잔액 12/15 23:30 소멸·DRT 공모 12/15 마감, 12월 자동차세 12/16~31 정리.">
 <meta property="og:url" content="https://yeongjonginfo.com/routine.html">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:image" content="https://yeongjonginfo.com/static/og/v2/default.png">
 <meta property="og:image:alt" content="영종인포 — 매일 돈 버는 루틴">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="매일 돈 버는 루틴 · 영종인포">
-<meta name="twitter:description" content="네이버페이·앱테크 퀴즈·지마켓 출석체크 매일 루틴과 12/14~24 마감 무료 커피 이벤트 12건, 채용 7건, 소무의도 물때(12/14~20), 수산대전 잔액 12/15 소멸·DRT 공모 12/15 마감 정리.">
+<meta name="twitter:description" content="네이버페이·앱테크 퀴즈·지마켓 출석체크 매일 루틴과 12/15~27 마감 무료 커피 이벤트, 채용 7건, 소무의도 물때(12/15~20), 수산대전 잔액 12/15 23:30 소멸·DRT 공모 12/15 마감, 12월 자동차세 12/16~31 정리.">
 <meta name="twitter:image" content="https://yeongjonginfo.com/static/og/v2/default.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"매일 돈 버는 루틴","url":"https://yeongjonginfo.com/routine.html","description":"매일 출석·포인트 루틴과 마감 임박 이벤트, 생활 혜택을 한 장에 정리한 영종인포 페이지","inLanguage":"ko","isPartOf":{"@type":"WebSite","name":"영종인포","url":"https://yeongjonginfo.com/"},"dateModified":"2026-12-14"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"매일 돈 버는 루틴","url":"https://yeongjonginfo.com/routine.html","description":"매일 출석·포인트 루틴과 마감 임박 이벤트, 생활 혜택을 한 장에 정리한 영종인포 페이지","inLanguage":"ko","isPartOf":{"@type":"WebSite","name":"영종인포","url":"https://yeongjonginfo.com/"},"dateModified":"2026-12-15"}</script>
 <style>
   :root{
     --bg:#eef1f4;
@@ -248,6 +248,17 @@
   .ev-tick[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);}
   .ev-tick:active{transform:scale(.97);}
 
+  /* ── 오늘 마감 ───────────────────────────── */
+  .marks{
+    display:flex;flex-direction:column;gap:6px;margin-bottom:12px;
+    padding:12px 13px;border-radius:14px;background:var(--warn-soft);
+    border:1px solid rgba(221,63,43,.16);
+  }
+  .marks b{font-size:11.5px;font-weight:800;color:var(--warn);letter-spacing:-.01em;}
+  .marks ul{display:flex;flex-direction:column;gap:4px;}
+  .marks li{font-size:12px;line-height:1.45;color:var(--text);display:flex;gap:5px;}
+  .marks li::before{content:"·";color:var(--warn);font-weight:800;}
+
   /* ── benefits ────────────────────────────── */
   .benefit{padding:13px 14px;border-radius:16px;background:var(--card2);border:1px solid var(--line);}
   .benefit + .benefit{margin-top:10px;}
@@ -359,7 +370,7 @@
       <header class="card summary">
         <div class="sum-top">
           <div>
-            <div class="kicker" id="todayLabel">2026년 12월 14일 (월)</div>
+            <div class="kicker" id="todayLabel">2026년 12월 15일 (화)</div>
             <h1>매일 돈 버는 루틴</h1>
           </div>
           <div class="streak" id="streakChip">🔥 0일</div>
@@ -372,12 +383,13 @@
         <div class="bar"><div class="bar-fill" id="barFill"></div></div>
 
         <div class="weather" aria-label="오늘 영종도 날씨와 공기질">
-          <span class="wx">🌥 영종도 <b>5°</b> / 7°</span>
-          <span class="fx">체감 -1°</span>
+          <span class="wx">☁️ 영종도 <b>4°</b> / 8°</span>
+          <span class="fx">체감 -2°</span>
           <span class="sep">·</span>
-          <span>대체로 흐림 · 강수 47%(이슬비)</span>
-          <span class="fx">일출 07:40 · 일몰 17:16</span>
-          <span class="air">미세먼지 좋음 <span class="fx">PM10 4 · PM2.5 2</span></span>
+          <span>흐림 · 밤 이슬비 55%</span>
+          <span class="fx">바람 동 19km/h</span>
+          <span class="fx">일출 07:41 · 일몰 17:16</span>
+          <span class="air">미세먼지 좋음 <span class="fx">PM10 4 · PM2.5 1</span></span>
         </div>
 
         <div class="sum-foot">
@@ -398,7 +410,7 @@
       <section class="card sec" aria-labelledby="tideTitle">
         <div class="sec-head">
           <h2 id="tideTitle"><span class="em">🌊</span>소무의도 물때</h2>
-          <span class="sec-hint">12/14 ~ 12/20</span>
+          <span class="sec-hint">12/15 ~ 12/20</span>
         </div>
         <div class="tide-wrap">
           <table class="tide">
@@ -406,8 +418,7 @@
               <tr><th>날짜</th><th>물때</th><th>간조</th><th>만조</th></tr>
             </thead>
             <tbody>
-              <tr class="now" data-date="2026-12-14"><td class="d">12/14 월</td><td class="mul">한꺽기 <small>12물</small></td><td class="low"><span class="night">01:44 <small>186</small></span><br>13:34 <small>112</small></td><td>07:27 674<br>19:48 750</td></tr>
-              <tr data-date="2026-12-15"><td class="d">12/15 화</td><td class="mul">두꺽기 <small>13물</small></td><td class="low"><span class="night">02:17 <small>200</small></span><br>14:11 <small>142</small></td><td>08:03 654<br>20:24 724</td></tr>
+              <tr class="now" data-date="2026-12-15"><td class="d">12/15 화</td><td class="mul">두꺽기 <small>13물</small></td><td class="low"><span class="night">02:17 <small>200</small></span><br>14:11 <small>142</small></td><td>08:03 654<br>20:24 724</td></tr>
               <tr data-date="2026-12-16"><td class="d">12/16 수</td><td class="mul">선조금 <small>14물</small></td><td class="low"><span class="night">02:54 <small>214</small></span><br>14:53 <small>180</small></td><td>08:45 632<br>21:05 691</td></tr>
               <tr data-date="2026-12-17"><td class="d">12/17 목</td><td class="mul">앉은조금 <small>15물</small></td><td class="low"><span class="night">03:38 <small>228</small></span><br>15:45 <small>222</small></td><td>09:38 613<br>21:57 656</td></tr>
               <tr data-date="2026-12-18"><td class="d">12/18 금</td><td class="mul">한조금 <small>16물</small></td><td class="low"><span class="night">04:33 <small>233</small></span><br>16:52 <small>255</small></td><td>10:46 608<br>23:03 627</td></tr>
@@ -417,14 +428,14 @@
           </table>
         </div>
         <ul class="tide-note">
-          <li><b>오늘 12/14 낮 간조 13:34(112cm)</b>는 근무시간이라 퇴근 후에는 못 씁니다. 밤은 <b>19:48 만조(750cm)</b>로 물이 가득 차 있어 오늘 밤 갯벌은 사실상 없습니다</li>
-          <li><b>새벽 간조 01:44(186cm)</b>는 조위가 높아 노출면이 좁습니다. 새벽 4~6℃·바람 16~20km/h라 나가더라도 방한·구명조끼가 필수입니다</li>
-          <li><b>이번 주 평일은 퇴근 후 물때가 없습니다</b> — 간조가 13:34~16:52로 모두 근무시간이고 조위도 112→255cm로 점점 높아지는 소조기입니다. 12/18(금) 16:52(255cm)가 그나마 낫지만 기대는 낮습니다</li>
+          <li><b>오늘 12/15 간조 14:11(142cm)</b>는 근무시간이라 퇴근 후에는 못 씁니다. 밤은 <b>20:24 만조(724cm)</b>로 물이 가득 차 있어 오늘 밤 갯벌은 사실상 없습니다</li>
+          <li><b>새벽 간조 02:17(200cm)</b>는 조위가 높아 노출면이 좁습니다. 새벽 4℃·체감 -2℃·바람 19km/h라 나가더라도 방한·구명조끼가 필수입니다</li>
+          <li><b>이번 주 평일은 퇴근 후 물때가 없습니다</b> — 간조가 14:11~16:52로 모두 근무시간이고 조위도 142→255cm로 점점 높아지는 소조기입니다. 12/18(금) 16:52(255cm)가 그나마 낫지만 기대는 낮습니다</li>
           <li><b>이번 주말(12/19~20)도 시간은 되는데 물이 안 빠집니다</b> — 저녁 간조가 18:14(266cm)·19:37(247cm)으로 노출면이 좁아 갯벌 체험 수준입니다</li>
           <li><b>다음 사리</b> 12/21 무릅(145) → 12/22 배꼽(95) → 12/23 가슴(50) → 12/24 턱(14) → <b>12/25 한사리 11:33 간조 -10</b> → <b>12/26(토) 12:22 간조 -19cm</b>가 이번 달 최저이자 최고의 주말 갯벌 → 12/27(일) 13:10 -9. 12/25는 평일 낮이라 실제 목표는 12/26·12/27입니다</li>
-          <li><b>금어기</b> 문치가자미(도다리) 12/1~1/31 · 쥐노래미 11/1~12/31(백령·대청 11/15~12/14) · 금지체장 20cm 이하</li>
+          <li><b>금어기</b> 문치가자미(도다리) 12/1~1/31 · 쥐노래미 11/1~12/31(백령·대청은 12/14 종료) · 금지체장 20cm 이하</li>
           <li><b>규제</b> 2027-04-01 시행 수산자원관리법 시행령 입법예고 의견 마감 <b>12/29</b> — 일몰 후 30분~일출 전 30분 채취 금지 · 면허수역 금지 · 1일 5kg 제한. 이번 겨울 야간 물때가 사실상 마지막 시즌입니다</li>
-          <li><b>출처</b> 국립해양조사원 조석예보(소무의도 DT_0093)·바다갈라짐 예보 · 조위 단위 cm · 12/14 05:38 조회</li>
+          <li><b>출처</b> 국립해양조사원 조석예보(소무의도 DT_0093)·바다갈라짐 예보 · 조위 단위 cm · 12/15 05:38·06:05 교차 확인</li>
         </ul>
       </section>
 
@@ -438,79 +449,86 @@
           <h2 id="eventTitle"><span class="em">⏰</span>마감 임박 이벤트</h2>
           <span class="sec-hint" id="eventHint"></span>
         </div>
+        <div class="marks">
+          <b>⏳ 오늘 12/15(화) 마감</b>
+          <ul>
+            <li>수산대전 상품권 잔액 <b>23:30 소멸</b></li>
+            <li>영종 DRT 명칭 공모 접수 마지막 날</li>
+          </ul>
+        </div>
         <div id="eventList"></div>
         <p class="sec-note">경품·마감은 기관 사정으로 바뀔 수 있어요. 응모 페이지 안내가 우선입니다.</p>
-        <p class="sec-note">오늘 23:59 마감인 연수구 SNS 만족도 조사는 구민패널 회원가입·로그인이 필요해 대신 응모하지 않았습니다. 이미 가입돼 있으면 3분이면 끝납니다.</p>
-        <p class="sec-note">오늘 05:40 기준 인천에서 새로 열린 로그인 없는 이벤트는 없었습니다. 인천시 #138 누리집 이용 현황 조사는 오늘이 개시일이지만 누리집 로그인이나 휴대폰 본인인증을 거쳐야 해 자동 응모 대상이 아닙니다.</p>
-        <p class="sec-note">이미 응모를 마친 5건은 인천관광공사 인천투어 콘텐츠 투표(오늘 12/14 마감, 12/11 응모) · 인천공항 ESG 국민제안(12/23) · 인천시 공공디자인 설문(12/23) · 영종구 평생교육 주민요구조사(12/13 마감) · 인천의정소식 독자 이벤트(2027/1/30)입니다. 같은 곳에 다시 넣지 않습니다.</p>
-        <p class="sec-note">그 밖에 진행 중 — 인천시의회 상임위 댓글이벤트 6건(각 메가커피 20명, ~12/21) · 인천도시공사 공삼클로스 구독(파리바게뜨 케이크 30명, 3개 채널 인증샷, ~12/21) · 연수문화재단 고객 만족도(~12/27, 이용 고객) · 부평구립도서관 월간북킷 댓글(~12/28) · 인천의정소식 '2026년 가장 기억에 남은 순간' 사진+사연(2027/1/30) · 인천시 #132 도시기본계획 시민의견(2027/7/31, 누리집 로그인 필수).</p>
+        <p class="sec-note">12/15 06:10 기준 새로 열린 이벤트는 2건 — 인천지창 겨울호 퀴즈(로그인 없이 이메일 응모, 3명)와 인천항만공사 SNS 만족도 조사(SNS 팔로우·댓글 필수)입니다.</p>
+        <p class="sec-note">설문 문항에 '없음' 선택지가 없어 답을 골라야 하는 곳이 두 군데 있습니다 — 인천문화재단은 '현재 팔로우·구독 중인 홍보채널', 계양구는 '최근 1년 계양아라온 방문 횟수'입니다. 해당되면 오늘 안에 넣을 수 있습니다.</p>
+        <p class="sec-note">이미 응모를 마친 3건은 인천시 공공디자인 시민 설문(12/23) · 인천공항 ESG경영 국민제안(12/23) · 인천의정소식 11·12월호 독자 이벤트(2027/1/30)입니다.</p>
+        <p class="sec-note">그 밖에 진행 중 — 인천시교육청 민원·행정서비스 만족도(12/15, 국민생각함 로그인) · 인천교통공사 인스타 이벤트(커피 50명, ~12/16) · 인천도시공사 공삼클로스 구독(파리바게뜨 케이크 30명, 3개 채널 인증샷, ~12/21) · 인천항만공사 SNS 만족도(투썸 100명, ~12/27, 팔로우+댓글) · 연수문화재단 고객 만족도(~12/27, 이용 고객) · 부평구립도서관 월간북킷 댓글(~12/28) · 미추홀구 청년 거주실태 설문(~12/31, 미추홀구 거주·활동 청년 대상) · 인천의정소식 '가장 기억에 남은 순간' 사진+사연(2027/1/30) · 인천시 #132 도시기본계획 시민의견(2027/7/31, 누리집 로그인).</p>
       </section>
 
       <section class="card sec" aria-labelledby="jobTitle">
         <div class="sec-head">
           <h2 id="jobTitle"><span class="em">🧑‍💼</span>영종구 · 공항 채용</h2>
-          <span class="sec-hint">12/14 접수 중</span>
+          <span class="sec-hint">12/15 접수 중</span>
         </div>
+
+        <article class="job">
+          <div class="job-head"><span class="dday">오늘 마감</span><span class="job-org">AACT(유)</span></div>
+          <h3 class="job-title">인천공항 화물터미널 각 부문 신입·경력 정규직</h3>
+          <div class="job-pay">정규직 <span class="fine">· 수습 3개월, 학력무관</span></div>
+          <p class="job-meta">화물조업·검수·RAMP·항공기운송지원·수납·조리원·시설(기계/전기)·품질·계약·보세사·보안관리자 · <b>공항동로295번길 60(운서동)</b> · 3교대·야간 우대 · 접수 <b>오늘 12/15</b></p>
+          <a class="job-link" href="https://www.jobkorea.co.kr/Recruit/GI_Read/50364422" target="_blank" rel="noopener noreferrer">공고 보기 ↗</a>
+        </article>
 
         <article class="job">
           <div class="job-head"><span class="dday soon">~12/27</span><span class="job-org">㈜한미기술</span></div>
           <h3 class="job-title">인천공항 정비기지 시설장비 유지관리원</h3>
           <div class="job-pay">연봉 3,600~4,000만원 <span class="fine">· 정규직(수습 3개월)</span></div>
-          <p class="job-meta">대한항공 항공기정비기지 · 크레인·호이스트·에어콤프레샤·행어도어 유지관리 · <b>10명</b> · 경력·학력무관 · 주 5일 08:30~17:30 · 접수 ~12/27</p>
-          <a class="job-link" href="https://m.jobkorea.co.kr/Recruit/GI_Read/50444565?sc=640" target="_blank" rel="noopener noreferrer">공고 보기 ↗</a>
+          <p class="job-meta">대한항공 항공기정비기지 · 에어콤프레샤·행어도어·행어 크레인/호이스트 유지관리 · <b>10명</b> · 학력무관·전기/전자 우대 · 주 5일 08:30~17:30 · 접수 ~12/27</p>
+          <a class="job-link" href="https://m.jobkorea.co.kr/Recruit/GI_Read/50444565" target="_blank" rel="noopener noreferrer">공고 보기 ↗</a>
         </article>
 
         <article class="job">
-          <div class="job-head"><span class="dday">D-1 · 12/15</span><span class="job-org">AACT(유)</span></div>
-          <h3 class="job-title">인천공항 화물터미널 각 부문 신입·경력 정규직</h3>
-          <div class="job-pay">정규직 <span class="fine">· 학력무관 · 신입/경력 무관</span></div>
-          <p class="job-meta">물류·자재·품질·시설·총무·조리 등 · 공항화물청사역 도보 6분 · 4대보험·명절상여·자격증수당·구내식당 · 접수 ~12/15</p>
-          <a class="job-link" href="https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?infoTypeCd=CJK&amp;infoTypeGroup=tb_workinfogubun&amp;wantedAuthNo=51947421" target="_blank" rel="noopener noreferrer">고용24 공고 ↗</a>
-        </article>
-
-        <article class="job">
-          <div class="job-head"><span class="dday">D-1 · 12/15</span><span class="job-org">삼구아이앤씨</span></div>
-          <h3 class="job-title">인천공항 수하물 X-Ray 전자택 부착</h3>
-          <div class="job-pay">월 240~260만원 <span class="fine">· 12개월 계약직</span></div>
-          <p class="job-meta">4조2교대(주 09~20 / 야 16~익일 09) · <b>30명</b> · 신입·학력무관 · 접수 ~12/15</p>
-          <a class="job-link" href="https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?infoTypeCd=VALIDATION&amp;infoTypeGroup=tb_workinfoworknet&amp;wantedAuthNo=K150012612090007" target="_blank" rel="noopener noreferrer">고용24 공고 ↗</a>
+          <div class="job-head"><span class="dday soon">~12/21</span><span class="job-org">㈜티오에스코리아</span></div>
+          <h3 class="job-title">인천공항 T2 자체계약직 홀 캡틴 · 조리 캡틴</h3>
+          <div class="job-pay">연봉 3,500만원 <span class="fine">· 협의, 경력직</span></div>
+          <p class="job-meta">계약직 · 주 5일 스케줄(05:00~22:00 안에서 8시간) · 접수 ~12/21</p>
+          <a class="job-link" href="https://www.albamon.com/jobs/detail/120740329" target="_blank" rel="noopener noreferrer">공고 보기 ↗</a>
         </article>
 
         <div class="subhead">단기 · 주부 · 공공 일자리</div>
 
         <article class="job">
-          <div class="job-head"><span class="dday soon">~12/18</span><span class="job-org">영종구</span></div>
-          <h3 class="job-title">2027년 상반기 재정지원 일자리 18명</h3>
-          <div class="job-pay">시급 10,700원 <span class="fine">· 2027-02-01~06-30</span></div>
-          <p class="job-meta">공공근로 5 · 나누미 8 · 지역공동체 2 · 일자리발굴단 3(직업상담사 2급) · <b>가구소득 중위 60% 이하·재산 4억 이하</b> · 본인 방문 접수 · 032-760-7380</p>
-          <a class="job-link" href="https://incheonzine.com/6999" target="_blank" rel="noopener noreferrer">공고 보기 ↗</a>
+          <div class="job-head"><span class="dday soon">~12/18</span><span class="job-org">인천공항 기내청소</span></div>
+          <h3 class="job-title">기내청소 1개월 단기 (인근 거주 우대)</h3>
+          <div class="job-pay">월 300만원 <span class="fine">· 계약직 1~3개월</span></div>
+          <p class="job-meta">05:45~14:45 / 14:00~23:00 로테이션 · 통근버스·주차비 · 학력무관 · 접수 ~12/18</p>
+          <a class="job-link" href="https://www.albamon.com/jobs/detail/120729807" target="_blank" rel="noopener noreferrer">공고 보기 ↗</a>
         </article>
 
         <article class="job">
-          <div class="job-head"><span class="dday soon">상시모집</span><span class="job-org">스타벅스</span></div>
-          <h3 class="job-title">인천공항 T2랜드 1F 바리스타</h3>
-          <div class="job-pay">시급 11,250원 <span class="fine">· 수습 10,750원 + 교통비 1일 15,000원</span></div>
-          <p class="job-meta">요일·시간 협의 · 정규직 · 학력무관 · 상시모집</p>
-          <a class="job-link" href="https://www.albamon.com/jobs/detail/120755019" target="_blank" rel="noopener noreferrer">공고 보기 ↗</a>
+          <div class="job-head"><span class="dday">오늘 마감</span><span class="job-org">윌앤비전</span></div>
+          <h3 class="job-title">1개월 단기 기내청소</h3>
+          <div class="job-pay">월 300만원 <span class="fine">· 1주일~1개월</span></div>
+          <p class="job-meta">통근버스 또는 자차 · 접수 <b>오늘 12/15</b></p>
+          <a class="job-link" href="https://www.albamon.com/jobs/area?areas=K1000530" target="_blank" rel="noopener noreferrer">알바몬 영종구 목록 ↗</a>
         </article>
 
         <article class="job">
-          <div class="job-head"><span class="dday soon">~12/31</span><span class="job-org">㈜프로에스콤</span></div>
-          <h3 class="job-title">롯데면세점 인천공항점 판매·캐셔(주간)</h3>
-          <div class="job-pay">월 255만원 <span class="fine">· 식대 별도</span></div>
-          <p class="job-meta">주 5일(주말 포함 스케줄) · 정규·계약직 · 외국어 우대 · 셔틀버스 · 접수 ~12/31</p>
-          <a class="job-link" href="https://www.albamon.com/jobs/detail/120745533" target="_blank" rel="noopener noreferrer">공고 보기 ↗</a>
+          <div class="job-head"><span class="dday soon">~12/23</span><span class="job-org">파라다이스시티</span></div>
+          <h3 class="job-title">레스토랑 홀 · 주방 (엠세븐에이치앤에스)</h3>
+          <div class="job-pay">월 290만원 <span class="fine">· 6개월~1년, 기숙사</span></div>
+          <p class="job-meta">주 5일 스케줄 · 초보 가능 · 접수 ~12/23</p>
+          <a class="job-link" href="https://www.albamon.com/jobs/detail/120749050" target="_blank" rel="noopener noreferrer">공고 보기 ↗</a>
         </article>
 
         <article class="job">
-          <div class="job-head"><span class="dday soon">~12/31</span><span class="job-org">㈜제일비엠시</span></div>
-          <h3 class="job-title">인천공항 기내식 단순디쉬업(케이터링)</h3>
-          <div class="job-pay">월 240만원 <span class="fine">· 식대·야간수당 별도</span></div>
-          <p class="job-meta">운서동 · 22:00~06:00 · 통근버스 · 학력무관 · 접수 ~12/31</p>
-          <a class="job-link" href="https://www.albamon.com/jobs/detail/120736411" target="_blank" rel="noopener noreferrer">공고 보기 ↗</a>
+          <div class="job-head"><span class="dday soon">상시모집</span><span class="job-org">㈜아데코코리아</span></div>
+          <h3 class="job-title">기내식 물류센터 (게이트고메코리아)</h3>
+          <div class="job-pay">월 288만원 <span class="fine">· 수습 272만</span></div>
+          <p class="job-meta">정규직 · 주 5일(주말 포함) · 통근버스 · 상시모집</p>
+          <a class="job-link" href="https://www.albamon.com/jobs/detail/112975044" target="_blank" rel="noopener noreferrer">공고 보기 ↗</a>
         </article>
 
-        <p class="sec-note">그 밖에 접수 중 — 파라다이스시티 2027년 상반기 신입·경력(~12/27) · 올리브영 인천공항 T2점 주말 미들 CREW(~2027/1/31) · ㈜삼구엘에스 기내면세품 탑재조업원. 프로에스콤 인천공항 화물터미널 특수경비요원(월 282~286만원)은 <b>오늘 12/14 마감</b>입니다. 마감·보수는 공고 원문 기준이고 12/14 확인값입니다.</p>
+        <p class="sec-note">그 밖에 접수 중 — 영종구 2027년 상반기 재정지원 일자리 18명(시급 10,700원, <b>가구소득 중위 60%·재산 4억 이하</b> 요건, ~12/18, 032-760-7380). 삼구아이앤씨 수하물 X-Ray(월 240~260만·30명)는 <b>오늘 12/15 마감</b>입니다. 마감·보수는 공고 원문 기준이고 12/15 확인값입니다.</p>
       </section>
 
 <section class="card sec" aria-labelledby="benefitTitle">
@@ -522,10 +540,10 @@
         <article class="benefit">
           <h3>디지털 온누리상품권 <span class="tag">10% 특별할인</span></h3>
           <dl>
-            <div><dt>할인</dt><dd><b>10%</b> 특별할인 — <b>12/10~12/31</b> 한시 운영. <b>예산 소진 시 조기 종료</b>되니 서두르세요 <span class="fine">(12/14 확인)</span></dd></div>
+            <div><dt>할인</dt><dd><b>10%</b> 특별할인 — <b>12/10~12/31</b> 한시 운영. <b>예산 소진 시 조기 종료</b>되니 서두르세요 <span class="fine">(12/15 확인)</span></dd></div>
             <div><dt>한도</dt><dd>보유 한도 <b>200만원</b> · 최대 200만원 충전 시 <b>183만원</b>만 결제 — <b>17만원 할인</b> <span class="fine">(월 구매 한도는 앱에서 확인)</span></dd></div>
             <div><dt>지류</dt><dd>종이 상품권은 <b>5%</b>, 월 10만원 (2026.10.8부터 축소)</dd></div>
-            <div><dt>연말정산</dt><dd>국세청 등록 <b>전통시장 점포</b>에서 쓴 금액 <b>40% 소득공제</b>. <span class="fine">12/31까지 쓴 금액이 2026년 귀속 — 17일 남았습니다</span></dd></div>
+            <div><dt>연말정산</dt><dd>국세청 등록 <b>전통시장 점포</b>에서 쓴 금액 <b>40% 소득공제</b>. <span class="fine">12/31까지 쓴 금액이 2026년 귀속 — 16일 남았습니다</span></dd></div>
             <div><dt>준비</dt><dd>디지털온누리 앱 → 마이페이지 → 약관동의내역에서 <b>'연말정산' 동의</b>를 켜야 국세청으로 넘어감</dd></div>
             <div><dt>주의</dt><dd class="fine">상품권 구매만으로는 공제 안 됨. 골목형상점가·일반 상점 사용분은 40% 아님(현금 30%)</dd></div>
           </dl>
@@ -544,30 +562,52 @@
         </article>
 
         <article class="benefit">
-          <h3>수산시장 · 해루질 장보기 <span class="tag">잔액 12/15 소멸 D-1</span></h3>
+          <h3>수산시장 · 해루질 장보기 <span class="tag">잔액 오늘 23:30 소멸</span></h3>
           <dl>
-            <div><dt>수산대전</dt><dd>상품권 <b>20% 선할인</b>(10만원권 8만원). <b>2026년 발행은 10/1 종료</b> → 새 구매 불가, 남은 잔액은 <b>내일 12/15 23:30</b>까지 — <b>하루 남았습니다</b>(D-1)</dd></div>
+            <div><dt>수산대전</dt><dd>상품권 <b>20% 선할인</b>(10만원권 8만원). <b>2026년 발행은 10/1 종료</b> → 새 구매 불가, 남은 잔액은 <b>오늘 12/15 23:30</b>까지 — <b>오늘 안에 다 써야 합니다</b></dd></div>
             <div><dt>사용처</dt><dd>수산물 도·소매 <b>전용 가맹점만</b>. 음식점·주류 겸업점은 사용 불가, 가맹 여부는 앱에서 점포별 확인</dd></div>
-            <div><dt>온누리 환급</dt><dd><b>12/14 기준 인천에서 진행 중인 환급행사 없음</b>. 정부가 12/13 설 연휴 조기 집행(온누리 환급·설 특판, 농축수산물 할인 예산 6,000억)을 예고했지만 인천 일정은 아직 공지 전입니다. 지난 설·추석 기준 3.4만원↑ 1만원, 6.7만원↑ 2만원(1인 2만원)</dd></div>
+            <div><dt>온누리 환급</dt><dd><b>12/15 현재 인천에서 진행 중인 환급행사 공지가 없습니다</b>. 정부가 12/13 설 연휴 조기 집행(온누리 환급·설 특판, 농축수산물 할인 예산 6,000억)을 예고했지만 인천 일정은 아직 공지 전입니다. 지난 설·추석 기준 3.4만원↑ 1만원, 6.7만원↑ 2만원(1인 2만원)</dd></div>
             <div><dt>인천</dt><dd>환급행사 때 <b>소래포구전통어시장·소래포구종합어시장·인천종합어시장·신흥시장</b> 등 참여. 인천시 새소식에서 일정 확인</dd></div>
             <div><dt>겹침</dt><dd class="fine">수산대전상품권으로 산 수산물은 현장 환급 대상에서 제외 — 한쪽만 고르기</dd></div>
           </dl>
         </article>
 
-        <p class="sec-note">숫자는 2026년 12월 14일 확인 기준이에요. 정책·예산에 따라 바뀌니 결제 전 앱 공지를 한 번 더 보세요.</p>
+        <p class="sec-note">숫자는 2026년 12월 15일 확인 기준이에요. 정책·예산에 따라 바뀌니 결제 전 앱 공지를 한 번 더 보세요.</p>
       </section>
 
       <section class="card sec" aria-labelledby="localTitle">
         <div class="sec-head">
           <h2 id="localTitle"><span class="em">🏙</span>영종구 생활 소식</h2>
-          <span class="sec-hint">12/14 기준</span>
+          <span class="sec-hint">12/15 기준</span>
         </div>
 
         <article class="benefit">
-          <h3>겨울방학 아동급식 신청 <span class="tag">오늘 시작 · ~12/18</span></h3>
+          <h3>영종구 DRT 이름 공모 <span class="tag">오늘 12/15 마감</span></h3>
+          <dl>
+            <div><dt>상금</dt><dd>최우수 1명 <b>30만원</b>(명칭으로 채택) · 우수 2명 각 20만원 · 장려 3명 각 10만원 — 사업시행사 ㈜장준컨소시엄 지급</dd></div>
+            <div><dt>대상</dt><dd>만 18세 이상 영종구민(관내 사업장 대표자 포함) · 1인 1건</dd></div>
+            <div><dt>접수</dt><dd>영종구청 홈페이지 QR(네이버 폼) · 동 행정복지센터 · 구청 대중교통과 032-760-6833 · 이메일 tomobetter@korea.kr — <b>오늘 12/15(화)가 접수 마지막 날</b></dd></div>
+            <div><dt>운행</dt><dd>2027년 1월 시범운행 · 출퇴근·등하교는 고정노선, 낮에는 호출형</dd></div>
+          </dl>
+          <a class="job-link" href="https://incheonzine.com/6920" target="_blank" rel="noopener noreferrer">공모 안내 보기 ↗</a>
+        </article>
+
+        <article class="benefit">
+          <h3>12월 자동차세 납부 <span class="tag">12/16 ~ 12/31</span></h3>
+          <dl>
+            <div><dt>기간</dt><dd><b>12/16(수)~12/31(목)</b> · 과세기간 2026-07-01~12-31 · <b>2026-12-01 기준</b> 소유 차량·건설기계·125cc 초과 이륜차</dd></div>
+            <div><dt>제외</dt><dd>상반기에 연세액을 미리 낸 차량은 이번 고지에서 빠집니다</dd></div>
+            <div><dt>납부</dt><dd>가상계좌(지방세입계좌는 수수료 없음) · 전국 금융기관 CD/ATM · 영종구청 세무1·2과 카드납부 · ARS 142-211 · 위택스·인터넷지로·스마트위택스</dd></div>
+            <div><dt>문의</dt><dd class="fine">영종구청 세무2과 자동차세팀 032-760-7715</dd></div>
+          </dl>
+          <a class="job-link" href="https://incheonzine.com/7201" target="_blank" rel="noopener noreferrer">안내 보기 ↗</a>
+        </article>
+
+        <article class="benefit">
+          <h3>겨울방학 아동급식 신청 <span class="tag">~12/18 · 3일 남음</span></h3>
           <dl>
             <div><dt>대상</dt><dd>결식 우려가 있는 18세 미만 취약계층 아동 · <b>1식 1만원</b>(2027년 1만300원)</dd></div>
-            <div><dt>신청</dt><dd><b>12/14(월) ~ 12/18(금)</b> · 거주지 동 행정복지센터 방문 또는 복지로 온라인 신청</dd></div>
+            <div><dt>신청</dt><dd><b>12/18(금)까지</b> · 거주지 동 행정복지센터 방문 또는 복지로 온라인 신청</dd></div>
             <div><dt>서류</dt><dd>근로계약서·사업자등록증·병원 진단서 등 소득·상황 증빙</dd></div>
             <div><dt>문의</dt><dd class="fine">영종구청 가족복지과 032-760-7944</dd></div>
           </dl>
@@ -575,34 +615,20 @@
         </article>
 
         <article class="benefit">
-          <h3>영종구 DRT 이름 공모 <span class="tag">내일 12/15 마감</span></h3>
+          <h3>산책로 위치 안내 번호판 확대 <span class="tag">12/11 설치</span></h3>
           <dl>
-            <div><dt>상금</dt><dd>최우수 1명 <b>30만원</b>(명칭으로 채택) · 우수 2명 각 20만원 · 장려 3명 각 10만원 — 사업시행사 ㈜장준컨소시엄 지급</dd></div>
-            <div><dt>대상</dt><dd>만 18세 이상 영종구민(관내 사업장 대표자 포함) · 1인 1건</dd></div>
-            <div><dt>접수</dt><dd>영종구청 홈페이지 QR(네이버 폼) · 동 행정복지센터 · 구청 대중교통과 032-760-6833 · 이메일 tomobetter@korea.kr — <b>내일 12/15(화) 마감, 오늘이 마지막 평일입니다</b></dd></div>
-            <div><dt>운행</dt><dd>2027년 1월 시범운행 · 출퇴근·등하교는 고정노선, 낮에는 호출형</dd></div>
+            <div><dt>내용</dt><dd>산책·자전거 중 사고가 나면 번호판의 <b>도로명·번호</b>를 119·112에 알리면 위치 특정이 빨라집니다</dd></div>
+            <div><dt>활용</dt><dd>야간 산책이나 해안 산책로를 걸을 때 번호판을 미리 봐 두면 좋습니다</dd></div>
           </dl>
-          <a class="job-link" href="https://incheonzine.com/6920" target="_blank" rel="noopener noreferrer">공모 안내 보기 ↗</a>
+          <a class="job-link" href="https://incheonzine.com/7171" target="_blank" rel="noopener noreferrer">구 소식 보기 ↗</a>
         </article>
 
         <article class="benefit">
-          <h3>영종~인천공항 3대 철도망, 국가철도망 계획안 반영 <span class="tag">계획안 단계</span></h3>
+          <h3>전국 소등행사 <span class="tag">12/22(화) · 7일 남음</span></h3>
           <dl>
-            <div><dt>내용</dt><dd>제5차 국가철도망 구축계획안에 <b>GTX-D·E, KTX 인천공항 연장</b>이 들어갔습니다. 아직 <b>최종 확정 전</b>입니다</dd></div>
-            <div><dt>기대</dt><dd>인천공항–부산 3시간20분 → <b>2시간28분</b>, 인천–남양주 1시간46분 → <b>49분</b>(인천시 발표)</dd></div>
-            <div><dt>일정</dt><dd class="fine">12/4 공청회 · 12/11 영종구 소식</dd></div>
+            <div><dt>일시</dt><dd><b>12/22(화)</b> 저녁 5분간 불을 끄는 행사입니다</dd></div>
+            <div><dt>참여</dt><dd>가정·상가는 조명을 잠시 끄면 됩니다</dd></div>
           </dl>
-          <a class="job-link" href="https://incheonzine.com/7169" target="_blank" rel="noopener noreferrer">구 소식 보기 ↗</a>
-        </article>
-
-        <article class="benefit">
-          <h3>인천공항 5단계, "이달 중" 종합계획 확정 <span class="tag">진행 중</span></h3>
-          <dl>
-            <div><dt>상황</dt><dd>국토부가 제7차 공항개발 종합계획(2026~2030) 최종안을 <b>이달 중</b> 확정할 예정입니다. 초안에서는 5단계(제5활주로·제3여객터미널)가 '추진 시기 검토'로 유보돼 있었습니다</dd></div>
-            <div><dt>요구</dt><dd>손화정 영종구청장이 12/11 국토부에 5단계 확정 반영 · 공항경제권 육성 · 운영수익 지역 재투자 · GTX-D·E·소음 대책 4대 요구</dd></div>
-            <div><dt>배경</dt><dd>국제선 여객이 12/10 기준 7,371만명으로 역대 최고 — 연말 <b>7,800만명 세계 2위</b> 전망</dd></div>
-          </dl>
-          <a class="job-link" href="https://www.obsnews.co.kr/news/articleView.html?idxno=1546790" target="_blank" rel="noopener noreferrer">기사 보기 ↗</a>
         </article>
 
         <article class="benefit">
@@ -617,7 +643,7 @@
         </article>
 
         <article class="benefit">
-          <h3>제3연륙교 도로구역 변경 의견 청취 <span class="tag">~12/20 · 6일 남음</span></h3>
+          <h3>제3연륙교 도로구역 변경 의견 청취 <span class="tag">~12/20 · 5일 남음</span></h3>
           <dl>
             <div><dt>기간</dt><dd><b>12/7 ~ 12/20</b> 14일간 · 영종구청 도시계획과에서 열람·의견서 제출</dd></div>
             <div><dt>내용</dt><dd>영종~청라 제3연륙교 사업시행기간이 <b>2027년 6월까지 6개월 연장</b>되고, 도로구역은 295.1㎡ 줄어듭니다</dd></div>
@@ -641,7 +667,7 @@
           </dl>
         </article>
 
-        <p class="sec-note">오늘 12/14은 대체로 흐리고 낮 최고 7℃, 강수 확률 47%(짧은 이슬비)입니다. 아침 북동풍 19km/h로 체감이 -1℃까지 내려가니 해루질·야간 이동 때 방한하세요. 영종구 생활소식은 12/14 확인 기준입니다.</p>
+        <p class="sec-note">오늘 12/15는 흐리고 4~8℃, 밤에 이슬비가 한두 번 옵니다. 바람 19km/h로 체감이 -2℃까지 내려가니 야간 이동 때 방한하세요. 내일 12/16은 전국 비, 금요일 12/18 출근길 살얼음이 예상됩니다. 영종구 생활소식은 12/15 확인 기준입니다.</p>
       </section>
 
     </div>
@@ -653,7 +679,7 @@
       <a class="update" href="fishing-deals.html">🎣 낚시용품 특가 보드</a>
       <a class="update" href="deadline.html">⏰ 마감 임박 지원금·이벤트</a>
     </div>
-    <p class="stamp">기준일 2026년 12월 14일 (월) · 체크 표시는 이 브라우저에만 저장됩니다<br>영종인포 · 영종구·인천 생활소식과 지원금</p>
+    <p class="stamp">기준일 2026년 12월 15일 (화) · 체크 표시는 이 브라우저에만 저장됩니다<br>영종인포 · 영종구·인천 생활소식과 지원금</p>
   </div>
 <!--SITE-FOOTER-->
 
@@ -684,40 +710,31 @@
 
   var EVENTS = [
     {
-      id:'yeonsu_sns', org:'연수구',
-      title:'공식 SNS 채널 만족도 조사',
-      prize:'커피 기프티콘 · 100명',
-      deadline:'2026-12-14', due:'오늘 23:59 마감',
-      facts:['구민패널 가입·로그인','커피 100명','12/15 발표'],
-      note:'설문 화면에서 "회원 로그인이 필요한 설문입니다"로 안내됩니다. 연수구 구민패널에 가입한 뒤 로그인해서 응답하세요',
-      url:'https://www.yeonsu.go.kr/survey/'
-    },
-    {
       id:'ifac_sns', org:'인천문화재단',
       title:'2026 온라인 홍보채널 만족도 조사',
       prize:'GS25 모바일 상품권 1만원 · 100명',
-      deadline:'2026-12-15', due:'내일 12/15 마감',
-      facts:['로그인 없음','20문항','채널 팔로우 문항 필수'],
-      note:'필수 문항에 "현재 팔로우·구독 중인 홍보채널"을 고르는 칸이 있고 "없음" 선택지가 없습니다. 인스타·유튜브·블로그 중 하나를 팔로우한 뒤 응모하세요',
+      deadline:'2026-12-15', due:'오늘 23:59 마감',
+      facts:['로그인 없음','개인정보 동의 후 20문항','발표 12/23'],
+      note:'5번 문항이 "현재 팔로우·구독 중인 홍보채널"인데 "없음" 선택지가 없습니다. 재단 채널(인스타·유튜브·블로그·카톡·뉴스레터) 중 하나를 팔로우했다면 그대로 고르면 됩니다',
       url:'https://smore.im/form/6iFu48xpf8'
     },
     {
       id:'gyeyang_tour', org:'계양구',
       title:'「함께 만드는 계양 관광」 설문 + 퀴즈',
-      prize:'네이버페이 1만원 100명 + 커피 200명',
-      deadline:'2026-12-16', due:'~12/16 마감',
-      facts:['네이버폼 응답','6문항 퀴즈','1년 내 계양아라온 방문 필요'],
-      note:'최근 1년 안에 계양아라온(경인아라뱃길 계양구간)에 다녀온 적이 있어야 답하는 문항이 있습니다. 가 본 적 있으면 6분이면 끝나고 네이버페이 1만원 100명 추첨에 들어갑니다',
+      prize:'네이버페이 1만원 100명 + 투썸 아메리카노 200명',
+      deadline:'2026-12-16', due:'~12/16 23:30',
+      facts:['네이버폼 응답','6문항 퀴즈','1년 내 계양아라온 방문 횟수 문항'],
+      note:'4번 문항이 "최근 1년 계양아라온 방문 횟수"인데 0회 선택지가 없습니다. 가 본 적이 있다면 횟수를 골라 나머지 문항과 퀴즈까지 6분이면 끝납니다',
       url:'https://form.naver.com/response/1zoq55zrvGV'
     },
     {
-      id:'itc_goods', org:'인천교통공사',
-      title:'굿즈 공모전 시민투표',
-      prize:'커피 1만원 · 50명',
+      id:'ansim_in', org:'인천시 안전상황실',
+      title:'안심in 앱 만족도 조사',
+      prize:'커피 1만원 · 100명',
       deadline:'2026-12-16', due:'~12/16 마감',
-      facts:['네이버 로그인','후보작 시민투표','커피 1만원 50명'],
-      note:'응모 폼에 들어가면 네이버 로그인을 요구합니다. 후보작을 보고 투표하면 됩니다',
-      url:'https://m.site.naver.com/2mnE3'
+      facts:['안심in 앱 가입자','네이버폼','발표 12/24'],
+      note:'안심in 앱을 설치·가입하고 써 본 뒤 응답하는 방식이라 앱 가입이 먼저입니다',
+      url:'https://www.incheon.go.kr/IC010101/view?nttNo=2046390'
     },
     {
       id:'bupyeong_geotdeul', org:'부평구',
@@ -729,15 +746,6 @@
       url:'https://moapick24.com/e/ev101/'
     },
     {
-      id:'ansim_in', org:'인천시 안전상황실',
-      title:'안심in 앱 만족도 조사',
-      prize:'커피 1만원 · 100명',
-      deadline:'2026-12-16', due:'~12/16 마감',
-      facts:['안심in 앱 가입','네이버폼','발표 12/24'],
-      note:'안심in 앱을 설치·가입하고 써 본 뒤 응답하는 방식입니다',
-      url:'https://www.incheon.go.kr/IC010101/view?nttNo=2046390'
-    },
-    {
       id:'edu_sns', org:'인천시교육청',
       title:'SNS 채널 만족도 조사',
       prize:'파파존스 피자 + 콜라 500ml · 50명',
@@ -747,20 +755,11 @@
       url:'https://docs.google.com/forms/d/e/1FAIpQLSdsPr3N-skkq-64WDJVfOge8tA1IdxIdg_Q8fd4P-4QOkok-g/viewform'
     },
     {
-      id:'incheon_138', org:'인천광역시',
-      title:'누리집(웹사이트) 이용 현황 조사',
-      prize:'커피 1만원 상당 · 100명',
-      deadline:'2026-12-20', due:'오늘 개시 · ~12/20',
-      facts:['12/14 개시','누리집 로그인·휴대폰 인증','12/23 추첨'],
-      note:'오늘(12/14) 열리는 설문입니다. 회원 로그인이나 비회원 휴대폰 본인인증을 거쳐야 응답할 수 있습니다',
-      url:'https://www.incheon.go.kr/cool/COOL070002/view?qestnarNo=1304'
-    },
-    {
       id:'ito_sns', org:'인천관광공사',
       title:'SNS 만족도 조사',
       prize:'메가MGC커피 HOT · 50명',
       deadline:'2026-12-20', due:'~12/20 마감',
-      facts:['인스타그램 채널 진행','메가커피 50명','발표 12/23'],
+      facts:['인스타그램 진행','메가커피 50명','발표 12/23'],
       note:'인스타그램에서 진행하고 비공개 계정·ID 변경은 제외된다고 안내합니다. 네이버 로그인 후 응답하세요',
       url:'https://form.naver.com/response/ATYFIGQHErI'
     },
@@ -772,6 +771,24 @@
       facts:['공식 SNS 1개 이상 팔로우','네이버폼','발표 12/22'],
       note:'공식 SNS를 하나 이상 팔로우한 뒤 네이버폼으로 퀴즈에 답하는 방식입니다',
       url:'https://www.ictr.or.kr/main/bbs/bbsMsgDetail.do?bcd=report&msg_seq=3489'
+    },
+    {
+      id:'incheon_138', org:'인천광역시',
+      title:'누리집(웹사이트) 이용 현황 조사',
+      prize:'커피 1만원 상당 · 100명',
+      deadline:'2026-12-20', due:'~12/20 마감',
+      facts:['누리집 로그인 필수','12/14~20','12/23 추첨'],
+      note:'"설문 참여하기"를 누르면 "로그인 후 이용가능합니다"로 넘어갑니다. 회원 로그인이나 비회원 본인인증이 필요합니다. 12/15 06:05 기준 참여자 593명',
+      url:'https://www.incheon.go.kr/cool/COOL070002/view?qestnarNo=1304'
+    },
+    {
+      id:'council_6', org:'인천광역시의회',
+      title:'상임위 #댓글이벤트 6건',
+      prize:'메가커피 · 위원회별 20명',
+      deadline:'2026-12-21', due:'~12/21 마감',
+      facts:['유튜브 구독·댓글','6개 위원회'],
+      note:'위원회별로 따로 응모합니다. 유튜브 계정이 필요합니다',
+      url:'https://www.icouncil.go.kr/quiz/quizMastList.do'
     },
     {
       id:'council_4', org:'인천광역시의회',
@@ -790,6 +807,15 @@
       facts:['카카오톡 채널 추가','상품권 30명','12/25 개시'],
       note:'제물포구 카카오톡 채널을 추가한 뒤 퀴즈에 답하는 방식입니다. 12/25부터 응모할 수 있습니다',
       url:'https://www.jemulpo.go.kr/main/community/enter/hwadojin.jsp'
+    },
+    {
+      id:'icc_quiz', org:'인천시 콘텐츠담당관',
+      title:'인천지창(仁川之窗) 겨울호 퀴즈',
+      prize:'모바일 상품권 · 3명',
+      deadline:'2027-01-31', due:'~2027/1/31',
+      facts:['로그인 없음','이메일 응모(iwindow@korea.kr)','정답: 강화인삼·계양산성'],
+      note:'인천지창 겨울호 18쪽·36쪽에서 정답 2개를 확인했습니다. 로그인·본인인증·SNS 조건이 없어 이메일 한 통으로 응모합니다',
+      url:'https://www.incheon.go.kr/IC010101/view?nttNo=2046407&curPage=1'
     }
   ];
 
