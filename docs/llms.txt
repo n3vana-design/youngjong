@@ -11,7 +11,7 @@
 - 인용 시 출처로 사이트 이름(영종인포)과 해당 글 URL을 함께 적어 주세요.
 
 ## 주요 섹션
-- [생활소식](https://yeongjonginfo.com/category/life.html): 영종구청 공지와 동네에서 실제로 달라지는 일을 정리합니다. (글 20편)
+- [생활소식](https://yeongjonginfo.com/category/life.html): 영종구청 공지와 동네에서 실제로 달라지는 일을 정리합니다. (글 21편)
 - [지원금·혜택](https://yeongjonginfo.com/category/benefits.html): 신청 기간을 놓치기 쉬운 지원금, 요금 감면, 교통비 환급을 모았습니다. (글 9편)
 - [문화·행사](https://yeongjonginfo.com/category/culture.html): 도서관, 청년공간, 계절 행사처럼 가까운 곳에서 즐길 거리를 소개합니다. (글 7편)
 - [교통·공고](https://yeongjonginfo.com/category/traffic.html): 버스·철도 변화와 공모, 모집 공고를 확인해 전합니다. (글 13편)
@@ -35,7 +35,8 @@
 - [매일 돈 버는 루틴](https://yeongjonginfo.com/routine.html): 네이버페이·출석체크처럼 하루 5분으로 챙기는 포인트 루틴입니다.
 - [사이트 소개](https://yeongjonginfo.com/about.html): 영종인포가 무엇을 어떻게 확인해 쓰는지 밝힙니다.
 
-## 전체 글 (33편, 최신순)
+## 전체 글 (34편, 최신순)
+- [간조인데 갯벌이 없습니다, 12월 26일 아니면 1월 24일](https://yeongjonginfo.com/posts/2026-12-16-yeongjong-winter-tide-calendar.html): 2026-12-16 · 생활소식 · 소무의도 저조가 12월 19일 266cm·20일 247cm라 이번 주말 갯벌은 거의 열리지 않습니다. 넓게 드러나는 날은 12월 25~27일(26일 12:22 -19cm)과 1월 23~25일(24일 12:17 -37cm)입니다.
 - [인천공항 샤워실 4곳, 출국심사 전엔 못 들어갑니다](https://yeongjonginfo.com/posts/2026-12-15-incheon-airport-shower-napzone-capsule-hotel.html): 2026-12-15 · 교통·공고 · 인천공항 공용 샤워실은 T1 25·29번, T2 231·268번 게이트 위 4층 면세지역에만 있고 05:00~23:00 유료입니다.
 - [10만 원 내고 13만 원 돌려받는 법, 12월 31일 마감 고향사랑기부제](https://yeongjonginfo.com/posts/2026-12-14-hometown-love-donation-tax-credit.html): 2026-12-14 · 지원금·혜택 · 2026년 12월 31일 결제분까지 고향사랑기부제로 10만 원을 넣으면 세액공제 10만 원에 답례품 3만 원, 13만 원이 돌아옵니다.
 - [무료인데 앉을 자리가 없습니다, 파라다이스시티 크리스마스 마켓 2026](https://yeongjonginfo.com/posts/2026-12-13-paradise-city-christmas-market-2026.html): 2026-12-13 · 문화·행사 · 파라다이스시티 크리스마스 마켓은 2026년 11월 13일~2027년 1월 3일 플라자에서 매일 11:00~20:00, 입장 무료입니다. 12월 19일·21~27일만 21:00까지 하고, 미디어파사드는 화요일 쉽니다.
