@@ -11,10 +11,10 @@
 - 인용 시 출처로 사이트 이름(영종인포)과 해당 글 URL을 함께 적어 주세요.
 
 ## 주요 섹션
-- [생활소식](https://yeongjonginfo.com/category/life.html): 영종구청 공지와 동네에서 실제로 달라지는 일을 정리합니다. (글 22편)
+- [생활소식](https://yeongjonginfo.com/category/life.html): 영종구청 공지와 동네에서 실제로 달라지는 일을 정리합니다. (글 23편)
 - [지원금·혜택](https://yeongjonginfo.com/category/benefits.html): 신청 기간을 놓치기 쉬운 지원금, 요금 감면, 교통비 환급을 모았습니다. (글 10편)
 - [문화·행사](https://yeongjonginfo.com/category/culture.html): 도서관, 청년공간, 계절 행사처럼 가까운 곳에서 즐길 거리를 소개합니다. (글 7편)
-- [교통·공고](https://yeongjonginfo.com/category/traffic.html): 버스·철도 변화와 공모, 모집 공고를 확인해 전합니다. (글 14편)
+- [교통·공고](https://yeongjonginfo.com/category/traffic.html): 버스·철도 변화와 공모, 모집 공고를 확인해 전합니다. (글 15편)
 - [로컬 식도락](https://yeongjonginfo.com/category/food.html): 광고·협찬 없이 영종도 현지인이 찾는 단골 밥상과 직접 잡아 요리한 바다 식도락을 담습니다. (글 2편)
 
 ## 대표 글 (교통·주차·생활 상시 정보)
@@ -35,7 +35,8 @@
 - [매일 돈 버는 루틴](https://yeongjonginfo.com/routine.html): 네이버페이·출석체크처럼 하루 5분으로 챙기는 포인트 루틴입니다.
 - [사이트 소개](https://yeongjonginfo.com/about.html): 영종인포가 무엇을 어떻게 확인해 쓰는지 밝힙니다.
 
-## 전체 글 (36편, 최신순)
+## 전체 글 (37편, 최신순)
+- [인천공항 면세점 정규직 310만 원, 06:30 출근이면 첫차부터 따져야 합니다](https://yeongjonginfo.com/posts/2026-12-18-freizon-incheon-airport-duty-free-guard-greeter.html): 2026-12-18 · 교통·공고 · ㈜프리죤이 인천국제공항 면세점 T1·T2 명품매장 가드&그리터 6명을 정규직으로 뽑습니다. 월급 300~310만 원, 학력무관이고 06:30~16:30·11:30~21:30 두 조로 돌아가는 상시모집 공고입니다.
 - [카드 포인트 12월 31일 소멸은 반만 맞습니다, 진짜 0원 되는 3가지](https://yeongjonginfo.com/posts/2026-12-17-year-end-expiring-miles-card-points-welfare-points.html): 2026-12-17 · 지원금·혜택 · 카드 포인트는 연말에 한꺼번에 사라지지 않습니다. 적립한 달부터 5년이 지난 달에 월 단위로 소멸하므로, 12월 31일에 확실히 0원이 되는 건 2016년에 적립한 항공사 마일리지와 회계연도가 끝나는 회사 복지포인트입니다.
 - [아시아나 마일리지 전환, 카드로 쌓은 1만 마일은 8,200마일](https://yeongjonginfo.com/posts/2026-12-17-asiana-mileage-skypass-conversion.html): 2026-12-17 · 교통·공고 · 2026년 12월 17일 통합 대한항공 출범과 함께 아시아나 마일리지는 10년 별도 운영에 들어갔습니다. 전환은 탑승 적립 1:1·제휴 적립 1:0.82이고, 바꾸지 않아도 대한항공 전 노선을 기존 아시아나 공제 기준으로 쓸 수 있습니다.
 - [간조인데 갯벌이 없습니다, 12월 26일 아니면 1월 24일](https://yeongjonginfo.com/posts/2026-12-16-yeongjong-winter-tide-calendar.html): 2026-12-16 · 생활소식 · 소무의도 저조가 12월 19일 266cm·20일 247cm라 이번 주말 갯벌은 거의 열리지 않습니다. 넓게 드러나는 날은 12월 25~27일(26일 12:22 -19cm)과 1월 23~25일(24일 12:17 -37cm)입니다.
