@@ -112,7 +112,7 @@ Gueupbaetteo is the old ferry port on the east side of Yeongjong Island, and it 
 | **Bus 203** | 64 minutes riding, plus the walk | **1,500 won** with a transport card | Leaves from the departures-level (3F) bus stops at Terminal 2 towards the Yeongjong ferry terminal, and stops at Yeongjongjin Park, 500 m from the restaurants |
 | **Airport train + bus** | 74 minutes | 1,900 + 1,500 won | Train to Yeongjong Station (18 min), then bus 203 (21 min) - only worth it if a 203 happens to be waiting |
 
-Take the taxi. On a six-hour stopover the bus eats two hours of your four for a saving of 20,000 won.
+Take the taxi. On a six-hour stopover the bus puts two hours of your four on the road, and saves 20,000 won.
 
 ### What to order, and what it costs
 
@@ -141,7 +141,7 @@ This is the part foreign visitors usually miss. In Korea, lunch with a bottle of
 
 ## 4. The ferry: gulls, the photo, and an amusement park
 
-From the Gueupbaetteo terminal, a car ferry crosses to Wolmi Island in **15 minutes**. It is the cheapest sightseeing in Incheon and almost no transit passenger knows it exists.
+From the Gueupbaetteo terminal, a car ferry crosses to Wolmi Island in **15 minutes**. It is the cheapest boat ride in Incheon and almost no transit passenger knows it exists.
 
 ### The boat, verified
 
