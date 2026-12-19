@@ -1793,8 +1793,12 @@ def thumb_html(post: dict, root: str, lang: str = "ko", extra: str = "", cat: di
     """카드 썸네일. 대표 사진이 없으면 카테고리 색 타이포 카드로 대신한다."""
     image = str(post.get("image", "")).strip()
     if image:
+        # 16:9 도표형 인포그래픽("-diagram.png")은 1:1·4:3 카드에서 글자가 잘리지 않도록
+        # 전체를 담아 보여 준다(contain). 사진은 지금처럼 카드를 꽉 채워 자른다(cover).
+        diagram = "-diagram" in image.rsplit("/", 1)[-1]
+        thumb_cls = "thumb is-diagram" if diagram else "thumb"
         return (
-            f'<div class="thumb"><img src="{esc(root + image.lstrip("/"))}" alt="" '
+            f'<div class="{thumb_cls}"><img src="{esc(root + image.lstrip("/"))}" alt="" '
             f'width="640" height="640" loading="lazy" decoding="async">{extra}</div>'
         )
     cat = cat or CAT_BY_NAME[post["categories"][0]]

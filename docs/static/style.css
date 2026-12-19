@@ -635,6 +635,12 @@ button {
   transition: transform 0.45s ease;
 }
 
+/* 도표형 인포그래픽 썸네일(16:9) — 카드에서 글자가 잘리지 않게 전체를 담아 보여 준다 */
+.thumb.is-diagram img {
+  object-fit: contain;
+  background: #f4f8fb;
+}
+
 .hcard:hover .thumb img {
   transform: scale(1.035);
 }
