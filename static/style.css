@@ -2040,6 +2040,180 @@ button {
 }
 
 /* ==========================================================================
+   제휴 상품 박스 (tsurinews.jp 스타일)
+   · 사용법·복사용 HTML: AFFILIATE-SNIPPET.md
+   · 애드센스 승인 전에는 실제 발행 글 본문에 넣지 않는다.
+   ========================================================================== */
+.affiliate-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 22px;
+  margin: 28px 0;
+  padding: 20px 22px;
+  border: 1px solid #d9e2ec;
+  border-radius: 12px;
+  background: #f8fafc;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+  font-family: var(--sans);
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+}
+
+.affiliate-box + .affiliate-box {
+  margin-top: 14px;
+}
+
+.affiliate-box .affiliate-box__thumb {
+  flex: 0 0 152px;
+  width: 152px;
+  height: 152px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #ffffff;
+  overflow: hidden;
+  text-decoration: none;
+}
+
+.affiliate-box .affiliate-box__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 0;
+}
+
+.affiliate-box__body {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.affiliate-box .affiliate-box__maker {
+  margin: 0 0 4px;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #64748b;
+}
+
+.affiliate-box .affiliate-box__name {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: #0f172a;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.affiliate-box .affiliate-box__name:hover {
+  color: var(--green-deep);
+}
+
+.affiliate-box .affiliate-box__sub {
+  margin: 5px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #64748b;
+}
+
+.affiliate-box__btns {
+  display: grid;
+  grid-template-columns: minmax(0, 232px);
+  gap: 8px;
+  width: 100%;
+  max-width: 232px;
+  margin-top: 14px;
+}
+
+/* 버튼을 2×2 로 놓고 싶을 때: <div class="affiliate-box__btns affiliate-box__btns--grid"> */
+.affiliate-box__btns--grid {
+  grid-template-columns: repeat(2, minmax(0, 232px));
+  max-width: 472px;
+}
+
+.affiliate-box .aff-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 9px 16px;
+  border-radius: 4px;
+  background: var(--aff-bg, #e06c4f);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+.affiliate-box .aff-btn:hover {
+  background: var(--aff-bg-hover, #c95a3e);
+  color: #ffffff;
+}
+
+.affiliate-box .aff-btn--coupang {
+  --aff-bg: #e06c4f;
+  --aff-bg-hover: #c95a3e;
+}
+
+.affiliate-box .aff-btn--ali {
+  --aff-bg: #d64560;
+  --aff-bg-hover: #bd3450;
+}
+
+.affiliate-box .aff-btn--partner {
+  --aff-bg: #3b82f6;
+  --aff-bg-hover: #2f6fd8;
+}
+
+.affiliate-box .aff-btn--review {
+  --aff-bg: #65a30d;
+  --aff-bg-hover: #558b0b;
+}
+
+.affiliate-box .affiliate-box__note {
+  margin: 12px 0 0;
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: #64748b;
+}
+
+@media (max-width: 640px) {
+  .affiliate-box {
+    flex-direction: column;
+    gap: 14px;
+    padding: 16px;
+  }
+
+  .affiliate-box .affiliate-box__thumb {
+    flex: 0 0 auto;
+    width: 128px;
+    height: 128px;
+    padding: 6px;
+  }
+
+  .affiliate-box__body {
+    width: 100%;
+  }
+
+  .affiliate-box__btns,
+  .affiliate-box__btns--grid {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: none;
+  }
+}
+
+/* ==========================================================================
    소개·문의·개인정보
    ========================================================================== */
 .page-wrap {
