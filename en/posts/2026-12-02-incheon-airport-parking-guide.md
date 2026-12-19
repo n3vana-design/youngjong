@@ -1,8 +1,9 @@
 ---
-title: "Incheon Airport Parking: Rates, Reserved Parking and the Free Shuttles at Terminals 1 and 2"
+title: "Incheon Airport Parking Fees: 9,000 Won a Day, Not 24,000"
 date: 2026-12-02
 updated: 2026-12-02
-summary: "Short-term parking costs up to 24,000 won a day; long-term and reserved parking cost 9,000. The reserved car park changed its rules on 1 December 2026 — a minimum three-day stay and a booking two days ahead — so for a short trip the long-term car park is now cheaper. Rates, discounts, shuttle routes and the numbers to call."
+seo_title: "Incheon Airport Parking Fees: 9,000 Won a Day, Not 24,000"
+summary: "Incheon Airport parking: short-term up to 24,000 won a day, long-term and reserved 9,000. Free shuttle routes, the December 2026 rule change and discounts."
 categories: [traffic, life]
 tags: [airport parking, reserved parking, long-term parking, airport shuttle, discounts]
 keyfacts:
@@ -119,6 +120,8 @@ All airport shuttles are free. Buses 01 and 02 connect the terminals with their 
 
 If you use a wheelchair, call the shuttle operator on 032-741-3217 in advance to ask for the free lift vehicle. Availability depends on vehicles and staff on the day, so book ahead.
 
+If you are leaving the car at the airport and travelling on to another city, see [Incheon Airport to Busan: 18 daily buses or KTX via Seoul Station](2026-12-05-incheon-airport-to-busan-transport-klook.html) and [Incheon Airport to Gangneung and Sokcho: bus times, KTX and the 15:10 trap](2026-12-05-incheon-airport-to-gangneung-sokcho-ktx-bus.html). If you would rather not drive to the airport at all, [Incheon Airport T2 to Seoul by AREX: timetables and fares](2026-12-05-incheon-airport-t2-arex-timetable-guide.html) covers the train from both terminals.
+
 ## 5. Paying, and who to call
 
 You can pay at the unmanned pre-payment machines inside the car park, in the Incheon Airport guide app, or at a manned or unmanned booth. The reserved car park has no manned booth, so payment there is by the exit machine or the app only.
@@ -136,6 +139,14 @@ You can pay at the unmanned pre-payment machines inside the car park, in the Inc
 | Terminal 2 short-term and long-term car parks | 032-741-0277 and 032-741-0258 |
 | Reserved parking team | 032-743-3460 and 032-743-3461 |
 | Shuttle bus operations | 032-741-3217 |
+
+## Related reading
+
+- [Incheon Airport T2 to Seoul by AREX: timetable and fares](2026-12-05-incheon-airport-t2-arex-timetable-guide.html) — if you leave the car at home
+- [Incheon Airport to Busan: 18 daily buses or KTX via Seoul Station](2026-12-05-incheon-airport-to-busan-transport-klook.html) — onward travel to the south
+- [Incheon Airport to Gangneung and Sokcho: bus times, KTX and the 15:10 trap](2026-12-05-incheon-airport-to-gangneung-sokcho-ktx-bus.html) — onward travel to the east coast
+- [Sleeping at Incheon Airport: Darakhyu capsule hotel rates, the T1 closure and where the free showers actually are](2026-12-13-incheon-airport-capsule-hotel-free-shower.html) — for a dawn departure
+- [Deadlines and event dates in Yeongjong and Incheon](../deadline.html) — application and event closing dates on the island
 
 ## Sources
 
