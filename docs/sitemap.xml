@@ -6,7 +6,7 @@
     <xhtml:link rel="alternate" hreflang="ko" href="https://yeongjonginfo.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://yeongjonginfo.com/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://yeongjonginfo.com/"/>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
@@ -18,6 +18,12 @@
     <lastmod>2026-12-17</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://yeongjonginfo.com/posts/2026-12-19-car-tax-annual-prepayment-january-2027.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://yeongjonginfo.com/posts/2026-12-18-year-end-tax-simplified-missing-documents.html</loc>
@@ -396,7 +402,7 @@
     <xhtml:link rel="alternate" hreflang="ko" href="https://yeongjonginfo.com/category/life.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://yeongjonginfo.com/en/category/life.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://yeongjonginfo.com/category/life.html"/>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -411,7 +417,7 @@
   </url>
   <url>
     <loc>https://yeongjonginfo.com/category/benefits.html</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -455,31 +461,31 @@
     <loc>https://yeongjonginfo.com/deadline.html</loc>
     <xhtml:link rel="alternate" hreflang="ko" href="https://yeongjonginfo.com/deadline.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://yeongjonginfo.com/deadline.html"/>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://yeongjonginfo.com/routine.html</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://yeongjonginfo.com/parking-calculator.html</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://yeongjonginfo.com/duty-free-calculator.html</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://yeongjonginfo.com/tide-calculator.html</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
