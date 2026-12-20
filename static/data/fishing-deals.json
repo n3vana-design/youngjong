@@ -1,9 +1,9 @@
 {
-  "checked_at": "2026-12-17 08:40",
-  "checked_date": "2026-12-17",
+  "checked_at": "2026-12-21 07:48",
+  "checked_date": "2026-12-21",
   "source": "coupang",
   "disclosure": "이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-  "extra_checked_at": "2026-12-17 08:40",
+  "extra_checked_at": "2026-12-21 07:48",
   "malls": [
     {
       "name": "머털낚시",
@@ -100,81 +100,102 @@
     }
   ],
   "ali_codes": {
-    "title": "알리익스프레스 메리 윈터 세일",
-    "period": "2026-12-15 ~ 12-18 (한국시간)",
+    "title": "알리익스프레스 12월 브랜드 특가전",
+    "period": "2026-12-21 ~ 12-23 (한국시간)",
     "link": "https://ko.aliexpress.com/",
     "codes": [
       {
-        "code": "OQNDS99",
-        "min": "40,000원 이상",
-        "off": "4,100원 할인"
-      },
-      {
-        "code": "NEKQE38",
-        "min": "50,000원 이상",
-        "off": "5,300원 할인"
-      },
-      {
-        "code": "APETW21",
-        "min": "80,000원 이상",
-        "off": "8,500원 할인"
-      },
-      {
-        "code": "WOZJN82",
-        "min": "140,000원 이상",
-        "off": "15,000원 할인"
-      },
-      {
-        "code": "HGKI04",
+        "code": "KIPP04",
         "min": "$34 이상",
         "off": "$4 할인"
       },
       {
-        "code": "JHFD10",
-        "min": "$84 이상",
-        "off": "$10 할인"
+        "code": "KIPP07",
+        "min": "$68 이상",
+        "off": "$7 할인"
       },
       {
-        "code": "OPTW16",
-        "min": "$149 이상",
-        "off": "$16 할인"
+        "code": "KIPP13",
+        "min": "$123 이상",
+        "off": "$13 할인"
       },
       {
-        "code": "UYTF41",
-        "min": "$374 이상",
-        "off": "$41 할인"
+        "code": "KIPP27",
+        "min": "$255 이상",
+        "off": "$27 할인"
       },
       {
-        "code": "PTFM05",
-        "min": "브랜드+ $40 이상",
-        "off": "$5 할인"
+        "code": "GONA04",
+        "min": "$34 이상",
+        "off": "$4 할인"
       },
       {
-        "code": "PTFN06",
-        "min": "브랜드+ $100 이상",
-        "off": "$12 할인"
+        "code": "GONA07",
+        "min": "$68 이상",
+        "off": "$7 할인"
       },
       {
-        "code": "PKDT05",
-        "min": "브랜드+ $175 이상",
-        "off": "$21 할인"
+        "code": "GONA13",
+        "min": "$123 이상",
+        "off": "$13 할인"
+      },
+      {
+        "code": "GONA27",
+        "min": "$255 이상",
+        "off": "$27 할인"
+      },
+      {
+        "code": "APETW21",
+        "min": "$66 이상",
+        "off": "$7 할인"
+      },
+      {
+        "code": "QLEUU33",
+        "min": "$83 이상",
+        "off": "$9 할인"
+      },
+      {
+        "code": "WOZJN82",
+        "min": "$104 이상",
+        "off": "$11 할인"
+      },
+      {
+        "code": "PWNT06",
+        "min": "50,000원 이상",
+        "off": "6,000원 할인"
+      },
+      {
+        "code": "HGCB11",
+        "min": "100,000원 이상",
+        "off": "11,000원 할인"
+      },
+      {
+        "code": "SJQM19",
+        "min": "180,000원 이상",
+        "off": "19,000원 할인"
+      },
+      {
+        "code": "DYRK40",
+        "min": "370,000원 이상",
+        "off": "40,000원 할인"
       }
     ],
     "tips": [
-      "메리 윈터 세일은 12월 18일 23:59(한국시간)에 끝납니다. 할인코드도 같은 시각에 종료됩니다.",
-      "원화로 결제하면 4만원 이상 4,100원(OQNDS99), 5만원 이상 5,300원(NEKQE38), 8만원 이상 8,500원(APETW21), 14만원 이상 15,000원(WOZJN82)입니다.",
-      "달러로 결제하면 같은 코드가 달러 기준으로 바뀝니다. OQNDS99 $29 이상 $3, NEKQE38 $38 이상 $4, APETW21 $66 이상 $7, WOZJN82 $104 이상 $11.",
-      "구간을 더 촘촘히 쓰려면 HGKI04($34 이상 $4), JHFD10($84 이상 $10), OPTW16($149 이상 $16), UYTF41($374 이상 $41)도 있습니다.",
-      "같은 조건의 대체 코드가 있습니다. $29 이상 $3은 GONB03·KLBP03, $38 이상 $4는 GONB04·KLBP04, $66 이상 $7은 GONB07·KLBP07, $104 이상 $11은 GONB11·KLBP11. 하나가 소진되면 다른 코드를 넣어 보세요.",
-      "브랜드+ 상품은 전용 코드를 씁니다. $40 이상 $5(PTFM05), $100 이상 $12(PTFN06), $175 이상 $21(PKDT05).",
-      "최소 구매 금액은 배송비를 뺀 상품 금액 기준이고, [세일] 태그 상품에만 코드가 적용됩니다. 일부 브랜드·Choice 상품은 제외됩니다.",
+      "브랜드 특가전은 12월 23일 23:59(한국시간)에 끝납니다. 할인코드도 같은 시각에 종료됩니다. 알리's Pick(남성 패션 추천)은 12월 28일까지 별도로 진행됩니다.",
+      "공식 페이지 코드는 KIPP04($34 이상 $4), KIPP07($68 이상 $7), KIPP13($123 이상 $13), KIPP27($255 이상 $27)입니다.",
+      "같은 조건의 대체 코드가 있습니다. $34 이상 $4는 GONA04, $68 이상 $7은 GONA07, $123 이상 $13은 GONA13, $255 이상 $27은 GONA27. 하나가 소진되면 다른 코드를 넣어 보세요.",
+      "구간을 더 촘촘히 쓰려면 APETW21($66 이상 $7), QLEUU33($83 이상 $9), WOZJN82($104 이상 $11)도 있습니다.",
+      "원화로 결제하면 PWNT06(5만 원 이상 6,000원), HGCB11(10만 원 이상 11,000원), SJQM19(18만 원 이상 19,000원), DYRK40(37만 원 이상 40,000원)입니다.",
+      "같은 코드를 달러로 결제하면 조건이 바뀝니다. PWNT06 $34 이상 $4, HGCB11 $68 이상 $7, SJQM19 $123 이상 $13, DYRK40 $255 이상 $27.",
+      "최소 구매 금액은 배송비를 뺀 행사 대상 상품 금액 기준이고, 브랜드 특가전 대상 상품에만 코드가 적용됩니다. 일부 브랜드·Choice 상품은 제외됩니다.",
       "코드는 계정당 1회, 주문 1건에 1개만 됩니다. 금액대에 맞는 코드 하나를 고르세요.",
-      "롯데 Visa 카드로 해외직구 상품을 달러 결제로 $100 이상 내면 $30 즉시 할인됩니다(12월 31일까지, 선착순). 토스페이는 브랜드+ 대상 상품 6만원 이상 4,500원, 16만원 이상 13,000원 할인입니다(12월 31일까지, 선착순).",
+      "네이버페이 머니카드로 해외직구 상품을 달러 결제로 $100 이상 내면 $15 즉시 할인(12월 21일~31일, 선착순), 롯데 Visa로 $100 이상 내면 $30 즉시 할인입니다(12월 31일까지, 선착순).",
+      "토스페이는 브랜드+ 대상 상품 6만 원 이상 4,500원, 16만 원 이상 13,000원 할인입니다(12월 31일까지, 선착순).",
       "합산 과세 기준은 미화 150달러입니다. 넘으면 관부가세가 붙을 수 있으니 필요한 것만 나눠 담는 편이 낫습니다."
     ]
   },
   "jp_direct": {
-    "rate_note": "100엔 = 836.34원 (2026-12-16 매매기준율 기준)",
+    "rate_note": "100엔 = 835.72원 (2026-12-18 수출입은행 매매기준율 기준)",
     "stores": [
       {
         "name": "디지타카 Digitaka",
@@ -211,7 +232,7 @@
       }
     ],
     "tips": [
-      "목록통관은 미화 150달러 이하일 때 관부가세를 내지 않습니다. 100엔 836.34원이면 150달러(약 200,400원, 1달러 1,335.7원 기준)는 약 23,950엔입니다.",
+      "목록통관은 미화 150달러 이하일 때 관부가세를 내지 않습니다. 100엔 835.72원이면 150달러(약 202,485원, 1달러 1,349.90원 기준)는 약 24,230엔입니다.",
       "같은 날 여러 건이 들어오면 세관이 합산해 볼 수 있습니다. 릴과 로드처럼 값이 큰 장비는 한 건씩 나눠 주문하는 편이 안전합니다.",
       "원투대·긴 로드는 길이 때문에 EMS를 못 쓰고 FedEx로 가며, 별도 초과 요금이 붙습니다. 로드만 따로 계산해 보세요.",
       "일본 정가는 소비세가 붙은 가격이라, 면세점 기준으로 계산하면 10%가량 차이가 납니다."
@@ -254,15 +275,15 @@
       "id": "haepyday-hotpack",
       "name": "해피데이 포켓형 핫팩 100g, 30개",
       "category": "winter",
-      "price": 11220,
+      "price": 10110,
       "origin_price": 21000,
-      "discount": 46,
+      "discount": 51,
       "rating": 5.0,
-      "reviews": 88512,
-      "note": "새벽·밤 조과보다 손이 먼저 얼 때. 100g 30개면 한 시즌 넉넉합니다.",
+      "reviews": 89047,
+      "note": "새벽·밤 조과보다 손이 먼저 얼 때. 100g 30개면 한 시즌 넉넉합니다. 표시가는 쿠폰 1,000원을 적용한 가격입니다.",
       "link": "https://link.coupang.com/a/jknCRYwzu0",
       "url": "https://www.coupang.com/vp/products/9032104227?itemId=12905862799&vendorItemId=3055099843",
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     {
       "id": "tubizen-glove",
@@ -272,151 +293,151 @@
       "origin_price": 25900,
       "discount": 46,
       "rating": 4.5,
-      "reviews": 757,
+      "reviews": 768,
       "note": "3컷이라 채비 묶고 바늘질하기 편합니다. 손등은 막고 손끝은 트인 타입.",
       "link": "https://link.coupang.com/a/jknA4VXwIe",
       "url": "https://www.coupang.com/vp/products/9537790632?itemId=28448556856&vendorItemId=95399221419",
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     {
       "id": "geumyang-powertarget2",
       "name": "금양 파워타겟2 낚싯대 25, 형광",
       "category": "rod",
-      "price": 44000,
+      "price": 43000,
       "origin_price": 58000,
-      "discount": 24,
+      "discount": 25,
       "rating": 4.5,
-      "reviews": 641,
+      "reviews": 645,
       "note": "서해 갯바위·방파제 원투용 25칸. 첫 대를 고르는 분께 무난합니다.",
       "link": "https://link.coupang.com/a/jknkWl3sGa",
       "url": "https://www.coupang.com/vp/products/4759346509?itemId=6170131044&vendorItemId=70044991639",
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     {
-      "id": "shimano-sedona-c3000",
-      "name": "시마노 시에나 스피닝릴, C3000, 혼합색상",
+      "id": "shimano-fx-c3000fc",
+      "name": "시마노 (19)FX 스피닝릴, C3000FC(19)",
       "category": "rod",
-      "price": 41990,
-      "origin_price": 45000,
-      "discount": 6,
+      "price": 27800,
+      "origin_price": 28800,
+      "discount": 3,
       "rating": 4.5,
-      "reviews": 831,
-      "note": "원투·루어 겸용 3000번. 브랜드 릴 가운데 가격이 낮은 편입니다.",
-      "link": "https://link.coupang.com/a/jknga5WvFA",
-      "url": "https://www.coupang.com/vp/products/4583751137?itemId=15793678835&vendorItemId=83700849041",
-      "checked": "2026-12-10"
+      "reviews": 765,
+      "note": "원투·루어 겸용 C3000번. 시마노 입문 릴 가운데 가장 많이 찾는 모델입니다. 표시가는 쿠폰 1,000원을 적용한 가격이고, 배송비는 3,500원(같은 판매자 10만 원 이상 무료)입니다.",
+      "link": "https://link.coupang.com/a/jEe5GQNtHo",
+      "url": "https://www.coupang.com/vp/products/6928342883?itemId=25418193522&vendorItemId=92141483118",
+      "checked": "2026-12-21"
     },
     {
       "id": "chunchun-metaljig",
       "name": "청춘어락 용왕님 어복 메탈 지그 루어 5종 + 보관케이스, 30g",
       "category": "lure",
-      "price": 8900,
+      "price": 7900,
       "origin_price": 11900,
-      "discount": 25,
+      "discount": 33,
       "rating": 4.5,
-      "reviews": 364,
-      "note": "삼치·방어·광어 노릴 때 색만 바꿔 쓰는 30g 5종. 케이스가 같이 옵니다.",
+      "reviews": 375,
+      "note": "삼치·방어·광어 노릴 때 색만 바꿔 쓰는 30g 5종. 케이스가 같이 옵니다. 표시가는 쿠폰 1,000원을 적용한 가격입니다.",
       "link": "https://link.coupang.com/a/jknT5RiWnk",
       "url": "https://www.coupang.com/vp/products/9443278926?itemId=28088013362&vendorItemId=95044367707",
-      "checked": "2026-12-10"
+      "checked": "2026-12-21"
     },
     {
       "id": "hikimi-metaljig-12",
       "name": "히키미 메탈지그 20·30g 12pcs 세트 6색상 보관케이스 포함",
       "category": "lure",
-      "price": 24900,
+      "price": 23900,
       "origin_price": 40000,
-      "discount": 37,
+      "discount": 40,
       "rating": 4.5,
-      "reviews": 179,
-      "note": "20·30g 12개에 케이스까지. 루어를 자주 잃어버리는 분께 부담이 적습니다.",
+      "reviews": 184,
+      "note": "20·30g 12개에 케이스까지. 루어를 자주 잃어버리는 분께 부담이 적습니다. 표시가는 쿠폰 1,000원을 적용한 가격입니다.",
       "link": "https://link.coupang.com/a/jknXmg7MNU",
       "url": "https://www.coupang.com/vp/products/8640590419?itemId=25074981506&vendorItemId=92078980594",
-      "checked": "2026-12-10"
+      "checked": "2026-12-21"
     },
     {
       "id": "boseng-spike-boots",
       "name": "보생 스파이크 낚시장화, 노랑, 265",
       "category": "haerugil",
-      "price": 31560,
-      "origin_price": 0,
-      "discount": 0,
+      "price": 30880,
+      "origin_price": 31880,
+      "discount": 3,
       "rating": 4.5,
-      "reviews": 862,
-      "note": "갯벌·미끄러운 방파제에서 발이 잡힙니다. 사이즈는 평소 신발보다 크게 나옵니다.",
+      "reviews": 868,
+      "note": "갯벌·미끄러운 방파제에서 발이 잡힙니다. 사이즈는 평소 신발보다 크게 나옵니다. 표시가는 쿠폰 1,000원을 적용한 가격입니다.",
       "link": "https://link.coupang.com/a/jknqJMTd5o",
       "url": "https://www.coupang.com/vp/products/7102528857?itemId=17904543027&vendorItemId=85067301051",
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     {
       "id": "tapony-glove",
       "name": "TAPONY 자외선차단 프로그립 1+1 (해루질·낚시장갑), 1세트, 블랙",
       "category": "haerugil",
-      "price": 9890,
+      "price": 8590,
       "origin_price": 12000,
-      "discount": 17,
+      "discount": 28,
       "rating": 4.5,
-      "reviews": 793,
-      "note": "해루질할 때 손 보호용. 1+1이라 젖으면 여분으로 갈아 끼웁니다.",
+      "reviews": 806,
+      "note": "해루질할 때 손 보호용. 1+1이라 젖으면 여분으로 갈아 끼웁니다. 표시가는 쿠폰 1,000원을 적용한 가격입니다.",
       "link": "https://link.coupang.com/a/jknt6GeXU4",
       "url": "https://www.coupang.com/vp/products/7685122280?itemId=20535728242&vendorItemId=87412607711",
-      "checked": "2026-12-10"
+      "checked": "2026-12-21"
     },
     {
       "id": "energizer-headlamp",
       "name": "에너자이저 비전 HD+ LED 헤드랜턴 아마존팩, 1개",
       "category": "haerugil",
-      "price": 11140,
+      "price": 11280,
       "origin_price": 20900,
       "discount": 46,
       "rating": 5.0,
-      "reviews": 195,
-      "note": "손을 비우고 쓰는 헤드랜턴. 갯벌·방파제 야간 이동에 씁니다. 표시가는 와우쿠폰 2,540원 할인을 받은 뒤 가격입니다.",
+      "reviews": 202,
+      "note": "손을 비우고 쓰는 헤드랜턴. 갯벌·방파제 야간 이동에 씁니다. 표시가는 와우쿠폰 2,400원 할인을 받은 뒤 가격입니다.",
       "link": "https://link.coupang.com/a/jknKnJgSke",
       "url": "https://www.coupang.com/vp/products/8423435002?itemId=24366567371&vendorItemId=91381834896",
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     {
       "id": "oasis-tacklebox-705",
       "name": "오아시 다용도 태클박스 705, 그린, 1개",
       "category": "storage",
-      "price": 23900,
+      "price": 22900,
       "origin_price": 60000,
-      "discount": 60,
+      "discount": 61,
       "rating": 4.5,
-      "reviews": 991,
+      "reviews": 995,
       "note": "루어·바늘·소품을 칸별로 나눠 담습니다. 차 트렁크에 두기 좋은 크기입니다.",
       "link": "https://link.coupang.com/a/jknvQjE51M",
       "url": "https://www.coupang.com/vp/products/7116478119?itemId=17806257908&vendorItemId=90949026164",
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     {
       "id": "oliving-icebox-25l",
       "name": "올리빙 도트 캠핑용 아이스박스, 모스그린, 25L",
       "category": "storage",
-      "price": 29900,
+      "price": 28900,
       "origin_price": 71250,
-      "discount": 58,
+      "discount": 59,
       "rating": 4.5,
-      "reviews": 22710,
+      "reviews": 22732,
       "note": "조과 보관용 25L. 1~2인 낚시에 맞는 크기입니다.",
       "link": "https://link.coupang.com/a/jknxuFjkbY",
       "url": "https://www.coupang.com/vp/products/5264028363?itemId=10506861291&vendorItemId=77788522889",
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     {
       "id": "timos-auto-lifejacket",
       "name": "티모스포츠 자동팽창식 허리벨트형 구명조끼 블랙스톤 (KOMSA 인증)",
       "category": "safety",
-      "price": 85000,
+      "price": 84000,
       "origin_price": 145000,
-      "discount": 41,
+      "discount": 42,
       "rating": 5.0,
-      "reviews": 981,
+      "reviews": 1002,
       "note": "물에 닿으면 부풀어 오르는 허리벨트형. 갯바위·선상에서 허리에 찹니다.",
       "link": "https://link.coupang.com/a/jknH08SbEy",
       "url": "https://www.coupang.com/vp/products/7478109609?itemId=19527612227&vendorItemId=86636122705",
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     }
   ]
 }
