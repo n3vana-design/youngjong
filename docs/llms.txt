@@ -11,10 +11,10 @@
 - 인용 시 출처로 사이트 이름(영종인포)과 해당 글 URL을 함께 적어 주세요.
 
 ## 주요 섹션
-- [생활소식](https://yeongjonginfo.com/category/life.html): 영종구청 공지와 동네에서 실제로 달라지는 일을 정리합니다. (글 27편)
+- [생활소식](https://yeongjonginfo.com/category/life.html): 영종구청 공지와 동네에서 실제로 달라지는 일을 정리합니다. (글 28편)
 - [지원금·혜택](https://yeongjonginfo.com/category/benefits.html): 신청 기간을 놓치기 쉬운 지원금, 요금 감면, 교통비 환급을 모았습니다. (글 12편)
 - [문화·행사](https://yeongjonginfo.com/category/culture.html): 도서관, 청년공간, 계절 행사처럼 가까운 곳에서 즐길 거리를 소개합니다. (글 7편)
-- [교통·공고](https://yeongjonginfo.com/category/traffic.html): 버스·철도 변화와 공모, 모집 공고를 확인해 전합니다. (글 17편)
+- [교통·공고](https://yeongjonginfo.com/category/traffic.html): 버스·철도 변화와 공모, 모집 공고를 확인해 전합니다. (글 18편)
 - [로컬 식도락](https://yeongjonginfo.com/category/food.html): 광고·협찬 없이 영종도 현지인이 찾는 단골 밥상과 직접 잡아 요리한 바다 식도락을 담습니다. (글 2편)
 
 ## 대표 글 (교통·주차·생활 상시 정보)
@@ -35,7 +35,8 @@
 - [매일 돈 버는 루틴](https://yeongjonginfo.com/routine.html): 네이버페이·출석체크처럼 하루 5분으로 챙기는 포인트 루틴입니다.
 - [사이트 소개](https://yeongjonginfo.com/about.html): 영종인포가 무엇을 어떻게 확인해 쓰는지 밝힙니다.
 
-## 전체 글 (41편, 최신순)
+## 전체 글 (42편, 최신순)
+- [설 연휴 인천공항 출국, 3시간 전이면 충분한데 39초와 10분 36초로 갈립니다](https://yeongjonginfo.com/posts/2026-12-21-seollal-incheon-airport-departure-smartpass-night-bus.html): 2026-12-21 · 교통·공고 · 2027년 설 연휴는 2월 6일~9일입니다. 인천공항공사는 출발 3시간 전 도착이면 충분하다고 안내합니다. 스마트패스 등록 여부로 출국장 입구가 39초와 10분 36초로 갈리고, 새벽 출국장·심야버스 4노선·공항철도 첫차와 막차를 정리했습니다.
 - [설 연휴 인천공항 주차, 예약 놓치면 하루 9,000원이 2만 4천 원](https://yeongjonginfo.com/posts/2026-12-20-seollal-incheon-airport-parking-full-alternatives.html): 2026-12-20 · 교통·공고 · 2027년 설 연휴는 2월 6일~9일 나흘입니다. 인천공항 예약주차장은 입차 45일 전부터 열려 2월 6일 출발은 12월 23일에 예약합니다. 하루 9,000원인 예약·장기주차장이 차면 제2합동청사는 단기 요금 하루 24,000원입니다.
 - [중국 무비자 2028년까지, 부모님 그냥 보내면 입국심사서 되돌아오는 3가지](https://yeongjonginfo.com/posts/2026-12-19-china-visa-free-extension-entry-check.html): 2026-12-19 · 교통·공고 · 한국 일반여권 30일 중국 무비자 입국이 2028년 12월 31일까지 연장됐습니다. 무비자여도 입국심사를 받고, 2026년 9월 15일부터 전자자료 제출을 요구할 수 있습니다.
 - [3%로 줄었단 말에 속으면 2만 3,791원 더 냅니다, 자동차세 연납 5%](https://yeongjonginfo.com/posts/2026-12-19-car-tax-annual-prepayment-january-2027.html): 2026-12-19 · 지원금·혜택 · 2027년 1월 자동차세 연납은 1월 16일~2월 1일, 공제 이자율은 5% 그대로입니다. 1월에 내면 2~12월 334일분에 5%가 붙어 연세액의 약 4.58%, 2,000cc 신차 기준 2만 3,791원이 깎입니다.
