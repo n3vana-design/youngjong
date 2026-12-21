@@ -27,6 +27,7 @@
 - [영종도 야간·주말 진료 병원, 심야약국 2곳 (2026년 12월 기준)](https://yeongjonginfo.com/posts/2026-12-02-yeongjong-night-weekend-clinic-pharmacy.html): 2026-12-02 확인 · 영종도에서 밤이나 주말에 아플 때 갈 곳은 24시간 응급의료시설 영종국제병원과 달빛어린이병원 영종이엠365의원입니다. 공공심야약국 두 곳의 운영 요일과 전화번호, 상황별로 어디로 가야 하는지 영종인포가 정리했습니다.
 
 ## 유틸리티
+- [인천공항 실시간 현황 허브](https://yeongjonginfo.com/airport-live.html): 인천공항 T1·T2 출국장 실시간 대기시간, 주차장 혼잡도·예약주차, 항공사별 터미널과 온라인 체크인 바로가기를 한 페이지에 모았습니다.
 - [실미도 바닷길·영종 물때 계산기](https://yeongjonginfo.com/tide-calculator.html): 실미도 바다갈라짐 예보와 소무의도·잠진도 만조·간조, 물때, 해루질 추천 시간과 금어기를 한 화면에서 확인합니다.
 - [주차요금 계산기](https://yeongjonginfo.com/parking-calculator.html): 입차·출차 시각을 넣으면 인천공항·영종구 주차 요금과 할인 적용액을 계산합니다.
 - [면세한도 계산기](https://yeongjonginfo.com/duty-free-calculator.html): 입국할 때 기본 면세 800달러와 주류 2L·400달러, 담배 200개비, 향수 100ml를 넘었는지 확인하고 예상 세액과 자진신고 감면액을 계산합니다.

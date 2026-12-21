@@ -247,6 +247,12 @@ TOOL_ICONS = {
         '<rect x="3.4" y="7" width="17.2" height="13.6" rx="2.8"/>'
         '<path d="M3.4 12.6h17.2"/></svg>'
     ),
+    # 인천공항 실시간 현황 허브 — 비행기
+    "live": (
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" '
+        'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'
+        '<path d="M10.2 13.8 3 11.4l1.6-1.6 8.2.7 4.8-4.8a1.7 1.7 0 0 1 2.4 2.4l-4.8 4.8.7 8.2-1.6 1.6-2.4-7.2-3.2 3.2.2 2.6-1.2 1.2-1-3.4-3.4-1 1.2-1.2 2.6.2 1.9-2.2z"/></svg>'
+    ),
 }
 
 
@@ -1080,11 +1086,20 @@ def nav_html(rel: str, active: str, lang: str = "ko") -> str:
 
 
 def header_tools_html(rel: str, root: str = "", lang: str = "ko") -> str:
-    """머리말 오른쪽 도구: 검색·주차 계산기·물때 계산기 (알약 버튼 + 아이콘)."""
+    """머리말 오른쪽 도구: 검색·공항 현황·물때 계산기·주차 계산기 (알약 버튼 + 아이콘)."""
     if lang == "ko":
-        search, calc, tide = "검색", "주차 계산기", "물때 계산기"
+        search, calc, tide, live = "검색", "주차 계산기", "물때 계산기", "공항 현황"
     else:
-        search, calc, tide = "Search", "Parking fee", "Tide calculator"
+        search, calc, tide, live = "Search", "Parking fee", "Tide calculator", "Airport live"
+    live_link = (
+        f'<a class="tool-btn tool-btn-live" href="{root}airport-live.html">'
+        '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+        'stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+        '<path d="M10.2 13.8 3 11.4l1.6-1.6 8.2.7 4.8-4.8a1.7 1.7 0 0 1 2.4 2.4l-4.8 4.8.7 8.2-1.6 1.6-2.4-7.2-3.2 3.2.2 2.6-1.2 1.2-1-3.4-3.4-1 1.2-1.2 2.6.2 1.9-2.2z"/></svg>'
+        f'<span>{live}</span></a>'
+        if lang == "ko"
+        else ""
+    )
     tide_link = (
         f'<a class="tool-btn tool-btn-tide" href="{root}tide-calculator.html">'
         '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
@@ -1101,6 +1116,7 @@ def header_tools_html(rel: str, root: str = "", lang: str = "ko") -> str:
         '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
         'stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.6"/>'
         f'<path d="M16 16l4.6 4.6"/></svg><span>{search}</span></a>'
+        + live_link
         + tide_link
         + f'<a class="tool-btn tool-btn-calc" href="{root}parking-calculator.html">'
         '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
@@ -1120,6 +1136,7 @@ def footer_cols_html(rel: str, root: str = "", lang: str = "ko") -> str:
     if lang == "ko":
         heads = ("카테고리", "바로가기", "영종인포")
         quick = [
+            ("airport-live.html", "공항 실시간 현황"),
             ("parking-calculator.html", "주차 계산기"),
             ("duty-free-calculator.html", "면세한도 계산기"),
             ("tide-calculator.html", "물때 계산기"),
@@ -1149,7 +1166,7 @@ def footer_cols_html(rel: str, root: str = "", lang: str = "ko") -> str:
         ]
     def link(href: str, text: str) -> str:
         # 한국어 루트에만 있는 특수 페이지와 한국어 홈은 root 로 찾아간다.
-        if href in ("parking-calculator.html", "duty-free-calculator.html", "tide-calculator.html", "routine.html", "index.html"):
+        if href in ("airport-live.html", "parking-calculator.html", "duty-free-calculator.html", "tide-calculator.html", "routine.html", "index.html"):
             return f'<li><a href="{root}{href}">{text}</a></li>'
         return f'<li><a href="{rel}{href}">{text}</a></li>'
 
@@ -1841,6 +1858,7 @@ def tiles_html(posts: list[dict], rel: str, root: str, lang: str = "ko") -> str:
     if lang == "ko":
         title, sub = "자주 찾는 것", "동네 이름이나 궁금한 것부터 바로 들어가세요"
         rows = [
+            (f"{root}airport-live.html", "공항 실시간 현황", "출국장·주차·체크인"),
             (f"{root}parking-calculator.html", "주차 계산기", "출차 시각만 넣으면"),
             (f"{root}duty-free-calculator.html", "면세한도 계산기", "입국 세금 미리"),
             (f"{root}tide-calculator.html", "실미도 바닷길", "지금 건널 수 있나"),
@@ -1919,8 +1937,9 @@ def tool_cards_html(posts: list[dict], rel: str, root: str, lang: str = "ko") ->
     )
     if lang == "ko":
         title = "바로 쓰는 도구"
-        sub = "글을 읽지 않아도 바로 쓸 수 있는 네 가지"
+        sub = "글을 읽지 않아도 바로 쓸 수 있는 다섯 가지"
         items = [
+            ("live", "공항 실시간 현황", "출국장 대기·주차장 혼잡도·온라인 체크인 바로가기", "열어보기", f"{root}airport-live.html"),
             ("calc", "주차요금 계산기", "출차 시각만 넣으면 인천공항·운서역 요금이 나옵니다", "계산하기", f"{root}parking-calculator.html"),
             ("bag", "면세한도 계산기", "입국 전 면세 800달러·주류·담배 초과 세금을 미리", "계산하기", f"{root}duty-free-calculator.html"),
             ("tide", "실미도 바닷길·물때", "지금 건널 수 있는지, 소무의도 간조는 언제인지", "확인하기", tide_href),
@@ -3290,6 +3309,12 @@ def build_search_index(posts: list[dict]) -> str:
 # 검색 인덱스에 넣는 도구 페이지 (제목, 경로, 요약, 태그)
 SEARCH_TOOLS = [
     (
+        "인천공항 실시간 현황 — 출국장 대기·주차장 혼잡도·온라인 체크인",
+        "airport-live.html",
+        "인천공항 T1·T2 출국장 실시간 대기시간, 주차장 혼잡도와 예약주차, 항공사별 터미널과 온라인 체크인 바로가기를 한 페이지에서 확인합니다.",
+        ["인천공항", "혼잡도", "출국장", "대기시간", "주차장", "예약주차", "온라인체크인", "터미널", "T1", "T2"],
+    ),
+    (
         "실미도 바닷길·영종 물때 계산기",
         "tide-calculator.html",
         "실미도 바닷길 통행 가능 시간과 소무의도·잠진도 만조·간조, 물때, 해루질 추천 시간, 금어기를 확인합니다.",
@@ -3384,6 +3409,7 @@ LLMS_FEATURED = [
     "2026-12-02-yeongjong-night-weekend-clinic-pharmacy",
 ]
 LLMS_UTILITIES = [
+    ("인천공항 실시간 현황 허브", "airport-live.html", "인천공항 T1·T2 출국장 실시간 대기시간, 주차장 혼잡도·예약주차, 항공사별 터미널과 온라인 체크인 바로가기를 한 페이지에 모았습니다."),
     ("실미도 바닷길·영종 물때 계산기", "tide-calculator.html", "실미도 바다갈라짐 예보와 소무의도·잠진도 만조·간조, 물때, 해루질 추천 시간과 금어기를 한 화면에서 확인합니다."),
     ("낚시용품 할인 특가 보드", "fishing-deals.html", "서해 낚시·해루질 장비를 쿠팡 평점·리뷰와 함께 골랐습니다. 방한 장갑·핫팩, 낚싯대·릴, 메탈지그, 갯벌 스파이크 장화, 헤드랜턴, 태클박스, 구명조끼. 머털낚시·루어짱·베리잼·신신낚시 특가, 알리익스프레스 12월 할인코드, 일본 직구몰."),
     ("주차요금 계산기", "parking-calculator.html", "입차·출차 시각을 넣으면 인천공항·영종구 주차 요금과 할인 적용액을 계산합니다."),
@@ -3571,6 +3597,7 @@ def build_sitemap(
     entries.append(("deadline.html", latest_ko, "daily", "0.7", deadline_alts))
     entries.append(("en/deadline.html", latest_en, "daily", "0.7", deadline_alts))
     entries.append(("routine.html", latest_ko, "daily", "0.6", []))
+    entries.append(("airport-live.html", latest_ko, "weekly", "0.9", []))
     entries.append(("parking-calculator.html", latest_ko, "monthly", "0.8", []))
     entries.append(("duty-free-calculator.html", latest_ko, "monthly", "0.8", []))
     entries.append(("tide-calculator.html", latest_ko, "daily", "0.9", []))
@@ -3800,6 +3827,7 @@ def verify_output() -> tuple[int, list[str]]:
         "index.html", "about.html", "privacy.html", "contact.html",
         "robots.txt", "llms.txt", "sitemap.xml", "ads.txt", "feed.xml", "rss.xml",
         "deadline.html", "search.html", "search-index.json", "routine.html",
+        "airport-live.html",
         "parking-calculator.html", "tide-calculator.html", "fishing-deals.html",
         "duty-free-calculator.html",
         "static/data/fishing-deals.json",
@@ -3833,6 +3861,7 @@ def verify_output() -> tuple[int, list[str]]:
 
 # 애드센스 심사 대비 기술 점검 항목
 FOOTER_CHECK_PAGES = (
+    "airport-live.html",
     "duty-free-calculator.html",
     "fishing-deals.html",
     "parking-calculator.html",
@@ -3954,6 +3983,9 @@ def build() -> tuple[int, int, int, int]:
     (OUT / "404.html").write_text(build_404(), encoding="utf-8")
     (OUT / "deadline.html").write_text(build_deadline(posts, "ko"), encoding="utf-8")
     (OUT / "routine.html").write_text(render_special("routine.html"), encoding="utf-8")
+    (OUT / "airport-live.html").write_text(
+        render_special("airport-live.html"), encoding="utf-8"
+    )
     (OUT / "parking-calculator.html").write_text(
         render_special("parking-calculator.html"), encoding="utf-8"
     )

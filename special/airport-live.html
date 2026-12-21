@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>인천공항 실시간 혼잡도·주차장·원스톱 온라인 체크인 — 영종인포</title>
+<meta name="description" content="인천공항 제1·2여객터미널 출국장 실시간 대기시간, 주차장 혼잡도·예약주차, 항공사별 터미널과 온라인 체크인 바로가기를 한 페이지에 모았습니다.">
+<link rel="canonical" href="https://yeongjonginfo.com/airport-live.html">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/static/icon-512.png" sizes="512x512" type="image/png">
+<link rel="apple-touch-icon" sizes="180x180" href="/static/apple-touch-icon.png">
+<meta name="theme-color" content="#090B0E">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="naver-site-verification" content="af2b5a1df4f8321b1610701a13f3517334f77b49" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2269115436552694" crossorigin="anonymous"></script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="영종인포">
+<meta property="og:title" content="인천공항 실시간 혼잡도·주차장·원스톱 온라인 체크인 · 영종인포">
+<meta property="og:description" content="출국장 실시간 대기시간, 주차장 혼잡도와 예약주차, 항공사별 터미널과 온라인 체크인 바로가기를 한 화면에서.">
+<meta property="og:url" content="https://yeongjonginfo.com/airport-live.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://yeongjonginfo.com/static/og/v2/traffic.png">
+<meta property="og:image:alt" content="영종인포 인천공항 실시간 현황 허브">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="인천공항 실시간 혼잡도·주차장·원스톱 온라인 체크인 · 영종인포">
+<meta name="twitter:description" content="출국장 대기시간·주차장 혼잡도·항공사 온라인 체크인을 한 페이지에서 바로 엽니다.">
+<meta name="twitter:image" content="https://yeongjonginfo.com/static/og/v2/traffic.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"인천공항 실시간 혼잡도·주차장·원스톱 온라인 체크인","url":"https://yeongjonginfo.com/airport-live.html","description":"인천공항 제1·2여객터미널 출국장 실시간 대기시간, 주차장 혼잡도·예약주차, 항공사별 터미널과 온라인 체크인 바로가기를 한 페이지에 모은 허브","inLanguage":"ko","isAccessibleForFree":true,"isPartOf":{"@type":"WebSite","name":"영종인포","url":"https://yeongjonginfo.com/"},"about":["인천국제공항 출국장 혼잡도","인천국제공항 주차장 혼잡도","인천국제공항 온라인 체크인"],"dateModified":"2026-12-21"}</script>
+<style>
+  :root{
+    --bg:#eef1f4;
+    --card:#ffffff;
+    --card2:#f6f8f9;
+    --text:#13181b;
+    --sub:#5b6672;
+    --line:rgba(19,24,27,.09);
+    --accent:#0e9f6e;
+    --accent-ink:#ffffff;
+    --accent-soft:rgba(14,159,110,.12);
+    --t1:#2563eb;
+    --t1-soft:rgba(37,99,235,.11);
+    --t2:#0e9f6e;
+    --t2-soft:rgba(14,159,110,.12);
+    --warn:#dd3f2b;
+    --warn-soft:rgba(221,63,43,.11);
+    --gold:#9a6a05;
+    --gold-soft:rgba(190,135,15,.15);
+    --shadow:0 1px 2px rgba(16,24,32,.05),0 10px 26px -16px rgba(16,24,32,.28);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0c1012;
+      --card:#161c20;
+      --card2:#1b2328;
+      --text:#e9eef1;
+      --sub:#9aa7b1;
+      --line:rgba(233,238,241,.1);
+      --accent:#37d29c;
+      --accent-ink:#052018;
+      --accent-soft:rgba(55,210,156,.14);
+      --t1:#7aa7ff;
+      --t1-soft:rgba(122,167,255,.16);
+      --t2:#37d29c;
+      --t2-soft:rgba(55,210,156,.14);
+      --warn:#ff7a66;
+      --warn-soft:rgba(255,122,102,.14);
+      --gold:#f0b64b;
+      --gold-soft:rgba(240,182,75,.15);
+      --shadow:0 1px 2px rgba(0,0,0,.45),0 12px 30px -20px rgba(0,0,0,.9);
+    }
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:14px;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    font-size:15px;
+    line-height:1.5;
+    letter-spacing:-.01em;
+    padding:14px 13px calc(30px + env(safe-area-inset-bottom));
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:980px;margin:0 auto;}
+  h1,h2,h3,p,ul,dl,dd,dt,figure{margin:0;padding:0;}
+  ul{list-style:none;}
+  a{color:inherit;text-decoration:none;}
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:18px;
+    box-shadow:var(--shadow);
+  }
+  @media (min-width:820px){
+    body{padding:22px 22px calc(36px + env(safe-area-inset-bottom));font-size:15.5px;}
+    .card{border-radius:20px;}
+  }
+
+  /* ── 상단 머리 ─────────────────────────────── */
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:9px;padding:2px 3px 0;}
+  .brand{display:inline-flex;align-items:center;gap:9px;min-width:0;}
+  .brand-mark{
+    flex:0 0 auto;width:34px;height:34px;border-radius:10px;
+    background:#090b0e;color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-family:Inter,"Noto Sans KR",system-ui,sans-serif;font-size:14px;font-weight:900;
+    letter-spacing:-.04em;box-shadow:inset 0 0 0 1.5px rgba(20,184,166,.6);
+  }
+  .brand-text{display:flex;flex-direction:column;min-width:0;line-height:1.2;}
+  .brand-text strong{font-size:15px;font-weight:800;letter-spacing:-.02em;}
+  .brand-text small{font-size:10.5px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .topnav{display:flex;align-items:center;gap:6px;flex:0 0 auto;}
+  .topnav a{
+    font-size:12.5px;font-weight:700;color:var(--sub);
+    padding:7px 10px;border-radius:999px;border:1px solid var(--line);
+    min-height:34px;display:inline-flex;align-items:center;white-space:nowrap;
+  }
+  .topnav a:active{transform:scale(.97);}
+  .crumb{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;color:var(--sub);margin:0 3px 11px;}
+  .crumb a{color:#0f5b4e;font-weight:700;text-decoration:underline;text-underline-offset:2px;}
+  .crumb .sep{opacity:.55;}
+  .crumb [aria-current]{color:var(--text);font-weight:700;}
+  @media (prefers-color-scheme: dark){
+    .crumb a{color:var(--accent);}
+    .brand-mark{background:#090b0e;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(20,184,166,.75);}
+  }
+
+  /* ── 머리말 카드 ───────────────────────────── */
+  .summary{padding:17px 17px 15px;position:relative;overflow:hidden;margin-bottom:13px;}
+  .summary::after{
+    content:"";position:absolute;inset:auto -40px -70px auto;width:190px;height:190px;
+    border-radius:50%;background:var(--accent-soft);pointer-events:none;
+  }
+  .kicker{font-size:12.5px;font-weight:700;color:var(--accent);}
+  h1{font-size:22px;font-weight:800;letter-spacing:-.035em;margin-top:3px;line-height:1.26;position:relative;}
+  .lead{font-size:13.5px;color:var(--sub);margin-top:8px;line-height:1.55;position:relative;max-width:60ch;}
+  .head-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;position:relative;}
+  .head-chips span{
+    font-size:11.5px;font-weight:700;color:var(--sub);background:var(--card2);
+    border:1px solid var(--line);border-radius:999px;padding:5px 9px;
+  }
+  .jump{display:flex;gap:7px;overflow-x:auto;margin:0 -2px 13px;padding:2px;scrollbar-width:none;}
+  .jump::-webkit-scrollbar{display:none;}
+  .jump a{
+    flex:0 0 auto;font-size:12.5px;font-weight:800;color:var(--text);
+    background:var(--card);border:1px solid var(--line);border-radius:999px;
+    padding:8px 12px;min-height:36px;display:inline-flex;align-items:center;
+    box-shadow:0 1px 2px rgba(16,24,32,.04);
+  }
+  .jump a:active{transform:scale(.98);}
+
+  /* ── 섹션 ─────────────────────────────────── */
+  .sec{padding:15px 15px 17px;}
+  .sec + .sec{margin-top:13px;}
+  h2{font-size:15px;font-weight:800;letter-spacing:-.025em;display:flex;align-items:center;gap:7px;flex-wrap:wrap;}
+  h2 .num{
+    flex:0 0 auto;width:21px;height:21px;border-radius:50%;
+    background:var(--accent-soft);color:var(--accent);font-size:11.5px;font-weight:800;
+    display:inline-flex;align-items:center;justify-content:center;
+  }
+  h2 .sub{font-size:11.5px;font-weight:700;color:var(--sub);letter-spacing:0;}
+  .sec-lead{font-size:12.5px;color:var(--sub);margin-top:6px;line-height:1.55;}
+  .sec-note{font-size:11.5px;color:var(--sub);margin-top:10px;line-height:1.6;}
+  .sec-note b{color:var(--text);font-weight:800;}
+  .sec-note a{color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:2px;}
+  h3{font-size:13px;font-weight:800;letter-spacing:-.02em;}
+
+  /* ── 공식 바로가기 카드 ─────────────────────── */
+  .go-grid{display:grid;gap:10px;margin-top:12px;grid-template-columns:1fr;}
+  @media (min-width:580px){ .go-grid{grid-template-columns:repeat(2,minmax(0,1fr));} }
+  @media (min-width:840px){ .go-grid{grid-template-columns:repeat(3,minmax(0,1fr));} }
+  .go-grid.park{grid-template-columns:1fr;}
+  @media (min-width:580px){ .go-grid.park{grid-template-columns:repeat(2,minmax(0,1fr));} }
+  @media (min-width:840px){ .go-grid.park{grid-template-columns:repeat(3,minmax(0,1fr));} }
+
+  .go-card{
+    display:flex;flex-direction:column;gap:4px;
+    background:var(--card2);border:1.5px solid var(--line);border-radius:15px;
+    padding:14px 14px 13px;min-height:100%;
+    transition:border-color .15s,transform .1s;
+  }
+  .go-card:active{transform:scale(.99);}
+  .go-card:hover{border-color:var(--accent);}
+  .go-top{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+  .go-dir{font-size:11px;font-weight:800;color:var(--sub);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 8px;}
+  .go-title{font-size:15.5px;font-weight:800;letter-spacing:-.025em;line-height:1.3;margin-top:5px;}
+  .go-desc{font-size:12px;color:var(--sub);line-height:1.55;margin-top:2px;flex:1 1 auto;}
+  .go-cta{
+    margin-top:10px;display:flex;align-items:center;justify-content:space-between;gap:6px;
+    font-size:13px;font-weight:800;color:var(--accent);
+  }
+  .go-cta .host{font-size:10.5px;font-weight:700;color:var(--sub);letter-spacing:0;}
+  .go-card.is-key{border-color:var(--accent);background:var(--accent-soft);}
+  .go-card.is-key .go-dir{background:var(--card);color:var(--accent);border-color:transparent;}
+
+  /* 터미널 배지 */
+  .tbadge{
+    display:inline-flex;align-items:center;justify-content:center;
+    font-size:11px;font-weight:900;letter-spacing:.02em;line-height:1;
+    border-radius:7px;padding:5px 7px;flex:0 0 auto;
+  }
+  .tbadge.t1{background:var(--t1-soft);color:var(--t1);}
+  .tbadge.t2{background:var(--t2-soft);color:var(--t2);}
+
+  /* ── 온라인 체크인 · 터미널 안내 ────────────── */
+  .tzone{margin-top:13px;}
+  .tzone:first-of-type{margin-top:11px;}
+  .tzone-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;}
+  .tzone-head h3{font-size:14px;}
+  .tzone-head .names{font-size:11.5px;color:var(--sub);font-weight:600;}
+  .air-grid{display:grid;gap:9px;grid-template-columns:1fr;}
+  @media (min-width:600px){ .air-grid{grid-template-columns:repeat(2,minmax(0,1fr));} }
+  .air-card{
+    display:flex;flex-direction:column;
+    background:var(--card2);border:1px solid var(--line);border-radius:14px;
+    padding:12px 13px 11px;
+  }
+  .air-head{display:flex;align-items:center;gap:7px;flex-wrap:wrap;}
+  .air-head strong{font-size:14.5px;font-weight:800;letter-spacing:-.02em;}
+  .air-head .alias{font-size:10.5px;font-weight:700;color:var(--sub);}
+  .air-time{font-size:12px;font-weight:700;color:var(--text);margin-top:6px;line-height:1.5;}
+  .air-time small{display:block;font-size:11px;font-weight:600;color:var(--sub);}
+  .air-note{font-size:11px;color:var(--sub);line-height:1.55;margin-top:4px;}
+  .air-note.warn{color:var(--warn);font-weight:700;}
+  .air-btn{
+    margin-top:9px;display:flex;align-items:center;justify-content:center;gap:5px;
+    min-height:42px;border-radius:11px;padding:8px 10px;
+    background:var(--card);border:1.5px solid var(--accent);color:var(--accent);
+    font-size:12.5px;font-weight:800;letter-spacing:-.01em;text-align:center;
+  }
+  .air-btn:active{transform:scale(.98);}
+  .air-btn.is-merged{border-color:var(--gold);color:var(--gold);}
+
+  /* ── 저장되는 출국 준비물 체크리스트 ──────────── */
+  .ck-top{
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+    margin-top:12px;padding:11px 12px;border-radius:13px;
+    background:var(--accent-soft);
+  }
+  .ck-prog{font-size:12px;font-weight:800;color:var(--text);white-space:nowrap;}
+  .ck-prog b{font-size:17px;color:var(--accent);letter-spacing:-.02em;}
+  .ck-bar{flex:1 1 120px;height:8px;border-radius:999px;background:var(--card);overflow:hidden;border:1px solid var(--line);}
+  .ck-bar i{display:block;height:100%;width:0;border-radius:999px;background:var(--accent);transition:width .2s;}
+  .ck-reset{
+    font:inherit;font-size:11.5px;font-weight:800;color:var(--sub);cursor:pointer;
+    background:var(--card);border:1px solid var(--line);border-radius:999px;
+    padding:7px 11px;min-height:34px;
+  }
+  .ck-reset:active{transform:scale(.97);}
+  .ck-group{margin-top:13px;}
+  .ck-cat{font-size:12px;font-weight:800;color:var(--accent);letter-spacing:-.01em;margin-bottom:6px;}
+  .ck-list{display:flex;flex-direction:column;gap:6px;}
+  .ck-list label{
+    display:flex;align-items:flex-start;gap:10px;
+    background:var(--card2);border:1.5px solid var(--line);border-radius:12px;
+    padding:10px 12px;cursor:pointer;font-size:12.5px;line-height:1.5;
+  }
+  .ck-list label:has(input:checked){border-color:var(--accent);background:var(--accent-soft);}
+  .ck-list input{
+    flex:0 0 auto;width:20px;height:20px;margin:1px 0 0;accent-color:var(--accent);cursor:pointer;
+  }
+  .ck-list span{flex:1 1 auto;}
+  .ck-list span b{font-weight:800;}
+  .ck-list input:checked + span{color:var(--sub);text-decoration:line-through;text-decoration-color:var(--accent);}
+  .ck-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;}
+  .ck-links a{
+    font-size:11.5px;font-weight:700;color:var(--text);
+    background:var(--card2);border:1px solid var(--line);border-radius:999px;
+    padding:7px 10px;min-height:34px;display:inline-flex;align-items:center;
+  }
+  .ck-links a:active{transform:scale(.98);}
+
+  /* ── 노선별 입국신고 ────────────────────────── */
+  .entry-grid{display:grid;gap:10px;margin-top:12px;grid-template-columns:1fr;}
+  @media (min-width:640px){ .entry-grid{grid-template-columns:repeat(2,minmax(0,1fr));} }
+  .entry-card{
+    display:flex;flex-direction:column;
+    background:var(--card2);border:1px solid var(--line);border-radius:15px;padding:14px 14px 13px;
+  }
+  .entry-head{display:flex;align-items:center;gap:7px;flex-wrap:wrap;}
+  .entry-head .flag{font-size:19px;line-height:1;}
+  .entry-head h3{font-size:15px;font-weight:800;letter-spacing:-.025em;}
+  .entry-head .to{font-size:10.5px;font-weight:800;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:3px 8px;margin-left:auto;}
+  .entry-list{display:flex;flex-direction:column;gap:5px;margin-top:9px;}
+  .entry-list li{position:relative;padding-left:12px;font-size:12px;line-height:1.6;color:var(--sub);}
+  .entry-list li::before{content:"";position:absolute;left:2px;top:8px;width:4px;height:4px;border-radius:50%;background:var(--accent);}
+  .entry-list li b{color:var(--text);font-weight:800;}
+  .entry-list li.warn{color:var(--warn);font-weight:700;}
+  .entry-list li.warn b{color:var(--warn);}
+  .entry-btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
+  .entry-btns a{
+    display:inline-flex;align-items:center;gap:4px;
+    font-size:11.5px;font-weight:800;color:var(--accent);
+    background:var(--card);border:1.5px solid var(--accent);border-radius:10px;
+    padding:8px 10px;min-height:38px;
+  }
+  .entry-btns a:active{transform:scale(.98);}
+
+  /* ── 영종인포 도구 · 가이드 ─────────────────── */
+  .rel-list{display:flex;flex-direction:column;gap:8px;margin-top:11px;}
+  .rel-list a{
+    display:flex;flex-direction:column;gap:2px;
+    padding:12px 13px;border-radius:13px;background:var(--card2);border:1px solid var(--line);
+  }
+  .rel-list a strong{font-size:13.5px;font-weight:800;letter-spacing:-.02em;line-height:1.4;}
+  .rel-list a span{font-size:11.5px;color:var(--sub);line-height:1.5;}
+  .rel-list a .tag{
+    display:inline-block;font-size:10.5px;font-weight:800;color:var(--accent);
+    background:var(--accent-soft);border-radius:999px;padding:2px 7px;margin-right:5px;vertical-align:1px;
+  }
+  .rel-list a:active{transform:scale(.995);}
+  .rel-grid{display:grid;gap:8px;margin-top:11px;grid-template-columns:1fr;}
+  @media (min-width:600px){ .rel-grid{grid-template-columns:repeat(2,minmax(0,1fr));} }
+  .rel-grid a{display:flex;flex-direction:column;gap:2px;padding:12px 13px;border-radius:13px;background:var(--card2);border:1px solid var(--line);}
+  .rel-grid a strong{font-size:13.5px;font-weight:800;letter-spacing:-.02em;line-height:1.4;}
+  .rel-grid a span{font-size:11.5px;color:var(--sub);line-height:1.5;}
+  .rel-grid a:active{transform:scale(.995);}
+
+  /* ── 핵심 팁 ───────────────────────────────── */
+  .tips{display:flex;flex-direction:column;gap:9px;margin-top:11px;}
+  .tip{
+    display:flex;gap:10px;align-items:flex-start;
+    background:var(--card2);border-radius:13px;padding:12px 13px;border:1px solid var(--line);
+  }
+  .tip .ico{flex:0 0 auto;font-size:17px;line-height:1.3;}
+  .tip b{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.02em;}
+  .tip p{font-size:12px;color:var(--sub);line-height:1.6;margin-top:2px;}
+  .tip p b{display:inline;color:var(--text);}
+  .tip.is-warn{border-color:var(--warn-soft);background:var(--warn-soft);}
+  .tip.is-warn b{color:var(--warn);}
+  .tip.is-warn p{color:var(--text);}
+
+  /* ── 출처 · 바닥 ───────────────────────────── */
+  .src{font-size:11.5px;color:var(--sub);line-height:1.75;margin-top:8px;word-break:break-all;}
+  .src a{text-decoration:underline;text-underline-offset:2px;color:var(--accent);}
+  .foot{margin-top:13px;}
+  .foot-links{display:grid;gap:9px;}
+  @media (min-width:560px){ .foot-links{grid-template-columns:1fr 1fr;} }
+  .foot-btn{
+    display:flex;align-items:center;justify-content:center;gap:7px;
+    min-height:52px;border-radius:16px;padding:14px;
+    font-size:14.5px;font-weight:800;letter-spacing:-.02em;
+    background:var(--card);color:var(--text);border:1px solid var(--line);box-shadow:var(--shadow);
+    text-align:center;
+  }
+  .foot-btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);}
+  .stamp{text-align:center;font-size:11px;color:var(--sub);line-height:1.6;margin-top:12px;padding:0 6px;}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+  /*SITE-FOOTER-CSS*/
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="영종인포 홈">
+      <span class="brand-mark" aria-hidden="true">YJ</span>
+      <span class="brand-text">
+        <strong>영종인포</strong>
+        <small>영종구·인천 생활소식과 지원금</small>
+      </span>
+    </a>
+    <nav class="topnav" aria-label="영종인포 메뉴">
+      <a href="parking-calculator.html">주차 계산기</a>
+      <a href="search.html">검색</a>
+    </nav>
+  </header>
+
+  <nav class="crumb" aria-label="위치">
+    <a href="index.html">홈</a>
+    <span class="sep" aria-hidden="true">›</span>
+    <span aria-current="page">인천공항 실시간 현황</span>
+  </nav>
+
+  <header class="card summary">
+    <p class="kicker">✈️ 인천공항 실시간 현황 허브</p>
+    <h1>인천공항 혼잡도·주차장·<br>온라인 체크인, 한 번에 여세요</h1>
+    <p class="lead">공항 홈페이지 메뉴를 여러 단계 찾을 필요 없이, 출국장 실시간 대기시간·주차장 혼잡도·항공사별 온라인 체크인을 이 페이지 하나에서 바로 엽니다. 모든 공식 화면은 새 창에서 열립니다.</p>
+    <div class="head-chips">
+      <span>공식 페이지 새 창으로 열림</span>
+      <span>2026년 12월 21일 확인</span>
+      <span>T1·T2 구분</span>
+    </div>
+  </header>
+
+  <nav class="jump" aria-label="이 페이지 바로가기">
+    <a href="#exit">실시간 혼잡도·주차</a>
+    <a href="#checkin">원스톱 체크인</a>
+    <a href="#checklist">준비물 체크리스트</a>
+    <a href="#entry">노선별 입국</a>
+    <a href="#tools">영종인포 도구</a>
+    <a href="#tips">핵심 팁</a>
+  </nav>
+
+  <!-- ── 1. 출국장 실시간 대기 ───────────────────── -->
+  <section class="card sec" id="exit" aria-labelledby="exitTitle">
+    <h2 id="exitTitle"><span class="num" aria-hidden="true">1</span>출국장 실시간 대기·예상 혼잡도 <span class="sub">인천공항공사 공식</span></h2>
+    <p class="sec-lead">터미널별 출국장 대기시간은 지금 이 순간의 값이고, 예상 혼잡도는 출발 이틀 전(D+2)부터 시간대별 승객 수를 보여 줍니다.</p>
+
+    <div class="go-grid">
+      <a class="go-card" href="https://www.airport.kr/ap_ko/6651/subview.do" target="_blank" rel="noopener noreferrer">
+        <div class="go-top"><span class="tbadge t1">T1</span><span class="go-dir">새 창 ↗</span></div>
+        <strong class="go-title">T1 출국장 실시간 대기시간</strong>
+        <span class="go-desc">제1여객터미널 출국장·보안검색 구역별 현재 대기시간을 확인합니다.</span>
+        <span class="go-cta">실시간 보기 →<span class="host">airport.kr</span></span>
+      </a>
+      <a class="go-card" href="https://www.airport.kr/ap_ko/6652/subview.do" target="_blank" rel="noopener noreferrer">
+        <div class="go-top"><span class="tbadge t2">T2</span><span class="go-dir">새 창 ↗</span></div>
+        <strong class="go-title">T2 출국장 실시간 대기시간</strong>
+        <span class="go-desc">제2여객터미널 출국장·보안검색 구역별 현재 대기시간을 확인합니다.</span>
+        <span class="go-cta">실시간 보기 →<span class="host">airport.kr</span></span>
+      </a>
+      <a class="go-card" href="https://www.airport.kr/pni/ap_ko/statisticPredictCrowdedOfInout.do?layout=61705f6b6f40403838344040" target="_blank" rel="noopener noreferrer">
+        <div class="go-top"><span class="go-dir">D+2 예측</span><span class="go-dir">새 창 ↗</span></div>
+        <strong class="go-title">시간대별 예상 혼잡도</strong>
+        <span class="go-desc">출발 이틀 전부터 시간대별 예상 승객 수와 혼잡 시간대를 미리 봅니다.</span>
+        <span class="go-cta">혼잡도 예측 보기 →<span class="host">airport.kr</span></span>
+      </a>
+    </div>
+    <p class="sec-note">인천공항 공식 페이지는 외부 사이트 안에 끼워 넣기(iframe)가 막혀 있어, 버튼을 누르면 <b>새 창</b>에서 공식 페이지가 바로 열립니다. 열린 화면의 숫자가 방금 확인한 실시간 값입니다.</p>
+  </section>
+
+  <!-- ── 2. 주차장 실시간 혼잡도 ─────────────────── -->
+  <section class="card sec" id="parking" aria-labelledby="parkingTitle">
+    <h2 id="parkingTitle"><span class="num" aria-hidden="true">2</span>주차장 실시간 혼잡도·예약주차 <span class="sub">인천공항공사 공식</span></h2>
+    <p class="sec-lead">출발 전에 지금 어느 주차장이 붐비는지 보고, 예약주차장은 예약 사이트로 바로 넘어갑니다.</p>
+
+    <div class="go-grid park">
+      <a class="go-card" href="https://www.airport.kr/ap_ko/964/subview.do" target="_blank" rel="noopener noreferrer">
+        <div class="go-top"><span class="tbadge t1">T1</span><span class="go-dir">새 창 ↗</span></div>
+        <strong class="go-title">T1 단기주차장 실시간</strong>
+        <span class="go-desc">제1여객터미널 단기주차장 층별·구역별 혼잡도와 잔여면수</span>
+        <span class="go-cta">혼잡도 보기 →<span class="host">airport.kr</span></span>
+      </a>
+      <a class="go-card" href="https://www.airport.kr/ap_ko/965/subview.do" target="_blank" rel="noopener noreferrer">
+        <div class="go-top"><span class="tbadge t1">T1</span><span class="go-dir">새 창 ↗</span></div>
+        <strong class="go-title">T1 장기주차장 실시간</strong>
+        <span class="go-desc">제1여객터미널 장기주차장 혼잡도와 무료 셔틀 승강장</span>
+        <span class="go-cta">혼잡도 보기 →<span class="host">airport.kr</span></span>
+      </a>
+      <a class="go-card" href="https://www.airport.kr/ap_ko/966/subview.do" target="_blank" rel="noopener noreferrer">
+        <div class="go-top"><span class="tbadge t2">T2</span><span class="go-dir">새 창 ↗</span></div>
+        <strong class="go-title">T2 단기주차장 실시간</strong>
+        <span class="go-desc">제2여객터미널 단기주차장 층별·구역별 혼잡도와 잔여면수</span>
+        <span class="go-cta">혼잡도 보기 →<span class="host">airport.kr</span></span>
+      </a>
+      <a class="go-card" href="https://www.airport.kr/ap_ko/968/subview.do" target="_blank" rel="noopener noreferrer">
+        <div class="go-top"><span class="tbadge t2">T2</span><span class="go-dir">새 창 ↗</span></div>
+        <strong class="go-title">T2 장기주차장 실시간</strong>
+        <span class="go-desc">제2여객터미널 장기주차장 혼잡도와 무료 셔틀 승강장</span>
+        <span class="go-cta">혼잡도 보기 →<span class="host">airport.kr</span></span>
+      </a>
+      <a class="go-card is-key" href="https://parking.airport.kr/" target="_blank" rel="noopener noreferrer">
+        <div class="go-top"><span class="go-dir">예약</span><span class="go-dir">새 창 ↗</span></div>
+        <strong class="go-title">예약주차장 바로 예매</strong>
+        <span class="go-desc">입차 45일 전부터 예약 가능 · 72시간(3일) 이상 · 1일 최대 9,000원</span>
+        <span class="go-cta">예약하러 가기 →<span class="host">parking.airport.kr</span></span>
+      </a>
+    </div>
+    <p class="sec-note">내 차의 정확한 요금이 궁금하면 <a href="parking-calculator.html">인천공항·운서역 주차요금 계산기</a>에서 입차·출차 시각을 넣어 보세요. 경차·다자녀·저공해 감면까지 계산합니다.</p>
+  </section>
+
+  <!-- ── 3. 원스톱 온라인 체크인 & 터미널 안내 ────── -->
+  <section class="card sec" id="checkin" aria-labelledby="checkinTitle">
+    <h2 id="checkinTitle"><span class="num" aria-hidden="true">3</span>원스톱 온라인 체크인 &amp; 터미널 안내</h2>
+    <p class="sec-lead">항공권에 적힌 터미널을 먼저 고르고, 해당 항공사의 공식 웹·모바일 체크인으로 바로 이동하세요. 온라인 체크인 시간은 국제선 기준으로 적었습니다.</p>
+
+    <div class="tzone" aria-labelledby="t2Title">
+      <div class="tzone-head">
+        <span class="tbadge t2">T2</span>
+        <h3 id="t2Title">제2여객터미널에서 출발하는 항공사</h3>
+        <span class="names">대한항공 · 아시아나(통합) · 진에어 · 에어부산 · 에어서울 · 델타 · 에어프랑스 · KLM</span>
+      </div>
+      <div class="air-grid">
+        <article class="air-card">
+          <div class="air-head"><span class="tbadge t2">T2</span><strong>대한항공</strong><span class="alias">Korean Air</span></div>
+          <p class="air-time">국제선 출발 48시간 전 ~ 1시간 전<small>미국·캐나다 출발·도착 노선은 24시간 전 ~ 1시간 전</small></p>
+          <p class="air-note">아시아나항공 통합 이후 OZ 편명도 대한항공(KE)으로 바뀌어 대한항공에서 체크인합니다.</p>
+          <a class="air-btn" href="https://www.koreanair.com/check-in" target="_blank" rel="noopener noreferrer">온라인 체크인 바로가기 →</a>
+        </article>
+        <article class="air-card">
+          <div class="air-head"><span class="tbadge t2">T2</span><strong>아시아나항공</strong><span class="alias">통합 대한항공</span></div>
+          <p class="air-time">2026년 1월 14일 T2 이전 완료 · 12월 17일 통합 대한항공 출범<small>아시아나 홈페이지·앱은 12월 16일 운영 종료, 체크인은 대한항공에서</small></p>
+          <p class="air-note warn">기존 아시아나 예약번호(6자리)는 그대로 대한항공에서 조회됩니다.</p>
+          <a class="air-btn is-merged" href="https://www.koreanair.com/check-in" target="_blank" rel="noopener noreferrer">대한항공에서 체크인 →</a>
+        </article>
+        <article class="air-card">
+          <div class="air-head"><span class="tbadge t2">T2</span><strong>진에어</strong><span class="alias">Jin Air</span></div>
+          <p class="air-time">국제선 출발 24시간 전 ~ 1시간 30분 전<small>국내선은 출발 24시간 전 ~ 30분 전</small></p>
+          <p class="air-note">한국·일본·태국·대만·홍콩 출발편이 웹·모바일 체크인 대상입니다(괌 노선 제외).</p>
+          <a class="air-btn" href="https://www.jinair.com/ready/checkin/webMobile" target="_blank" rel="noopener noreferrer">온라인 체크인 바로가기 →</a>
+        </article>
+        <article class="air-card">
+          <div class="air-head"><span class="tbadge t2">T2</span><strong>에어부산</strong><span class="alias">Air Busan</span></div>
+          <p class="air-time">국제선 출발 2일 전 ~ 1시간 30분 전<small>국내선은 출발 30분 전까지 · 한국·일본 출발 노선(괌 제외)</small></p>
+          <p class="air-note">좌석 지정 후 출발 이틀 전부터 모바일 체크인·탑승권 발급이 가능합니다.</p>
+          <a class="air-btn" href="https://www.airbusan.com/content/common/service/airport/autoIssue" target="_blank" rel="noopener noreferrer">온라인 체크인 안내·바로가기 →</a>
+        </article>
+        <article class="air-card">
+          <div class="air-head"><span class="tbadge t2">T2</span><strong>에어서울</strong><span class="alias">Air Seoul</span></div>
+          <p class="air-time">국제선 출발 24시간 전 ~ 1시간 30분 전<small>국내선은 출발 24시간 전 ~ 30분 전</small></p>
+          <p class="air-note">공동운항편·미주 구간·중국·베트남 도착편은 온라인 체크인이 제한됩니다.</p>
+          <a class="air-btn" href="https://flyairseoul.com/CM/ko/online_check_in.do" target="_blank" rel="noopener noreferrer">온라인 체크인 바로가기 →</a>
+        </article>
+        <article class="air-card">
+          <div class="air-head"><span class="tbadge t2">T2</span><strong>델타항공</strong><span class="alias">Delta Air Lines</span></div>
+          <p class="air-time">출발 24시간 전부터<small>홈페이지 체크인 또는 Fly Delta 앱</small></p>
+          <p class="air-note">예약번호·스카이마일스 번호·신용카드 번호로 여정을 조회해 체크인합니다.</p>
+          <a class="air-btn" href="https://ko.delta.com/PCCOciWeb/app/index.html#/landing" target="_blank" rel="noopener noreferrer">온라인 체크인 바로가기 →</a>
+        </article>
+        <article class="air-card">
+          <div class="air-head"><span class="tbadge t2">T2</span><strong>에어프랑스</strong><span class="alias">Air France</span></div>
+          <p class="air-time">출발 30시간 전부터<small>미국 출발 델타 편 등은 출발 24시간 전부터</small></p>
+          <p class="air-note">예약번호 6자리 또는 항공권 번호(13~14자리)로 체크인합니다.</p>
+          <a class="air-btn" href="https://wwws.airfrance.co.kr/check-in" target="_blank" rel="noopener noreferrer">온라인 체크인 바로가기 →</a>
+        </article>
+        <article class="air-card">
+          <div class="air-head"><span class="tbadge t2">T2</span><strong>KLM 네덜란드항공</strong><span class="alias">KLM</span></div>
+          <p class="air-time">출발 30시간 전부터<small>미국 출발·도착 항공편은 출발 24시간 전부터</small></p>
+          <p class="air-note">예약 코드(6자리)와 성 또는 항공권 번호로 비회원 체크인도 됩니다.</p>
+          <a class="air-btn" href="https://www.klm.co.kr/check-in" target="_blank" rel="noopener noreferrer">온라인 체크인 바로가기 →</a>
+        </article>
+      </div>
+    </div>
+
+    <div class="tzone" aria-labelledby="t1Title">
+      <div class="tzone-head">
+        <span class="tbadge t1">T1</span>
+        <h3 id="t1Title">제1여객터미널에서 출발하는 항공사</h3>
+        <span class="names">제주항공 · 트리니티항공 · 이스타항공 · 에어프레미아 · 에어로케이</span>
+      </div>
+      <div class="air-grid">
+        <article class="air-card">
+          <div class="air-head"><span class="tbadge t1">T1</span><strong>제주항공</strong><span class="alias">Jeju Air</span></div>
+          <p class="air-time">국제선 출발 24시간 전 ~ 1시간 30분 전<small>국내선은 출발 24시간 전 ~ 30분 전</small></p>
+          <p class="air-note">예약번호 6자리, 탑승일, 영문 성·이름으로 모바일 탑승권을 발급합니다.</p>
+          <a class="air-btn" href="https://wcc.jejuair.net/ko/ibe/checkin/viewCheckin.do" target="_blank" rel="noopener noreferrer">온라인 체크인 바로가기 →</a>
+        </article>
+        <article class="air-card">
+          <div class="air-head"><span class="tbadge t1">T1</span><strong>트리니티항공</strong><span class="alias">옛 티웨이항공 · TRINITY</span></div>
+          <p class="air-time">국제선 출발 24시간 전 ~ 1시간 전<small>국내선은 출발 24시간 전 ~ 35분 전</small></p>
+          <p class="air-note">2026년 9월 10일 티웨이항공에서 사명 변경 · 예약번호·편명(TW)은 그대로입니다. 카운터도 T1 A 구역.</p>
+          <a class="air-btn" href="https://www.trinityairways.com/app/reservation/searchCheckinItinerary" target="_blank" rel="noopener noreferrer">온라인 체크인 바로가기 →</a>
+        </article>
+        <article class="air-card">
+          <div class="air-head"><span class="tbadge t1">T1</span><strong>이스타항공</strong><span class="alias">Eastar Jet</span></div>
+          <p class="air-time">국제선 출발 24시간 전 ~ 1시간 30분 전<small>국내선은 출발 24시간 전 ~ 35분 전</small></p>
+          <p class="air-note">베트남·알마티·중국 출발 노선과 유아 동반 등 일부 승객은 제한됩니다.</p>
+          <a class="air-btn" href="https://www.eastarjet.com/newstar/PGWWA00001" target="_blank" rel="noopener noreferrer">온라인 체크인 바로가기 →</a>
+        </article>
+        <article class="air-card">
+          <div class="air-head"><span class="tbadge t1">T1</span><strong>에어프레미아</strong><span class="alias">Air Premia</span></div>
+          <p class="air-time">예매 직후 ~ 출발 90분 전<small>모바일 탑승권 발급은 출발 24시간 전부터</small></p>
+          <p class="air-note">미주·일본·홍콩·태국·베트남 노선 대상 · 카운터·수하물 마감은 출발 1시간 전.</p>
+          <a class="air-btn" href="https://www.airpremia.com/a/ko/checkin/online" target="_blank" rel="noopener noreferrer">온라인 체크인 바로가기 →</a>
+        </article>
+        <article class="air-card">
+          <div class="air-head"><span class="tbadge t1">T1</span><strong>에어로케이</strong><span class="alias">Aero K</span></div>
+          <p class="air-time">국내 출발 국제선 24시간 전 ~ 3시간 전<small>국내선은 출발 24시간 전 ~ 35분 전</small></p>
+          <p class="air-note">해외 공항에서 출발하는 귀국편은 온라인 체크인이 되지 않아 카운터를 이용합니다.</p>
+          <a class="air-btn" href="https://www.aerok.com/ko-KR/boarding/check-in" target="_blank" rel="noopener noreferrer">온라인 체크인 바로가기 →</a>
+        </article>
+      </div>
+    </div>
+
+    <p class="sec-note">
+      <b>터미널·항공사 구분은 인천국제공항공사 안내 기준(2026년 12월 21일 확인)</b>입니다. 공동운항(코드셰어)편은 실제로 운항하는 항공사의 터미널·체크인를 따르니 전자항공권의 운항 항공사를 꼭 확인하세요. 온라인 체크인을 마쳐도 위탁수하물이 있으면 카운터(또는 셀프백드랍)에서 부쳐야 하고, 여권·비자 확인이 필요한 승객은 온라인 체크인이 제한될 수 있습니다. 그 밖의 항공사는 <a href="https://www.airport.kr/ap_ko/892/subview.do" target="_blank" rel="noopener noreferrer">인천공항공사 웹/모바일 체크인 안내</a>에서 찾을 수 있습니다.
+    </p>
+  </section>
+
+  <!-- ── 4. 저장되는 출국 준비물 체크리스트 ──────── -->
+  <section class="card sec" id="checklist" aria-labelledby="checklistTitle">
+    <h2 id="checklistTitle"><span class="num" aria-hidden="true">4</span>저장되는 출국 준비물 1분 체크리스트 <span class="sub">이 브라우저에 자동 저장</span></h2>
+    <p class="sec-lead">체크한 내용은 이 기기의 브라우저(localStorage)에 저장되어, 공항 가기 전에 다시 열어도 그대로 남아 있습니다. 출발 전날 한 번, 집을 나서기 직전 한 번 확인하세요.</p>
+
+    <div class="ck-top">
+      <span class="ck-prog"><b id="ckCount">0</b> / 12 완료</span>
+      <span class="ck-bar" aria-hidden="true"><i id="ckBar"></i></span>
+      <button type="button" class="ck-reset" id="ckReset">전체 초기화</button>
+    </div>
+
+    <div class="ck-group">
+      <h3 class="ck-cat">📄 서류·앱</h3>
+      <ul class="ck-list">
+        <li><label><input type="checkbox" data-ck="passport"><span><b>여권</b> — 잔여 유효기간 6개월 이상인지 확인</span></label></li>
+        <li><label><input type="checkbox" data-ck="ticket"><span><b>항공권·비자·전자입국신고</b> — 국가별 입국 서류 확인(아래 ‘노선별 입국’ 참고)</span></label></li>
+        <li><label><input type="checkbox" data-ck="smartpass"><span><b>스마트패스</b> — 여권·얼굴·탑승권을 미리 등록</span></label></li>
+        <li><label><input type="checkbox" data-ck="card"><span><b>트래블카드·신용카드</b> — 해외결제 차단 해제·사용 한도 확인</span></label></li>
+      </ul>
+    </div>
+
+    <div class="ck-group">
+      <h3 class="ck-cat">🎒 수하물·기내</h3>
+      <ul class="ck-list">
+        <li><label><input type="checkbox" data-ck="battery"><span><b>보조배터리·전자담배</b> — 반드시 <b>기내 반입</b>, 위탁수하물 금지</span></label></li>
+        <li><label><input type="checkbox" data-ck="liquid"><span><b>액체류·화장품</b> — 100ml 이하 용기만 → 1L 투명 지퍼백에 넣기</span></label></li>
+        <li><label><input type="checkbox" data-ck="sharp"><span><b>손톱깎이·가위 등 날카로운 물건</b> — 위탁수하물로 보내기</span></label></li>
+        <li><label><input type="checkbox" data-ck="med"><span><b>상비약·충전기·멀티어댑터</b> — 여행지 전원(돼지코)과 충전 케이블 확인</span></label></li>
+      </ul>
+    </div>
+
+    <div class="ck-group">
+      <h3 class="ck-cat">🚉 공항·이동</h3>
+      <ul class="ck-list">
+        <li><label><input type="checkbox" data-ck="terminal"><span><b>터미널 확인(T1 vs T2)</b> — 아시아나·진에어·에어서울·에어부산은 <b>T2</b></span></label></li>
+        <li><label><input type="checkbox" data-ck="transport"><span><b>주차 예약 또는 공항철도·심야버스</b> — 예약주차 45일 전 오픈, 막차·심야버스 시간 확인</span></label></li>
+        <li><label><input type="checkbox" data-ck="winter"><span><b>외투보관·유심/eSIM/로밍</b> — 따뜻한 나라로 간다면 코트는 공항에서 맡기기</span></label></li>
+        <li><label><input type="checkbox" data-ck="arrival"><span><b>공항 도착 시각</b> — 출발 3시간 전 도착 계획(설 연휴 등 성수기)</span></label></li>
+      </ul>
+    </div>
+
+    <div class="ck-links" aria-label="준비물 관련 영종인포 글">
+      <a href="posts/2026-12-06-unnam-dong-daiso-travel-essentials.html">🧳 19편 다이소 여행준비물 20</a>
+      <a href="posts/2026-12-07-incheon-airport-coat-storage-fee.html">🧥 24편 외투보관 요금</a>
+      <a href="posts/2026-12-04-yen-820-incheon-airport-exchange-guide.html">💱 12편 공항 환전</a>
+      <a href="posts/2026-12-08-incheon-airport-t2-duty-free-pickup-location.html">🛍️ 25편 T2 면세품 인도장</a>
+    </div>
+  </section>
+
+  <!-- ── 5. 노선별 입국신고 & 주의사항 ────────────── -->
+  <section class="card sec" id="entry" aria-labelledby="entryTitle">
+    <h2 id="entryTitle"><span class="num" aria-hidden="true">5</span>노선별 입국신고 &amp; 주의사항 <span class="sub">공식 사이트만 링크</span></h2>
+    <p class="sec-lead">입국 전자신고는 국가별 공식 사이트에서 직접·무료로 하는 것이 원칙입니다. 검색 광고의 유료 대행 사이트에서 여권번호·카드정보를 입력하지 않도록 주의하세요.</p>
+
+    <div class="entry-grid">
+      <article class="entry-card">
+        <div class="entry-head"><span class="flag" aria-hidden="true">🇯🇵</span><h3>일본</h3><span class="to">Visit Japan Web</span></div>
+        <ul class="entry-list">
+          <li>입국심사·세관신고를 <b>Visit Japan Web</b>에서 미리 등록하고, 공항 도착 전 <b>QR 코드를 캡처</b>해 둡니다(오프라인 대비).</li>
+          <li>공식 주소는 <b>vjw.digital.go.jp</b>(일본 디지털청). QR은 입국심사와 세관신고가 한 화면으로 통합되어 있습니다.</li>
+          <li class="warn"><b>돼지고기 가공품(소시지·육포)·신선 과일</b>은 반입 금지입니다. 세관 신고 대상은 정확히 적습니다.</li>
+        </ul>
+        <div class="entry-btns">
+          <a href="https://www.vjw.digital.go.jp/" target="_blank" rel="noopener noreferrer">Visit Japan Web 공식 →</a>
+        </div>
+      </article>
+
+      <article class="entry-card">
+        <div class="entry-head"><span class="flag" aria-hidden="true">🇨🇳</span><h3>중국</h3><span class="to">무비자 2028년까지</span></div>
+        <ul class="entry-list">
+          <li>한국 일반여권은 <b>2028년 12월 31일까지 30일 무비자</b>입니다. 무비자여도 입국심사와 서류 확인은 그대로 있습니다. (<a href="posts/2026-12-19-china-visa-free-extension-entry-check.html" style="color:var(--accent);text-decoration:underline;text-underline-offset:2px;">41편 중국 무비자 정리</a>)</li>
+          <li><b>온라인 입국카드</b>는 국가이민관리국 공식 사이트에서 <b>무료</b>로 작성합니다. 유료 대행·가짜 사이트 주의.</li>
+          <li>친척·지인 집처럼 호텔이 아닌 숙소는 입주 <b>24시간 안에 주숙등기</b>. 알리페이·위챗페이에 해외카드를 미리 등록해 두세요.</li>
+        </ul>
+        <div class="entry-btns">
+          <a href="https://s.nia.gov.cn/ArrivalCardFillingPC/" target="_blank" rel="noopener noreferrer">중국 온라인 입국카드(공식) →</a>
+          <a href="posts/2026-12-19-china-visa-free-extension-entry-check.html">41편 무비자·주숙등기 →</a>
+        </div>
+      </article>
+
+      <article class="entry-card">
+        <div class="entry-head"><span class="flag" aria-hidden="true">🇹🇭</span><h3>동남아</h3><span class="to">태국·싱가포르·필리핀</span></div>
+        <ul class="entry-list">
+          <li>전자입국신고가 있는 국가는 <b>공식 사이트에서 무료</b>로 미리 작성하세요: 태국 <b>TDAC</b>, 싱가포르 <b>SG Arrival Card</b>, 필리핀 <b>eTravel</b>.</li>
+          <li>베트남처럼 전자신고 공식 주소가 확인되지 않은 국가는 공항 입국카드·비자 조건을 항공사·대사관 공지에서 확인하세요.</li>
+          <li>물갈이(생수·얼굴·길거리 음식), 220V 어댑터, 그랩·현금(소액권)을 챙기세요.</li>
+        </ul>
+        <div class="entry-btns">
+          <a href="https://tdac.immigration.go.th/" target="_blank" rel="noopener noreferrer">태국 TDAC 공식 →</a>
+          <a href="https://eservices.ica.gov.sg/sgarrivalcard/" target="_blank" rel="noopener noreferrer">싱가포르 SGAC 공식 →</a>
+          <a href="https://etravel.gov.ph/" target="_blank" rel="noopener noreferrer">필리핀 eTravel 공식 →</a>
+        </div>
+      </article>
+
+      <article class="entry-card">
+        <div class="entry-head"><span class="flag" aria-hidden="true">🇺🇸</span><h3>미주·유럽</h3><span class="to">ESTA·eTA·ETA</span></div>
+        <ul class="entry-list">
+          <li>미국 <b>ESTA</b>·캐나다 <b>eTA</b>·영국 <b>ETA</b>는 정부 공식 사이트에서 직접 신청하세요. 대행 사이트는 수수료를 더 받습니다.</li>
+          <li>유럽 <b>ETIAS</b>는 2026년 12월 현재 아직 시행 전입니다. 공식 사이트는 <b>travel-europe.europa.eu/etias</b> 하나뿐입니다.</li>
+          <li><b>보조배터리는 기내 반입</b>, 유럽은 <b>돼지코</b> 어댑터, 기내 면세점 액체류는 <b>STEB 봉투를 열지 말고</b> 최종 목적지까지 가져갑니다.</li>
+        </ul>
+        <div class="entry-btns">
+          <a href="https://esta.cbp.dhs.gov/" target="_blank" rel="noopener noreferrer">미국 ESTA 공식 →</a>
+          <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/eta.html" target="_blank" rel="noopener noreferrer">캐나다 eTA 공식 →</a>
+          <a href="https://www.gov.uk/eta" target="_blank" rel="noopener noreferrer">영국 ETA 공식 →</a>
+          <a href="https://travel-europe.europa.eu/etias" target="_blank" rel="noopener noreferrer">유럽 ETIAS 공식 →</a>
+        </div>
+      </article>
+    </div>
+    <p class="sec-note">입국 규정·비자·전자신고 제도는 국가 사정과 개인 조건(국적·체류 기간·경유 여부)에 따라 달라집니다. 위 링크는 2026년 12월 21일 직접 확인한 공식 페이지만 골랐고, 최종 입국 가능 여부는 도착국 국경검사기관이 정합니다.</p>
+  </section>
+
+  <!-- ── 6. 영종인포 도구 & 실전 가이드 ──────────── -->
+  <section class="card sec" id="tools" aria-labelledby="toolsTitle">
+    <h2 id="toolsTitle"><span class="num" aria-hidden="true">6</span>영종인포 도구 &amp; 실전 가이드</h2>
+    <div class="rel-grid">
+      <a href="parking-calculator.html">
+        <strong>🧮 인천공항·운서역 주차요금 계산기</strong>
+        <span>입차·출차 시각만 넣으면 단기·장기·예약주차와 운서역 요금, 감면액까지 비교합니다.</span>
+      </a>
+      <a href="posts/2026-12-21-seollal-incheon-airport-departure-smartpass-night-bus.html">
+        <strong>✈️ 설 연휴 출국 동선·스마트패스·심야버스</strong>
+        <span>출발 3시간 전 도착 기준, 스마트패스 전용 출국장, 공항철도 첫차·막차와 심야버스 4노선.</span>
+      </a>
+      <a href="posts/2026-12-20-seollal-incheon-airport-parking-full-alternatives.html">
+        <strong>🅿️ 설 연휴 주차·만차 대안</strong>
+        <span>예약주차 45일 전 오픈일과 만차일 때 합동청사·임시주차장·공항철도 대안.</span>
+      </a>
+      <a href="posts/2026-12-05-incheon-airport-t2-arex-timetable-guide.html">
+        <strong>🚆 T2 공항철도 직통열차 시간표·요금</strong>
+        <span>직통열차 28편과 일반열차 첫차·막차, 서울역 도심공항터미널 이용 조건.</span>
+      </a>
+      <a href="posts/2026-12-15-incheon-airport-shower-napzone-capsule-hotel.html">
+        <strong>🚿 공항 샤워실 4곳·24시간 냅존</strong>
+        <span>출국심사 전후로 쓸 수 있는 샤워실·스파앳홈·다락휴와 무료 냅존 위치.</span>
+      </a>
+      <a href="posts/2026-12-08-incheon-airport-t2-duty-free-pickup-location.html">
+        <strong>🛍️ T2 면세품 인도장 2층 위치</strong>
+        <span>3층이 아니라 2층입니다. 225·274번 게이트 방향 동·서편 인도장 찾는 길.</span>
+      </a>
+      <a href="posts/2026-12-07-incheon-airport-coat-storage-fee.html">
+        <strong>🧥 인천공항 외투보관 요금</strong>
+        <span>T1·T2 클린업에어 3박 4일 10,000원, 대한항공 탑승권이면 5일 무료.</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ── 7. 핵심 안내 팁 ─────────────────────────── -->
+  <section class="card sec" id="tips" aria-labelledby="tipsTitle">
+    <h2 id="tipsTitle"><span class="num" aria-hidden="true">!</span>출발 전 꼭 확인할 핵심 팁</h2>
+    <div class="tips">
+      <div class="tip is-warn">
+        <span class="ico" aria-hidden="true">⚠️</span>
+        <div>
+          <b>아시아나항공은 T2입니다 — T1과 헷갈리지 마세요</b>
+          <p>아시아나는 2026년 1월 14일부터 제2여객터미널을 쓰고, 12월 17일 통합 대한항공 출범 뒤에는 <b>T2 대한항공 구역</b>에서 수속합니다. 아시아나 표도 편명이 KE로 바뀌었습니다.</p>
+        </div>
+      </div>
+      <div class="tip">
+        <span class="ico" aria-hidden="true">⚡</span>
+        <div>
+          <b>스마트패스 전용 출국장 — T1 2B·5A / T2 1D·2C·2D</b>
+          <p>여권·얼굴·탑승권을 미리 등록하면 전용 출국장에서 얼굴인증으로 통과합니다. 법무부 출국심사(자동출입국심사)와는 별개입니다.</p>
+        </div>
+      </div>
+      <div class="tip">
+        <span class="ico" aria-hidden="true">🕐</span>
+        <div>
+          <b>24시간 출국장 — T1 3번 / T2 1번</b>
+          <p>새벽·심야 출국편은 24시간 여는 출국장으로 가세요. T2 일반 출국장은 보통 05:30 개장합니다.</p>
+        </div>
+      </div>
+      <div class="tip">
+        <span class="ico" aria-hidden="true">☎️</span>
+        <div>
+          <b>인천공항 고객센터 1577-2600 (07:00~22:00)</b>
+          <p>주차장 만차·임시주차장 개방·시설 이용 문의는 고객센터에서 확인하세요. 항공편 지연·터미널 변경은 항공사 앱이 가장 빠릅니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 출처 ───────────────────────────────────── -->
+  <section class="card sec" aria-labelledby="srcTitle">
+    <h2 id="srcTitle"><span class="num" aria-hidden="true">↗</span>출처와 확인일</h2>
+    <p class="src">
+      인천국제공항 T1 출국장 실시간 대기시간 <a href="https://www.airport.kr/ap_ko/6651/subview.do" target="_blank" rel="noopener noreferrer">airport.kr</a> ·
+      T2 <a href="https://www.airport.kr/ap_ko/6652/subview.do" target="_blank" rel="noopener noreferrer">airport.kr</a> ·
+      예상 혼잡도 <a href="https://www.airport.kr/pni/ap_ko/statisticPredictCrowdedOfInout.do?layout=61705f6b6f40403838344040" target="_blank" rel="noopener noreferrer">airport.kr</a> ·
+      주차장 혼잡도 T1 단기 <a href="https://www.airport.kr/ap_ko/964/subview.do" target="_blank" rel="noopener noreferrer">964</a>·장기 <a href="https://www.airport.kr/ap_ko/965/subview.do" target="_blank" rel="noopener noreferrer">965</a>, T2 단기 <a href="https://www.airport.kr/ap_ko/966/subview.do" target="_blank" rel="noopener noreferrer">966</a>·장기 <a href="https://www.airport.kr/ap_ko/968/subview.do" target="_blank" rel="noopener noreferrer">968</a> ·
+      예약주차 <a href="https://parking.airport.kr/" target="_blank" rel="noopener noreferrer">parking.airport.kr</a> ·
+      웹/모바일 체크인 <a href="https://www.airport.kr/ap_ko/892/subview.do" target="_blank" rel="noopener noreferrer">airport.kr</a> · 터미널별 항공사 <a href="https://www.airport.kr/ap_ko/926/subview.do" target="_blank" rel="noopener noreferrer">airport.kr</a> ·
+      대한항공 <a href="https://www.koreanair.com/check-in" target="_blank" rel="noopener noreferrer">체크인</a> ·
+      진에어 <a href="https://www.jinair.com/ready/checkin/webMobile" target="_blank" rel="noopener noreferrer">체크인</a> ·
+      에어부산 <a href="https://www.airbusan.com/content/common/service/airport/autoIssue" target="_blank" rel="noopener noreferrer">체크인 안내</a> ·
+      에어서울 <a href="https://flyairseoul.com/CM/ko/online_check_in.do" target="_blank" rel="noopener noreferrer">체크인</a> ·
+      델타 <a href="https://ko.delta.com/kr/ko/check-in-security/overview" target="_blank" rel="noopener noreferrer">체크인 방법</a> ·
+      에어프랑스 <a href="https://wwws.airfrance.co.kr/check-in" target="_blank" rel="noopener noreferrer">체크인</a> ·
+      KLM <a href="https://www.klm.co.kr/check-in" target="_blank" rel="noopener noreferrer">체크인</a> ·
+      제주항공 <a href="https://wcc.jejuair.net/ko/ibe/checkin/viewCheckin.do" target="_blank" rel="noopener noreferrer">체크인</a> ·
+      트리니티항공 <a href="https://www.trinityairways.com/app/serviceInfo/contents/1121" target="_blank" rel="noopener noreferrer">체크인 안내</a> ·
+      이스타항공 <a href="https://www.eastarjet.com/newstar/PGWII00001" target="_blank" rel="noopener noreferrer">체크인 안내</a> ·
+      에어프레미아 <a href="https://www.airpremia.com/a/ko/checkin/online" target="_blank" rel="noopener noreferrer">체크인</a> ·
+      에어로케이 <a href="https://www.aerok.com/ko-KR/boarding/check-in" target="_blank" rel="noopener noreferrer">체크인</a> ·
+      일본 <a href="https://www.vjw.digital.go.jp/" target="_blank" rel="noopener noreferrer">Visit Japan Web</a> ·
+      중국 <a href="https://s.nia.gov.cn/ArrivalCardFillingPC/" target="_blank" rel="noopener noreferrer">온라인 입국카드</a> ·
+      태국 <a href="https://tdac.immigration.go.th/" target="_blank" rel="noopener noreferrer">TDAC</a> ·
+      싱가포르 <a href="https://eservices.ica.gov.sg/sgarrivalcard/" target="_blank" rel="noopener noreferrer">SG Arrival Card</a> ·
+      필리핀 <a href="https://etravel.gov.ph/" target="_blank" rel="noopener noreferrer">eTravel</a> ·
+      미국 <a href="https://esta.cbp.dhs.gov/" target="_blank" rel="noopener noreferrer">ESTA</a> ·
+      캐나다 <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/eta.html" target="_blank" rel="noopener noreferrer">eTA</a> ·
+      영국 <a href="https://www.gov.uk/eta" target="_blank" rel="noopener noreferrer">ETA</a> ·
+      유럽 <a href="https://travel-europe.europa.eu/etias" target="_blank" rel="noopener noreferrer">ETIAS</a><br>
+      <b>확인일 2026년 12월 21일.</b> 실시간 대기시간·주차장 혼잡도는 공항공사 사정에 따라 수시로 바뀌고, 항공사 체크인 시간·운영 방식·입국 규정은 각국·항공사 공지로 달라질 수 있습니다. 출발 전에 각 공식 화면에서 한 번 더 확인하세요.
+    </p>
+  </section>
+
+  <div class="foot">
+    <div class="foot-links">
+      <a class="foot-btn primary" href="parking-calculator.html">🧮 인천공항·운서역 주차요금 계산기</a>
+      <a class="foot-btn" href="index.html">🏠 영종인포 홈으로</a>
+    </div>
+    <p class="stamp">기준일 2026년 12월 21일(월) · 인천공항 T1·T2 실시간 현황<br>영종인포 · 영종구·인천 생활소식과 지원금</p>
+  </div>
+<!--SITE-FOOTER-->
+
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var KEY = 'yj_airport_checklist_v1';
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('input[data-ck]'));
+  if (!boxes.length) { return; }
+  var countEl = document.getElementById('ckCount');
+  var barEl = document.getElementById('ckBar');
+  var resetEl = document.getElementById('ckReset');
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
+  function refresh() {
+    var done = 0;
+    boxes.forEach(function (b) { if (b.checked) { done += 1; } });
+    if (countEl) { countEl.textContent = String(done); }
+    if (barEl) { barEl.style.width = (done / boxes.length * 100) + '%'; }
+  }
+  function persist() {
+    var data = {};
+    boxes.forEach(function (b) { if (b.checked) { data[b.getAttribute('data-ck')] = 1; } });
+    try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {}
+  }
+  boxes.forEach(function (b) {
+    if (saved[b.getAttribute('data-ck')]) { b.checked = true; }
+    b.addEventListener('change', function () { persist(); refresh(); });
+  });
+  if (resetEl) {
+    resetEl.addEventListener('click', function () {
+      boxes.forEach(function (b) { b.checked = false; });
+      try { localStorage.removeItem(KEY); } catch (e) {}
+      refresh();
+    });
+  }
+  refresh();
+})();
+</script>
+
+</body>
+</html>

@@ -348,9 +348,10 @@ button {
   background: var(--surface-soft);
 }
 
-/* 물때 계산기: 좁은 화면에서는 숨긴다(홈 카드·바닥글로 닿는다). */
+/* 물때·공항 현황: 좁은 화면에서는 숨긴다(홈 카드·바닥글로 닿는다). */
 @media (max-width: 640px) {
-  .tool-btn-tide {
+  .tool-btn-tide,
+  .tool-btn-live {
     display: none;
   }
 }
@@ -823,6 +824,16 @@ button {
 /* 도구 카드가 4장일 때는 4열로 고르게 놓는다 */
 .sec-tools .tool-grid-4 {
   grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* 도구 카드가 5장일 때는 5열로 고르게 놓는다 */
+.sec-tools .tool-grid-5 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.sec-tools .tool-grid-5 .tool-card {
+  padding: 20px 18px 18px;
 }
 
 /* ---------- 핵심 가이드 TOP 5 ---------- */
@@ -2716,6 +2727,10 @@ body.lang-en .tiles {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .sec-tools .tool-grid-5 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
   .tiles {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
@@ -3234,7 +3249,8 @@ body.lang-en .tiles {
   }
 
   .tool-btn-calc,
-  .tool-btn-tide {
+  .tool-btn-tide,
+  .tool-btn-live {
     display: none;
   }
 
