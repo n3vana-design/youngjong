@@ -281,7 +281,12 @@
     background:var(--card2);border:1px solid var(--line);border-radius:15px;padding:14px 14px 13px;
   }
   .entry-head{display:flex;align-items:center;gap:7px;flex-wrap:wrap;}
-  .entry-head .flag{font-size:19px;line-height:1;}
+  .entry-head .flag{
+    display:inline-flex;align-items:center;justify-content:center;
+    font-size:10.5px;font-weight:900;letter-spacing:.03em;line-height:1;
+    color:var(--accent);background:var(--card);border:1px solid var(--line);
+    border-radius:8px;padding:6px 7px;min-width:30px;
+  }
   .entry-head h3{font-size:15px;font-weight:800;letter-spacing:-.025em;}
   .entry-head .to{font-size:10.5px;font-weight:800;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:3px 8px;margin-left:auto;}
   .entry-list{display:flex;flex-direction:column;gap:5px;margin-top:9px;}
@@ -627,7 +632,7 @@
 
     <div class="entry-grid">
       <article class="entry-card">
-        <div class="entry-head"><span class="flag" aria-hidden="true">🇯🇵</span><h3>일본</h3><span class="to">Visit Japan Web</span></div>
+        <div class="entry-head"><span class="flag" aria-hidden="true">JP</span><h3>일본</h3><span class="to">Visit Japan Web</span></div>
         <ul class="entry-list">
           <li>입국심사·세관신고를 <b>Visit Japan Web</b>에서 미리 등록하고, 공항 도착 전 <b>QR 코드를 캡처</b>해 둡니다(오프라인 대비).</li>
           <li>공식 주소는 <b>vjw.digital.go.jp</b>(일본 디지털청). QR은 입국심사와 세관신고가 한 화면으로 통합되어 있습니다.</li>
@@ -639,7 +644,7 @@
       </article>
 
       <article class="entry-card">
-        <div class="entry-head"><span class="flag" aria-hidden="true">🇨🇳</span><h3>중국</h3><span class="to">무비자 2028년까지</span></div>
+        <div class="entry-head"><span class="flag" aria-hidden="true">CN</span><h3>중국</h3><span class="to">무비자 2028년까지</span></div>
         <ul class="entry-list">
           <li>한국 일반여권은 <b>2028년 12월 31일까지 30일 무비자</b>입니다. 무비자여도 입국심사와 서류 확인은 그대로 있습니다. (<a href="posts/2026-12-19-china-visa-free-extension-entry-check.html" style="color:var(--accent);text-decoration:underline;text-underline-offset:2px;">41편 중국 무비자 정리</a>)</li>
           <li><b>온라인 입국카드</b>는 국가이민관리국 공식 사이트에서 <b>무료</b>로 작성합니다. 유료 대행·가짜 사이트 주의.</li>
@@ -652,7 +657,7 @@
       </article>
 
       <article class="entry-card">
-        <div class="entry-head"><span class="flag" aria-hidden="true">🇹🇭</span><h3>동남아</h3><span class="to">태국·싱가포르·필리핀</span></div>
+        <div class="entry-head"><span class="flag" aria-hidden="true">SEA</span><h3>동남아</h3><span class="to">태국·싱가포르·필리핀</span></div>
         <ul class="entry-list">
           <li>전자입국신고가 있는 국가는 <b>공식 사이트에서 무료</b>로 미리 작성하세요: 태국 <b>TDAC</b>, 싱가포르 <b>SG Arrival Card</b>, 필리핀 <b>eTravel</b>.</li>
           <li>베트남처럼 전자신고 공식 주소가 확인되지 않은 국가는 공항 입국카드·비자 조건을 항공사·대사관 공지에서 확인하세요.</li>
@@ -666,7 +671,7 @@
       </article>
 
       <article class="entry-card">
-        <div class="entry-head"><span class="flag" aria-hidden="true">🇺🇸</span><h3>미주·유럽</h3><span class="to">ESTA·eTA·ETA</span></div>
+        <div class="entry-head"><span class="flag" aria-hidden="true">US·EU</span><h3>미주·유럽</h3><span class="to">ESTA·eTA·ETA</span></div>
         <ul class="entry-list">
           <li>미국 <b>ESTA</b>·캐나다 <b>eTA</b>·영국 <b>ETA</b>는 정부 공식 사이트에서 직접 신청하세요. 대행 사이트는 수수료를 더 받습니다.</li>
           <li>유럽 <b>ETIAS</b>는 2026년 12월 현재 아직 시행 전입니다. 공식 사이트는 <b>travel-europe.europa.eu/etias</b> 하나뿐입니다.</li>
