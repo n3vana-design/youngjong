@@ -1,7 +1,7 @@
 ---
 title: "Incheon Airport T2 to Seoul by AREX: Timetables and Fares"
 date: 2026-12-05
-updated: 2026-12-14
+updated: 2026-12-21
 summary: "The AREX express train runs from Incheon Airport Terminal 2 between 05:16 and 22:40, 28 times a day, and takes 51 minutes to Seoul Station for 13,000 won. The all-stop train takes 66 minutes for 5,350 won. The express fare is discounted from a standard 19,100 won, and children aged 6 to 12 pay 9,500 won."
 categories: [traffic]
 tags: [AREX, Incheon Airport train, Seoul Station, airport railroad timetable, Korea travel, child fare, airport transfer]
@@ -50,7 +50,7 @@ Both trains use the same track. The difference is where they stop and whether yo
 | Where to buy | Ticket desk, machines, online | T-money tap-in |
 | On board | Wi-Fi, bottled water on request, staff | — |
 
-The gap is 7,650 won per adult for 15 minutes saved. One person travelling alone usually takes the all-stop. A family of four with three suitcases is a different calculation: express return tickets cost 104,000 won, against 42,800 won on the all-stop, a difference of 61,200 won for one hour saved across the family.
+The gap is 7,650 won per adult for 15 minutes saved. One person travelling alone usually takes the all-stop. Four adults with three suitcases is a different calculation: express return tickets cost 104,000 won, against 42,800 won on the all-stop, a difference of 61,200 won for one hour saved across the group. Two adults and two children aged 6 to 12 pay 90,000 won return on the express against 30,800 won on the all-stop (child T-money fare 2,350 won), a difference of 59,200 won.
 
 The rule that works: **luggage and children, take the express; a backpack and time to spare, take the all-stop.** If your hotel is in Hongik or Gongdeok, the all-stop drops you closer anyway.
 
