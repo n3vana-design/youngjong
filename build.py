@@ -1965,7 +1965,7 @@ def tool_cards_html(posts: list[dict], rel: str, root: str, lang: str = "ko") ->
         </a>"""
         for ico, name, text, go, href in items
     )
-    return f"""    <section class="sec sec-tools">
+    return f"""    <section class="sec sec-tools sec-tools-top">
       <div class="sec-head">
         <h2>{title}<span class="sub">{sub}</span></h2>
       </div>
@@ -2201,9 +2201,13 @@ def portal_home_body(posts: list[dict], rel: str, root: str, lang: str = "ko") -
     if lang == "ko":
         sec_title = "새로 올라온 글"
         sec_sub = f"최근 {len(latest)}편 · 매일 아침 새 글을 올립니다"
+        hero_title = "영종도 생활정보, 여기서 해결하세요"
+        hero_sub = "인천공항 · 교통 · 지원금 · 물때 · 지역 소식"
     else:
         sec_title = "Just published"
         sec_sub = f"The latest {len(latest)} guides · new posts every morning"
+        hero_title = "Yeongjong Island life, sorted in one place"
+        hero_sub = "Incheon Airport · Transit · Benefits · Tides · Local news"
     cards = "\n".join(home_card_html(p, rel, root, lang) for p in latest)
     order = [CAT_BY_SLUG[slug] for slug in PORTAL_ORDER]
     # 위 최신 글과 사진이 겹치지 않게, 앞에서 쓴 글은 다음 띠에서 빼고 고른다.
@@ -2227,11 +2231,16 @@ def portal_home_body(posts: list[dict], rel: str, root: str, lang: str = "ko") -
     guides_part = guides + "\n" if guides else ""
     return f"""  <div class="search-zone">
     <div class="wrap">
+      <div class="home-hero">
+        <h1 class="home-title">{esc(hero_title)}</h1>
+        <p class="home-sub">{esc(hero_sub)}</p>
+      </div>
 {home_search_pill_html(rel, lang)}
 {tab_nav_html(rel, lang)}
     </div>
   </div>
   <div class="wrap">
+{tool_cards_html(posts, rel, root, lang)}
     <section class="sec sec-latest">
       <div class="sec-head">
         <h2>{sec_title}<span class="sub">{sec_sub}</span></h2>
@@ -2241,7 +2250,6 @@ def portal_home_body(posts: list[dict], rel: str, root: str, lang: str = "ko") -
       </div>
     </section>
 {deadline_banner_html(posts, rel, lang)}
-{tool_cards_html(posts, rel, root, lang)}
 {guides_part}{bands}
 {tiles_html(posts, rel, root, lang)}
   </div>"""

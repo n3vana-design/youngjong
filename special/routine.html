@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>매일 돈 버는 루틴 · 영종인포</title>
+<!--
+  [공개 페이지 갱신 규칙 · 2026-12-22]
+  special/routine.html 은 모든 방문자가 보는 공개 페이지입니다.
+  매일 아침 루틴을 갱신할 때 운영자 개인의 응모 현황이나 자동 응모를 알리는 표시를 다시 넣지 마세요.
+    · 금지: 이벤트 항목의 개인 완료 플래그(done), 운영자가 넣은 듯한 응모 결과 뱃지·버튼,
+      개인 자동 응모 필드, 개인 비서(운영자) 어투의 진행 보고 문구
+    · 이벤트 카드는 방문자가 '응모하기'로 직접 참여하고 '응모 완료 체크'(localStorage)로만
+      표시합니다. 개인 자동 응모 현황은 개인용 미니앱(mini-apps/daily-money-routine)과
+      아침 브리핑에만 적습니다.
+-->
 <meta name="description" content="네이버페이 클릭·스크롤 적립, 앱테크 퀴즈, 지마켓 출석체크까지 매일 5분 루틴과 12/22 기준 인천 무료 이벤트 14건, 영종구·공항 채용 14건, 소무의도 물때(12/22~27), 12/22 마감 3건(한국영유아보육·교육진흥원 의견조사·국가독성과학연구소 KIT 웹진·미추홀구 바란다), 12/23~25 공공디자인 설문·행복얼라이언스·공항공사·시의회, 12/16~31 12월 자동차세, 온누리상품권 10% 특별할인·인천e음 혜택을 한 장에 정리했습니다.">
 <link rel="canonical" href="https://yeongjonginfo.com/routine.html">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -240,6 +250,7 @@
   }
   .cta:active{transform:scale(.99);}
   .cta.off{background:var(--card);color:var(--sub);border:1px solid var(--line);}
+  /* 방문자 직접 체크 버튼 — 운영자 자동 응모 상태 표시가 아니라, 보는 사람 브라우저에만 저장되는 개인 체크다 */
   .ev-tick{
     flex:0 0 auto;font:inherit;font-size:12.5px;font-weight:800;color:var(--sub);
     background:var(--card);border:1px solid var(--line);border-radius:12px;
@@ -485,9 +496,9 @@
         <div class="subhead">그 밖에 진행 중 · 마감 순</div>
         <div id="eventMiniList" class="ev-minis"></div>
         <p class="sec-note">경품·마감은 기관 사정으로 바뀔 수 있어요. 응모 페이지 안내가 우선입니다.</p>
-        <p class="sec-note">12/22(화) 마감 3건 중 한국영유아보육·교육진흥원 대국민 의견조사(커피 300명)와 국가독성과학연구소 KIT 웹진 만족도 조사(투썸 1만 원 10명)는 로그인 없이 참여할 수 있는 설문이고, 미추홀구 '2027, 미추홀구에 바란다!'(배달앱 1만 원 40명)는 인스타그램 댓글·팔로우 캡처가 필요해 직접 참여하셔야 합니다.</p>
+        <p class="sec-note">12/22(화) 마감 3건 중 한국영유아보육·교육진흥원 대국민 의견조사(커피 300명)와 국가독성과학연구소 KIT 웹진 만족도 조사(투썸 1만 원 10명)는 로그인 없이 설문에 답하면 응모할 수 있고, 미추홀구 '2027, 미추홀구에 바란다!'(배달앱 1만 원 40명)는 인스타그램 댓글·팔로우 캡처가 필요한 이벤트입니다.</p>
         <p class="sec-note">인천공항공사 '당신의 상상이 공항을 바꾼다'(기프티콘 1만 원 300명 · 12/23)는 인스타그램 @incheon_airport 게시물의 QR·프로필 링크 설문입니다. 12/23 마감 행복얼라이언스 '12월 제철한끼 - 인천(영종구) 편'(배민 3,000원 10명)은 인스타그램 댓글, 12/27 마감 IFEZ '산타의 크리스마스 주문서'(메가커피 20명)는 @ifezine 팔로우·댓글 후 구글폼(스크린샷)입니다.</p>
-        <p class="sec-note">나머지 열린 이벤트는 SNS 팔로우·댓글 캡처·카톡 채널 인증샷이 필요해 직접 참여해야 합니다. 이미 응모한 인천시 공공디자인 설문(12/23) · 인천의정소식 166호(2027/1/30)는 '이미 응모'로 표시했습니다 — 같은 곳에 다시 넣지 않습니다.</p>
+        <p class="sec-note">SNS 팔로우·댓글 캡처·카톡 채널 인증샷이 필요한 이벤트는 각 응모 페이지 안내에 따라 참여하세요. 응모를 마친 이벤트는 오른쪽 <b>응모 완료 체크</b>를 눌러 두면 이 브라우저에 저장되어 다음에 열어도 그대로입니다.</p>
       </section>
 
       <section class="card sec" aria-labelledby="jobTitle">
@@ -940,6 +951,8 @@
       url:'https://m.gmarket.co.kr/' }
   ];
 
+  /* ⚠ 공개 페이지 규칙: 각 이벤트에 개인 응모 상태(done 등)를 넣지 않는다.
+     방문자 체크는 이 브라우저의 localStorage(yj_routine_chk_event:*)에만 저장된다. */
   var EVENTS = [
     {
       id:'kicece_survey', org:'한국영유아보육·교육진흥원',
@@ -970,7 +983,7 @@
     },
 
     /* ── 간단 목록 (마감 순) ─────────────────── */
-    { id:'city_design', mini:true, org:'인천광역시', due:'12/23', done:true,
+    { id:'city_design', mini:true, org:'인천광역시', due:'12/23',
       title:'공공디자인 시민 설문조사', prize:'커피 쿠폰 5,000원 100명',
       deadline:'2026-12-23', url:'https://naver.me/F3EywmRs' },
     { id:'happyalliance', mini:true, org:'행복얼라이언스', due:'12/23',
@@ -1000,7 +1013,7 @@
     { id:'bppl_bookkit', mini:true, org:'부평구립도서관', due:'12/28',
       title:'유튜브 월간북킷 연말 댓글 이벤트', prize:'추천도서 1권 5명',
       deadline:'2026-12-28', url:'https://www.bppl.or.kr/bugae/20016/bbsPostDetail.do?postIdx=25282' },
-    { id:'council_166', mini:true, org:'인천광역시의회', due:'2027/1/30', done:true,
+    { id:'council_166', mini:true, org:'인천광역시의회', due:'2027/1/30',
       title:'인천의정소식 제166호 이벤트 3종', prize:'커피 20명',
       deadline:'2027-01-30', url:'https://www.icouncil.go.kr/quiz/quizEntryRegForm.do?quiz_seq=79' }
   ];
@@ -1142,7 +1155,7 @@
       mTitle.textContent = ev.title;
       var mSub = document.createElement('span');
       mSub.className = 'm-sub';
-      mSub.textContent = ev.org + ' · ' + ev.prize + (ev.done ? ' · 이미 응모' : '');
+      mSub.textContent = ev.org + ' · ' + ev.prize;
       mMain.appendChild(mTitle);
       mMain.appendChild(mSub);
 
@@ -1167,9 +1180,6 @@
     if (closed) {
       badge.className = 'dday done';
       badge.textContent = '마감';
-    } else if (ev.done) {
-      badge.className = 'dday done';
-      badge.textContent = '✓ 응모 완료';
     } else {
       badge.className = diff === 0 ? 'dday' : 'dday soon';
       badge.textContent = ev.due;
@@ -1216,33 +1226,27 @@
       off.className = 'cta off';
       off.textContent = '응모 마감';
       actions.appendChild(off);
-    } else if (ev.done) {
-      var doneCta = document.createElement('span');
-      doneCta.className = 'cta off';
-      doneCta.textContent = '✓ 자동 응모 완료';
-      actions.appendChild(doneCta);
     } else {
       var cta = document.createElement('a');
       cta.className = 'cta';
       cta.href = ev.url;
       cta.target = '_blank';
       cta.rel = 'noopener noreferrer';
-      cta.textContent = '응모하러 가기';
+      cta.textContent = '응모하기';
       actions.appendChild(cta);
-    }
 
-    if (!ev.done) {
       var evTick = document.createElement('button');
       evTick.type = 'button';
       evTick.className = 'ev-tick';
       evTick.setAttribute('aria-pressed', 'false');
-      evTick.textContent = '응모 완료';
+      evTick.setAttribute('aria-label', ev.title + ' 응모 완료 체크');
+      evTick.textContent = '응모 완료 체크';
       actions.appendChild(evTick);
 
       eventNodes[ev.id] = { card:card, tick:evTick };
 
       evTick.addEventListener('click', function(){
-        var k = keyOf('chk_event', ev.id);
+        var k = keyOf('yj_routine_chk_event', ev.id);
         if (store.get(k) === '1') { store.del(k); } else { store.set(k, '1'); }
         paintEvents();
         paintHeadline();
@@ -1306,7 +1310,7 @@
       if (!eventNodes[ev.id] || !eventNodes[ev.id].tick) { return; }
       var on = isEventDone(ev.id);
       eventNodes[ev.id].tick.setAttribute('aria-pressed', on ? 'true' : 'false');
-      eventNodes[ev.id].tick.textContent = on ? '✓ 완료' : '응모 완료';
+      eventNodes[ev.id].tick.textContent = on ? '✓ 응모 완료' : '응모 완료 체크';
     });
     document.getElementById('eventHint').textContent = closedSoonCount();
   }
@@ -1314,7 +1318,7 @@
   function closedSoonCount(){
     var order = [];
     EVENTS.forEach(function(ev){
-      if (dayDiff(TODAY, ev.deadline) < 0 || ev.done) { return; }
+      if (dayDiff(TODAY, ev.deadline) < 0) { return; }
       if (order.indexOf(ev.deadline) < 0) { order.push(ev.deadline); }
     });
     order.sort();
@@ -1324,12 +1328,12 @@
   }
 
   function paintHeadline(){
-    var remaining = EVENTS.filter(function(ev){
-      return dayDiff(TODAY, ev.deadline) >= 0 && !ev.done && !isEventDone(ev.id);
+    var openEvents = EVENTS.filter(function(ev){
+      return dayDiff(TODAY, ev.deadline) >= 0;
     }).length;
-    var doneEvents = EVENTS.filter(function(ev){ return !!ev.done || isEventDone(ev.id); }).length;
+    var checked = EVENTS.filter(function(ev){ return isEventDone(ev.id); }).length;
     document.getElementById('eventShort').textContent =
-      '이벤트 ' + EVENTS.length + '건 중 ' + doneEvents + '건 완료 · 응모 가능 ' + remaining + '건';
+      '진행 중 이벤트 ' + openEvents + '건 · 응모 완료 체크 ' + checked + '건';
   }
 
   /* ── 오늘 체크 초기화 (페이지 안 2단계 확인) ── */

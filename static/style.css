@@ -421,8 +421,30 @@ button {
 }
 
 /* ==========================================================================
-   홈 — 검색 알약 + 카테고리 탭
+   홈 — 대표 제목(h1) + 검색 알약 + 카테고리 탭
    ========================================================================== */
+.home-hero {
+  padding: 2px 0 22px;
+  text-align: center;
+}
+
+.home-title {
+  margin: 0;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.home-sub {
+  margin: 10px 0 0;
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
 .search-zone {
   padding: 26px 0 0;
   border-bottom: 1px solid var(--hairline-soft);
@@ -773,6 +795,11 @@ button {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
+}
+
+/* 홈 첫 화면 — 검색·탭 바로 아래에 오는 도구 섹션은 위 여백을 좁혀 첫 화면에 들어오게 한다 */
+.sec-tools.sec-tools-top {
+  padding-top: 26px;
 }
 
 .tool-card {
@@ -2710,6 +2737,10 @@ body.lang-en .sec-head h2 {
   letter-spacing: -0.015em;
 }
 
+body.lang-en .home-title {
+  letter-spacing: -0.025em;
+}
+
 /* 영문판은 바로가기가 8개라 4열 두 줄로 고르게 놓는다 */
 body.lang-en .tiles {
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -2936,6 +2967,24 @@ body.lang-en .tiles {
 
   .search-zone {
     padding: 16px 0 0;
+  }
+
+  .home-hero {
+    padding: 0 0 14px;
+  }
+
+  .home-title {
+    font-size: 25px;
+    letter-spacing: -0.035em;
+  }
+
+  .home-sub {
+    margin-top: 8px;
+    font-size: 13.5px;
+  }
+
+  .sec-tools.sec-tools-top {
+    padding-top: 22px;
   }
 
   .search-pill {
