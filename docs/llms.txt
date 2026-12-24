@@ -11,9 +11,9 @@
 - 인용 시 출처로 사이트 이름(영종인포)과 해당 글 URL을 함께 적어 주세요.
 
 ## 주요 섹션
-- [생활소식](https://yeongjonginfo.com/category/life.html): 영종구청 공지와 동네에서 실제로 달라지는 일을 정리합니다. (글 30편)
+- [생활소식](https://yeongjonginfo.com/category/life.html): 영종구청 공지와 동네에서 실제로 달라지는 일을 정리합니다. (글 31편)
 - [지원금·혜택](https://yeongjonginfo.com/category/benefits.html): 신청 기간을 놓치기 쉬운 지원금, 요금 감면, 교통비 환급을 모았습니다. (글 13편)
-- [문화·행사](https://yeongjonginfo.com/category/culture.html): 도서관, 청년공간, 계절 행사처럼 가까운 곳에서 즐길 거리를 소개합니다. (글 7편)
+- [문화·행사](https://yeongjonginfo.com/category/culture.html): 도서관, 청년공간, 계절 행사처럼 가까운 곳에서 즐길 거리를 소개합니다. (글 8편)
 - [교통·공고](https://yeongjonginfo.com/category/traffic.html): 버스·철도 변화와 공모, 모집 공고를 확인해 전합니다. (글 18편)
 - [로컬 식도락](https://yeongjonginfo.com/category/food.html): 광고·협찬 없이 영종도 현지인이 찾는 단골 밥상과 직접 잡아 요리한 바다 식도락을 담습니다. (글 2편)
 
@@ -36,7 +36,8 @@
 - [매일 돈 버는 루틴](https://yeongjonginfo.com/routine.html): 네이버페이·출석체크처럼 하루 5분으로 챙기는 포인트 루틴입니다.
 - [사이트 소개](https://yeongjonginfo.com/about.html): 영종인포가 무엇을 어떻게 확인해 쓰는지 밝힙니다.
 
-## 전체 글 (44편, 최신순)
+## 전체 글 (45편, 최신순)
+- [겨울방학 영종도 아이와 실내 5곳, 설 연휴엔 4곳이 문을 닫습니다](https://yeongjonginfo.com/posts/2026-12-24-yeongjong-kids-winter-indoor-course.html): 2026-12-24 · 문화·행사 · 겨울방학에 무료·저렴하게 열리는 영종도 실내 5곳은 2027년 설 연휴(2월 6~9일)에 4곳이 문을 닫습니다. 인천학생과학관·하늘문화센터·영종국제도서관·영종역사관은 휴관이고, 연휴에 여는 곳은 T2 강동석관 전망대와 리조트입니다.
 - [인천 입학준비금 20만→10만, 교육급여 바우처 2월 28일 놓치면 120만 원](https://yeongjonginfo.com/posts/2026-12-23-school-voucher-2027-incheon-education-benefit.html): 2026-12-23 · 지원금·혜택 · 인천 중·고 입학준비금은 0원이고 무상교복·체육복 7만 원을 현물로 줍니다. 초등 입학준비금은 2027년 예산 기준 10만 원으로 줄었습니다.
 - [2월 1일 전 잡으면 과태료 80만 원, 도다리 금어기 풀리면 영종도에서 할 것](https://yeongjonginfo.com/posts/2026-12-22-dodari-closed-season-lift-yeongjong-spring-fishing.html): 2026-12-22 · 생활소식 · 문치가자미(도다리) 금어기는 2027년 1월 31일까지이고 2월 1일 0시부터 풀립니다. 금지체장은 20cm 이하, 낚시제한기준 위반 과태료는 80만 원입니다. 2월 1~9일 소무의도 물때와 설 연휴 사리, 영종도 포인트·채비·주차를 정리했습니다.
 - [설 연휴 인천공항 출국, 3시간 전이면 충분한데 39초와 10분 36초로 갈립니다](https://yeongjonginfo.com/posts/2026-12-21-seollal-incheon-airport-departure-smartpass-night-bus.html): 2026-12-21 · 교통·공고 · 2027년 설 연휴는 2월 6일~9일입니다. 인천공항공사는 출발 3시간 전 도착이면 충분하다고 안내합니다. 스마트패스 등록 여부로 출국장 입구가 39초와 10분 36초로 갈리고, 새벽 출국장·심야버스 4노선·공항철도 첫차와 막차를 정리했습니다.
