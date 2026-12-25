@@ -14,6 +14,8 @@
     · 이벤트 카드는 방문자가 '응모하기'로 직접 참여하고 '응모 완료 체크'(localStorage)로만
       표시합니다. 개인 자동 참여 현황은 개인용 미니앱(mini-apps/daily-money-routine)과
       아침 브리핑에만 적습니다.
+  · 물때·날씨 요약은 TIDE-CARDS-START ~ TIDE-CARDS-END 표식 사이의 카드 구조(.tide-cards)입니다(2026-12-25 모바일 가독성 개선).
+    매일 갱신할 때는 이 블록을 같은 카드 구조로 다시 쓰고, 예전 ul.tide-note 한 덩어리로 되돌리지 마세요.
 -->
 <meta name="description" content="네이버페이 클릭·스크롤 적립, 앱테크 퀴즈, 지마켓 출석체크까지 매일 5분 루틴과 12/25 기준 무료 이벤트 14건, 영종구·공항 채용 27건, 소무의도 물때(12/25~31), 12/25 마감 3건(계양구 크리스마스·트리 인증샷·인천신보), 12/26~27 도시재생지원센터·인천항만공사·ICN 퀴즈·IFEZ, 12/31 미추홀 청년 설문, 2027/7/31 2045 도시기본계획 설문, 12/16~31 12월 자동차세, 온누리상품권 할인 종료·인천e음 혜택을 한 장에 정리했습니다.">
 <link rel="canonical" href="https://yeongjonginfo.com/routine.html">
@@ -336,6 +338,90 @@
   table.tide .night{color:var(--gold);}
   .tide-note{margin-top:11px;display:flex;flex-direction:column;gap:5px;font-size:11.5px;color:var(--sub);line-height:1.45;}
   .tide-note b{color:var(--text);font-weight:800;}
+  /* ── 물때·날씨 요약 카드 (2026-12-25 모바일 가독성 개선) ── */
+  .tide-cards{margin-top:13px;display:flex;flex-direction:column;gap:10px;}
+  .tcard{
+    padding:13px 13px 14px;border-radius:15px;background:var(--card2);
+    border:1px solid var(--line);
+  }
+  .tcard.alert{background:var(--warn-soft);border-color:rgba(221,63,43,.26);}
+  @media (prefers-color-scheme: dark){
+    .tcard.alert{border-color:rgba(255,122,102,.34);}
+  }
+  .tc-head{display:flex;align-items:flex-start;gap:7px;}
+  .tc-ico{flex:0 0 auto;font-size:16px;line-height:1.45;}
+  .tc-title{font-size:14.5px;font-weight:800;letter-spacing:-.02em;line-height:1.45;color:var(--text);}
+  .tc-title b{font-weight:800;color:var(--accent);font-size:15.5px;white-space:nowrap;}
+  .tc-title .tc-tag{
+    display:inline-block;margin-left:3px;font-size:11.5px;font-weight:800;color:var(--warn);
+    background:var(--warn-soft);border-radius:6px;padding:1px 6px;vertical-align:1px;letter-spacing:0;
+    white-space:nowrap;
+  }
+  .tcard.alert .tc-title .tc-tag{background:var(--card);}
+  .tc-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px;}
+  .chip{
+    display:inline-flex;align-items:baseline;gap:4px;flex-wrap:wrap;
+    font-size:13px;font-weight:600;line-height:1.35;color:var(--sub);
+    background:var(--card);border:1px solid var(--line);border-radius:9px;padding:5px 9px;
+    letter-spacing:-.01em;
+  }
+  .chip b{font-size:14.5px;font-weight:800;color:var(--text);font-variant-numeric:tabular-nums;}
+  .chip i{font-style:normal;font-size:12px;color:var(--sub);font-weight:700;}
+  .chip.hi{border-color:var(--accent);background:var(--accent-soft);}
+  .chip.hi b{color:var(--accent);}
+  .chip.gold{background:var(--gold-soft);border-color:transparent;color:var(--gold);}
+  .chip.gold b{color:var(--gold);}
+  .chip.warn{background:var(--warn-soft);border-color:rgba(221,63,43,.25);color:var(--warn);}
+  .chip.warn b{color:var(--warn);}
+  .tc-line{font-size:13.5px;line-height:1.65;color:var(--text);margin-top:8px;}
+  .tc-line b{font-weight:800;}
+  .tc-warn{
+    font-size:13.5px;line-height:1.65;font-weight:700;color:var(--warn);
+    margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--warn-soft);
+  }
+  .tcard.alert .tc-warn{background:var(--card);}
+  .tc-hi{
+    font-size:13.5px;line-height:1.6;color:var(--text);margin-top:8px;
+    padding:8px 10px;border-radius:10px;background:var(--accent-soft);
+  }
+  .tc-hi b{font-weight:800;color:var(--accent);}
+  .tc-hi span{display:block;font-size:12.5px;color:var(--sub);margin-top:2px;}
+  .tc-list{display:flex;flex-direction:column;gap:6px;margin-top:9px;}
+  .tc-list > li{
+    display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;
+    padding:7px 9px;border-radius:10px;background:var(--card);border:1px solid var(--line);
+    font-size:13.5px;line-height:1.5;color:var(--text);letter-spacing:-.01em;
+  }
+  .tc-list .k{flex:0 0 auto;min-width:64px;font-size:12.5px;font-weight:800;color:var(--sub);font-variant-numeric:tabular-nums;}
+  .tc-list .v{flex:1 1 auto;min-width:0;font-variant-numeric:tabular-nums;}
+  .tc-list b{font-weight:800;}
+  .tc-list .d{display:block;font-size:12.5px;font-weight:700;color:var(--accent);margin-top:1px;}
+  .tc-list > li.is-now{background:var(--accent-soft);border-color:transparent;}
+  .tc-list > li.is-now .k{color:var(--accent);}
+  .tc-list > li.best{border-color:var(--accent);}
+  .tc-list > li.best b{color:var(--accent);}
+  .tc-times{display:flex;flex-wrap:wrap;gap:4px 5px;}
+  .tc-time{
+    font-size:12.5px;font-weight:700;color:var(--text);font-variant-numeric:tabular-nums;
+    background:var(--card2);border-radius:7px;padding:2px 7px;white-space:nowrap;
+  }
+  .tc-list > li.is-now .tc-time{background:var(--card);}
+  .tc-more{margin-top:9px;}
+  .tc-more > summary{
+    display:inline-flex;align-items:center;gap:5px;list-style:none;cursor:pointer;
+    font-size:12.5px;font-weight:800;color:var(--accent);
+    padding:8px 11px;border-radius:9px;border:1px solid var(--line);background:var(--card);
+    min-height:38px;letter-spacing:-.01em;
+  }
+  .tc-more > summary::-webkit-details-marker{display:none;}
+  .tc-more > summary::after{content:"▾";font-size:11px;line-height:1;}
+  .tc-more[open] > summary::after{content:"▴";}
+  .tc-more > p{font-size:13px;line-height:1.72;color:var(--sub);margin-top:8px;padding:0 2px;letter-spacing:-.01em;}
+  .tc-more > p b{color:var(--text);font-weight:800;}
+  .tide-src{font-size:12.5px;line-height:1.65;color:var(--sub);margin-top:2px;padding:0 4px;letter-spacing:-.01em;}
+  .tide-src b{color:var(--text);font-weight:800;}
+
+
 
   /* ── jobs ────────────────────────────────── */
   .subhead{display:flex;align-items:center;gap:7px;margin:15px 0 8px;font-size:11px;font-weight:800;color:var(--sub);}
@@ -372,6 +458,97 @@
     text-align:center;font-size:11px;color:var(--sub);line-height:1.6;
     margin-top:12px;padding:0 6px;
   }
+  /* ── 모바일 가독성 (2026-12-25): 글자 크기·줄간격·여백 넓히기 ── */
+  @media (max-width: 640px){
+    body{padding:14px 12px calc(32px + env(safe-area-inset-bottom));font-size:15.5px;line-height:1.62;}
+    .grid,.col{gap:14px;}
+    .sec{padding:16px 15px 18px;}
+    .sec-head{margin-bottom:13px;}
+    h2{font-size:16px;}
+    h2 .em{font-size:16.5px;}
+    .sec-hint{font-size:12.5px;}
+    .sec-note{font-size:13.5px;line-height:1.72;margin-top:12px;}
+    .kicker{font-size:13.5px;}
+    h1{font-size:22px;}
+    .streak{font-size:13px;padding:7px 11px;}
+    .prog-line{font-size:14px;margin-top:16px;}
+    .prog-line strong{font-size:16.5px;}
+    .sum-foot{margin-top:13px;flex-wrap:wrap;}
+    .sum-foot span{font-size:13.5px;line-height:1.5;}
+    .ghost{font-size:13px;min-height:38px;padding:8px 13px;}
+    .weather{font-size:13.5px;line-height:1.55;gap:6px 7px;margin-top:14px;padding-top:12px;}
+    .weather .fx{font-size:12.5px;}
+    .list{gap:10px;}
+    .row{padding:13px 12px;gap:12px;}
+    .tick{width:44px;height:44px;}
+    .row-name{font-size:15px;line-height:1.4;}
+    .row-note{font-size:12.5px;line-height:1.5;margin-top:3px;}
+    .go{font-size:13.5px;padding:9px 12px;min-height:40px;}
+    .event{padding:15px;border-radius:16px;}
+    .event + .event{margin-top:12px;}
+    .dday{font-size:12.5px;padding:5px 9px;}
+    .ev-org{font-size:12.5px;}
+    .ev-title{font-size:15.5px;line-height:1.45;margin-top:8px;}
+    .ev-prize{font-size:14px;line-height:1.5;margin-top:8px;}
+    .ev-facts{gap:6px;margin-top:10px;}
+    .ev-facts li{font-size:12.5px;line-height:1.45;padding:5px 8px;border-radius:8px;}
+    .ev-note{font-size:13px;line-height:1.68;margin-top:9px;}
+    .ev-actions{margin-top:12px;}
+    .cta{font-size:14.5px;min-height:46px;}
+    .ev-tick{font-size:13px;min-height:46px;padding:10px 12px;}
+    .ev-minis{gap:8px;}
+    .ev-mini{padding:11px 12px;gap:9px;align-items:flex-start;}
+    .ev-mini .m-d{font-size:12px;padding:4px 7px;margin-top:1px;}
+    .ev-mini .m-title{font-size:13.5px;line-height:1.45;white-space:normal;overflow:visible;text-overflow:clip;}
+    .ev-mini .m-sub{font-size:12px;margin-top:2px;line-height:1.5;white-space:normal;overflow:visible;text-overflow:clip;}
+    .ev-mini .m-go{font-size:13px;margin-top:1px;}
+    .marks{padding:13px 14px;gap:7px;margin-bottom:13px;}
+    .marks b{font-size:13px;}
+    .marks ul{gap:6px;}
+    .marks li{font-size:13.5px;line-height:1.62;}
+    .subhead{font-size:12.5px;margin:18px 0 10px;}
+    .job{padding:14px;border-radius:15px;}
+    .job + .job{margin-top:10px;}
+    .job-org{font-size:12.5px;}
+    .job-title{font-size:15px;line-height:1.45;margin-top:6px;}
+    .job-pay{font-size:14px;line-height:1.5;margin-top:5px;}
+    .job-pay .fine{font-size:12.5px;}
+    .job-meta{font-size:13px;line-height:1.65;margin-top:6px;}
+    .job-link{font-size:13px;padding:8px 11px;margin-top:10px;min-height:40px;}
+    .benefit{padding:15px 14px;border-radius:16px;}
+    .benefit + .benefit{margin-top:12px;}
+    .benefit h3{font-size:15.5px;line-height:1.45;flex-wrap:wrap;gap:5px;}
+    .benefit h3 .tag{font-size:11.5px;padding:3px 7px;}
+    .benefit dl{margin-top:11px;gap:9px;}
+    .benefit dl > div{gap:9px;}
+    dt{flex:0 0 62px;font-size:12.5px;line-height:1.62;padding-top:1px;}
+    dd{font-size:14px;line-height:1.68;}
+    dd .fine{font-size:12.5px;line-height:1.62;}
+    .tide-wrap{margin-right:-2px;padding-right:2px;}
+    table.tide{font-size:13px;}
+    table.tide th{font-size:12px;padding:0 4px 7px;}
+    table.tide td{padding:10px 4px;line-height:1.5;}
+    table.tide small{font-size:12px;}
+    table.tide .mul .sari{font-size:10.5px;padding:0 4px;}
+    .tcard{padding:14px 13px 15px;}
+    .tc-title{font-size:15.5px;}
+    .tc-title b{font-size:16.5px;}
+    .tc-title .tc-tag{font-size:12px;padding:2px 7px;}
+    .chip{font-size:13.5px;padding:6px 10px;}
+    .chip b{font-size:15px;}
+    .chip i{font-size:12.5px;}
+    .tc-line,.tc-warn,.tc-hi{font-size:14px;line-height:1.7;}
+    .tc-list > li{font-size:14px;padding:8px 10px;}
+    .tc-list .k{font-size:13px;}
+    .tc-time{font-size:13px;padding:3px 8px;}
+    .tc-more > summary{font-size:13px;min-height:42px;padding:9px 12px;}
+    .tc-more > p{font-size:13.5px;line-height:1.75;}
+    .tide-src{font-size:13px;line-height:1.7;}
+    /* 예전 방식(.tide-note 목록)으로 되돌아가도 최소한 읽히게 */
+    .tide-note{font-size:13.5px !important;line-height:1.72 !important;gap:10px !important;margin-top:13px !important;}
+    .stamp{font-size:12.5px;}
+  }
+
     .site-foot{margin-top:18px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--sub);text-align:left}
   .site-foot-lead{margin:0 0 10px;font-size:12px;font-weight:800;letter-spacing:-.01em;color:var(--text)}
   .site-foot-nav{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 11px}
@@ -468,16 +645,101 @@
             </tbody>
           </table>
         </div>
-                                        <ul class="tide-note">
-          <li><b>12/25(금) 한사리(9물)</b> — 만조 05:18(730cm)·17:53(872cm) / 간조 11:33(-10cm). 밤 간조가 없어 낮 간조 11:33 한 번뿐이고 조차 882cm입니다. 간조 시각은 일출(07:46) 뒤·일몰(17:22) 전이라 밝을 때 갯벌이 드러나며, 만조 17:53 무렵은 물이 가장 높아 방파제·갯바위 월파에 주의해야 합니다</li>
-          <li><b>12/25 05:51 영종도 2℃·체감 -3℃</b> — 최저 -9℃·최고 3℃, 흐림이었다가 오전부터 바람많음(강풍)에 강수확률 0%입니다. 바람 북서 15km/h → 낮 32km/h(오후 38~39km/h), 미세먼지 PM10 58 '보통'·PM2.5 48 '나쁨'입니다. 오늘 오후(12~18시) 인천영종 강풍 예비특보·서해중부앞바다 풍랑 예비특보(파고 0.5~3.0m)에, 내일(26일) -11~-5℃, 모레(27일) 오후~28일 새벽 눈 1~5cm 예보입니다</li>
-          <li><b>실미도 바닷길 통행 가능 시간</b> — 12/25(금) 00:00~02:50 · 07:43~14:56 · 21:13~24:00 / 12/26(토) 00:00~03:38 · 08:34~15:44 · 21:58~24:00 / 12/27(일) 00:00~04:24 · 09:24~16:31 · 22:40~24:00입니다</li>
-          <li><b>이번 주 핵심 밤·새벽 간조 — 12/26~30 새벽 00~03시대</b> — 12/26(토) 00:23(93cm), 12/27(일) 01:10(85cm), 12/28(월) 01:53(88cm), 12/29(화) 02:34(104cm), 12/30(수) 03:14(130cm)으로 조위가 100cm 안팎입니다. <b>오늘(12/25)은 밤 간조가 없습니다</b>(11:33 -10cm → 다음 간조 12/26 00:23)</li>
-          <li><b>사리(대조기) 12/25(금)~27(일)</b> — <b>12/25 한사리 11:33 -10cm → 12/26(토) 목사리 12:22 -19cm(조차 891cm, 이번 달 최고의 주말 갯벌) → 12/27(일) 어깨사리 13:10 -9cm → 12/28(월) 허리사리 13:54 20cm → 12/29(화) 14:38 69cm → 12/30(수) 두꺽기 15:22 133cm → 12/31(목) 선조금 16:12 204cm</b>. 12/31~1/3은 소조기(간조 161~303cm)로 조차가 줄어듭니다. 오늘 오후~내일 새벽은 풍랑 예비특보·강풍으로 물결이 높고 만조(17:53)·조고가 겹쳐 월파 위험이 크니 출조·갯바위 접근 전 해상 확인이 필요합니다</li>
-          <li><b>금어기</b> 문치가자미(도다리) 12/1~1/31 · 쥐노래미 11/1~12/31 — 금어기 어종은 크기와 관계없이 포획 금지입니다</li>
-          <li><b>규제</b> 2027-04-01 시행 수산자원관리법 시행령 입법예고 의견 마감 <b>12/29</b> — 일몰 후 30분~일출 전 30분 채취 금지 · 면허수역 금지 · 1일 5kg 제한. 이번 겨울 야간 물때가 사실상 마지막 시즌입니다</li>
-          <li><b>출처</b> 국립해양조사원 조석예보(소무의도 DT_0093)·바다갈라짐 예보 · 조위 단위 cm · 12/25 05:51 확인(12/22 생성 저장값 기준)</li>
-        </ul>
+                                        <!-- TIDE-CARDS-START · 물때·날씨 요약 카드(2026-12-25 모바일 가독성 개선). 매일 갱신할 때는 이 주석부터 TIDE-CARDS-END 까지를 같은 카드 구조로 다시 쓴다(예전 ul.tide-note 한 덩어리로 되돌리지 않는다). -->
+        <div class="tide-cards">
+
+          <article class="tcard">
+            <div class="tc-head"><span class="tc-ico" aria-hidden="true">🌊</span><h3 class="tc-title">오늘 12/25(금) 한사리 <span class="tc-tag">9물</span></h3></div>
+            <div class="tc-chips">
+              <span class="chip hi">간조 <b>11:33</b> <i>-10cm</i></span>
+              <span class="chip">만조 <b>05:18</b> <i>730cm</i></span>
+              <span class="chip">만조 <b>17:53</b> <i>872cm</i></span>
+              <span class="chip gold">조차 <b>882cm</b></span>
+            </div>
+            <p class="tc-line">밤 간조가 없어 낮 간조 11:33 한 번뿐입니다. 간조 시각은 일출(07:46) 뒤·일몰(17:22) 전이라 밝을 때 갯벌이 드러납니다.</p>
+            <p class="tc-warn"><span aria-hidden="true">⚠️</span> 만조 17:53 무렵은 물이 가장 높아 방파제·갯바위 월파에 주의해야 합니다.</p>
+            <details class="tc-more"><summary>자세히 보기</summary><p><b>12/25(금) 한사리(9물)</b> — 만조 05:18(730cm)·17:53(872cm) / 간조 11:33(-10cm). 밤 간조가 없어 낮 간조 11:33 한 번뿐이고 조차 882cm입니다. 간조 시각은 일출(07:46) 뒤·일몰(17:22) 전이라 밝을 때 갯벌이 드러나며, 만조 17:53 무렵은 물이 가장 높아 방파제·갯바위 월파에 주의해야 합니다</p></details>
+          </article>
+
+          <article class="tcard">
+            <div class="tc-head"><span class="tc-ico" aria-hidden="true">🌥️</span><h3 class="tc-title">12/25 05:51 영종도 날씨 <b>2℃</b>·체감 <b>-3℃</b></h3></div>
+            <div class="tc-chips">
+              <span class="chip">최저 <b>-9℃</b></span>
+              <span class="chip">최고 <b>3℃</b></span>
+              <span class="chip">흐림→바람많음(강풍)</span>
+              <span class="chip hi">강수 <b>0%</b></span>
+              <span class="chip">바람 북서 <b>15→32km/h</b> <i>오후 38~39km/h</i></span>
+              <span class="chip">PM10 <b>58</b> <i>보통</i></span>
+              <span class="chip warn">PM2.5 <b>48</b> <i>나쁨</i></span>
+            </div>
+            <p class="tc-warn"><span aria-hidden="true">⚠️</span> 오늘 오후(12~18시) 인천영종 강풍 예비특보 · 서해중부앞바다 풍랑 예비특보(파고 0.5~3.0m)</p>
+            <p class="tc-line">내일(26일) <b>-11~-5℃</b> · 모레(27일) 오후~28일 새벽 <b>눈 1~5cm</b> 예보</p>
+            <details class="tc-more"><summary>자세히 보기</summary><p><b>12/25 05:51 영종도 2℃·체감 -3℃</b> — 최저 -9℃·최고 3℃, 흐림이었다가 오전부터 바람많음(강풍)에 강수확률 0%입니다. 바람 북서 15km/h → 낮 32km/h(오후 38~39km/h), 미세먼지 PM10 58 '보통'·PM2.5 48 '나쁨'입니다. 오늘 오후(12~18시) 인천영종 강풍 예비특보·서해중부앞바다 풍랑 예비특보(파고 0.5~3.0m)에, 내일(26일) -11~-5℃, 모레(27일) 오후~28일 새벽 눈 1~5cm 예보입니다</p></details>
+          </article>
+
+          <article class="tcard">
+            <div class="tc-head"><span class="tc-ico" aria-hidden="true">🏝️</span><h3 class="tc-title">실미도 바닷길 통행 가능 시간</h3></div>
+            <ul class="tc-list">
+              <li class="is-now"><span class="k">12/25(금)</span><span class="v tc-times"><span class="tc-time">00:00~02:50</span><span class="tc-time">07:43~14:56</span><span class="tc-time">21:13~24:00</span></span></li>
+              <li><span class="k">12/26(토)</span><span class="v tc-times"><span class="tc-time">00:00~03:38</span><span class="tc-time">08:34~15:44</span><span class="tc-time">21:58~24:00</span></span></li>
+              <li><span class="k">12/27(일)</span><span class="v tc-times"><span class="tc-time">00:00~04:24</span><span class="tc-time">09:24~16:31</span><span class="tc-time">22:40~24:00</span></span></li>
+            </ul>
+            <details class="tc-more"><summary>자세히 보기</summary><p><b>실미도 바닷길 통행 가능 시간</b> — 12/25(금) 00:00~02:50 · 07:43~14:56 · 21:13~24:00 / 12/26(토) 00:00~03:38 · 08:34~15:44 · 21:58~24:00 / 12/27(일) 00:00~04:24 · 09:24~16:31 · 22:40~24:00입니다</p></details>
+          </article>
+
+          <article class="tcard">
+            <div class="tc-head"><span class="tc-ico" aria-hidden="true">🌙</span><h3 class="tc-title">이번 주 핵심 밤·새벽 간조 <span class="tc-tag">12/26~30 새벽 00~03시대</span></h3></div>
+            <ul class="tc-list">
+              <li><span class="k">12/26(토)</span><span class="v"><b>00:23</b> · 93cm</span></li>
+              <li><span class="k">12/27(일)</span><span class="v"><b>01:10</b> · 85cm</span></li>
+              <li><span class="k">12/28(월)</span><span class="v"><b>01:53</b> · 88cm</span></li>
+              <li><span class="k">12/29(화)</span><span class="v"><b>02:34</b> · 104cm</span></li>
+              <li><span class="k">12/30(수)</span><span class="v"><b>03:14</b> · 130cm</span></li>
+            </ul>
+            <p class="tc-line">조위가 100cm 안팎입니다.</p>
+            <p class="tc-hi"><b>오늘(12/25)은 밤 간조가 없습니다</b><span>11:33 -10cm → 다음 간조 12/26 00:23</span></p>
+            <details class="tc-more"><summary>자세히 보기</summary><p><b>이번 주 핵심 밤·새벽 간조 — 12/26~30 새벽 00~03시대</b> — 12/26(토) 00:23(93cm), 12/27(일) 01:10(85cm), 12/28(월) 01:53(88cm), 12/29(화) 02:34(104cm), 12/30(수) 03:14(130cm)으로 조위가 100cm 안팎입니다. <b>오늘(12/25)은 밤 간조가 없습니다</b>(11:33 -10cm → 다음 간조 12/26 00:23)</p></details>
+          </article>
+
+          <article class="tcard">
+            <div class="tc-head"><span class="tc-ico" aria-hidden="true">📉</span><h3 class="tc-title">사리(대조기) 추이 <span class="tc-tag">12/25(금)~27(일)</span></h3></div>
+            <ul class="tc-list">
+              <li class="is-now"><span class="k">12/25(금)</span><span class="v"><b>한사리</b> · 11:33 · <b>-10cm</b></span></li>
+              <li class="best"><span class="k">12/26(토)</span><span class="v"><b>목사리</b> · 12:22 · <b>-19cm</b><span class="d">조차 891cm · 이번 달 최고의 주말 갯벌</span></span></li>
+              <li><span class="k">12/27(일)</span><span class="v"><b>어깨사리</b> · 13:10 · <b>-9cm</b></span></li>
+              <li><span class="k">12/28(월)</span><span class="v"><b>허리사리</b> · 13:54 · <b>20cm</b></span></li>
+              <li><span class="k">12/29(화)</span><span class="v">14:38 · <b>69cm</b></span></li>
+              <li><span class="k">12/30(수)</span><span class="v"><b>두꺽기</b> · 15:22 · <b>133cm</b></span></li>
+              <li><span class="k">12/31(목)</span><span class="v"><b>선조금</b> · 16:12 · <b>204cm</b></span></li>
+            </ul>
+            <p class="tc-line">12/31~1/3은 소조기(간조 161~303cm)로 조차가 줄어듭니다.</p>
+            <p class="tc-warn"><span aria-hidden="true">⚠️</span> 오늘 오후~내일 새벽은 풍랑 예비특보·강풍으로 물결이 높고 만조(17:53)·조고가 겹쳐 월파 위험이 크니 출조·갯바위 접근 전 해상 확인이 필요합니다</p>
+            <details class="tc-more"><summary>자세히 보기</summary><p><b>사리(대조기) 12/25(금)~27(일)</b> — <b>12/25 한사리 11:33 -10cm → 12/26(토) 목사리 12:22 -19cm(조차 891cm, 이번 달 최고의 주말 갯벌) → 12/27(일) 어깨사리 13:10 -9cm → 12/28(월) 허리사리 13:54 20cm → 12/29(화) 14:38 69cm → 12/30(수) 두꺽기 15:22 133cm → 12/31(목) 선조금 16:12 204cm</b>. 12/31~1/3은 소조기(간조 161~303cm)로 조차가 줄어듭니다. 오늘 오후~내일 새벽은 풍랑 예비특보·강풍으로 물결이 높고 만조(17:53)·조고가 겹쳐 월파 위험이 크니 출조·갯바위 접근 전 해상 확인이 필요합니다</p></details>
+          </article>
+
+          <article class="tcard">
+            <div class="tc-head"><span class="tc-ico" aria-hidden="true">🚫</span><h3 class="tc-title">금어기</h3></div>
+            <div class="tc-chips">
+              <span class="chip warn">문치가자미(도다리) <b>12/1~1/31</b></span>
+              <span class="chip warn">쥐노래미 <b>11/1~12/31</b></span>
+            </div>
+            <p class="tc-line">금어기 어종은 크기와 관계없이 포획 금지입니다</p>
+          </article>
+
+          <article class="tcard alert">
+            <div class="tc-head"><span class="tc-ico" aria-hidden="true">📌</span><h3 class="tc-title">규제 · 입법예고 의견 마감 <span class="tc-tag">12/29</span></h3></div>
+            <p class="tc-line">2027-04-01 시행 <b>수산자원관리법 시행령 입법예고 의견 마감 12/29</b></p>
+            <div class="tc-chips">
+              <span class="chip">일몰 후 30분~일출 전 30분 채취 금지</span>
+              <span class="chip">면허수역 금지</span>
+              <span class="chip">1일 5kg 제한</span>
+            </div>
+            <p class="tc-line">이번 겨울 야간 물때가 사실상 마지막 시즌입니다</p>
+          </article>
+
+          <p class="tide-src"><b>출처</b> 국립해양조사원 조석예보(소무의도 DT_0093)·바다갈라짐 예보 · 조위 단위 cm · 12/25 05:51 확인(12/22 생성 저장값 기준)</p>
+        </div>
+        <!-- TIDE-CARDS-END -->
       </section>
 
     </div>
