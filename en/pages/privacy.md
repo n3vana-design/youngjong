@@ -1,7 +1,7 @@
 ---
 title: "Privacy Policy"
 description: "Yeongjong Info's privacy policy: what is collected, how cookies and advertising work, which third-party services are used, and your rights."
-updated: "2026-12-20"
+updated: "2026-12-25"
 ---
 
 Yeongjong Info ("the site") treats the personal information of its visitors with care and publishes this policy to comply with the Personal Information Protection Act and related Korean law.
@@ -22,7 +22,7 @@ The site has no membership function and does not ask for sensitive information s
 | Category | Items | How it is obtained |
 | --- | --- | --- |
 | Automatically generated | IP address, browser and device information, pages visited and the time of the visit, cookies | Generated automatically when you visit |
-| Information you provide in an enquiry | Email address, the content of the enquiry, and anything you choose to include so that we can reply | When you send a message through a contact channel |
+| Information you provide in an enquiry | Email address, the content of the enquiry, and anything you choose to include so that we can reply | When you send an email |
 
 ## 3. How long it is kept
 
@@ -57,7 +57,7 @@ Each service handles personal information under its own policy.
 
 ## 6. Your rights
 
-You may ask at any time to see, correct, delete or stop the processing of your personal information. The site will act within the period set by law after confirming who you are. The contact channels are listed on the [Contact](contact.html) page.
+You may ask at any time to see, correct, delete or stop the processing of your personal information. The site will act within the period set by law after confirming who you are. Contact is by the email listed on the [Contact](contact.html) page.
 
 ## 7. How the site keeps information safe
 
@@ -68,7 +68,7 @@ You may ask at any time to see, correct, delete or stop the processing of your p
 ## 8. Person responsible for personal information
 
 - Person responsible: the operator of Yeongjong Info
-- Contact: the channels listed on the [Contact](contact.html) page
+- Contact: the email listed on the [Contact](contact.html) page
 
 ## 9. Changes to this policy
 
@@ -76,4 +76,4 @@ If this policy changes, the change and its effective date will be announced on t
 
 ## 10. Effective date
 
-This policy takes effect on 2 December 2026. It was updated on 13 December 2026 (operator details and contact email) and on 20 December 2026 (Google Analytics visitor statistics and advertising settings links).
+This policy takes effect on 2 December 2026. It was updated on 13 December 2026 (operator details and contact email) and on 20 December 2026 (Google Analytics visitor statistics and advertising settings links). It was updated again on 25 December 2026 to make clear that contact is by email.

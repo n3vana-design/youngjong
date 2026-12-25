@@ -1,14 +1,10 @@
 ---
 title: "Contact"
 description: "How to send a correction, a news tip or a partnership enquiry to Yeongjong Info, in English."
-updated: "2026-12-02"
+updated: "2026-12-25"
 ---
 
-Yeongjong Info is an English and Korean guide to living on Yeongjong Island and in Incheon. For a correction to an article, a news tip, a request for a source, or an advertising enquiry, use one of the channels below.
-
-## Public channels
-
-[[CONTACT_CHANNELS]]
+Yeongjong Info is an English and Korean guide to living on Yeongjong Island and in Incheon. For a correction to an article, a news tip, a request for a source, an advertising enquiry or a privacy request, use the email below.
 
 ## Email
 
@@ -27,4 +23,4 @@ We answer as soon as we can, but this is a personal site and not every message g
 
 ## About the site
 
-Yeongjong Info is run by a resident of Yeongjong-gu. Articles are for information and do not replace professional legal or tax advice. See [About](about.html) and [Privacy](privacy.html) for more.
+Yeongjong Info is run as a personal site. Articles are for information and do not replace professional legal or tax advice. See [About](about.html) and [Privacy](privacy.html) for more.

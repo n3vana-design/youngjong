@@ -88,11 +88,66 @@ def deals_hidden(href: str) -> bool:
 NOINDEX_POST_SLUGS = {
     # 서울(종로3가·북촌·남산) 중심 동선이라 영종 주제와 거리가 있어 심사 중 색인 제외.
     "2026-12-07-seoul-kpop-demon-hunters-photo-route",
+    # 2026-12-25 1차 정리 — 클릭 0·기한 지남·지역과 거리가 먼 글 11편 (파라다이스 마켓은 2027-01-03 행사 종료 뒤 01-04 제외).
+    "2026-12-02-drt-naming-christmas-lights",  # DRT 공모 12/15 마감. '조명 9곳'은 local-things 글로 이전
+    "2026-12-02-yeongjong-legal-tax-counseling-culture",  # 12월 행사 일정 종료
+    "2026-12-04-yen-820-incheon-airport-exchange-guide",  # 환율 시세라 금방 낡음
+    "2026-12-05-yeongjong-jobs-alba-tide-events-guide",  # 기한 지난 채용·물때·기프티콘 묶음
+    "2026-12-07-car-fine-check-20-percent-discount",  # 전국 공통 정보
+    "2026-12-17-asiana-mileage-skypass-conversion",  # 항공 마일리지 일반 정보
+    "2026-12-17-year-end-expiring-miles-card-points-welfare-points",  # 전국 공통 금융 정보
+    "2026-12-18-freizon-incheon-airport-duty-free-guard-greeter",  # 회사 한 곳 채용 공고
+    "2026-12-19-car-tax-annual-prepayment-january-2027",  # 전국 공통 세금. 재심사 승인 뒤 복구 검토
+    "2026-12-19-china-visa-free-extension-entry-check",  # 지역과 거리가 먼 출입국 정보
+    "2026-12-25-china-transit-europe-free-transit-hotel",  # 지역과 거리가 먼 항공권 정보
 }
 
 
 def post_noindex(post: dict) -> bool:
     return post["slug"] in NOINDEX_POST_SLUGS
+
+
+# 통합한 글(키: 합쳐진 글 슬러그, 값: 대표 글 슬러그).
+#   GitHub Pages 는 서버 301 을 못 쓰므로 canonical + meta refresh 로 대표 글을 가리키고,
+#   사이트맵·피드·목록·검색 색인에서는 뺀다(noindex 는 넣지 않는다).
+REDIRECT_POSTS = {
+    # 아이 꿈 수당 12/24 마감 → 출산지원금 글에 포인트 사용기한(2027-06-30) 등을 옮긴 뒤 통합.
+    "2026-12-11-incheon-child-dream-allowance-deadline": "2026-12-08-birth-support-1000-man-child-allowance-2027",
+}
+
+
+def post_redirect_target(post: dict) -> str:
+    return REDIRECT_POSTS.get(post["slug"], "")
+
+
+# 아직 대표 글에 내용을 다 옮기기 전이라 본문은 그대로 두되(색인은 그대로),
+#   목록·분야·마감 캘린더·홈·검색 색인·사이트맵·피드에서는 먼저 빼 둔 글.
+#   2027-01-01 / 2027-01-05 로 통합 예정인 5편. 합치는 날 내용을 옮기고 REDIRECT_POSTS 로 옮긴다.
+PENDING_MERGE_POST_SLUGS = {
+    # 2027-01-01 → 2026-12-18-year-end-tax-simplified-missing-documents
+    "2026-12-04-year-end-tax-checklist",
+    "2026-12-14-hometown-love-donation-tax-credit",
+    # 2027-01-05 → 2026-12-02-yeongjong-haerugil-fishing-guide
+    "2026-12-16-yeongjong-winter-tide-calendar",
+    # 2027-01-05 → 2026-12-02-incheon-airport-parking-guide
+    "2026-12-20-seollal-incheon-airport-parking-full-alternatives",
+    # 2027-01-05 → 2026-12-02-yeongjong-winter-sea-fishing-guide
+    "2026-12-22-dodari-closed-season-lift-yeongjong-spring-fishing",
+}
+
+
+def post_listed(post: dict) -> bool:
+    """목록·분야·마감 캘린더·검색 색인·사이트맵에 실을 글인지.
+
+    검색 색인에서 빼 둔 글(NOINDEX_POST_SLUGS), 다른 글로 통합한 글(REDIRECT_POSTS),
+    통합을 기다리는 글(PENDING_MERGE_POST_SLUGS)은 어느 목록에도 싣지 않는다.
+    글 페이지 자체는 그대로 만들어 주소로 들어가면 열린다.
+    """
+    return (
+        not post_noindex(post)
+        and not post_redirect_target(post)
+        and post["slug"] not in PENDING_MERGE_POST_SLUGS
+    )
 
 
 # 애드센스 심사 기간에 색인에서 빼 두는 목록 페이지(경로 기준).
@@ -126,8 +181,8 @@ CATEGORIES = [
         "slug": "life",
         "name": "생활소식",
         "name_en": "Life in Yeongjong",
-        "desc": "영종구청 공지와 동네에서 실제로 달라지는 일을 정리합니다.",
-        "desc_en": "Notices from Yeongjong-gu Office and the changes residents actually feel.",
+        "desc": "물때와 야간 진료, 동네 매장처럼 영종도 생활에 필요한 정보를 모았습니다.",
+        "desc_en": "Tides, night and weekend clinics and neighbourhood shops: what everyday life on Yeongjongdo needs.",
     },
     {
         "slug": "benefits",
@@ -145,17 +200,17 @@ CATEGORIES = [
     },
     {
         "slug": "traffic",
-        "name": "교통·공고",
-        "name_en": "Transport & Notices",
-        "desc": "버스·철도 변화와 공모, 모집 공고를 확인해 전합니다.",
-        "desc_en": "Bus and rail changes, tenders and recruitment notices.",
+        "name": "공항·교통",
+        "name_en": "Airport & Transport",
+        "desc": "인천공항 주차와 터미널 시설, 철도·버스 요금과 시간을 정리합니다.",
+        "desc_en": "Incheon Airport parking and terminal facilities, and rail and bus fares and times.",
     },
     {
         "slug": "food",
         "name": "로컬 식도락",
         "name_en": "Local Food",
-        "desc": "광고·협찬 없이 영종도 현지인이 찾는 단골 밥상과 직접 잡아 요리한 바다 식도락을 담습니다.",
-        "desc_en": "Ad-free local dining spots in Yeongjong and seafood cooked straight from the catch.",
+        "desc": "영종도 식당의 위치와 메뉴, 영업시간을 확인일과 함께 적습니다.",
+        "desc_en": "Where to eat on Yeongjongdo: locations, menus and opening hours, with the date checked.",
     },
 ]
 CAT_BY_NAME = {c["name"]: c for c in CATEGORIES}
@@ -176,6 +231,23 @@ CAT_COLORS = {
 # 홈에서 보여 주는 순서 (지면 우선순위: 교통 → 지원금 → 생활 → 문화 → 식도락)
 PORTAL_ORDER = ["traffic", "benefits", "life", "culture", "food"]
 
+# 상단 메뉴·홈 분야 띠에 내보일 분야. 글이 이 수보다 적은 분야는 숨긴다.
+#   로컬 식도락은 5편이 될 때까지 상단 메뉴·홈 띠에서 내리고, 5편이 되면 자동으로 돌아온다.
+#   (분야 주소 category/food.html 은 그대로 열리고 바닥글 링크도 남긴다)
+CATEGORY_NAV_MIN_POSTS = {"food": 5}
+NAV_CATEGORY_SLUGS: set[str] = {c["slug"] for c in CATEGORIES}
+
+# 분야 허브 '먼저 읽을 3편' 고정 순서(슬러그). 없으면 최신 글 순으로 채운다.
+CATEGORY_PICKS = {
+    "life": [
+        "2026-12-02-yeongjong-night-weekend-clinic-pharmacy",
+        "2026-12-02-yeongjong-haerugil-fishing-guide",
+        "2026-12-06-goodwill-yeongjong-store-guide",
+    ],
+}
+# 분야 허브 '먼저 읽을 3편' 상자는 글이 이 수 이상일 때만 보여 준다.
+CATEGORY_HUB_MIN_POSTS = {"food": 5}
+
 # 홈 '핵심 가이드 TOP 5' — 실제 발행된 글 슬러그와 (목록에 보일 이름, 한 줄 안내).
 #   슬러그가 posts/ 에 없으면 그 줄은 조용히 빠진다(글을 내려도 빌드가 멈추지 않게).
 #   이름과 안내 문구는 해당 글의 제목·요약에 있는 값만 적는다.
@@ -184,7 +256,7 @@ HOME_TOP_GUIDES = [
     ("2026-12-05-incheon-airport-t2-arex-timetable-guide", "T2 공항철도 시간표", "직통열차 28편, 13,000원·어린이 9,500원"),
     ("2026-12-02-yeongjong-haerugil-fishing-guide", "소무의도 해루질 물때", "금어기·주차·고립 사고까지 한 번에"),
     ("2026-12-06-unseo-station-public-parking-fee", "운서역 공영주차장", "2일 20,000원, 공항 장기주차보다 비쌉니다"),
-    ("2026-12-11-incheon-child-dream-allowance-deadline", "인천 아이 꿈 수당", "12월 24일 18시 신청 마감, 2016년생만"),
+    ("2026-12-08-birth-support-1000-man-child-allowance-2027", "출산지원금·아이 꿈 수당", "2027년 1월 1일 이후 출생아부터, 포인트는 2027년 6월 30일까지"),
 ]
 
 TAB_ICONS = {
@@ -606,8 +678,19 @@ def render_markdown(md: str) -> tuple[str, list[tuple[int, str, str]]]:
             flush_para()
             level = len(heading.group(1))
             text = heading.group(2).strip()
-            heading_no += 1
-            hid = f"sec-{heading_no}"
+            # 머리글 끝의 {#sec-10} 표기로 id 를 고정할 수 있다.
+            #   운영자 이야기 절을 지워도 #sec-10 같은 기존 앵커가 밀리지 않게 한다.
+            #   sec-N 으로 고정하면 다음 자동 번호는 N+1 부터 이어진다.
+            fixed = re.search(r"\s*\{#([A-Za-z0-9_-]+)\}\s*$", text)
+            if fixed:
+                hid = fixed.group(1)
+                text = text[: fixed.start()].rstrip()
+                numbered = re.fullmatch(r"sec-(\d+)", hid)
+                if numbered:
+                    heading_no = int(numbered.group(1))
+            else:
+                heading_no += 1
+                hid = f"sec-{heading_no}"
             if level in (2, 3):
                 toc.append((level, hid, text))
             out.append(f'<h{level} id="{hid}">{md_inline(text)}</h{level}>')
@@ -1066,15 +1149,16 @@ EN_NAV_SHORT = {
 
 
 def nav_html(rel: str, active: str, lang: str = "ko") -> str:
+    nav_cats = [c for c in CATEGORIES if c["slug"] in NAV_CATEGORY_SLUGS]
     if lang == "ko":
         links = [("index.html", "홈", "home")] + [
-            (f'category/{c["slug"]}.html', c["name"], c["slug"]) for c in CATEGORIES
+            (f'category/{c["slug"]}.html', c["name"], c["slug"]) for c in nav_cats
         ] + [
             ("deadline.html", "마감", "deadline"),
         ]
     else:
         links = [("index.html", "Home", "home")] + [
-            (f'category/{c["slug"]}.html', EN_NAV_SHORT[c["slug"]], c["slug"]) for c in CATEGORIES
+            (f'category/{c["slug"]}.html', EN_NAV_SHORT[c["slug"]], c["slug"]) for c in nav_cats
         ] + [
             ("deadline.html", "Deadlines", "deadline"),
         ]
@@ -1202,15 +1286,15 @@ def sidebar(rel: str, posts: list[dict], active_cat: str = "", lang: str = "ko")
     if lang == "ko":
         titles = ("최근 글", "카테고리", "이 사이트는")
         about_text = (
-            "영종구에 사는 주민이 구청·공공기관 공지를 직접 확인해 정리합니다. "
+            "영종도와 인천공항 생활정보를 공식 자료로 확인해 정리합니다. "
             "확인일과 출처를 글마다 남깁니다."
         )
         about_link = "소개 보기"
     else:
         titles = ("Latest articles", "Categories", "About this site")
         about_text = (
-            "Written by a Yeongjongdo resident who checks district and public notices "
-            "directly. Every article records the date checked and its sources."
+            "Yeongjong Island and Incheon Airport guides checked against official sources, "
+            "with the date checked and the sources recorded in every article."
         )
         about_link = "About Yeongjong Info"
     return f"""      <aside class="side">
@@ -1362,8 +1446,11 @@ def site_jsonld(lang: str = "ko") -> str:
             "width": 512,
             "height": 512,
         },
-        "sameAs": [ch["url"] for ch in CONFIG.get("contact_channels", []) if ch.get("url")],
     }
+    # 공개 채널(contact_channels)을 비웠으면 sameAs 빈 배열을 내보내지 않는다.
+    same_as = [ch["url"] for ch in CONFIG.get("contact_channels", []) if ch.get("url")]
+    if same_as:
+        organization["sameAs"] = same_as
     email = str(CONFIG.get("contact_email", "")).strip()
     if email:
         organization["contactPoint"] = {
@@ -1392,7 +1479,7 @@ def site_jsonld(lang: str = "ko") -> str:
 
 
 def collection_jsonld(cat: dict, posts: list[dict], lang: str = "ko") -> str:
-    selected = [p for p in posts if cat["name"] in p["categories"]][:10]
+    selected = [p for p in posts if cat["name"] in p["categories"] and post_listed(p)][:10]
     data = {
         "@context": "https://schema.org",
         "@type": "CollectionPage",
@@ -1464,6 +1551,7 @@ def page_shell(
     lang: str = "ko",
     ko_path: str | None = None,
     en_path: str | None = None,
+    canonical_url: str = "",
 ) -> str:
     rel = lang_rel(path, lang)
     root_rel = rel_prefix(path)
@@ -1538,7 +1626,7 @@ def page_shell(
         DESCRIPTION=esc(description),
         META_DESCRIPTION=esc(meta_description(description)),
         OG_DESCRIPTION=esc(description),
-        CANONICAL=url_for(path),
+        CANONICAL=esc(canonical_url or url_for(path)),
         ALTERNATES=alternate_links(ko_path, en_path),
         OG_TYPE=og_type,
         OG_LOCALE=og_locale,
@@ -1577,7 +1665,7 @@ def page_shell(
 # 페이지 생성
 # ---------------------------------------------------------------------------
 def deadline_data(posts: list[dict]) -> list[str]:
-    return sorted({p["apply_end"] for p in posts if p.get("apply_end")})
+    return sorted({p["apply_end"] for p in posts if p.get("apply_end") and post_listed(p)})
 
 
 def today_strip_html(rel: str, posts: list[dict], lang: str = "ko", root: str | None = None) -> str:
@@ -1787,9 +1875,11 @@ def rail_cta_html(rel: str, lang: str = "ko", root: str | None = None) -> str:
         </div>"""
 
 def tab_nav_html(rel: str, lang: str = "ko", active: str = "") -> str:
-    """홈·카테고리 상단의 4개 카테고리 탭 (Airbnb 아이콘 탭)."""
+    """홈·카테고리 상단의 카테고리 탭 (Airbnb 아이콘 탭). 글 수가 적은 분야는 빠진다."""
     items = []
     for slug in PORTAL_ORDER:
+        if slug not in NAV_CATEGORY_SLUGS:
+            continue
         cat = CAT_BY_SLUG[slug]
         label = EN_NAV_SHORT[slug] if lang == "en" else cat["name"]
         is_on = slug == active
@@ -2038,7 +2128,7 @@ def short_title(title: str, limit: int = 28) -> str:
 
 def upcoming_deadlines(posts: list[dict], limit: int = 3) -> list[dict]:
     today = today_kst().isoformat()
-    rows = [p for p in posts if p.get("apply_end") and p["apply_end"] >= today]
+    rows = [p for p in posts if p.get("apply_end") and p["apply_end"] >= today and post_listed(p)]
     rows.sort(key=lambda p: (p["apply_end"], p["date"]))
     return rows[:limit]
 
@@ -2193,9 +2283,9 @@ def deadline_banner_html(posts: list[dict], rel: str, lang: str = "ko") -> str:
 
 
 def portal_home_body(posts: list[dict], rel: str, root: str, lang: str = "ko") -> str:
-    # 홈 목록에는 색인에서 빼 둔 글(NOINDEX_POST_SLUGS)을 싣지 않는다.
+    # 홈 목록에는 색인에서 빼 둔 글(NOINDEX_POST_SLUGS)과 통합한 글(REDIRECT_POSTS)을 싣지 않는다.
     #   글 페이지·영문 짝·개별 URL 은 그대로 만들어 두므로 주소로 직접 들어가면 열린다.
-    posts = [p for p in posts if not post_noindex(p)]
+    posts = [p for p in posts if post_listed(p)]
     latest = posts[:8]
     shown = {p["slug"] for p in latest}
     if lang == "ko":
@@ -2209,7 +2299,7 @@ def portal_home_body(posts: list[dict], rel: str, root: str, lang: str = "ko") -
         hero_title = "Yeongjong Island life, sorted in one place"
         hero_sub = "Incheon Airport · Transit · Benefits · Tides · Local news"
     cards = "\n".join(home_card_html(p, rel, root, lang) for p in latest)
-    order = [CAT_BY_SLUG[slug] for slug in PORTAL_ORDER]
+    order = [CAT_BY_SLUG[slug] for slug in PORTAL_ORDER if slug in NAV_CATEGORY_SLUGS]
     # 위 최신 글과 사진이 겹치지 않게, 앞에서 쓴 글은 다음 띠에서 빼고 고른다.
     used = set(shown)
     band_blocks = []
@@ -2270,9 +2360,11 @@ def build_index(posts: list[dict]) -> str:
 
 
 def category_hub_html(selected: list[dict], rel: str, cat: dict, lang: str = "ko") -> str:
-    if len(selected) < 2:
+    if len(selected) < 2 or len(selected) < CATEGORY_HUB_MIN_POSTS.get(cat["slug"], 0):
         return ""
-    picks = selected[:3]
+    by_slug = {p["slug"]: p for p in selected}
+    fixed = [by_slug[slug] for slug in CATEGORY_PICKS.get(cat["slug"], []) if slug in by_slug]
+    picks = (fixed + [p for p in selected if p not in fixed])[:3]
     title = "먼저 읽을 3편" if lang == "ko" else "Start with these"
     items = "".join(
         f'<li><a href="{rel}posts/{p["slug"]}.html">{esc(p["title"])}</a>'
@@ -2287,7 +2379,7 @@ def category_hub_html(selected: list[dict], rel: str, cat: dict, lang: str = "ko
 
 def build_category(cat: dict, posts: list[dict]) -> str:
     rel = "../"
-    selected = [p for p in posts if cat["name"] in p["categories"]]
+    selected = [p for p in posts if cat["name"] in p["categories"] and post_listed(p)]
     cards = "\n".join(post_card(p, rel) for p in selected)
     if not cards:
         cards = '<p class="empty">아직 이 카테고리에 글이 없습니다.</p>'
@@ -2321,10 +2413,13 @@ def build_category(cat: dict, posts: list[dict]) -> str:
 
 
 def related_posts(post: dict, posts: list[dict], limit: int = 5) -> list[dict]:
-    """태그 3점·카테고리 2점 가중 점수로 관련 글을 고른다. 점수가 같으면 최신 글."""
+    """태그 3점·카테고리 2점 가중 점수로 관련 글을 고른다. 점수가 같으면 최신 글.
+
+    목록에 싣지 않는 글(noindex·통합 리다이렉트)은 관련 글에도 넣지 않는다.
+    """
     scored: list[tuple[int, str, dict]] = []
     for other in posts:
-        if other["slug"] == post["slug"]:
+        if other["slug"] == post["slug"] or not post_listed(other):
             continue
         tag_hits = len(set(other["tags"]) & set(post["tags"]))
         cat_hits = len(set(other["categories"]) & set(post["categories"]))
@@ -2346,7 +2441,66 @@ def insert_before_sources(body_html: str, block: str) -> str:
     return body_html + "\n" + block
 
 
+def build_post_redirect(
+    post: dict, target_slug: str, posts: list[dict], lang: str = "ko"
+) -> str:
+    """다른 글로 통합한 글의 안내 페이지.
+
+    GitHub Pages 는 서버 301 을 못 쓰므로 canonical·meta refresh 로 대표 글을 가리킨다.
+    noindex 는 넣지 않고(엑셀 적용 규칙), 사이트맵·피드·목록·검색 색인에서는 빠진다.
+    """
+    path = post["path"]
+    rel = lang_rel(path, lang)
+    target = next((p for p in posts if p["slug"] == target_slug), None)
+    target_path = ("en/" if lang == "en" else "") + f"posts/{target_slug}.html"
+    target_url = url_for(target_path)
+    target_href = link_between(path, target_path)
+    target_title = target["title"] if target else target_slug
+    if lang == "ko":
+        site = CONFIG["name"]
+        eyebrow = "통합 안내"
+        heading = "이 글이 다른 글로 합쳐졌습니다"
+        lead = f"이 글의 내용은 대표 글인 ‘{target_title}’에 합쳐 정리했습니다. 잠시 뒤 그 글로 이동합니다."
+        note = "자동으로 이동하지 않으면 아래 링크를 눌러 주세요."
+        button = "대표 글 보기"
+    else:
+        site = CONFIG["name_en"]
+        eyebrow = "Merged article"
+        heading = "This article has been merged into another guide"
+        lead = f"The content of this article now lives in ‘{target_title}’. You will be taken there in a moment."
+        note = "If you are not redirected automatically, use the link below."
+        button = "Open the guide"
+    body = f"""  <div class="wrap page-wrap">
+    <header class="page-head">
+      <p class="eyebrow">{eyebrow}</p>
+      <h1>{esc(heading)}</h1>
+      <p class="page-head-meta">{esc(post["title"])}</p>
+    </header>
+    <div class="prose">
+      <p>{esc(lead)}</p>
+      <p>{esc(note)}</p>
+      <p><a class="button" href="{esc(target_href)}">{esc(button)}</a></p>
+    </div>
+  </div>"""
+    return page_shell(
+        path=path,
+        title=f"{heading} — {site}",
+        description=lead,
+        body=body,
+        jsonld=web_page_jsonld(heading, lead, path, "WebPage", lang),
+        og_image=post_og_image(post, lang),
+        lang=lang,
+        canonical_url=target_url,
+        head_extra=f'  <meta http-equiv="refresh" content="0; url={esc(target_url)}">',
+        ko_path=path if lang == "ko" else None,
+        en_path=path if lang == "en" else None,
+    )
+
+
 def build_post(post: dict, posts: list[dict], en_slugs: frozenset[str] = frozenset()) -> str:
+    target_slug = post_redirect_target(post)
+    if target_slug:
+        return build_post_redirect(post, target_slug, posts, "ko")
     rel = "../"
     related = related_posts(post, posts, 4)
     related_html = "".join(
@@ -2354,9 +2508,11 @@ def build_post(post: dict, posts: list[dict], en_slugs: frozenset[str] = frozens
         f'<span>{fmt_date(p["date"])} · {esc(category_name(CAT_BY_NAME[p["categories"][0]], "ko"))}</span></li>'
         for p in related
     )
-    index = posts.index(post)
-    newer = posts[index - 1] if index > 0 else None
-    older = posts[index + 1] if index + 1 < len(posts) else None
+    # 이전·다음 글은 목록에 싣는 글끼리만 잇는다(noindex·통합 글은 건너뜀).
+    ordered = [p for p in posts if post_listed(p) or p["slug"] == post["slug"]]
+    index = ordered.index(post)
+    newer = ordered[index - 1] if index > 0 else None
+    older = ordered[index + 1] if index + 1 < len(ordered) else None
     prev_next = []
     if newer:
         prev_next.append(
@@ -2432,21 +2588,19 @@ def contact_channel_blocks(html_body: str, lang: str = "ko") -> str:
         )
     elif lang == "ko":
         email_html = (
-            '<p class="contact-note">공개용 이메일 주소를 준비하고 있습니다. 그전까지는 위 공개 채널로 연락 주시면 '
-            "확인하는 대로 답변드립니다.</p>"
+            '<p class="contact-note">공개용 이메일 주소를 준비하고 있습니다. 준비되는 대로 이 자리에 안내합니다.</p>'
         )
     else:
         email_html = (
-            '<p class="contact-note">A public email address is being prepared. Until then, '
-            "please use one of the public channels above and we will reply as soon as we can.</p>"
+            '<p class="contact-note">A public email address is being prepared. It will be listed here as soon as it is ready.</p>'
         )
     cards = "".join(
         f'<a class="contact-card" href="{esc(ch["url"])}" rel="noopener">'
         f'<strong>{esc(ch["label_en"] if lang == "en" and ch.get("label_en") else ch["label"])}</strong>'
         f'<span>{esc(ch["url"])}</span></a>'
-        for ch in CONFIG["contact_channels"]
+        for ch in CONFIG.get("contact_channels", [])
     )
-    channels_html = f'<div class="contact-grid">{cards}</div>'
+    channels_html = f'<div class="contact-grid">{cards}</div>' if cards else ""
     html_body = html_body.replace("<p>[[CONTACT_EMAIL]]</p>", email_html)
     html_body = html_body.replace("<p>[[CONTACT_CHANNELS]]</p>", channels_html)
     return html_body
@@ -2535,7 +2689,7 @@ def build_index_en(posts: list[dict]) -> str:
 def build_category_en(cat: dict, posts: list[dict]) -> str:
     path = f"en/category/{cat['slug']}.html"
     rel = "../"
-    selected = [p for p in posts if cat["name"] in p["categories"]]
+    selected = [p for p in posts if cat["name"] in p["categories"] and post_listed(p)]
     cards = "\n".join(post_card(p, rel, "en", root="../../") for p in selected)
     if not cards:
         cards = '<p class="empty">No articles in this category yet. The Korean edition has more.</p>'
@@ -2570,6 +2724,9 @@ def build_category_en(cat: dict, posts: list[dict]) -> str:
 
 
 def build_post_en(post: dict, posts: list[dict], ko_slugs: frozenset[str]) -> str:
+    target_slug = post_redirect_target(post)
+    if target_slug:
+        return build_post_redirect(post, target_slug, posts, "en")
     path = post["path"]
     rel = lang_rel(path, "en")
     related = related_posts(post, posts, 4)
@@ -2578,9 +2735,10 @@ def build_post_en(post: dict, posts: list[dict], ko_slugs: frozenset[str]) -> st
         f'<span>{fmt_date_en(p["date"])} · {esc(category_name(CAT_BY_NAME[p["categories"][0]], "en"))}</span></li>'
         for p in related
     )
-    index = posts.index(post)
-    newer = posts[index - 1] if index > 0 else None
-    older = posts[index + 1] if index + 1 < len(posts) else None
+    ordered = [p for p in posts if post_listed(p) or p["slug"] == post["slug"]]
+    index = ordered.index(post)
+    newer = ordered[index - 1] if index > 0 else None
+    older = ordered[index + 1] if index + 1 < len(ordered) else None
     prev_next = []
     if newer:
         prev_next.append(
@@ -2708,7 +2866,7 @@ def deadline_item(post: dict, rel: str, lang: str = "ko") -> str:
 def build_deadline(posts: list[dict], lang: str = "ko") -> str:
     rel = "" if lang == "ko" else "../"
     dated = sorted(
-        [p for p in posts if p.get("apply_end")],
+        [p for p in posts if p.get("apply_end") and post_listed(p)],
         key=lambda p: (p["apply_end"], p["date"]),
     )
     items = "\n".join(deadline_item(p, rel, lang) for p in dated)
@@ -3285,6 +3443,9 @@ def build_fishing_deals() -> str:
 def build_search_index(posts: list[dict]) -> str:
     rows = []
     for post in posts:
+        # 검색 색인에서 빼 둔 글(NOINDEX_POST_SLUGS)과 통합한 글(REDIRECT_POSTS)은 검색에서도 뺸다.
+        if not post_listed(post):
+            continue
         rows.append(
             {
                 "t": post["title"],
@@ -3434,8 +3595,8 @@ def llms_txt(posts: list[dict], en_posts: list[dict]) -> str:
 
     심사 중 색인에서 빼 둔 글(build.py NOINDEX_POST_SLUGS)은 AI 검색 목록에도 싣지 않는다.
     """
-    posts = [p for p in posts if not post_noindex(p)]
-    en_posts = [p for p in en_posts if not post_noindex(p)]
+    posts = [p for p in posts if post_listed(p)]
+    en_posts = [p for p in en_posts if post_listed(p)]
     lines: list[str] = [
         "# 영종인포 (Yeongjong Info)",
         "",
@@ -3546,13 +3707,13 @@ def hidden_listing_paths(
     """
     hidden = set(NOINDEX_LISTING_PAGES)
     for cat in CATEGORIES:
-        if not any(cat["name"] in p["categories"] for p in posts):
+        if not any(cat["name"] in p["categories"] and post_listed(p) for p in posts):
             hidden.add(f"category/{cat['slug']}.html")
-        if not any(cat["name"] in p["categories"] for p in en_posts):
+        if not any(cat["name"] in p["categories"] and post_listed(p) for p in en_posts):
             hidden.add(f"en/category/{cat['slug']}.html")
-    if not any(p.get("apply_end") for p in posts):
+    if not any(p.get("apply_end") and post_listed(p) for p in posts):
         hidden.add("deadline.html")
-    if not any(p.get("apply_end") for p in en_posts):
+    if not any(p.get("apply_end") and post_listed(p) for p in en_posts):
         hidden.add("en/deadline.html")
     return hidden
 
@@ -3570,8 +3731,8 @@ def build_sitemap(
     entries.append(("index.html", latest_ko, "daily", "1.0", root_alts))
     entries.append(("en/index.html", latest_en, "daily", "1.0", root_alts))
     for post in posts:
-        # 심사 중 색인에서 빼 둔 글(build.py NOINDEX_POST_SLUGS)은 사이트맵에도 넣지 않는다.
-        if post_noindex(post):
+        # 심사 중 색인에서 빼 둔 글·통합한 글은 사이트맵에서도 뺸다(post_listed).
+        if not post_listed(post):
             continue
         ko_path = f"posts/{post['slug']}.html"
         en_path = f"en/posts/{post['slug']}.html"
@@ -3581,21 +3742,21 @@ def build_sitemap(
             en_post = en_post_by_slug[post["slug"]]
             entries.append((en_path, iso_date(en_post["updated"]), "monthly", "0.8", alts))
     for post in en_posts:
-        if post["slug"] in ko_post_slugs or post_noindex(post):
+        if post["slug"] in ko_post_slugs or not post_listed(post):
             continue
         entries.append((post["path"], iso_date(post["updated"]), "monthly", "0.8", []))
     for cat in CATEGORIES:
         ko_path = f"category/{cat['slug']}.html"
         en_path = f"en/category/{cat['slug']}.html"
-        # 영문 카테고리에 글이 없으면 그 페이지는 noindex 이므로 사이트맵에서도 뺀다.
-        en_has_posts = any(cat["name"] in p["categories"] for p in en_posts)
+        # 영문 카테고리에 글이 없으면 그 페이지는 noindex 이므로 사이트맵에서도 뺸다.
+        en_has_posts = any(cat["name"] in p["categories"] and post_listed(p) for p in en_posts)
         alts = sitemap_alternates(ko_path, en_path) if en_has_posts else []
         ko_mod = max(
-            (iso_date(p["updated"]) for p in posts if cat["name"] in p["categories"]),
+            (iso_date(p["updated"]) for p in posts if cat["name"] in p["categories"] and post_listed(p)),
             default=latest_ko,
         )
         en_mod = max(
-            (iso_date(p["updated"]) for p in en_posts if cat["name"] in p["categories"]),
+            (iso_date(p["updated"]) for p in en_posts if cat["name"] in p["categories"] and post_listed(p)),
             default=latest_en,
         )
         entries.append((ko_path, ko_mod, "weekly", "0.6", alts))
@@ -3688,7 +3849,7 @@ def build_feed(posts: list[dict], lang: str = "ko") -> str:
     entries = []
     for post in posts:
         # 심사 중 색인에서 빼 둔 글(NOINDEX_POST_SLUGS)은 피드에도 싣지 않는다.
-        if post_noindex(post):
+        if not post_listed(post):
             continue
         link = url_for(post.get("path") or f"posts/{post['slug']}.html")
         entries.append(
@@ -3763,7 +3924,7 @@ def build_rss(posts: list[dict], lang: str = "ko") -> str:
     items: list[str] = []
     for post in posts:
         # 심사 중 색인에서 빼 둔 글(NOINDEX_POST_SLUGS)은 피드에도 싣지 않는다.
-        if post_noindex(post):
+        if not post_listed(post):
             continue
         path = post.get("path") or f"posts/{post['slug']}.html"
         link = url_for(path)
@@ -3886,9 +4047,12 @@ NOINDEX_PAGES = ("search.html", "en/search.html", "en/category/benefits.html") +
     () if SHOW_FISHING_DEALS else ("fishing-deals.html",)
 ) + tuple(
     # 심사 중 색인에서 빼 둔 글(build.py NOINDEX_POST_SLUGS)도 noindex·사이트맵 제외 대상이다.
+    #   영문 짝이 실제로 있는 글만 en/posts 도 함께 점검한다.
     path
     for slug in sorted(NOINDEX_POST_SLUGS)
-    for path in (f"posts/{slug}.html", f"en/posts/{slug}.html")
+    for path in ([f"posts/{slug}.html"] + (
+        [f"en/posts/{slug}.html"] if (POSTS_EN_DIR / f"{slug}.md").exists() else []
+    ))
 )
 NOINDEX_META = '<meta name="robots" content="noindex, follow">'
 
@@ -3933,6 +4097,85 @@ def verify_adsense_readiness() -> list[str]:
     return problems
 
 
+def verify_cleanup() -> list[str]:
+    """2026-12-25 1차 정리(앵커·빈 sameAs·noindex 목록 제외·통합 리다이렉트·신상 문구) 결과 확인."""
+    problems: list[str] = []
+    about = OUT / "about.html"
+    if about.exists() and 'id="sec-10"' not in about.read_text(encoding="utf-8"):
+        problems.append("about.html: #sec-10 앵커가 없습니다")
+    for rel in ("index.html", "en/index.html"):
+        target = OUT / rel
+        if target.exists() and re.search(r'"sameAs"\s*:\s*\[\s*\]', target.read_text(encoding="utf-8")):
+            problems.append(f"{rel}: 빈 sameAs 배열이 남아 있습니다")
+    sitemap_text = (OUT / "sitemap.xml").read_text(encoding="utf-8") if (OUT / "sitemap.xml").exists() else ""
+    search_index = (OUT / "search-index.json").read_text(encoding="utf-8") if (OUT / "search-index.json").exists() else ""
+    deadline_text = (OUT / "deadline.html").read_text(encoding="utf-8") if (OUT / "deadline.html").exists() else ""
+    category_text = "\n".join(
+        p.read_text(encoding="utf-8") for p in sorted((OUT / "category").glob("*.html"))
+    )
+    for slug in sorted(NOINDEX_POST_SLUGS):
+        rel = f"posts/{slug}.html"
+        target = OUT / rel
+        if not target.exists():
+            problems.append(f"noindex 점검: {rel} 파일이 없습니다")
+        elif NOINDEX_META not in target.read_text(encoding="utf-8"):
+            problems.append(f"{rel}: noindex 메타태그 누락")
+        if f"/posts/{slug}.html" in sitemap_text:
+            problems.append(f"{slug}: noindex 글인데 sitemap.xml 에 들어 있습니다")
+        if f"posts/{slug}.html" in search_index:
+            problems.append(f"{slug}: noindex 글인데 search-index.json 에 들어 있습니다")
+        if f"/posts/{slug}.html" in deadline_text:
+            problems.append(f"{slug}: noindex 글인데 deadline.html 에 들어 있습니다")
+        if f"posts/{slug}.html" in category_text:
+            problems.append(f"{slug}: noindex 글이 category 목록에 들어 있습니다")
+    for slug, dest in sorted(REDIRECT_POSTS.items()):
+        rel = f"posts/{slug}.html"
+        target = OUT / rel
+        if not target.exists():
+            problems.append(f"통합 점검: {rel} 파일이 없습니다")
+            continue
+        text = target.read_text(encoding="utf-8")
+        dest_url = url_for(f"posts/{dest}.html")
+        if f'<link rel="canonical" href="{dest_url}">' not in text:
+            problems.append(f"{rel}: canonical 이 대표 글({dest})을 가리키지 않습니다")
+        if 'http-equiv="refresh"' not in text:
+            problems.append(f"{rel}: meta refresh 가 없습니다")
+        if f"/posts/{slug}.html" in sitemap_text or f"posts/{slug}.html" in search_index:
+            problems.append(f"{slug}: 통합 글인데 사이트맵이나 검색 색인에 들어 있습니다")
+    for slug in sorted(PENDING_MERGE_POST_SLUGS):
+        if not (OUT / f"posts/{slug}.html").exists():
+            problems.append(f"통합 예정 점검: posts/{slug}.html 파일이 없습니다")
+        if (
+            f"posts/{slug}.html" in category_text
+            or f"/posts/{slug}.html" in deadline_text
+            or f"posts/{slug}.html" in search_index
+            or f"/posts/{slug}.html" in sitemap_text
+        ):
+            problems.append(f"{slug}: 통합 예정 글인데 목록·색인에 들어 있습니다")
+    # 개인 채널·개인 서사 문구가 공개 고정 페이지에 남아 있지 않은지.
+    banned = (
+        "blog.naver.com/2vana",
+        "threads.net/@brokn914987",
+        "resident of Yeongjong-gu",
+        "former backpacker",
+        "The person behind the site",
+        "Public channels",
+        "백팩커",
+        "론리플래닛",
+        "운영자 이야기",
+        "공개 채널",
+    )
+    for rel in ("about.html", "contact.html", "privacy.html", "en/about.html", "en/contact.html", "en/privacy.html"):
+        target = OUT / rel
+        if not target.exists():
+            continue
+        text = target.read_text(encoding="utf-8")
+        for needle in banned:
+            if needle in text:
+                problems.append(f"{rel}: '{needle}' 문구가 남아 있습니다")
+    return problems
+
+
 # ---------------------------------------------------------------------------
 # 실행
 # ---------------------------------------------------------------------------
@@ -3951,6 +4194,15 @@ def build() -> tuple[int, int, int, int]:
 
     POSTS_BY_LANG["ko"] = posts
     POSTS_BY_LANG["en"] = en_posts
+
+    # 상단 메뉴·홈 분야 띠에 내보일 분야(글 수가 적은 분야는 숨김).
+    global NAV_CATEGORY_SLUGS
+    NAV_CATEGORY_SLUGS = {
+        c["slug"]
+        for c in CATEGORIES
+        if sum(1 for p in posts if c["name"] in p["categories"] and post_listed(p))
+        >= CATEGORY_NAV_MIN_POSTS.get(c["slug"], 0)
+    }
 
     en_slugs = frozenset(p["slug"] for p in en_posts)
     en_page_slugs = frozenset(en_pages)
@@ -4050,6 +4302,7 @@ def main() -> None:
     post_count, page_count, cat_count, en_post_count = build()
     checked, problems = verify_output()
     problems += verify_adsense_readiness()
+    problems += verify_cleanup()
     print(
         f"빌드 완료: 한국어 글 {post_count}편, 페이지 {page_count}개, 카테고리 {cat_count}개, "
         f"영문 글 {en_post_count}편 → {OUT}"
