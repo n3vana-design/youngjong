@@ -15,7 +15,7 @@
     <xhtml:link rel="alternate" hreflang="ko" href="https://yeongjonginfo.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://yeongjonginfo.com/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://yeongjonginfo.com/"/>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
@@ -314,6 +314,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://yeongjonginfo.com/en/posts/2026-12-25-incheon-airport-to-gwanghwamun-christmas-market.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://yeongjonginfo.com/en/posts/2026-12-17-incheon-airport-stopover-by-hours.html</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -375,7 +381,7 @@
     <xhtml:link rel="alternate" hreflang="ko" href="https://yeongjonginfo.com/category/culture.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://yeongjonginfo.com/en/category/culture.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://yeongjonginfo.com/category/culture.html"/>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -393,7 +399,7 @@
     <xhtml:link rel="alternate" hreflang="ko" href="https://yeongjonginfo.com/category/traffic.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://yeongjonginfo.com/en/category/traffic.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://yeongjonginfo.com/category/traffic.html"/>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
