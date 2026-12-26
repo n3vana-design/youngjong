@@ -11,10 +11,10 @@
 - 인용 시 출처로 사이트 이름(영종인포)과 해당 글 URL을 함께 적어 주세요.
 
 ## 주요 섹션
-- [생활소식](https://yeongjonginfo.com/category/life.html): 물때와 야간 진료, 동네 매장처럼 영종도 생활에 필요한 정보를 모았습니다. (글 6편)
+- [생활소식](https://yeongjonginfo.com/category/life.html): 물때와 야간 진료, 동네 매장처럼 영종도 생활에 필요한 정보를 모았습니다. (글 7편)
 - [지원금·혜택](https://yeongjonginfo.com/category/benefits.html): 신청 기간을 놓치기 쉬운 지원금, 요금 감면, 교통비 환급을 모았습니다. (글 5편)
 - [문화·행사](https://yeongjonginfo.com/category/culture.html): 도서관, 청년공간, 계절 행사처럼 가까운 곳에서 즐길 거리를 소개합니다. (글 5편)
-- [공항·교통](https://yeongjonginfo.com/category/traffic.html): 인천공항 주차와 터미널 시설, 철도·버스 요금과 시간을 정리합니다. (글 11편)
+- [공항·교통](https://yeongjonginfo.com/category/traffic.html): 인천공항 주차와 터미널 시설, 철도·버스 요금과 시간을 정리합니다. (글 12편)
 - [로컬 식도락](https://yeongjonginfo.com/category/food.html): 영종도 식당의 위치와 메뉴, 영업시간을 확인일과 함께 적습니다. (글 3편)
 
 ## 대표 글 (교통·주차·생활 상시 정보)
@@ -36,7 +36,8 @@
 - [매일 돈 버는 루틴](https://yeongjonginfo.com/routine.html): 네이버페이·출석체크처럼 하루 5분으로 챙기는 포인트 루틴입니다.
 - [사이트 소개](https://yeongjonginfo.com/about.html): 영종인포가 무엇을 어떻게 확인해 쓰는지 밝힙니다.
 
-## 전체 글 (29편, 최신순)
+## 전체 글 (30편, 최신순)
+- [가이드 없이 7일 만에 갔던 네팔 ABC, 지금은 입구에서 막힙니다](https://yeongjonginfo.com/posts/2026-12-26-incheon-airport-nepal-abc-poonhill-trekking.html): 2026-12-26 · 공항·교통 · 지금 네팔 안나푸르나 ABC·푼힐은 외국인 가이드 없이 걸을 수 없습니다. ACAP NPR 3,000과 대행사 발급 TIMS NPR 2,000이 필요하고 ABC는 페트병 반입이 금지됩니다.
 - [겨울방학 영종도 아이와 실내 5곳, 설 연휴엔 4곳이 문을 닫습니다](https://yeongjonginfo.com/posts/2026-12-24-yeongjong-kids-winter-indoor-course.html): 2026-12-24 · 문화·행사 · 겨울방학에 무료·저렴하게 열리는 영종도 실내 5곳은 2027년 설 연휴(2월 6~9일)에 4곳이 문을 닫습니다. 인천학생과학관·하늘문화센터·영종국제도서관·영종역사관은 휴관이고, 연휴에 여는 곳은 T2 강동석관 전망대와 리조트입니다.
 - [2027년 교육급여 바우처 금액과 인천 입학준비금·교복 지원](https://yeongjonginfo.com/posts/2026-12-23-school-voucher-2027-incheon-education-benefit.html): 2026-12-23 · 지원금·혜택 · 인천 중·고 입학준비금은 0원이고 무상교복·체육복 7만 원을 현물로 줍니다. 초등 입학준비금은 2027년 예산 기준 10만 원으로 줄었습니다.
 - [설 연휴 인천공항 출국 — 도착 시간·스마트패스·심야버스](https://yeongjonginfo.com/posts/2026-12-21-seollal-incheon-airport-departure-smartpass-night-bus.html): 2026-12-21 · 공항·교통 · 2027년 설 연휴는 2월 6일~9일입니다. 인천공항공사는 출발 3시간 전 도착이면 충분하다고 안내합니다. 스마트패스 등록 여부로 출국장 입구가 39초와 10분 36초로 갈리고, 새벽 출국장·심야버스 4노선·공항철도 첫차와 막차를 정리했습니다.
