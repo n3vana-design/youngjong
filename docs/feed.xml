@@ -5,8 +5,15 @@
   <link href="https://yeongjonginfo.com/"/>
   <link rel="self" href="https://yeongjonginfo.com/feed.xml"/>
   <id>https://yeongjonginfo.com/</id>
-  <updated>2026-12-26T09:00:00+09:00</updated>
+  <updated>2026-12-27T09:00:00+09:00</updated>
   <author><name>영종인포 편집부</name></author>
+  <entry>
+    <title>여권 앞 3자리까지 샜다, 관세청 86만 개인정보 유출 확인법</title>
+    <link href="https://yeongjonginfo.com/posts/2026-12-27-customs-data-leak-860k-check-passport.html"/>
+    <id>https://yeongjonginfo.com/posts/2026-12-27-customs-data-leak-860k-check-passport.html</id>
+    <updated>2026-12-27T09:00:00+09:00</updated>
+    <summary>관세청 여행자 휴대품 세관신고 웹 해킹으로 약 86만 명의 성명·생년월일·여권번호 앞 3자리 등이 유출됐을 수 있습니다. 12월 25일 알림톡을 확인하고, 없으면 1544-1285나 125로 문의하세요. 공식 조회 페이지는 없고, 여권 재발급 일괄 대상도 아닙니다.</summary>
+  </entry>
   <entry>
     <title>가이드 없이 7일 만에 갔던 네팔 ABC, 지금은 입구에서 막힙니다</title>
     <link href="https://yeongjonginfo.com/posts/2026-12-26-incheon-airport-nepal-abc-poonhill-trekking.html"/>
