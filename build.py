@@ -4195,6 +4195,14 @@ def build() -> tuple[int, int, int, int]:
     POSTS_BY_LANG["ko"] = posts
     POSTS_BY_LANG["en"] = en_posts
 
+    # 배포 전 품질 게이트: ERROR 가 있으면 docs/ 를 지우기 전에 빌드를 멈춘다.
+    from tools import quality_gate
+
+    gate_errors, gate_warnings = quality_gate.run_gate(posts + en_posts)
+    quality_gate.report(gate_errors, gate_warnings, len(posts) + len(en_posts))
+    if gate_errors:
+        raise SystemExit(1)
+
     # 상단 메뉴·홈 분야 띠에 내보일 분야(글 수가 적은 분야는 숨김).
     global NAV_CATEGORY_SLUGS
     NAV_CATEGORY_SLUGS = {
