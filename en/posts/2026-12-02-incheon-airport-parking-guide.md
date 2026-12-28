@@ -2,8 +2,8 @@
 title: "Incheon Airport Parking Fees: 9,000 Won a Day, Not 24,000"
 date: 2026-12-02
 updated: 2026-12-02
-seo_title: "Incheon Airport Parking Fees: 9,000 Won a Day, Not 24,000"
-summary: "Incheon Airport parking: short-term up to 24,000 won a day, long-term and reserved 9,000. Free shuttle routes, the December 2026 rule change and discounts."
+seo_title: "Incheon Airport Parking Fees: 9,000 vs 24,000 a Day"
+summary: "Incheon Airport parking fees: short-term up to 24,000 won a day, long-term and reserved 9,000 won. Free T1/T2 shuttle, 72-hour booking rule and discounts."
 categories: [traffic, life]
 tags: [airport parking, reserved parking, long-term parking, airport shuttle, discounts]
 keyfacts:
@@ -17,7 +17,7 @@ faq:
   - "Can I pay with a card issued outside Korea? | No. Credit cards issued outside Korea are not accepted, and the reserved car park has no manned booth, so payment there is by the exit machine or the app only."
 ---
 
-Leaving a car at Incheon Airport comes down to three choices: the short-term car park at the terminal, the long-term car park a little further out, and the reserved car park where you book a space in advance. Short-term is the expensive one; long-term and reserved cost the same per hour. But the reserved car park changed its conditions on 1 December 2026, and for a short trip it can now cost you more than leaving the car in long-term parking.
+Incheon Airport parking costs up to 24,000 won a day in the short-term car park at the terminal, or 9,000 won a day in the long-term and reserved car parks — 96,000 won versus 36,000 won for three nights. The reserved car park also changed its terms on 1 December 2026: a 72-hour minimum stay and a booking at least 48 hours ahead, so on a short trip it can cost more than long-term parking.
 
 ::: note At a glance
 - **Short-term**: first 10 minutes free, 1,200 won for 30 minutes, then 600 won every 15 minutes, **maximum 24,000 won a day**

@@ -399,6 +399,11 @@ def serp_title(title: str, brand: str, limit: int = 68) -> str:
     return cut.rstrip(" ,:·—-—") + "…"
 
 
+def title_tag(post: dict, brand: str) -> str:
+    """<title>·OG 제목. seo_title 이 있어도 68자 가드를 거쳐 브랜드와 함께 한도 안에 넣는다."""
+    return f"{serp_title(post.get('seo_title') or post['title'], brand)} — {brand}"
+
+
 def fmt_date(value: str) -> str:
     d = dt.date.fromisoformat(value)
     return f"{d.year}년 {d.month}월 {d.day}일 ({WEEKDAYS[d.weekday()]})"
@@ -2569,7 +2574,7 @@ def build_post(post: dict, posts: list[dict], en_slugs: frozenset[str] = frozens
   </div>"""
     return page_shell(
         path=f"posts/{post['slug']}.html",
-        title=f"{post.get('seo_title') or serp_title(post['title'], CONFIG['name'])} — {CONFIG['name']}",
+        title=title_tag(post, CONFIG['name']),
         description=post["summary"],
         body=body,
         jsonld=article_jsonld(post),
@@ -2795,7 +2800,7 @@ def build_post_en(post: dict, posts: list[dict], ko_slugs: frozenset[str]) -> st
   </div>"""
     return page_shell(
         path=path,
-        title=f"{post.get('seo_title') or serp_title(post['title'], CONFIG['name_en'])} — {CONFIG['name_en']}",
+        title=title_tag(post, CONFIG['name_en']),
         description=post["summary"],
         body=body,
         jsonld=article_jsonld(post),
