@@ -1603,6 +1603,7 @@ def page_shell(
             "공개된 공지와 보도를 확인해 정리하며, 글마다 확인일과 출처를 남깁니다. "
             "게시된 일정·금액은 기관 사정으로 달라질 수 있습니다."
         )
+        fav_title, fav_lang = "구글 즐겨찾기에 영종인포 추가", "ko"
         build_notice = CONFIG.get("build_notice", "")
     else:
         site_name, site_alt = CONFIG["name_en"], CONFIG["name"]
@@ -1617,6 +1618,7 @@ def page_shell(
             "the sources in every article. Schedules, prices and opening hours can change; "
             "confirm with the organisation before you travel."
         )
+        fav_title, fav_lang = "Add YeongjongInfo to Google Favorites", "en"
         build_notice = CONFIG.get("build_notice_en", "")
     return render_template(
         "base.html",
@@ -1648,6 +1650,8 @@ def page_shell(
         BRAND_HOME=esc(brand_home),
         FOOTER_LABEL=footer_label,
         FOOTER_NOTE=footer_note,
+        FAV_TITLE=esc(fav_title),
+        FAV_LANG=fav_lang,
         LANG_SWITCH=lang_switch_html(lang, path, ko_path, en_path),
         NAV=nav_html(rel, active, lang),
         HEADER_TOOLS=header_tools_html(rel, root_rel, lang),

@@ -2665,6 +2665,24 @@ button {
   color: var(--muted);
 }
 
+/* 구글 즐겨찾기 버튼 — 바닥글 브랜드 열 아래 (버튼 자체는 publisher.js 가 그린다) */
+.footer-fav {
+  margin-top: 18px;
+}
+
+.footer-fav-title {
+  margin: 0 0 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+}
+
+.footer-fav [google-favorites-btn] {
+  display: inline-flex;
+  max-width: 100%;
+}
+
 .footer-col h4 {
   margin: 0 0 12px;
   font-size: 13px;
