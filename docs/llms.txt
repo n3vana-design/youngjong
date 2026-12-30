@@ -11,7 +11,7 @@
 - 인용 시 출처로 사이트 이름(영종인포)과 해당 글 URL을 함께 적어 주세요.
 
 ## 주요 섹션
-- [생활소식](https://yeongjonginfo.com/category/life.html): 물때와 야간 진료, 동네 매장처럼 영종도 생활에 필요한 정보를 모았습니다. (글 10편)
+- [생활소식](https://yeongjonginfo.com/category/life.html): 물때와 야간 진료, 동네 매장처럼 영종도 생활에 필요한 정보를 모았습니다. (글 11편)
 - [지원금·혜택](https://yeongjonginfo.com/category/benefits.html): 신청 기간을 놓치기 쉬운 지원금, 요금 감면, 교통비 환급을 모았습니다. (글 6편)
 - [문화·행사](https://yeongjonginfo.com/category/culture.html): 도서관, 청년공간, 계절 행사처럼 가까운 곳에서 즐길 거리를 소개합니다. (글 5편)
 - [공항·교통](https://yeongjonginfo.com/category/traffic.html): 인천공항 주차와 터미널 시설, 철도·버스 요금과 시간을 정리합니다. (글 13편)
@@ -36,7 +36,8 @@
 - [매일 돈 버는 루틴](https://yeongjonginfo.com/routine.html): 네이버페이·출석체크처럼 하루 5분으로 챙기는 포인트 루틴입니다.
 - [사이트 소개](https://yeongjonginfo.com/about.html): 영종인포가 무엇을 어떻게 확인해 쓰는지 밝힙니다.
 
-## 전체 글 (33편, 최신순)
+## 전체 글 (34편, 최신순)
+- [하늘문화센터 자유수영 4,400원, 1월 1일 휴관·접수는 31일 20시 마감](https://yeongjonginfo.com/posts/2026-12-30-haneul-center-freeswim-hours-fee-parking.html): 2026-12-30 · 생활소식 · 2027년 1월 1일(금) 신정에 하늘문화센터는 휴관합니다. 1월 정기접수는 12월 31일 20시 마감, 일일 자유수영은 성인 4,400원·어린이 2,200원이고 일요일과 설 연휴(2월 6~9일)에도 쉽니다.
 - [해루질 시행령 밤 금지·1일 5kg, 1천만 원 이하 벌금… 의견은 오늘 마감](https://yeongjonginfo.com/posts/2026-12-29-haerujil-decree-amendment-2027-opinion.html): 2026-12-29 · 생활소식 · 수산자원관리법 시행령 개정안(공고 제2026-1486호)은 해진 뒤 30분~해뜨기 전 30분 해루질을 원칙 금지하고 1인 1일 5kg·소지 10kg으로 묶었습니다.
 - [월급 300만 원은 8,319원 더 빠집니다, 2027년 최저임금 10,700원](https://yeongjonginfo.com/posts/2026-12-28-2027-minimum-wage-4-insurances-take-home.html): 2026-12-28 · 지원금·혜택 · 2027년 1월 1일부터 최저임금은 시급 10,700원(월 2,236,300원), 국민연금은 10%로 오르고 건강보험은 7.19% 동결입니다.
 - [여권 앞 3자리까지 샜다, 관세청 86만 개인정보 유출 확인법](https://yeongjonginfo.com/posts/2026-12-27-customs-data-leak-860k-check-passport.html): 2026-12-27 · 생활소식 · 관세청 여행자 휴대품 세관신고 웹 해킹으로 약 86만 명의 성명·생년월일·여권번호 앞 3자리 등이 유출됐을 수 있습니다. 12월 25일 알림톡을 확인하고, 없으면 1544-1285나 125로 문의하세요.
