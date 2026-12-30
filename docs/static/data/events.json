@@ -1,0 +1,243 @@
+{
+  "updated": "2026-12-31",
+  "note": "영종구·인천의 행사와 신청·마감 일정. 영종인포 글이나 공식 공지에서 확인한 것만 싣는다.",
+  "events": [
+    {
+      "id": "haneul-jan-apply",
+      "title": "하늘문화센터 2027년 1월 정기접수 (자유수영·헬스·강습)",
+      "kind": "apply",
+      "start": "2026-12-28",
+      "end": "2026-12-31",
+      "time_label": "20:00 마감",
+      "place": "인천시설공단 통합예약(온라인 선착순)",
+      "note": "12월 28일 09시~31일 20시. 결원이 생긴 반은 1월 4~8일 추가접수.",
+      "link": "posts/2026-12-30-haneul-center-freeswim-hours-fee-parking.html",
+      "source": "하늘문화센터 「2027년 1월 운영계획」(2026-12-21)"
+    },
+    {
+      "id": "jwinoraemi-closed",
+      "title": "쥐노래미 금어기 종료",
+      "kind": "deadline",
+      "start": "2026-11-01",
+      "end": "2026-12-31",
+      "note": "12월 31일까지 포획 금지. 2027년 1월 1일 0시부터 금어기 해제(금지체장은 별도).",
+      "link": "posts/2026-12-02-yeongjong-winter-sea-fishing-guide.html",
+      "source": "인천시 금어기·금지체장 고시"
+    },
+    {
+      "id": "onnuri-10-percent",
+      "title": "디지털 온누리상품권 10% 특별할인",
+      "kind": "deadline",
+      "start": "2026-12-10",
+      "end": "2026-12-31",
+      "time_label": "23:30 종료",
+      "note": "1인 100만 원까지. 예산 소진 시 조기 종료. 12월 일반 할인 7%와 별도 한도.",
+      "link": "posts/2026-12-10-onnuri-10-percent-17-man-discount-2027.html",
+      "source": "중소벤처기업부·인천시 안내"
+    },
+    {
+      "id": "yearend-miles",
+      "title": "2026년 적립 마일리지·회사 복지포인트 소멸",
+      "kind": "deadline",
+      "start": "2026-12-31",
+      "end": "2026-12-31",
+      "note": "2027년 1월 1일 0시에 2016년 적립 대한항공 마일리지와 회계연도가 끝나는 회사 복지포인트가 소멸.",
+      "link": "posts/2026-12-17-year-end-expiring-miles-card-points-welfare-points.html",
+      "source": "대한항공 공지(2026-12-07)"
+    },
+    {
+      "id": "hometown-donation-2026",
+      "title": "2026년 귀속 고향사랑기부제 세액공제 마감",
+      "kind": "deadline",
+      "start": "2026-01-01",
+      "end": "2026-12-31",
+      "note": "12월 31일 결제분까지 2026년 귀속 인정. 10만 원까지 100% 세액공제, 답례품 3만 원.",
+      "link": "posts/2026-12-14-hometown-love-donation-tax-credit.html",
+      "source": "고향사랑e음(행정안전부)"
+    },
+    {
+      "id": "dodari-closed-season",
+      "title": "도다리(문치가자미) 금어기",
+      "kind": "deadline",
+      "start": "2026-12-01",
+      "end": "2027-01-31",
+      "note": "1월 31일까지 금어기, 2월 1일 0시부터 해제. 금지체장 20cm 이하.",
+      "link": "posts/2026-12-22-dodari-closed-season-lift-yeongjong-spring-fishing.html",
+      "source": "인천시 금어기·금지체장 안내"
+    },
+    {
+      "id": "paradise-christmas-market",
+      "title": "파라다이스시티 크리스마스 마켓 ‘라 포레 드 파라다이스’",
+      "kind": "event",
+      "start": "2026-11-13",
+      "end": "2027-01-03",
+      "time_label": "11:00~20:00",
+      "place": "파라다이스시티 플라자",
+      "note": "입장 무료. 미디어파사드 18:00~21:00(화 휴연). 12월 31일 카운트다운은 샴페인 세트 주문 필요.",
+      "link": "posts/2026-12-13-paradise-city-christmas-market-2026.html",
+      "source": "파라다이스시티 공식 이벤트 안내"
+    },
+    {
+      "id": "christmas-lights-9",
+      "title": "영종구 크리스마스 경관조명 9개 권역",
+      "kind": "event",
+      "start": "2026-11-26",
+      "end": "2027-01-31",
+      "place": "하늘체육공원·운서역 1번 출구 광장 등 9곳",
+      "note": "저녁마다 점등. 11월 26~27일 점등식. 2027년 1월 31일까지 운영.",
+      "link": "posts/2026-12-02-drt-naming-christmas-lights.html",
+      "source": "영종구 「영종소리 울려라~ 메리 크리스마스」 사업"
+    },
+    {
+      "id": "gas-cashback-winter",
+      "title": "2026 동절기 도시가스 절약 캐시백 신청",
+      "kind": "apply",
+      "start": "2026-12-01",
+      "end": "2027-03-31",
+      "note": "2026년 12월~2027년 3월 시행. 인천은 기온 보정계수가 붙어 실제 절감량 기준으로 계산.",
+      "link": "posts/2026-12-02-winter-gas-cashback-ipass.html",
+      "source": "한국가스공사 도시가스 절약 캐시백"
+    },
+    {
+      "id": "skynuri-winter-class",
+      "title": "영종하늘누리 작은도서관 2027년 겨울방학교실",
+      "kind": "apply",
+      "start": "2026-12-29",
+      "end": "2027-01-27",
+      "place": "영종하늘누리센터 2층(하늘초롱길 69)",
+      "note": "초등 1~3학년. 강좌 1월 13·20·27일(수) 10:00~11:30. 신청 12월 29일~1월 27일.",
+      "link": "https://skynuri.egentouch.com/lecture.do?action=selectLecture",
+      "link_label": "도서관 강좌 안내",
+      "source": "영종하늘누리 작은도서관(032-760-7675)"
+    },
+    {
+      "id": "newyear-sunrise-2027",
+      "title": "2027년 새해 일출 (인천 07:48)",
+      "kind": "event",
+      "start": "2027-01-01",
+      "end": "2027-01-01",
+      "time_label": "07:48",
+      "note": "한국천문연구원 기준 인천 일출 07:48, 시민박명 07:18. 영종도 바다 위 해돋이 5곳.",
+      "link": "posts/2026-12-12-2027-sunrise-yeongjong-spots-stays.html",
+      "source": "한국천문연구원 월별 해·달 출몰시각"
+    },
+    {
+      "id": "geojaempo-morning-safety",
+      "title": "거잠포 선착장·백운산 정상 해맞이 인파 안전관리 (출입 통제)",
+      "kind": "event",
+      "start": "2027-01-01",
+      "end": "2027-01-01",
+      "place": "거잠포 선착장·백운산 정상 일대",
+      "note": "별도 공식 해맞이 행사 없음. 전문 경호 인력 배치·출입 통제, 공항회센터 부지는 올해 개방하지 않음.",
+      "link": "https://www.dailyincheon.com/news/46785",
+      "link_label": "보도 보기",
+      "source": "영종구 2026-12-18 보도자료(데일리인천·아시아타임즈)"
+    },
+    {
+      "id": "haneul-newyear-closed",
+      "title": "하늘문화센터 신정 휴관 (수영장)",
+      "kind": "event",
+      "start": "2027-01-01",
+      "end": "2027-01-01",
+      "place": "하늘문화센터(운서동)",
+      "note": "1월 1일 신정 휴관. 헬스만 이용할 계획이면 032-456-2940 확인.",
+      "link": "posts/2026-12-30-haneul-center-freeswim-hours-fee-parking.html",
+      "source": "하늘문화센터 「2027년 1월 운영계획」"
+    },
+    {
+      "id": "minimum-wage-2027",
+      "title": "2027년 최저임금 10,700원 시행",
+      "kind": "policy",
+      "start": "2027-01-01",
+      "end": "2027-12-31",
+      "note": "시급 10,700원·월 환산 2,236,300원. 국민연금 10%·장기요양 0.9994% 인상, 건강보험료율은 동결.",
+      "link": "posts/2026-12-28-2027-minimum-wage-4-insurances-take-home.html",
+      "source": "고용노동부 고시 제2026-60호"
+    },
+    {
+      "id": "haneul-jan-extra",
+      "title": "하늘문화센터 1월 추가접수 (결원이 생긴 반)",
+      "kind": "apply",
+      "start": "2027-01-04",
+      "end": "2027-01-08",
+      "time_label": "20:00 마감",
+      "place": "인천시설공단 통합예약(온라인)",
+      "note": "1월 4일 09시~8일 20시. 정기접수에서 빠진 반만 추가 접수.",
+      "link": "posts/2026-12-30-haneul-center-freeswim-hours-fee-parking.html",
+      "source": "하늘문화센터 「2027년 1월 운영계획」"
+    },
+    {
+      "id": "library-calligraphy-calendar",
+      "title": "영종하늘도서관 캘리그라피 달력 만들기 접수",
+      "kind": "apply",
+      "start": "2027-01-04",
+      "end": "2027-01-10",
+      "time_label": "10:00~23:00",
+      "place": "영종하늘도서관(하늘중앙로 132)",
+      "note": "성인 20명. 온라인 접수 1월 4일 10시~10일 23시.",
+      "link": "https://www.incheonlib.go.kr/yjs/main.do",
+      "link_label": "도서관 안내",
+      "source": "영종하늘도서관 교육·문화행사(032-746-9143)"
+    },
+    {
+      "id": "yearend-tax-simplified-open",
+      "title": "2026년 귀속 연말정산 간소화 서비스 개통",
+      "kind": "notice",
+      "start": "2027-01-15",
+      "end": "2027-01-15",
+      "note": "국세청 간소화 서비스 개통, 공제자료 46종. 안경·월세·취학 전 학원비 등은 직접 발급.",
+      "link": "posts/2026-12-18-year-end-tax-simplified-missing-documents.html",
+      "source": "국세청 보도자료(2026-12-16)"
+    },
+    {
+      "id": "cartax-jan-prepay",
+      "title": "2027년 1월 자동차세 연납",
+      "kind": "apply",
+      "start": "2027-01-16",
+      "end": "2027-02-01",
+      "note": "법정 기간 1월 16~31일(31일 일요일), 납부 기한 2월 1일(월). 공제 이자율 5%.",
+      "link": "posts/2026-12-19-car-tax-annual-prepayment-january-2027.html",
+      "source": "지방세법 시행령 제125조·위택스"
+    },
+    {
+      "id": "yearend-tax-consent",
+      "title": "근로자 일괄제공 동의 마감",
+      "kind": "apply",
+      "start": "2027-01-19",
+      "end": "2027-01-19",
+      "note": "근로자가 회사에 자료 일괄제공에 동의하는 마지막 날. 회사 내부 제출 마감은 통상 1월 20일.",
+      "link": "posts/2026-12-18-year-end-tax-simplified-missing-documents.html",
+      "source": "국세청 연말정산 일정"
+    },
+    {
+      "id": "jan-spring-tide",
+      "title": "1월 사리 물때 (소무의도 간조 -37cm)",
+      "kind": "event",
+      "start": "2027-01-24",
+      "end": "2027-01-25",
+      "note": "1월 24일 12:17 -37cm(조차 919cm), 25일 13:00 -34cm. 1월 31일까지 예보 중 가장 낮음.",
+      "link": "posts/2026-12-16-yeongjong-winter-tide-calendar.html",
+      "source": "국립해양조사원 조석예보"
+    },
+    {
+      "id": "seollal-closure-2027",
+      "title": "2027 설 연휴 영종도 무료 실내 4곳 휴관 예상",
+      "kind": "notice",
+      "start": "2027-02-06",
+      "end": "2027-02-09",
+      "note": "인천학생과학관·하늘문화센터·영종국제도서관·영종역사관 휴관 예상(2월 공지 전). T2 강동석관은 연중무휴.",
+      "link": "posts/2026-12-24-yeongjong-kids-winter-indoor-course.html",
+      "source": "각 기관 공식 휴관 원칙"
+    },
+    {
+      "id": "haerujil-decree-2027",
+      "title": "해루질 시행령 개정 시행 예정 (밤 금지·1일 5kg)",
+      "kind": "policy",
+      "start": "2027-04-01",
+      "end": "2027-04-01",
+      "note": "해진 후 30분~해뜨기 전 30분 원칙 금지, 1인 1일 5kg·소지 10kg. 조례 예외 가능, 위반 시 1천만 원 이하 벌금.",
+      "link": "posts/2026-12-29-haerujil-decree-amendment-2027-opinion.html",
+      "source": "해양수산부 공고 제2026-1486호"
+    }
+  ]
+}

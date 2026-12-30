@@ -31,7 +31,7 @@
   <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/static/icon-512.png" sizes="512x512" type="image/png">
   <link rel="apple-touch-icon" sizes="180x180" href="/static/apple-touch-icon.png?v=2">
-  <link rel="stylesheet" href="../../static/style.css?v=10">
+  <link rel="stylesheet" href="../../static/style.css?v=11">
   <link rel="alternate" type="application/atom+xml" title="Yeongjong Info feed" href="../feed.xml">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -123,6 +123,7 @@
   <div class="wrap">
     <div class="post-layout">
       <article class="post">
+
         <section class="key-summary" aria-label="The short version">
           <div class="key-summary-head">
             <p class="key-summary-title">Summary</p>
@@ -300,6 +301,12 @@
       el.dataset.days = String(n);
       var chip = el.closest('.b-chip');
       if (chip && n < 0) { chip.hidden = true; }
+    });
+
+    // 종료된 일정 안내 배너 — 서버 빌드 뒤 날짜가 지나도 브라우저에서 다시 확인한다.
+    document.querySelectorAll('[data-event-end]').forEach(function (el) {
+      var ended = daysUntil(el.dataset.eventEnd) < 0;
+      if (ended) { el.removeAttribute('hidden'); } else { el.setAttribute('hidden', ''); }
     });
 
     document.querySelectorAll('[data-today]').forEach(function (el) {

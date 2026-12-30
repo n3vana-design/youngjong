@@ -904,6 +904,10 @@ def load_posts(lang: str = "ko") -> list[dict]:
         apply_end = str(meta.get("apply_end", "")).strip()
         if apply_end and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", apply_end):
             raise SystemExit(f"{path.name}: apply_end 는 YYYY-MM-DD 형식이어야 합니다 ({apply_end!r})")
+        # 행사·일정이 끝나는 날. 지나면 글 상단에 '종료된 일정' 안내 배너를 띄운다.
+        event_end = str(meta.get("event_end", "")).strip()
+        if event_end and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", event_end):
+            raise SystemExit(f"{path.name}: event_end 는 YYYY-MM-DD 형식이어야 합니다 ({event_end!r})")
         # 홈 히어로 팩트 스트립: "라벨 | 값 | 덧붙임" (셋째는 선택)
         raw_facts = meta.get("facts", [])
         if isinstance(raw_facts, str):
@@ -939,6 +943,7 @@ def load_posts(lang: str = "ko") -> list[dict]:
                 "faqs": faqs,
                 "apply_start": str(meta.get("apply_start", "")).strip(),
                 "apply_end": apply_end,
+                "event_end": event_end,
                 "deadline_label": str(meta.get("deadline_label", "")).strip(),
                 "image": str(meta.get("image", "")).strip(),
                 "facts": facts,
@@ -1160,6 +1165,7 @@ def nav_html(rel: str, active: str, lang: str = "ko") -> str:
             (f'category/{c["slug"]}.html', c["name"], c["slug"]) for c in nav_cats
         ] + [
             ("deadline.html", "마감", "deadline"),
+            ("events.html", "행사", "events"),
         ]
     else:
         links = [("index.html", "Home", "home")] + [
@@ -2012,6 +2018,91 @@ def toc_items_html(toc: list[tuple[int, str, str]]) -> str:
         items.append(f'<li{cls}><a href="#{hid}">{md_inline(text)}</a></li>')
     return "".join(items)
 
+# 본문 소제목에서 찾는 빠른 이동 묶음. (칩 이름, 소제목에 나오는 낱말)
+JUMP_GROUPS: list[tuple[str, str]] = [
+    ("주차", r"주차"),
+    ("가는 법", r"가는\s*법|오시는\s*길|찾아가|위치|주소|셔틀|버스|지하철|동선|코스|어디서"),
+    ("요금", r"요금|가격|비용|얼마|금액|입장료|세금|환급|지원금|할인|무료"),
+    ("일정", r"일정|날짜|기간|시기|언제|시간표|운영\s*시간|개통|시행|마감|해제|달력|한눈에"),
+    ("문의·예약", r"문의|예약|신청|접수|전화|연락|상담"),
+    ("달라지는 것", r"달라지는|바뀌는|개편"),
+    ("준비물·주의", r"준비물|주의|유의|놓치|함정|체크|꿀팁"),
+    ("비교·선택", r"비교|추천|차이|고르는|어느|뭐가|vs"),
+]
+
+
+def jump_chips_html(toc: list[tuple[int, str, str]], lang: str = "ko") -> str:
+    """글 상단 모바일 빠른 이동 칩. 실제 소제목에 있는 주제만 골라 앵커로 잇는다.
+
+    맞는 소제목이 2개 미만이면 만들지 않는다(짧은 글에 억지로 띄우지 않음).
+    """
+    if lang != "ko" or len(toc) < 2:
+        return ""
+    plain = lambda text: re.sub(r"<[^>]+>", "", md_inline(text)).strip()
+    picked: dict[int, tuple[str, str]] = {}
+    used: set[str] = set()
+    for label, pattern in JUMP_GROUPS:
+        for idx, (_level, hid, text) in enumerate(toc):
+            if hid in used:
+                continue
+            if re.search(pattern, plain(text), re.I):
+                used.add(hid)
+                picked[idx] = (label, hid)
+                break
+    if len(picked) < 2:
+        return ""
+    arrow = (
+        '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+        'stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+        '<path d="M6 9l6 6 6-6"/></svg>'
+    )
+    chips = "".join(
+        f'<a class="jump-chip" href="#{hid}">{esc(label)}{arrow}</a>'
+        for _idx, (label, hid) in sorted(picked.items())[:6]
+    )
+    return f"""        <nav class="jump-chips" aria-label="이 글 빠른 이동">
+          <span class="jump-chips-label">바로가기</span>
+          <div class="jump-track">{chips}</div>
+        </nav>
+"""
+
+
+def event_ended_html(post: dict, lang: str = "ko") -> str:
+    """행사·일정이 끝난 글의 안내 배너. 서버(KST)와 브라우저가 모두 날짜를 확인한다."""
+    event_end = str(post.get("event_end", "")).strip()
+    if not event_end:
+        return ""
+    end = dt.date.fromisoformat(event_end)
+    ended = end < today_kst()
+    if lang == "ko":
+        date_text = f"{end.year}년 {end.month}월 {end.day}일"
+        title = "종료된 일정 안내"
+        body = (
+            f"이 글의 일정은 {date_text}에 끝났습니다. "
+            "최신 일정은 공식 안내에서 다시 확인해 주세요."
+        )
+        more = f'<a href="../events.html">이번 달 행사·마감 보기 →</a>'
+    else:
+        date_text = fmt_date_en(event_end)
+        title = "This event has ended"
+        body = (
+            f"The schedule in this article ended on {date_text}. "
+            "Check the official notice for the latest dates."
+        )
+        more = ""
+    hidden = "" if ended else " hidden"
+    return f"""        <div class="event-ended" data-event-end="{esc(event_end)}" role="note"{hidden}>
+          <span class="event-ended-ico" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>
+          </span>
+          <div class="event-ended-txt">
+            <strong>{title}</strong>
+            <p>{body}</p>
+            {more}
+          </div>
+        </div>"""
+
+
 def toc_mobile_html(toc: list[tuple[int, str, str]], lang: str = "ko") -> str:
     if len(toc) < 2:
         return ""
@@ -2549,9 +2640,10 @@ def build_post(post: dict, posts: list[dict], en_slugs: frozenset[str] = frozens
   <div class="wrap">
     <div class="post-layout">
       <article class="post">
+{event_ended_html(post, "ko")}
 {keyfacts_html(post, "ko")}
 {fact_card_html(post, "ko")}
-{toc_mobile_html(post["toc"], "ko")}
+{jump_chips_html(post["toc"], "ko")}{toc_mobile_html(post["toc"], "ko")}
 {AD_TOP}
         <div class="post-body">
 {body_html}
@@ -2775,9 +2867,10 @@ def build_post_en(post: dict, posts: list[dict], ko_slugs: frozenset[str]) -> st
   <div class="wrap">
     <div class="post-layout">
       <article class="post">
+{event_ended_html(post, "en")}
 {keyfacts_html(post, "en")}
 {fact_card_html(post, "en")}
-{toc_mobile_html(post["toc"], "en")}
+{jump_chips_html(post["toc"], "en")}{toc_mobile_html(post["toc"], "en")}
 {AD_TOP}
         <div class="post-body">
 {body_html}
@@ -2927,6 +3020,262 @@ def build_deadline(posts: list[dict], lang: str = "ko") -> str:
         lang=lang,
         ko_path="deadline.html",
         en_path="en/deadline.html",
+    )
+
+
+# ---------------------------------------------------------------------------
+# 영종구 이번 달 신청·행사 마감 (events.html)
+# ---------------------------------------------------------------------------
+EVENTS_JSON = STATIC / "data" / "events.json"
+EVENT_KINDS = {
+    "apply": "신청·접수",
+    "deadline": "마감·기한",
+    "event": "행사·운영",
+    "notice": "일정·안내",
+    "policy": "제도·시행",
+}
+EVENT_JS = r"""
+(function () {
+  var root = document.getElementById('events-app');
+  if (!root) { return; }
+  function todayKST() {
+    return new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Seoul' });
+  }
+  function parse(iso) { return new Date(iso + 'T00:00:00+09:00'); }
+  function diff(a, b) { return Math.round((parse(a) - parse(b)) / 86400000); }
+  var today = todayKST();
+  var cards = Array.prototype.slice.call(root.querySelectorAll('.ev-card'));
+  var list = root.querySelector('[data-ev-list]');
+  var empty = root.querySelector('[data-ev-empty]');
+  var filters = Array.prototype.slice.call(root.querySelectorAll('[data-ev-filter]'));
+  var active = 'all';
+  function stateOf(card) {
+    if (diff(card.dataset.end, today) < 0) { return 'ended'; }
+    if (diff(card.dataset.start, today) > 0) { return 'upcoming'; }
+    return 'ongoing';
+  }
+  function isClosingKind(card) { return card.dataset.kind === 'apply' || card.dataset.kind === 'deadline'; }
+  function badgeText(card, state) {
+    if (state === 'ended') { return '종료'; }
+    if (state === 'ongoing') {
+      var left = diff(card.dataset.end, today);
+      if (left === 0) { return isClosingKind(card) ? '오늘 마감' : '오늘까지'; }
+      return 'D-' + left;
+    }
+    var until = diff(card.dataset.start, today);
+    return until === 1 ? '내일 시작' : 'D-' + until;
+  }
+  var counts = { all: cards.length, ongoing: 0, closing: 0, upcoming: 0, closingSoon: 0 };
+  cards.forEach(function (card) {
+    var state = stateOf(card);
+    card.dataset.state = state;
+    var badge = card.querySelector('[data-ev-badge]');
+    if (badge) { badge.textContent = badgeText(card, state); }
+    card.classList.remove('is-ended', 'is-ongoing', 'is-upcoming');
+    card.classList.add('is-' + state);
+    if (state === 'ongoing') { counts.ongoing += 1; }
+    if (state === 'upcoming') { counts.upcoming += 1; }
+    if (isClosingKind(card) && state !== 'ended') {
+      counts.closing += 1;
+      var left = diff(card.dataset.end, today);
+      if (left >= 0 && left <= 7) { counts.closingSoon += 1; }
+    }
+  });
+  var rank = { ongoing: 0, upcoming: 1, ended: 2 };
+  cards.sort(function (a, b) {
+    var ra = rank[a.dataset.state], rb = rank[b.dataset.state];
+    if (ra !== rb) { return ra - rb; }
+    if (a.dataset.state === 'ended') { return a.dataset.end < b.dataset.end ? 1 : -1; }
+    if (a.dataset.state === 'upcoming') {
+      if (a.dataset.start !== b.dataset.start) { return a.dataset.start < b.dataset.start ? -1 : 1; }
+      return a.dataset.end < b.dataset.end ? -1 : 1;
+    }
+    if (a.dataset.end !== b.dataset.end) { return a.dataset.end < b.dataset.end ? -1 : 1; }
+    return a.dataset.start < b.dataset.start ? -1 : 1;
+  });
+  if (list) { cards.forEach(function (card) { list.appendChild(card); }); }
+  function setCount(name, value) {
+    root.querySelectorAll('[data-ev-count="' + name + '"]').forEach(function (el) { el.textContent = String(value); });
+  }
+  setCount('ongoing', counts.ongoing);
+  setCount('closingSoon', counts.closingSoon);
+  setCount('upcoming', counts.upcoming);
+  filters.forEach(function (btn) {
+    var n = btn.querySelector('[data-ev-count-f]');
+    if (n) { n.textContent = String(counts[btn.dataset.evFilter] || 0); }
+  });
+  function matches(card, filter) {
+    var state = card.dataset.state;
+    if (filter === 'all') { return true; }
+    if (filter === 'ongoing') { return state === 'ongoing'; }
+    if (filter === 'upcoming') { return state === 'upcoming'; }
+    if (filter === 'closing') { return isClosingKind(card) && state !== 'ended'; }
+    return true;
+  }
+  function apply() {
+    var shown = 0;
+    cards.forEach(function (card) {
+      if (matches(card, active)) { card.removeAttribute('hidden'); shown += 1; } else { card.setAttribute('hidden', ''); }
+    });
+    if (empty) { if (shown) { empty.setAttribute('hidden', ''); } else { empty.removeAttribute('hidden'); } }
+    filters.forEach(function (btn) {
+      var on = btn.dataset.evFilter === active;
+      btn.classList.toggle('is-on', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  filters.forEach(function (btn) {
+    btn.addEventListener('click', function () { active = btn.dataset.evFilter; apply(); });
+  });
+  apply();
+})();
+"""
+
+
+def event_date_text(start: str, end: str) -> str:
+    s = dt.date.fromisoformat(start)
+    e = dt.date.fromisoformat(end)
+    if s == e:
+        return f"{s.year}.{s.month:02d}.{s.day:02d}"
+    if s.year == e.year:
+        return f"{s.year}.{s.month:02d}.{s.day:02d} ~ {e.month:02d}.{e.day:02d}"
+    return f"{s.year}.{s.month:02d}.{s.day:02d} ~ {e.year}.{e.month:02d}.{e.day:02d}"
+
+
+def load_events() -> list[dict]:
+    if not EVENTS_JSON.exists():
+        raise SystemExit("static/data/events.json 이 없습니다.")
+    data = json.loads(EVENTS_JSON.read_text(encoding="utf-8"))
+    events = data.get("events", [])
+    for i, ev in enumerate(events):
+        for field in ("id", "title", "kind", "start", "end", "note"):
+            if not str(ev.get(field, "")).strip():
+                raise SystemExit(f"events.json: {i + 1}번째 일정에 '{field}' 가 없습니다.")
+        if ev["kind"] not in EVENT_KINDS:
+            raise SystemExit(f"events.json: 알 수 없는 kind {ev['kind']!r} ({ev['id']})")
+        for field in ("start", "end"):
+            if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(ev[field])):
+                raise SystemExit(
+                    f"events.json: {ev['id']} 의 {field} 는 YYYY-MM-DD 형식이어야 합니다"
+                )
+        if dt.date.fromisoformat(ev["start"]) > dt.date.fromisoformat(ev["end"]):
+            raise SystemExit(f"events.json: {ev['id']} 의 start 가 end 보다 뒤입니다")
+    return events
+
+
+def build_events() -> str:
+    events = load_events()
+    today = today_kst()
+
+    def state_of(ev: dict) -> str:
+        s = dt.date.fromisoformat(ev["start"])
+        e = dt.date.fromisoformat(ev["end"])
+        if e < today:
+            return "ended"
+        if s > today:
+            return "upcoming"
+        return "ongoing"
+
+    def is_closing_kind(ev: dict) -> bool:
+        return ev["kind"] in ("apply", "deadline")
+
+    counts = {"all": len(events), "ongoing": 0, "closing": 0, "closingSoon": 0, "upcoming": 0}
+    for ev in events:
+        st = state_of(ev)
+        if st == "ongoing":
+            counts["ongoing"] += 1
+        if st == "upcoming":
+            counts["upcoming"] += 1
+        if is_closing_kind(ev) and st != "ended":
+            counts["closing"] += 1
+            left = (dt.date.fromisoformat(ev["end"]) - today).days
+            if 0 <= left <= 7:
+                counts["closingSoon"] += 1
+
+    rank = {"ongoing": 0, "upcoming": 1, "ended": 2}
+
+    def sort_key(ev: dict) -> tuple[int, int]:
+        st = state_of(ev)
+        target = ev["end"] if st in ("ongoing", "ended") else ev["start"]
+        ordinal = dt.date.fromisoformat(target).toordinal()
+        if st == "ended":
+            ordinal = -ordinal
+        return (rank[st], ordinal)
+
+    def card_html(ev: dict) -> str:
+        st = state_of(ev)
+        href = str(ev.get("link", "")).strip()
+        rel_attr = " rel=\"noopener\"" if href.startswith("http") else ""
+        title_html = (
+            f'<a href="{esc(href)}"{rel_attr}>{esc(ev["title"])}</a>'
+            if href
+            else esc(ev["title"])
+        )
+        link_label = str(ev.get("link_label", "")).strip()
+        extra_link = (
+            f'<a class="ev-link" href="{esc(href)}"{rel_attr}>{esc(link_label)} →</a>'
+            if href and link_label
+            else ""
+        )
+        meta_bits = []
+        if ev.get("time_label"):
+            meta_bits.append(esc(str(ev["time_label"])))
+        if ev.get("place"):
+            meta_bits.append(esc(str(ev["place"])))
+        meta_html = (" · " + " · ".join(meta_bits)) if meta_bits else ""
+        src = str(ev.get("source", "")).strip()
+        src_html = f'<p class="ev-src">근거: {esc(src)}</p>' if src else ""
+        return f'''        <article class="ev-card is-{st}" data-id="{esc(ev['id'])}" data-kind="{esc(ev['kind'])}" data-start="{esc(ev['start'])}" data-end="{esc(ev['end'])}" data-state="{st}">
+          <div class="ev-top">
+            <span class="ev-kind ev-kind-{esc(ev['kind'])}">{esc(EVENT_KINDS[ev['kind']])}</span>
+            <span class="ev-badge" data-ev-badge>—</span>
+          </div>
+          <h3 class="ev-title">{title_html}</h3>
+          <p class="ev-note">{esc(ev['note'])}</p>
+          <p class="ev-meta"><span class="ev-date">{esc(event_date_text(ev['start'], ev['end']))}</span>{meta_html}</p>
+          {src_html}{extra_link}
+        </article>'''
+
+    cards = "\n".join(card_html(ev) for ev in sorted(events, key=sort_key))
+    title = "영종구 이번 달 신청·행사 마감"
+    desc = (
+        "영종구·인천의 행사, 신청·접수, 마감 기한을 한곳에 모았습니다. "
+        "진행 중·신청 마감 임박·다가오는 일정을 오늘 날짜 기준 D-day로 확인하세요."
+    )
+    body = f'''  <div class="wrap events-wrap" id="events-app">
+    <header class="page-head">
+      <p class="eyebrow">행사·신청 마감</p>
+      <h1>{esc(title)}</h1>
+      <p>{esc(desc)}</p>
+      <p class="page-head-meta">일정 {counts['all']}건 · 기준일 {fmt_date(today.isoformat())} · 남은 날짜는 오늘 날짜로 다시 계산됩니다</p>
+    </header>
+    <section class="ev-summary" aria-label="일정 요약">
+      <div class="ev-stat"><span class="ev-stat-label">진행 중</span><strong data-ev-count="ongoing">{counts['ongoing']}</strong><span class="ev-stat-unit">건</span></div>
+      <div class="ev-stat is-urgent"><span class="ev-stat-label">신청 마감 임박 (D-7)</span><strong data-ev-count="closingSoon">{counts['closingSoon']}</strong><span class="ev-stat-unit">건</span></div>
+      <div class="ev-stat"><span class="ev-stat-label">다가오는 일정</span><strong data-ev-count="upcoming">{counts['upcoming']}</strong><span class="ev-stat-unit">건</span></div>
+    </section>
+    <div class="ev-filters" role="group" aria-label="일정 분류">
+      <button class="ev-filter is-on" type="button" data-ev-filter="all" aria-pressed="true">전체 <b data-ev-count-f>{counts['all']}</b></button>
+      <button class="ev-filter" type="button" data-ev-filter="ongoing" aria-pressed="false">진행 중 <b data-ev-count-f>{counts['ongoing']}</b></button>
+      <button class="ev-filter" type="button" data-ev-filter="closing" aria-pressed="false">신청·마감 <b data-ev-count-f>{counts['closing']}</b></button>
+      <button class="ev-filter" type="button" data-ev-filter="upcoming" aria-pressed="false">다가오는 일정 <b data-ev-count-f>{counts['upcoming']}</b></button>
+    </div>
+    <div class="ev-grid" data-ev-list>
+{cards}
+    </div>
+    <p class="ev-empty" data-ev-empty hidden>해당하는 일정이 없습니다.</p>
+    <p class="deadline-note">일정과 마감일은 기관 사정으로 달라질 수 있으니 신청·방문 전에 해당 기관의 공식 안내를 다시 확인하세요. 이 페이지의 일정은 영종인포 글이나 공식 공지에서 확인한 것만 싣습니다.</p>
+    <script>{EVENT_JS}</script>
+  </div>'''
+    return page_shell(
+        path="events.html",
+        title=f"{title} — {CONFIG['name']}",
+        description=desc,
+        body=body,
+        jsonld=web_page_jsonld(title, desc, "events.html", "CollectionPage"),
+        active="events",
+        og_image=absolute_asset(default_og_path("ko")),
+        ko_path="events.html",
     )
 
 
@@ -3517,6 +3866,12 @@ SEARCH_TOOLS = [
         ["포인트", "출석체크", "루틴"],
     ),
     (
+        "영종구 이번 달 신청·행사 마감",
+        "events.html",
+        "영종구·인천의 행사, 신청·접수, 마감 기한을 모은 달력입니다. 진행 중·신청 마감 임박·다가오는 일정을 오늘 기준 D-day로 보여 줍니다.",
+        ["영종구", "행사", "일정", "신청", "마감", "축제", "접수", "달력"],
+    ),
+    (
         "낚시용품 할인 특가 보드",
         "fishing-deals.html",
         "서해 낚시·해루질 장비를 쿠팡 평점·리뷰와 함께 골랐습니다. 방한 장갑·핫팩, 낚싯대·릴, 메탈지그, 갯벌 스파이크 장화, 가슴장화, 태클박스, 구명조끼. 머털낚시·루어짱·베리잼·신신낚시 전문몰 특가, 알리익스프레스 할인코드, 일본 직구몰 안내.",
@@ -3593,6 +3948,7 @@ LLMS_UTILITIES = [
     ("주차요금 계산기", "parking-calculator.html", "입차·출차 시각을 넣으면 인천공항·영종구 주차 요금과 할인 적용액을 계산합니다."),
     ("면세한도 계산기", "duty-free-calculator.html", "입국할 때 기본 면세 800달러와 주류 2L·400달러, 담배 200개비, 향수 100ml를 넘었는지 확인하고 예상 세액과 자진신고 감면액을 계산합니다."),
     ("마감 캘린더", "deadline.html", "영종구·인천의 신청 마감과 행사 종료일을 날짜순으로 모았습니다."),
+    ("행사·신청 마감 달력", "events.html", "영종구 이번 달 행사와 신청 접수, 마감 기한을 한 화면에서 보고 D-day를 확인합니다."),
     ("통합검색", "search.html", "제목·요약·태그로 사이트 전체 글을 찾습니다."),
     ("매일 돈 버는 루틴", "routine.html", "네이버페이·출석체크처럼 하루 5분으로 챙기는 포인트 루틴입니다."),
     ("사이트 소개", "about.html", "영종인포가 무엇을 어떻게 확인해 쓰는지 밝힙니다."),
@@ -3774,6 +4130,7 @@ def build_sitemap(
     deadline_alts = sitemap_alternates("deadline.html", "en/deadline.html")
     entries.append(("deadline.html", latest_ko, "daily", "0.7", deadline_alts))
     entries.append(("en/deadline.html", latest_en, "daily", "0.7", deadline_alts))
+    entries.append(("events.html", latest_ko, "daily", "0.7", []))
     entries.append(("routine.html", latest_ko, "daily", "0.6", []))
     entries.append(("airport-live.html", latest_ko, "weekly", "0.9", []))
     entries.append(("parking-calculator.html", latest_ko, "monthly", "0.8", []))
@@ -4005,6 +4362,7 @@ def verify_output() -> tuple[int, list[str]]:
         "index.html", "about.html", "privacy.html", "contact.html",
         "robots.txt", "llms.txt", "sitemap.xml", "ads.txt", "feed.xml", "rss.xml",
         "deadline.html", "search.html", "search-index.json", "routine.html",
+        "events.html",
         "airport-live.html",
         "parking-calculator.html", "tide-calculator.html", "fishing-deals.html",
         "duty-free-calculator.html",
@@ -4259,6 +4617,7 @@ def build() -> tuple[int, int, int, int]:
         )
     (OUT / "404.html").write_text(build_404(), encoding="utf-8")
     (OUT / "deadline.html").write_text(build_deadline(posts, "ko"), encoding="utf-8")
+    (OUT / "events.html").write_text(build_events(), encoding="utf-8")
     (OUT / "routine.html").write_text(render_special("routine.html"), encoding="utf-8")
     (OUT / "airport-live.html").write_text(
         render_special("airport-live.html"), encoding="utf-8"
