@@ -325,6 +325,15 @@ TOOL_ICONS = {
         'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'
         '<path d="M10.2 13.8 3 11.4l1.6-1.6 8.2.7 4.8-4.8a1.7 1.7 0 0 1 2.4 2.4l-4.8 4.8.7 8.2-1.6 1.6-2.4-7.2-3.2 3.2.2 2.6-1.2 1.2-1-3.4-3.4-1 1.2-1.2 2.6.2 1.9-2.2z"/></svg>'
     ),
+    # 무료 출력용 자료실 — 프린터
+    "print": (
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" '
+        'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'
+        '<path d="M7 8V3.8h10V8"/>'
+        '<rect x="3.6" y="8" width="16.8" height="8.6" rx="2"/>'
+        '<path d="M7 13.2h10v7H7z"/>'
+        '<path d="M16.6 11h.01"/></svg>'
+    ),
 }
 
 
@@ -2127,13 +2136,14 @@ def tool_cards_html(posts: list[dict], rel: str, root: str, lang: str = "ko") ->
     )
     if lang == "ko":
         title = "바로 쓰는 도구"
-        sub = "글을 읽지 않아도 바로 쓸 수 있는 다섯 가지"
+        sub = "글을 읽지 않아도 바로 쓸 수 있는 여섯 가지"
         items = [
             ("live", "공항 실시간 현황", "출국장 대기·주차장 혼잡도·온라인 체크인 바로가기", "열어보기", f"{root}airport-live.html"),
             ("calc", "주차요금 계산기", "출차 시각만 넣으면 인천공항·운서역 요금이 나옵니다", "계산하기", f"{root}parking-calculator.html"),
             ("bag", "면세한도 계산기", "입국 전 면세 800달러·주류·담배 초과 세금을 미리", "계산하기", f"{root}duty-free-calculator.html"),
             ("tide", "실미도 바닷길·물때", "지금 건널 수 있는지, 소무의도 간조는 언제인지", "확인하기", tide_href),
             ("coin", "매일 돈 버는 루틴", "네이버페이·출석체크를 하루 5분으로 끝냅니다", "루틴 보기", f"{root}routine.html"),
+            ("print", "출력용 자료실", "물때 달력·영종도 안내도, 가게에 비치할 A4 1장 PDF", "PDF 보기", f"{root}print.html"),
         ]
     else:
         title = "Tools you can use now"
@@ -3279,6 +3289,179 @@ def build_events() -> str:
     )
 
 
+# ---------------------------------------------------------------------------
+# 무료 출력용 자료실 (print.html)
+#   static/printables/ 의 A4 1장 PDF·미리보기 PNG 를 카드 3장으로 소개한다.
+#   물때 달력을 새 달로 바꿀 때는 아래 PRINTABLES 첫 카드의 파일 이름·문구만
+#   고치고 다시 빌드한다(자세한 절차: static/printables/README.md).
+# ---------------------------------------------------------------------------
+PRINTABLES = [
+    {
+        "id": "tide",
+        "pdf": "2027-01-somuuido-tide-calendar-a4.pdf",
+        "png": "2027-01-somuuido-tide-calendar-a4.png",
+        "badge": "2027년 1월호 · A4 1장",
+        "title": "2027년 1월 소무의도·영종도 물때 달력",
+        "desc": (
+            "1월 1일부터 31일까지 하루도 빠짐없이 간조·만조 시각과 조위(cm), 물때, "
+            "갯벌 넓이(넓게·보통·좁음), 해루질하기 좋은 날을 A4 한 장에 담았습니다. "
+            "이번 달 가장 낮은 간조인 1/24(일) 12:17 −37cm도 표시했습니다."
+        ),
+        "where": (
+            "펜션·게스트하우스·민박·낚시·해루질 가게의 로비나 벽면. "
+            "체크인하는 손님이 그 자리에서 내일 물때를 볼 수 있습니다."
+        ),
+        "alt": (
+            "2027년 1월 소무의도·영종도 물때 달력 미리보기 — 날짜별 간조·만조 시각과 "
+            "조위, 물때, 갯벌 판정을 담은 A4 한 장"
+        ),
+    },
+    {
+        "id": "guide-ko",
+        "pdf": "yeongjong-guide-ko-a4.pdf",
+        "png": "yeongjong-guide-ko-a4.png",
+        "badge": "국문 · 2026. 12 확인 · A4 1장",
+        "title": "영종도 한 장 안내도 (국문)",
+        "desc": (
+            "야간·주말 병원(영종국제병원·영종이엠365의원)과 심야약국, 인천공항↔영종·서울 "
+            "교통(공항철도 AREX·심야버스 4개 노선·택시), 영종도 가볼 곳 TOP 5, 긴급 연락처, "
+            "Wi-Fi 메모 칸, QR 2개를 A4 한 장에 정리했습니다."
+        ),
+        "where": (
+            "카페·식당·펜션·게스트하우스의 테이블, 안내대, 객실. "
+            "Wi-Fi 이름·비밀번호 칸은 손글씨로 적거나 스티커를 붙여 쓰면 됩니다."
+        ),
+        "alt": (
+            "영종도 한 장 안내도(국문) 미리보기 — 야간·주말 병원, 인천공항 교통, "
+            "영종도 가볼 곳, 긴급 연락처, QR 2개"
+        ),
+    },
+    {
+        "id": "guide-en",
+        "pdf": "yeongjong-guide-en-a4.pdf",
+        "png": "yeongjong-guide-en-a4.png",
+        "badge": "English · checked Dec 2026 · A4 1장",
+        "title": "Yeongjong Island & Incheon Airport 1-Page Guide (English)",
+        "desc": (
+            "외국인 손님용 영문 한 장 안내도입니다. Night & Weekend Care, 인천공항↔영종·서울 "
+            "교통, Top 5 on Yeongjong Island, 긴급 번호, Wi-Fi 메모 칸, "
+            "QR 2개(공항 실시간 현황·영문판)를 담았습니다."
+        ),
+        "where": (
+            "외국인 손님이 오는 게스트하우스·에어비앤비·카페. "
+            "체크인 데스크나 객실에 두면 영어로 묻기 전에 대부분 해결됩니다."
+        ),
+        "alt": "Yeongjong Island & Incheon Airport 1-page guide preview (English)",
+    },
+]
+
+PRINT_JS = r"""
+  document.querySelectorAll('[data-copy-link]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var text = btn.getAttribute('data-copy-link');
+      var done = function () {
+        var old = btn.textContent;
+        btn.textContent = '복사됨';
+        setTimeout(function () { btn.textContent = old; }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () {});
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+    });
+  });
+"""
+
+DOWNLOAD_ICON = (
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
+    'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'
+    '<path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 20h16"/></svg>'
+)
+
+
+def build_printables() -> str:
+    pdir = STATIC / "printables"
+    cards = []
+    for item in PRINTABLES:
+        pdf_path = pdir / item["pdf"]
+        png_path = pdir / item["png"]
+        if not pdf_path.is_file() or not png_path.is_file():
+            raise SystemExit(
+                f"static/printables: {item['pdf']} 또는 {item['png']} 파일이 없습니다."
+            )
+        kb = max(1, round(pdf_path.stat().st_size / 1024))
+        dims = image_size(f"/static/printables/{item['png']}") or (1654, 2339)
+        href = f"static/printables/{item['pdf']}"
+        anchor = f"{BASE_URL}/print.html#{item['id']}"
+        cards.append(
+            f'''    <article class="pr-card" id="{esc(item['id'])}">
+      <a class="pr-thumb" href="{esc(href)}" target="_blank" rel="noopener" aria-label="{esc(item['title'])} PDF 새 창에서 보기">
+        <img src="static/printables/{esc(item['png'])}" alt="{esc(item['alt'])}" width="{dims[0]}" height="{dims[1]}" loading="lazy" decoding="async">
+        <span class="pr-zoom">미리보기 · 눌러서 PDF 열기</span>
+      </a>
+      <div class="pr-body">
+        <p class="pr-badge">{esc(item['badge'])} · PDF {kb}KB</p>
+        <h2 class="pr-title">{esc(item['title'])}</h2>
+        <p class="pr-desc">{esc(item['desc'])}</p>
+        <p class="pr-where"><b>이런 곳에 두세요</b>{esc(item['where'])}</p>
+        <div class="pr-actions">
+          <a class="pr-dl" href="{esc(href)}" download="{esc(item['pdf'])}">{DOWNLOAD_ICON}PDF 내려받기</a>
+          <button class="pr-copy" type="button" data-copy-link="{esc(anchor)}">링크 복사</button>
+        </div>
+        <p class="pr-link"><span class="pr-url">{esc(anchor.replace('https://', ''))}</span>이 주소를 손님에게 보내면 자료실의 최신 호가 열립니다.</p>
+      </div>
+    </article>'''
+        )
+    title = "무료 출력용 자료실 — 물때 달력 · 영종도 한 장 안내도"
+    desc = (
+        "가게·펜션·게스트하우스·카페 사장님들이 직접 출력해 비치할 수 있는 "
+        "A4 1장 무료 자료(회원가입·광고 없음)."
+    )
+    body = f'''  <div class="wrap print-wrap">
+    <header class="page-head">
+      <p class="eyebrow">무료 출력용 자료실</p>
+      <h1>{esc(title)}</h1>
+      <p>{esc(desc)}</p>
+      <p class="page-head-meta">PDF 3종 · A4 1장 · 2026. 12. 31 기준 · 자유롭게 출력·배포</p>
+    </header>
+    <div class="pr-grid">
+{chr(10).join(cards)}
+    </div>
+    <section class="pr-tips" aria-label="인쇄·비치 팁">
+      <h2>인쇄·비치 팁</h2>
+      <ol>
+        <li>A4 용지에 <b>실제 크기(100%)</b> 그대로 인쇄하세요. '페이지에 맞추기'로 줄이면 글씨가 작아집니다.</li>
+        <li>코팅하거나 아크릴 거치대에 꽂아 두면 구김이 없어 오래 씁니다.</li>
+        <li>QR을 찍으면 공항 실시간 현황·행사 일정·물때 계산기·영문판으로 이어져 늘 최신 정보를 보여 줍니다. 물때 달력은 매달 1일 새 호로 바뀝니다.</li>
+      </ol>
+      <p class="pr-more">종이에 담기지 않은 오늘 정보는 여기서 확인하세요.</p>
+      <ul class="pr-related">
+        <li><a href="events.html">이번 달 행사·신청 마감</a></li>
+        <li><a href="airport-live.html">인천공항 실시간 현황</a></li>
+        <li><a href="tide-calculator.html">실미도 바닷길·물때 계산기</a></li>
+      </ul>
+    </section>
+    <p class="pr-note">이 페이지의 PDF는 영종인포가 공식 자료를 확인해 만든 무료 자료입니다. 가게·숙소·카페에서 자유롭게 출력·배포할 수 있고, 광고와 회원가입은 없습니다.</p>
+    <script>{PRINT_JS}</script>
+  </div>'''
+    return page_shell(
+        path="print.html",
+        title=f"{title} — {CONFIG['name']}",
+        description=desc,
+        body=body,
+        jsonld=web_page_jsonld(title, desc, "print.html", "CollectionPage"),
+        active="print",
+        og_image=absolute_asset(default_og_path("ko")),
+        ko_path="print.html",
+    )
+
+
 def build_search(lang: str = "ko") -> str:
     rel = "" if lang == "ko" else "../"
     if lang == "ko":
@@ -3872,6 +4055,12 @@ SEARCH_TOOLS = [
         ["영종구", "행사", "일정", "신청", "마감", "축제", "접수", "달력"],
     ),
     (
+        "무료 출력용 자료실 — 물때 달력·영종도 한 장 안내도 PDF",
+        "print.html",
+        "가게·펜션·게스트하우스·카페에 비치할 A4 1장 무료 출력용 PDF 3종(2027년 1월 소무의도 물때 달력, 영종도 한 장 안내도 국문·영문)을 내려받습니다. 회원가입·광고 없음.",
+        ["출력용", "PDF", "물때 달력", "소무의도", "영종도 안내도", "게스트하우스", "펜션", "카페", "A4", "무료"],
+    ),
+    (
         "낚시용품 할인 특가 보드",
         "fishing-deals.html",
         "서해 낚시·해루질 장비를 쿠팡 평점·리뷰와 함께 골랐습니다. 방한 장갑·핫팩, 낚싯대·릴, 메탈지그, 갯벌 스파이크 장화, 가슴장화, 태클박스, 구명조끼. 머털낚시·루어짱·베리잼·신신낚시 전문몰 특가, 알리익스프레스 할인코드, 일본 직구몰 안내.",
@@ -3949,6 +4138,7 @@ LLMS_UTILITIES = [
     ("면세한도 계산기", "duty-free-calculator.html", "입국할 때 기본 면세 800달러와 주류 2L·400달러, 담배 200개비, 향수 100ml를 넘었는지 확인하고 예상 세액과 자진신고 감면액을 계산합니다."),
     ("마감 캘린더", "deadline.html", "영종구·인천의 신청 마감과 행사 종료일을 날짜순으로 모았습니다."),
     ("행사·신청 마감 달력", "events.html", "영종구 이번 달 행사와 신청 접수, 마감 기한을 한 화면에서 보고 D-day를 확인합니다."),
+    ("무료 출력용 자료실", "print.html", "펜션·게스트하우스·카페에 비치할 A4 1장 무료 출력용 PDF 3종(2027년 1월 소무의도 물때 달력, 영종도 한 장 안내도 국문·영문)을 내려받습니다. 회원가입·광고 없음."),
     ("통합검색", "search.html", "제목·요약·태그로 사이트 전체 글을 찾습니다."),
     ("매일 돈 버는 루틴", "routine.html", "네이버페이·출석체크처럼 하루 5분으로 챙기는 포인트 루틴입니다."),
     ("사이트 소개", "about.html", "영종인포가 무엇을 어떻게 확인해 쓰는지 밝힙니다."),
@@ -4132,6 +4322,7 @@ def build_sitemap(
     entries.append(("en/deadline.html", latest_en, "daily", "0.7", deadline_alts))
     entries.append(("events.html", latest_ko, "daily", "0.7", []))
     entries.append(("routine.html", latest_ko, "daily", "0.6", []))
+    entries.append(("print.html", latest_ko, "weekly", "0.8", []))
     entries.append(("airport-live.html", latest_ko, "weekly", "0.9", []))
     entries.append(("parking-calculator.html", latest_ko, "monthly", "0.8", []))
     entries.append(("duty-free-calculator.html", latest_ko, "monthly", "0.8", []))
@@ -4362,7 +4553,10 @@ def verify_output() -> tuple[int, list[str]]:
         "index.html", "about.html", "privacy.html", "contact.html",
         "robots.txt", "llms.txt", "sitemap.xml", "ads.txt", "feed.xml", "rss.xml",
         "deadline.html", "search.html", "search-index.json", "routine.html",
-        "events.html",
+        "events.html", "print.html",
+        "static/printables/2027-01-somuuido-tide-calendar-a4.pdf",
+        "static/printables/yeongjong-guide-ko-a4.pdf",
+        "static/printables/yeongjong-guide-en-a4.pdf",
         "airport-live.html",
         "parking-calculator.html", "tide-calculator.html", "fishing-deals.html",
         "duty-free-calculator.html",
@@ -4401,6 +4595,7 @@ FOOTER_CHECK_PAGES = (
     "duty-free-calculator.html",
     "fishing-deals.html",
     "parking-calculator.html",
+    "print.html",
     "routine.html",
     "tide-calculator.html",
 )
@@ -4618,6 +4813,7 @@ def build() -> tuple[int, int, int, int]:
     (OUT / "404.html").write_text(build_404(), encoding="utf-8")
     (OUT / "deadline.html").write_text(build_deadline(posts, "ko"), encoding="utf-8")
     (OUT / "events.html").write_text(build_events(), encoding="utf-8")
+    (OUT / "print.html").write_text(build_printables(), encoding="utf-8")
     (OUT / "routine.html").write_text(render_special("routine.html"), encoding="utf-8")
     (OUT / "airport-live.html").write_text(
         render_special("airport-live.html"), encoding="utf-8"
