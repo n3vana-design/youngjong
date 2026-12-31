@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>인천공항 도착 이동 시뮬레이터 | 영종인포</title>
+<meta name="description" content="인천공항 입국장을 나온 뒤 공항철도, 리무진 버스, 택시, T1-T2 셔틀, 단기주차장까지 표지판을 고르며 미리 걸어 보는 한국어/영어 연습 페이지입니다.">
+<meta name="theme-color" content="#122c3a">
+<link rel="icon" href="/favicon.ico">
+<!-- GA4 · AdSense (site.json 값 그대로) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YRDVPSJYTT"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YRDVPSJYTT');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2269115436552694" crossorigin="anonymous"></script>
+<style>
+:root {
+  --ink:#142633; --sub:#526675; --line:#dce5e8; --bg:#f3f6f7; --card:#fff; --board:#122c3a;
+  --text:#142633; --card2:#f3f6f7;
+  --rail:#1761a6; --express:#ad470e; --bus:#087b58; --taxi:#f6c34d; --shuttle:#6d52a2; --park:#087685; --ready:#425c6a;
+  --m:var(--ready); --mt:#fff; --mi:var(--ready); --ms:#edf1f4;
+  --accent:#087d75; --radius:20px;
+}
+*{box-sizing:border-box} html{-webkit-text-size-adjust:100%;scroll-padding-top:85px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere;min-height:100vh}
+html[lang=en] body{word-break:normal;font-family:system-ui,"Helvetica Neue",Arial,sans-serif}
+html[lang=ko] [data-l=en],html[lang=en] [data-l=ko]{display:none!important}
+button,a{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}button{cursor:pointer;touch-action:manipulation}button:disabled{cursor:not-allowed}
+:focus-visible{outline:3px solid #12807a;outline-offset:3px}h1:focus,h2:focus{outline:none}[hidden]{display:none!important}
+.top{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.top .in{max-width:1100px;margin:auto;min-height:68px;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:11px;min-width:0;font-weight:750;line-height:1.25;letter-spacing:-.03em}.brand-mark{background:var(--board);color:white;display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:11px;font-weight:800;font-size:15px;letter-spacing:.04em}.brand-text{font-size:15px;display:block}.brand-text small{display:block;font-size:11px;color:var(--sub);font-weight:650;letter-spacing:.02em;margin-top:3px}
+.lang{display:flex;flex:none;background:#edf2f3;border:1px solid #e1e9ea;border-radius:11px;padding:3px;gap:2px}.lang button{border:0;background:none;color:var(--sub);min-height:44px;min-width:55px;padding:0 11px;border-radius:8px;font-size:13px;font-weight:650}.lang button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 4px #18374516}
+main{max-width:760px;margin:0 auto;padding:28px 24px 8px}main[data-screen=home]{max-width:1100px}h1{font-size:clamp(26px,4vw,40px);line-height:1.2;letter-spacing:-.045em;margin:0 0 10px;text-wrap:balance}h2{font-size:20px;line-height:1.35;margin:0 0 12px;letter-spacing:-.025em}.lead{margin:0;color:var(--sub)}
+.hero{display:flex;justify-content:space-between;align-items:center;gap:28px;background:var(--board);color:#fff;border-radius:24px;padding:34px 36px;margin-bottom:28px;overflow:hidden}.hero .lead{color:#cbdbdf;max-width:580px;font-size:16px}.hero .hero-eyebrow{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.06em;color:#a7e4d6;margin-bottom:13px}.hero-eyebrow svg{width:22px;height:22px}.hero h1{font-size:clamp(29px,4.2vw,43px);margin-bottom:10px}.hero-route{flex:none;min-width:205px;border-left:1px solid #52717c;padding-left:27px;display:grid;gap:13px;color:#f3f9f8;font-weight:650}.hero-route span{display:flex;gap:10px;align-items:center;font-size:14px}.hero-route span svg{width:19px;height:19px;color:#a7e4d6}.hero-route .trace{height:30px;margin-left:8px;border-left:2px dashed #a7e4d6}.hero-route small{display:block;font-size:12px;color:#b9cdd2;font-weight:500}
+.section-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}.section-title h2{margin:0}.section-title .selection{font-size:12px;color:var(--sub);font-weight:650;background:#e4edee;padding:4px 10px;border-radius:8px;white-space:nowrap}.terms{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:26px}.terms button{position:relative;display:flex;align-items:center;gap:14px;min-height:80px;border:1px solid #ccdadd;background:var(--card);border-radius:16px;padding:13px 16px;text-align:left;color:var(--ink);font-weight:650;font-size:15px;line-height:1.3;transition:background .15s,border-color .15s}.terms b{display:grid;place-items:center;flex:none;width:47px;height:47px;border-radius:12px;background:#edf3f4;color:#345360;font-size:24px;letter-spacing:-.05em}.terms button[aria-pressed=true]{border:2px solid var(--accent);background:#e8f5f1;padding:12px 15px;color:#12554e}.terms button[aria-pressed=true] b{background:var(--accent);color:white}.terms button::after{content:"";display:block;width:17px;height:17px;border:1.5px solid #9fb1b8;border-radius:50%;margin-left:auto;flex:none}.terms button[aria-pressed=true]::after{border:5px solid var(--accent);background:white}
+.dests{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 14px;padding:0;list-style:none}.dests li{min-width:0}.dests button{width:100%;height:100%;min-height:151px;position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:12px;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:18px;padding:17px;transition:border-color .15s,background .15s,transform .15s}.dests .ic{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--c);color:var(--ct,#fff)}.dests .ic svg{width:27px;height:27px}.dests b{display:block;line-height:1.35;font-size:17px;letter-spacing:-.025em}.dests small{display:block;color:var(--sub);font-size:13px;line-height:1.4;margin-top:4px}.dests .go{position:absolute;right:18px;top:30px;width:17px;color:#637f88}
+@media(hover:hover){.dests button:hover{border-color:#85a9ae;background:#fcfefe;transform:translateY(-2px)}.terms button:hover{border-color:var(--accent)}.pri:hover{filter:brightness(.92)}.sec:hover,.card:hover{background:#edf5f4}.sign:hover{border-color:#7dd0c2}}
+.screen-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 18px}.back-link{display:inline-flex;align-items:center;gap:7px;border:0;background:none;padding:8px 0;min-height:44px;color:var(--sub);font-size:14px;font-weight:700}.back-link svg{width:18px;height:18px}.where{display:flex;align-items:center;gap:8px;min-width:0}.badge{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;line-height:1.35;min-width:0;color:var(--sub)}.badge i{flex:none;font-style:normal;background:var(--m);color:var(--mt);border-radius:7px;padding:5px 8px;font-size:13px;font-weight:800}.count{margin-left:auto;flex:none;font-size:13px;font-weight:700;color:var(--sub);font-variant-numeric:tabular-nums}.progress{display:grid;grid-template-columns:repeat(var(--steps),1fr);gap:5px;margin:12px 0 19px}.progress span{height:5px;background:#dce5e8;border-radius:8px}.progress span.complete{background:var(--m)}.progress span.active{background:var(--m);opacity:.6}
+.fig{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin:16px 0 18px}.fig svg{display:block;width:100%;height:auto}.map-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:13px 16px 4px;font-size:14px;font-weight:750}.map-heading span{font-size:11px;color:var(--sub);font-weight:500;text-align:right}.fig .map-wrap{padding:6px 8px 12px}.how{list-style:none;margin:0 0 20px;padding:8px 18px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);counter-reset:n}.how li{counter-increment:n;display:flex;gap:13px;align-items:flex-start;padding:13px 0;font-weight:550}.how li+li{border-top:1px solid #e9eef0}.how li::before{content:counter(n);flex:none;width:28px;height:28px;border-radius:50%;background:var(--m);color:var(--mt);font-weight:750;font-size:14px;display:grid;place-items:center}.ask{margin:2px 0 13px;font-size:clamp(20px,3vw,26px);text-wrap:balance}.opts{display:grid;gap:10px}.sign,.card{display:flex;align-items:center;gap:13px;width:100%;min-height:78px;text-align:left;border-radius:16px;padding:12px 15px;line-height:1.35;transition:background .13s,border-color .13s}.sign{background:var(--board);color:#fff;border:2px solid var(--board)}.card{background:var(--card);border:1px solid #cad9dc;font-weight:650}.ar{flex:none;width:46px;height:46px;border-radius:11px;background:var(--c);color:var(--ct,#fff);display:grid;place-items:center}.ar svg{width:29px;height:29px}.tx{min-width:0}.tx b{display:block;font-size:18px;letter-spacing:-.02em}.tx small{display:block;font-size:13px;color:#cedfe2;margin-top:3px}.fl{margin-left:auto;flex:none;display:flex;align-items:center;gap:3px;font-size:13px;font-weight:750;color:#ffe19a}.fl svg{width:19px;height:19px}.opts button:disabled{background:#e5ecee;color:var(--sub);border:1px dashed #a8b8be}.opts button:disabled :is(small,.fl){color:var(--sub)}.opts button:disabled .ar{background:#879da4;color:#fff}.opts button:disabled .tx{text-decoration:line-through}.good{outline:2px solid var(--mi);outline-offset:2px;margin-bottom:4px}.fb{border-radius:15px;padding:13px 15px;margin:12px 0;border:1px solid;line-height:1.5}.fb p{margin:3px 0 0}.fb.no{background:#fff5e5;border-color:#dcb774;color:#68470f}.fb.no p{margin:0}.fb.yes{background:#e9f6f1;border-color:#97cabb;color:#1e5447}.fb.yes strong{color:#087a56}.v{display:inline-block;background:#fff0cb;color:#704b00;border:1px solid #efd59b;border-radius:5px;padding:0 5px;font-size:.78em;font-weight:700;line-height:1.5;white-space:nowrap;vertical-align:baseline}
+.pri,.sec{width:100%;min-height:54px;border-radius:13px;font-weight:750;padding:11px 17px;display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;gap:8px;line-height:1.35}.pri{border:1px solid transparent;background:var(--board);color:#fff;font-size:16px}.sec{border:1px solid #cbdadd;background:#fff;font-size:15px}.txt{min-height:44px;min-width:44px;border:0;background:none;padding:8px 2px;font-size:13px;color:var(--sub);font-weight:700;text-decoration:underline;text-underline-offset:3px}.row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px}.note{font-size:13px;color:var(--sub);margin:10px 0 0}.plan-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.vars{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:16px}.vars button{min-height:46px;border:1px solid #ccdbdf;border-radius:11px;background:#fff;font-weight:700;font-size:14px}.vars button[aria-pressed=true]{border-color:var(--accent);background:#e7f5f1;color:#0d5e54}.done{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-bottom:15px}.done header{background:var(--board);color:#fff;padding:21px;display:flex;align-items:center;gap:13px}.done header>svg{flex:none;width:44px;height:44px;padding:7px;border-radius:12px;background:var(--m);color:var(--mt)}.done header h2{margin:0;font-size:clamp(21px,3vw,26px)}.done header p{margin:4px 0 0;font-size:13px;color:#d2e0e3}.done dl{margin:0;padding:5px 20px}.done dl>div{padding:15px 0;border-bottom:1px solid var(--line)}.done dt{font-size:13px;font-weight:700;color:var(--sub)}.done dd{margin:4px 0 0;font-weight:650}.done dl>div:nth-child(-n+2) dd{font-size:18px;line-height:1.5}.done dd p{margin:0 0 4px}.chk{padding:17px 20px 20px}.chk h3{margin:0 0 8px;font-size:17px}.chk label{display:flex;gap:11px;min-height:44px;padding:8px 0;align-items:flex-start;cursor:pointer;font-size:15px}.chk input{flex:none;width:23px;height:23px;margin:0;accent-color:var(--accent)}.chk input:checked+span{color:var(--sub);text-decoration:line-through}.acts{display:grid;gap:9px;margin-bottom:8px}.acts .pri{grid-column:1/-1}.url{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;font:16px ui-monospace,monospace;color:var(--ink);background:#fff}
+.low{max-width:760px;margin:24px auto 0;padding:0 24px calc(28px + env(safe-area-inset-bottom))}.low .faq{margin-bottom:20px;border-top:1px solid #d5e1e3;padding-top:24px}.faq details{background:var(--card);border:1px solid var(--line);border-radius:13px;margin-bottom:8px}.faq summary{min-height:52px;padding:14px 40px 14px 16px;font-weight:650;font-size:15px;cursor:pointer;list-style:none;position:relative;line-height:1.4}.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"";position:absolute;right:18px;top:20px;width:8px;height:8px;border:solid #526675;border-width:0 2px 2px 0;transform:rotate(45deg)}.faq details[open] summary::after{transform:translateY(5px) rotate(225deg)}.faq details p{margin:0;padding:0 16px 16px;color:var(--sub);font-size:14px}.legal{font-size:12px;line-height:1.6;color:var(--sub)}.legal b{color:#604800}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}svg text{font-family:inherit}
+@media(min-width:800px){body:has(main[data-screen=home]) .low{max-width:1100px}.dests button{min-height:152px}.acts{grid-template-columns:1fr 1fr}.acts #cp{grid-column:1/-1}}
+@media(max-width:760px){.top .in{min-height:60px;padding:9px 16px}.brand-mark{width:39px;height:39px;font-size:13px}.brand-text{font-size:13px}.brand-text small{font-size:10px}.lang button{min-height:44px;min-width:48px;padding:0 8px;font-size:12px}.lang{padding:2px}main{padding:20px 16px 4px}.hero{border-radius:20px;padding:24px 21px;margin-bottom:24px;gap:10px}.hero-route{display:none}.hero .hero-eyebrow{margin-bottom:9px}.hero .lead{font-size:14px}.terms{gap:9px;margin-bottom:23px}.terms button{gap:9px;padding:10px;min-height:70px;font-size:13px}.terms button[aria-pressed=true]{padding:9px}.terms b{width:40px;height:40px;font-size:21px}.terms button::after{width:14px;height:14px}.terms button[aria-pressed=true]::after{border:4px solid var(--accent)}.dests{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.dests button{min-height:135px;padding:13px;gap:9px;border-radius:15px}.dests .go{right:13px;top:26px;width:15px}.dests .ic{width:41px;height:41px;border-radius:10px}.dests .ic svg{width:25px;height:25px}.dests b{font-size:15px}.dests small{font-size:12px}.section-title h2{font-size:18px}.section-title .selection{font-size:11px}.low{padding-left:16px;padding-right:16px}.screen-top{margin-bottom:12px}.plan-actions{grid-template-columns:1fr}.fig{margin-top:12px}.sign,.card{padding:10px 11px;gap:10px;min-height:72px}.ar{width:42px;height:42px}.tx b{font-size:16px}.fl{font-size:12px}.fl svg{width:17px}.done header{padding:17px}.done dl{padding:4px 16px}.chk{padding:15px 16px 16px}}
+@media(max-width:350px){.brand-mark{display:none}.hero{padding:20px 16px}.terms button{gap:6px}.terms b{width:34px;height:34px;font-size:18px}.terms button::after{display:none}.dests{grid-template-columns:1fr}.dests button{min-height:74px;flex-direction:row;align-items:center;padding-right:34px}.dests .go{top:28px}.fl{max-width:75px;white-space:normal}.sign,.card{gap:9px}.ar{width:36px;height:36px}.ar svg{width:24px;height:24px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+  .site-foot{margin-top:18px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--sub);text-align:left}
+  .site-foot-lead{margin:0 0 10px;font-size:12px;font-weight:800;letter-spacing:-.01em;color:var(--text)}
+  .site-foot-nav{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 11px}
+  .site-foot-nav a{display:inline-block;font-size:12.5px;font-weight:700;line-height:1.2;text-decoration:none;color:var(--text);background:var(--card2, var(--bg));border:1px solid var(--line);border-radius:999px;padding:7px 11px}
+  .site-foot-nav a:hover,.site-foot-nav a:focus{color:var(--accent, var(--primary, #0e5b53));border-color:currentColor}
+  .site-foot-note{margin:0;font-size:11.5px;line-height:1.6;color:var(--sub)}
+.yj-foot-wrap{margin-top:6px;padding-top:0}
+</style>
+</head>
+<body>
+<div class="top"><div class="in">
+  <span class="brand"><span class="brand-mark" aria-hidden="true">ICN</span><span class="brand-text"><span data-l="ko">인천공항 도착 이동 안내</span><span data-l="en">Arrival Navigator</span><small><span data-l="ko">영종인포 · 비공식 안내</span><span data-l="en">Yeongjong Info · Unofficial guide</span></small></span></span>
+  <div class="lang" role="group" aria-label="Language / 언어">
+    <button type="button" data-lang="ko" lang="ko">한국어</button><button type="button" data-lang="en" lang="en">English</button>
+  </div>
+</div></div>
+
+<main id="app"><noscript>이 페이지를 쓰려면 JavaScript가 필요합니다. / Please enable JavaScript to use this page.</noscript></main>
+<div id="live" class="sr" aria-live="polite"></div>
+
+<div class="low">
+  <section class="faq">
+    <h2><span data-l="ko">자주 묻는 질문</span><span data-l="en">Frequently asked questions</span></h2>
+
+    <details>
+      <summary><span data-l="ko">내가 T1에 내렸는지 T2에 내렸는지 어떻게 아나요?</span><span data-l="en">How do I know if I landed at T1 or T2?</span></summary>
+      <p data-l="ko">항공사에 따라 터미널이 정해져 있어요. 항공권이나 항공사 앱의 도착 터미널 표시를 먼저 보고, 헷갈리면 도착층(1층) 안내데스크에 물어보세요. T1은 5번·10번 출입구 앞, T2는 2번·5번 출입구 앞에 안내데스크가 있어요.</p>
+      <p data-l="en">Your airline decides the terminal. Check the arrival terminal on your ticket or in the airline app. If you are unsure, ask an information desk on the arrivals floor (1F): near exits 5 and 10 at T1, and near exits 2 and 5 at T2.</p>
+    </details>
+    <details>
+      <summary><span data-l="ko">밤늦게 도착하면 어떻게 이동하나요?</span><span data-l="en">What if I arrive late at night?</span></summary>
+      <p data-l="ko">공항철도가 끝난 뒤에는 N으로 시작하는 심야 공항버스나 택시를 이용할 수 있어요. 막차 시각과 심야버스 시간표는 <span class="v" data-v="FAQ-01">[확인 필요]</span>이니 공식 안내에서 당일 정보를 보세요. 일반택시는 밤 10시부터 새벽 4시까지 심야 할증이 붙어요.</p>
+      <p data-l="en">After the last train you can take a late-night airport bus (route numbers starting with N) or a taxi. Last-train and night-bus times: <span class="v" data-v="FAQ-01">[To verify]</span>. Please check the official site on the day. Standard taxis add a late-night surcharge from 22:00 to 04:00.</p>
+    </details>
+    <details>
+      <summary><span data-l="ko">T-money 카드 하나로 전부 탈 수 있나요?</span><span data-l="en">Can I use one T-money card for everything?</span></summary>
+      <p data-l="ko">공항철도 일반열차는 교통카드로 탈 수 있지만, 직통열차는 좌석이 지정된 별도 승차권이 필요해요. T2에서 서울행 공항리무진을 탈 때는 승차권을 미리 사야 해요. T1의 버스 결제 방법은 노선마다 다를 수 있어 <span class="v" data-v="BUS-02">[확인 필요]</span>예요.</p>
+      <p data-l="en">T-money works on the AREX All-Stop train. The Express train needs its own ticket with a reserved seat. At T2 you must buy a ticket before boarding an Airport Limousine bus to Seoul. Payment at T1 may vary by route: <span class="v" data-v="BUS-02">[To verify]</span>.</p>
+    </details>
+    <details>
+      <summary><span data-l="ko">짐 카트를 어디까지 끌고 갈 수 있나요?</span><span data-l="en">How far can I take a luggage cart?</span></summary>
+      <p data-l="ko">층을 옮길 때는 에스컬레이터 대신 엘리베이터를 이용하세요. 공항철도 개찰구 안쪽이나 주차장까지 반입할 수 있는지는 <span class="v" data-v="FAQ-02">[확인 필요]</span>이니, 현장의 카트 반납 표시를 따라 주세요.</p>
+      <p data-l="en">Use the elevator, not the escalator, when changing floors with a cart. Whether carts may go past the train gates or into the parking area: <span class="v" data-v="FAQ-02">[To verify]</span>. Follow the cart-return signs on site.</p>
+    </details>
+    <details>
+      <summary><span data-l="ko">휠체어나 유모차와 함께 이동해요. 도움을 받을 수 있나요?</span><span data-l="en">I use a wheelchair or have a stroller. Is help available?</span></summary>
+      <p data-l="ko">안내데스크에서 휠체어와 유모차 대여를 안내해요. 휠체어 이용객은 T1과 T2 사이를 무료 리프트카로 이동할 수 있어요(032-741-3217, 05~24시, 사전 예약 권장).</p>
+      <p data-l="en">Information desks can arrange wheelchair and stroller rental. Wheelchair users can take a free lift-equipped car between T1 and T2 (+82-32-741-3217, 05:00–24:00, booking ahead is recommended).</p>
+    </details>
+  </section>
+
+  <a class="sec" href="airport-live.html"><span data-l="ko">영종인포 실시간 공항 허브로 돌아가기</span><span data-l="en">Back to the Yeongjong Info live airport hub</span></a>
+  <p class="legal"><span data-l="ko">영종인포가 만든 비공식 연습용 안내예요. 그림은 실제 비율·위치와 다른 모식도이고, 요금과 운영 정보는 수시로 바뀔 수 있으며 실시간 정보가 아니에요. 현장 표지판과 인천공항 공식 안내(1577-2600)를 우선해 주세요. <b>[확인 필요]</b> 표시는 아직 공식 자료와 대조하지 않은 정보예요.</span><span data-l="en">This is an unofficial practice guide by Yeongjong Info. Drawings are simplified diagrams, not to scale. Fares and services are not live and may change, so always follow the signs on site and official Incheon Airport information (1577-2600). <b>[To verify]</b> marks details not yet checked against official sources.</span></p>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* =====================================================================
+   설정
+   - {v:ID} 는 화면에 [확인 필요] / [To verify] 배지로 나옵니다.
+     공식 자료로 확인한 뒤 문장에서 {v:ID} 를 지우거나 실제 값으로 바꾸세요.
+   - 주소에 ?review=1 을 붙이면 배지에 ID가 함께 보입니다. (README 표와 대응)
+   - 문자열은 모두 [한국어, 영어] 순서입니다.
+   ===================================================================== */
+var FX = 1350;                    // 원/달러 어림 환율. 2026년 12월 하순 1,340~1,360원대 기준
+var HOME = 'https://www.airport.kr/';
+
+function won(n){                  // 원화 + 대략 USD
+  var u = n / FX, d = u < 20 ? u.toFixed(1) : String(Math.round(u));
+  return [n.toLocaleString('en-US') + '원 (약 US$' + d + ')', '₩' + n.toLocaleString('en-US') + ' (about US$' + d + ')'];
+}
+function range(a,b){
+  var f=function(n){return n.toLocaleString('en-US')}, u=function(n){return Math.round(n/FX)};
+  return [f(a)+'~'+f(b)+'원 (약 US$'+u(a)+'~'+u(b)+')', '₩'+f(a)+'–'+f(b)+' (about US$'+u(a)+'–'+u(b)+')'];
+}
+function j(){                     // [ko,en] 조각 이어 붙이기
+  var k='',e='',i,a; for(i=0;i<arguments.length;i++){a=arguments[i]; if(typeof a==='string'){k+=a;e+=a}else{k+=a[0];e+=a[1]}} return [k,e];
+}
+
+var MODES = {
+  rail:   ['--rail','#fff','--rail'],
+  express:['--express','#fff','--express'],
+  bus:    ['--bus','#fff','--bus'],
+  taxi:   ['--taxi','#14202B','--ink'],
+  shuttle:['--shuttle','#fff','--shuttle'],
+  park:   ['--park','#fff','--park'],
+  ready:  ['--ready','#fff','--ready']
+};
+
+/* ---------- 직접 그린 픽토그램 (24x24) ---------- */
+var IC = {
+  train:'<path d="M7 3h10a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3z"/><path d="M4 11h16M12 5v6M8 18l-3 4M16 18l3 4"/><path d="M8 14.6h.01M16 14.6h.01" stroke-width="2.8"/>',
+  bus:'<path d="M5 4h14a2 2 0 0 1 2 2v11H3V6a2 2 0 0 1 2-2z"/><path d="M3 12h18M12 4v8M6 17v3M18 17v3"/><path d="M7 14.6h.01M17 14.6h.01" stroke-width="2.8"/>',
+  taxi:'<path d="M9 7V4h6v3M5 12l2-5h10l2 5M3 12h18v6H3zM6 18v2.5M18 18v2.5"/><path d="M7 15h.01M17 15h.01" stroke-width="2.8"/>',
+  shuttle:'<path d="M3 8h15l3 5v4H3z"/><path d="M8 8v5M13 8v5M3 13h18"/><circle cx="7.5" cy="18" r="1.8"/><circle cx="16.5" cy="18" r="1.8"/>',
+  park:'<path d="M8 20V4h5.5a4.8 4.8 0 0 1 0 9.6H8" stroke-width="3"/>',
+  ready:'<path d="M6 4h12v17H6zM9 2.5h6V6H9zM9 12l2 2 4-4M9 17.5h6"/>',
+  elev:'<path d="M4 3h16v18H4zM12 3v18M8 10v5M6.4 11.8L8 10l1.6 1.8M16 9v5M14.4 12.2L16 14l1.6-1.8"/>',
+  plane:'<path d="M3 20h18M4 13l3 1 13-6c-1-2-3-1.6-4-1.1L12.500 8.500 7 5 5.500 5.700l3.500 4.500-3 1.400L4 11z"/>',
+  exit:'<path d="M13 3h7v18h-7M3 12h11M10 8l4 4-4 4"/>',
+  ticket:'<path d="M3 7h18v3.500a1.500 1.500 0 0 0 0 3V17H3v-3.500a1.500 1.500 0 0 0 0-3zM14 7v10"/>',
+  sim:'<path d="M7 3h7l4 4v14H7zM10 11h5v6h-5zM12.500 11v6"/>',
+  money:'<path d="M3 6h18v12H3z"/><circle cx="12" cy="12" r="3"/>',
+  card:'<path d="M3 6h18v13H3zM3 10h18M7 15h4"/>',
+  person:'<circle cx="12" cy="6.500" r="3.500"/><path d="M5 21c0-5 3-8 7-8s7 3 7 8"/>',
+  pin:'<path d="M12 21c5-5.500 7-8.500 7-11.500a7 7 0 1 0-14 0C5 12.500 7 15.500 12 21z"/><circle cx="12" cy="9.500" r="2.300"/>',
+  meter:'<path d="M4 5h16v14H4zM7 9h10v4H7zM8 16.300h.01M12 16.300h.01M16 16.300h.01"/>'
+};
+var AR = '<path d="M12 20V5M5.500 11.500L12 5l6.500 6.500"/>';
+var ROT = {up:0,right:90,down:180,left:270};
+function ico(n){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IC[n]+'</svg>'}
+function arrow(d){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="rotate('+ROT[d]+' 12 12)">'+AR+'</g></svg>'}
+
+/* ---------- 시나리오 데이터 ----------
+   O(정답여부, 화살표, 픽토그램, 색, 표지판 글자, 층, 선택지 문장, 오답 설명, 선택 변수)   */
+function O(ok,dir,ic,mode,sign,fl,label,fb,set){return {ok:ok,dir:dir,ic:ic,mode:mode,sign:sign,fl:fl,label:label,fb:fb,set:set}}
+
+/* 여러 시나리오에서 함께 쓰는 '반대 방향' 선택지 */
+var UP3 = function(why){return O(0,'up','plane','ready',['출발','Departures'],'3F',['3층 출발층으로 올라간다','Go up to Departures'],why)};
+
+var S = {};
+
+/* 1. 공항철도 -------------------------------------------------------- */
+S.arex = {
+  mode:'rail', ic:'train',
+  name:['서울역 공항철도 (AREX)','AREX train to Seoul Station'],
+  sub:['직통열차 / 일반열차','Express or All-Stop'],
+  dest:['공항철도','AREX'],
+  steps:function(t){return [
+    {at:['입국장 앞','Arrivals hall'],fl:'1F',o:[
+      O(0,'left','bus','bus',['버스','Bus'],'1F',['버스 표지를 따라 밖으로 나간다','Follow the bus sign outside'],['앗, 이쪽은 도로변이에요! 기차는 건물 밖이 아니라 지하 1층 교통센터에서 타요.','Oops, that leads to the roadside! Trains leave from the Transportation Center on B1, not outside.']),
+      O(1,'down','train','rail',['공항철도','Airport Railroad'],'B1',['공항철도 표지를 따라 지하로 간다','Follow the Airport Railroad sign down']),
+      UP3(['앗, 이쪽으로 가면 반대 방향이에요! 3층은 비행기를 타러 가는 출발층이에요.','Oops, that is the opposite way! 3F is for departing passengers.'])],
+      tip:['공항철도역은 두 터미널 모두 지하 1층 교통센터에 있어요. 짐이 많으면 엘리베이터를 타고 B1을 누르세요.','At both terminals the station is in the Transportation Center on B1. With heavy bags, take the elevator and press B1.']},
+    {at:['지하 1층 교통센터','B1 Transportation Center'],fl:'B1',o:[
+      O(0,'left','park','park',['단기주차장','Short-term Parking'],'P',['주차장 표지를 따라간다','Follow the parking sign'],['앗, 이쪽은 차를 세워 둔 분들이 가는 길이에요! 기차 그림이 있는 표지를 찾아보세요.','Oops, that way is for people with cars! Look for the sign with the train symbol.']),
+      O(0,'right','exit','ready',['여객터미널','Terminal'],'1F',['여객터미널 표지를 따라간다','Follow the Terminal sign'],['앗, 이쪽으로 가면 방금 온 길로 되돌아가요!','Oops, that takes you back the way you came!']),
+      O(1,'up','train','rail',['공항철도','Airport Railroad'],'B1',['공항철도 표지를 따라 곧장 간다','Go straight, following Airport Railroad'])],
+      tip:['승차권 발매기와 고객안내센터도 같은 지하 1층에 있어요.','Ticket machines and the service center are also on B1.']},
+    {at:['공항철도 매표 구역','AREX ticket area'],fl:'B1',q:['어떤 열차를 탈까요? 둘 다 서울역까지 가요.','Which train? Both go to Seoul Station.'],o:[
+      O(1,'left','train','express',['직통열차','Express'],'',['직통열차: 중간에 서지 않고 좌석 지정','Express: non-stop, reserved seat'],null,'express'),
+      O(1,'right','train','rail',['일반열차','All-Stop'],'',['일반열차: 저렴하고 홍대·공덕 등에 정차','All-Stop: cheaper, stops at Hongik Univ. and more'],null,'all'),
+      O(0,'up','exit','ready',['표 없이','No ticket'],'',['표나 카드 없이 바로 개찰구로 간다','Go to the gates without a ticket or card'],['앗, 먼저 표가 필요해요! 직통은 별도 승차권, 일반은 교통카드나 1회용 승차권을 준비하세요.','Oops, you need a ticket first! Buy an Express ticket, or have a transit card or single-ride ticket for the All-Stop.'])],
+      tip:function(c){return c==='express'
+        ?['직통열차 고객안내센터(B1)에서 승차권을 살 수 있어요. 주황색 직통 안내를 따라가세요.','Buy your ticket at the Express Train service center on B1, then follow the orange Express signs.']
+        :['교통카드를 찍고 들어가면 돼요. 파란색 일반열차 안내를 따라가세요. 숙소가 홍대나 마포라면 일반열차가 더 편할 수 있어요.','Tap a transit card and go in. Follow the blue All-Stop signs. If you stay near Hongdae or Mapo, this train may be handier.']}},
+    {at:['공항철도 개찰구','AREX gates'],fl:'B1',sg:1,q:['고른 열차를 타려면 어느 표지판을 따라갈까요?','Which sign leads to the train you chose?'],o:function(c){
+      var ex=c==='express', last = t===1
+        ? O(0,'right','plane','ready',['인천공항2터미널 방면','To Terminal 2'],'',['인천공항2터미널 방면 승강장으로 간다','Go to the platform for Terminal 2'],['앗, 이쪽으로 가면 반대 방향이에요! T1에서는 서울역 방면인지 꼭 확인하세요.','Oops, that is the opposite direction! At T1, make sure the platform says Seoul Station.'])
+        : O(0,'right','exit','ready',['나가는 곳','Way out'],'',['나가는 곳 표지를 따라간다','Follow the Way Out sign'],['앗, 이쪽은 역 밖으로 나가는 길이에요! T2는 출발역이라 모든 열차가 서울 방향으로 가요.','Oops, that leads out of the station! T2 is the first stop, so every train heads toward Seoul.']);
+      var a=O(ex?1:0,'left','train','express',['직통열차 · 서울역','Express · Seoul Station'],'',['주황색 직통열차 서울역 방면','Orange signs: Express to Seoul Station'],['앗, 여기는 직통열차 타는 곳이에요! 교통카드로 타는 일반열차는 파란색 안내를 따라가세요.','Oops, this is for the Express! For the All-Stop train, follow the blue signs.']);
+      var b=O(ex?0:1,'up','train','rail',['일반열차 · 서울역','All-Stop · Seoul Station'],'',['파란색 일반열차 서울역 방면','Blue signs: All-Stop to Seoul Station'],['앗, 여기는 일반열차 타는 곳이에요! 직통 승차권이 있다면 주황색 안내를 따라가세요.','Oops, this is for the All-Stop! With an Express ticket, follow the orange signs.']);
+      return [a,b,last]},
+      tip:['승강장 전광판에서 "서울역"과 출발 시각을 한 번 더 확인하세요.','On the platform, check the display once more for "Seoul Station" and the departure time.']}
+  ]},
+  end:function(t,c){var ex=c==='express'; return {
+    mode:ex?'express':'rail',
+    title:ex?['직통열차 타는 곳에 도착!','You made it to the Express!']:['일반열차 타는 곳에 도착!','You made it to the All-Stop train!'],
+    time:ex?(t===1?['서울역까지 열차로 43분','43 min by train to Seoul Station']:['서울역까지 열차로 51분','51 min by train to Seoul Station'])
+           :(t===1?['서울역까지 열차로 약 59~60분','About 59–60 min by train to Seoul Station']:['서울역까지 열차로 약 66분','About 66 min by train to Seoul Station']),
+    fare:ex?j(['어른 ','Adult '],won(13000),['. 온라인 할인가는 {v:AREX-01}','. Online discounts: {v:AREX-01}'])
+           :j(['교통카드 어른 ','Adult with transit card '],won(t===1?4750:5350),' {v:AREX-02}'),
+    route:ex?['1층 입국장 → 엘리베이터 → B1 교통센터 → 직통 승차권 → 주황색 안내 → 서울역 방면','1F Arrivals → elevator → B1 Transportation Center → Express ticket → orange signs → Seoul Station']
+            :['1층 입국장 → 엘리베이터 → B1 교통센터 → 교통카드 → 파란색 안내 → 서울역 방면','1F Arrivals → elevator → B1 Transportation Center → transit card → blue signs → Seoul Station'],
+    note:['첫차·막차와 배차 간격 {v:AREX-03}, 승강장 층 {v:AREX-04}','First/last trains and intervals {v:AREX-03}, platform level {v:AREX-04}'],
+    chk:ex?[['승차권에 적힌 출발 시각과 좌석을 확인했나요?','Did you check the time and seat on your ticket?'],['주황색(직통) 안내를 따라가고 있나요?','Are you following the orange (Express) signs?'],['서울역 도착 뒤 갈아탈 노선을 찾아봤나요?','Do you know your connection after Seoul Station?']]
+          :[['교통카드에 요금이 충분히 들어 있나요?','Is there enough money on your transit card?'],[t===1?'"서울역 방면"이 맞나요? T1에는 T2로 가는 열차도 있어요.':'파란색(일반) 안내를 따라가고 있나요?',t===1?'Does it say Seoul Station? Some trains at T1 go to T2.':'Are you following the blue (All-Stop) signs?'],['내릴 역 이름을 적어 뒀나요? 내릴 때도 카드를 찍어요.','Did you note your stop? Tap your card again when you exit.']],
+    link:['https://www.airportrailroad.com/','https://www.airport.kr/ap_en/1512/subview.do']}}
+};
+
+/* 2. 공항 리무진 ----------------------------------------------------- */
+S.bus = {
+  mode:'bus', ic:'bus',
+  name:['공항 리무진 버스','Airport limousine bus'],
+  sub:['서울 도심 / 강남','Central Seoul or Gangnam'],
+  dest:['버스','Bus'],
+  steps:function(t){
+    var city={at:t===1?['1층 매표소 앞','1F ticket counter']:['교통센터 버스터미널','B1 Bus Terminal'],fl:t===1?'1F':'B1',q:['어느 쪽으로 가시나요? 노선 번호를 확인해요.','Where are you heading? Check the route number.'],o:[
+      O(1,'left','bus','bus',['서울 도심','Central Seoul'],'',['서울 도심 (서울역·명동·광화문 쪽)','Central Seoul (Seoul Stn., Myeongdong)'],null,'city'),
+      O(1,'right','bus','bus',['강남','Gangnam'],'',['강남 (강남·서초·삼성동 쪽)','Gangnam (Gangnam, Seocho, Samseong)'],null,'gn'),
+      O(0,'up','bus','ready',['경기·지방','Other regions'],'',['경기·지방 버스를 고른다','Choose a bus for other regions'],['앗, 이 버스는 서울 시내로 가지 않아요! 서울행 노선을 골라 주세요.','Oops, those buses do not go into Seoul! Pick a Seoul route.'])],
+      tip:['노선 번호 {v:BUS-01}: 숙소 근처 정류장 이름을 직원에게 보여 주면 맞는 노선을 알려 줘요.','Route number {v:BUS-01}: show staff the stop nearest your hotel and they can point you to the right route.']};
+    return t===1?[
+    {at:['입국장 앞','Arrivals hall'],fl:'1F',o:[
+      O(1,'left','bus','bus',['버스','Bus'],'1F',['같은 1층의 버스 매표소로 간다','Go to the bus counter on this floor']),
+      O(0,'down','train','rail',['교통센터','Transportation Center'],'B1',['지하 1층 교통센터로 내려간다','Go down to the Transportation Center'],['앗, T1에서 지하는 공항철도 쪽이에요! T1 버스는 지금 있는 1층 바깥에서 타요.','Oops, at T1 the basement is for trains! T1 buses leave from outside this floor.']),
+      UP3(['앗, 이쪽으로 가면 반대 방향이에요! 3층은 출발층이에요. 서울행 버스는 1층에서 타세요.','Oops, that is the opposite way! 3F is Departures. Board Seoul buses on 1F.'])],
+      tip:['T1 매표소는 1층 안쪽 4번·9번 출입구 옆에 있고, 바깥에도 여러 곳 있어요.','At T1, ticket counters are inside on 1F next to exits 4 and 9, with more outside.']},
+    city,
+    {at:['1층 출입구 앞','1F exits'],fl:'1F',sg:1,q:['서울행 버스의 승차장은 어떻게 찾을까요?','How do you find the bay for your Seoul bus?'],o:[
+      O(0,'right','exit','ready',['가까운 출입구','Nearest exit'],'1F',['아무 출입구로 나간다','Leave by any exit'],['앗, 노선에 따라 승차장이 달라요. 먼저 표나 안내 화면을 확인하세요.','Oops, bays vary by route. Check your ticket or the information screen first.']),
+      O(1,'left','bus','bus',['노선·승차장 확인','Check route and bay'],'1F',['노선별 승차장 번호를 확인한다','Check the bay assigned to your route']),
+      O(0,'up','train','rail',['공항철도','Airport Railroad'],'B1',['공항철도 쪽으로 간다','Head to Airport Railroad'],['앗, T1 리무진은 1층 바깥에서 타요.','Oops, T1 airport buses board outside on 1F.'])],
+      tip:['내 노선의 정확한 승차장 번호는 {v:BUS-03}이에요. 매표소나 안내 화면에서 확인하고 나가세요.','Your exact bay number: {v:BUS-03}. Confirm it at the counter or on the screens before you go out.']},
+    board(1)
+  ]:[
+    {at:['입국장 앞','Arrivals hall'],fl:'1F',o:[
+      O(0,'left','taxi','taxi',['택시','Taxi'],'1F',['1층 밖으로 바로 나간다','Go straight outside on 1F'],['앗, T2의 1층 밖은 택시 타는 곳이에요! T2 버스는 지하 1층에서 타요.','Oops, outside 1F at T2 is for taxis! T2 buses leave from B1.']),
+      O(1,'down','bus','bus',['버스터미널','Bus Terminal'],'B1',['버스 표지를 따라 지하 1층으로 간다','Follow the bus sign down to B1']),
+      UP3(['앗, 이쪽으로 가면 반대 방향이에요! 3층은 출발층이에요.','Oops, that is the opposite way! 3F is Departures.'])],
+      tip:['T1과 가장 다른 점이에요. T2는 버스터미널이 지하 1층에 있어요. 엘리베이터를 타고 B1을 누르세요.','This is the big difference from T1: at T2 the bus terminal is on B1. Take the elevator and press B1.']},
+    city,
+    {at:['버스 매표소','Bus ticket counter'],fl:'B1',q:['노선을 골랐어요. 버스를 타기 전에 할 일은?','You picked a route. What comes before boarding?'],o:[
+      O(1,'left','ticket','bus',['승차권','Tickets'],'B1',['매표소나 발매기에서 승차권을 산다','Buy a ticket at the counter or machine']),
+      O(0,'right','bus','ready',['바로 타기','Board now'],'',['교통카드만 들고 바로 줄을 선다','Line up with just a transit card'],['앗, T2에서 서울행 공항리무진은 승차권을 먼저 사야 해요!','Oops, at T2 you must buy a ticket before boarding an Airport Limousine to Seoul!'])],
+      tip:['2026년 3월 5일부터 T2 출발 공항리무진은 승차권 구입이 필수예요.','Since March 5, 2026, tickets are required before boarding Airport Limousine buses at T2.']},
+    board(2)
+  ];
+  function board(t){return {at:['버스 승차장','Bus stop'],fl:t===1?'1F':'B1',q:['버스가 들어와요. 어떻게 할까요?','A bus pulls in. What now?'],o:[
+      O(0,'up','person','ready',['먼저 온 버스','First bus'],'',['먼저 온 버스에 바로 탄다','Get on the first bus that comes'],['앗, 같은 승차장에 여러 노선이 설 수 있어요! 번호와 행선지를 먼저 확인하세요.','Oops, several routes may share one stop! Check the number and destination first.']),
+      O(1,'right','bus','bus',['노선 번호','Route no.'],'',['버스 앞 번호와 행선지를 확인하고 탄다','Check the number and destination, then board'])],
+      tip:['큰 가방은 짐칸에 싣고, 짐표를 받으면 내릴 때까지 보관하세요.','Large bags go in the hold. If you get a luggage tag, keep it until you get off.']}}
+  },
+  end:function(t,c){var g=c==='gn'; return {
+    title:['버스 승차장에 도착!','You made it to the bus stop!'],
+    time:g?['강남까지 도로 상황에 따라 달라요 {v:BUS-04}','To Gangnam, depends on traffic {v:BUS-04}']:['서울 도심까지 도로 상황에 따라 달라요 {v:BUS-04}','To central Seoul, depends on traffic {v:BUS-04}'],
+    fare:j(['어른 약 ','Adult about '],range(17000,18000),' {v:BUS-05}'),
+    route:t===1?['1층 입국장 → 1층 매표소 → 노선 확인 → 노선별 승차장 확인 → 1층 밖 승차장','1F Arrivals → 1F ticket counter → check route → check assigned bay → 1F curbside']
+               :['1층 입국장 → 엘리베이터 → B1 교통센터 버스터미널 → 승차권 → 승차장','1F Arrivals → elevator → B1 bus terminal → ticket → bus stop'],
+    note:['노선 번호 {v:BUS-01}, 승차장 번호 {v:BUS-03}, 배차 간격·막차 {v:BUS-06}','Route no. {v:BUS-01}, bay no. {v:BUS-03}, intervals and last bus {v:BUS-06}'],
+    chk:[['노선 번호와 내릴 정류장을 적어 뒀나요?','Did you note the route number and your stop?'],t===1?['결제 방법을 매표소에서 확인했나요?','Did you confirm how to pay at the counter?']:['승차권을 미리 샀나요? T2는 필수예요.','Did you buy a ticket? It is required at T2.'],['짐칸에 실은 가방 수를 기억하고 있나요?','Do you remember how many bags are in the hold?']],
+    link:t===1?['https://www.airport.kr/ap_ko/974/subview.do','https://airport.kr/ap_en/1502/subview.do']:['https://www.airport.kr/ap_ko/975/subview.do','https://airport.kr/ap_en/1503/subview.do']}}
+};
+
+/* 3. 택시 ------------------------------------------------------------ */
+S.taxi = {
+  mode:'taxi', ic:'taxi',
+  name:['서울행 택시','Taxi to Seoul'],
+  sub:['일반 / 모범·대형','Standard, or Deluxe and Jumbo'],
+  dest:['택시','Taxi'],
+  steps:function(t){
+    var std=t===1?'5C · 6C · 6D':'7C', big=t===1?'7C / 8C':'7D';
+    return [
+    {at:['입국장 앞','Arrivals hall'],fl:'1F',o:[
+      O(0,'right','person','ready',['"택시?"','"Taxi?"'],'',['"택시?" 하고 말을 거는 사람을 따라간다','Follow the person asking "Taxi?"'],['앗, 따라가지 마세요! 호객 차량은 부당 요금 피해가 잦아요. 정식 승강장에서만 타세요.','Oops, do not follow them! Touts often overcharge. Use only the official taxi stands.']),
+      O(1,'left','taxi','taxi',['택시','Taxi'],'1F',['택시 표지를 따라 1층 밖으로 나간다','Follow the Taxi sign outside on 1F']),
+      O(0,'down','train','rail',['교통센터','Transportation Center'],'B1',['지하 1층으로 내려간다','Go down to B1'],['앗, 지하는 공항철도 쪽이에요! 택시는 지금 있는 1층 바로 밖에 있어요.','Oops, the basement is for trains! Taxis are right outside this floor.'])],
+      tip:['두 터미널 모두 도착층(1층) 밖으로 나가면 택시 승강장이 있어요. 층을 옮기지 않아도 돼요.','At both terminals the taxi stands are just outside the arrivals floor. No need to change floors.']},
+    {at:['1층 출입구','1F exit'],fl:'1F',q:['어떤 택시를 탈까요?','Which taxi do you need?'],o:[
+      O(1,'left','taxi','taxi',['일반','Standard'],'',['일반택시: 가장 흔하고 저렴해요','Standard: most common and cheapest'],null,'std'),
+      O(1,'right','taxi','ready',['모범·대형','Deluxe·Jumbo'],'',['모범·대형택시: 넓거나 짐이 많을 때','Deluxe or Jumbo: more room for people and bags'],null,'big')],
+      tip:['외국어 안내가 필요하면 공식 지정 "인터내셔널 택시"도 있어요. 승차장은 '+(t===1?'4C':'3C')+'예요.','Need help in your language? The officially designated International Taxi boards at '+(t===1?'4C':'3C')+'.']},
+    {at:['1층 도로변','1F curbside'],fl:'1F',sg:1,q:['고른 택시는 어느 승차장에서 탈까요?','Which stand is for the taxi you chose?'],o:function(c){var b=c==='big'; return [
+      O(b?0:1,'left','taxi','taxi',[(t===1?'일반택시 ':'일반택시 서울 ')+std,(t===1?'Standard Taxi ':'Standard, Seoul ')+std],'',t===1?['일반택시 승차장 '+std,'Standard taxi stand '+std]:['일반택시 서울 방면 '+std,'Standard taxi, Seoul-bound '+std],['앗, 여기는 일반택시 줄이에요! 모범·대형은 '+big+'로 가세요.','Oops, this line is for standard taxis! Deluxe and Jumbo are at '+big+'.']),
+      O(b?1:0,'right','taxi','ready',['모범·대형 '+big,'Deluxe · Jumbo '+big],'',['모범·대형택시 승차장 '+big,'Deluxe and Jumbo stand '+big],['앗, 여기는 기본요금이 더 비싼 모범·대형 승차장이에요! 일반택시는 '+std+'예요.','Oops, this is the pricier Deluxe and Jumbo stand! Standard taxis are at '+std+'.']),
+      t===1?O(0,'up','bus','bus',['버스','Bus'],'',['버스 승차장에서 기다린다','Wait at the bus stop'],['앗, 여기는 버스가 서는 곳이에요! 바닥과 기둥의 번호에서 택시 표시를 찾아보세요.','Oops, buses stop here! Look for the taxi symbol and number on the pillars.'])
+           :O(0,'up','taxi','ready',['일반택시 인천 5D · 경기 6D','Standard, Incheon 5D · Gyeonggi 6D'],'',['가까운 5D·6D에 줄을 선다','Line up at the nearer 5D or 6D'],['앗, 5D는 인천, 6D는 경기 방면이에요! T2는 가는 지역에 따라 줄이 달라요.','Oops, 5D is for Incheon and 6D for Gyeonggi! T2 has separate lines by destination.'])]},
+      tip:['승차장 번호는 바뀔 수 있으니 현장 표지판을 한 번 더 보세요.','Stand numbers can change, so check the signs once more.']},
+    {at:['택시 승차장','Taxi stand'],fl:'1F',q:['택시에 탔어요. 출발 전에 확인할 것은?','You are in the taxi. What do you check first?'],o:[
+      O(0,'left','money','ready',['현금 흥정','Cash deal'],'',['기사님과 현금 가격을 흥정한다','Bargain for a cash price'],['앗, 일반·모범택시는 미터 요금이 기본이에요! 흥정보다 미터기를 켜 달라고 하세요.','Oops, standard and deluxe taxis run on the meter! Ask for the meter instead.']),
+      O(1,'right','meter','taxi',['주소·미터기','Address·Meter'],'',['주소를 보여 주고 미터기를 확인한다','Show the address and check the meter'])],
+      tip:['내릴 때 영수증을 받아 두면 물건을 두고 내렸을 때 큰 도움이 돼요.','Ask for a receipt when you get off. It helps a lot if you leave something behind.']}
+  ]},
+  end:function(t,c){var b=c==='big'; return {
+    title:['택시 승강장에 도착!','You made it to the taxi stand!'],
+    time:['서울 시내까지 도로 상황에 따라 달라요 {v:TAXI-01}','To Seoul, depends on traffic {v:TAXI-01}'],
+    fare:b?j(['기본요금 ','Base fare '],won(7000),['부터 미터 요금. 서울까지 예상액 {v:TAXI-02}',' and up by meter. Estimate to Seoul {v:TAXI-02}'],'<br>',['참고: 대형·모범 인터내셔널 택시 서울 구간요금 ','For reference, International Taxi (Jumbo/Deluxe) flat fare to Seoul: '],range(100000,140000),[', 통행료 포함',', tolls included'])
+          :j(['기본요금 ','Base fare '],won(4800),['부터 미터 요금. 서울까지 예상액 {v:TAXI-02}',' and up by meter. Estimate to Seoul {v:TAXI-02}'],'<br>',['참고: 중형 인터내셔널 택시 서울 구간요금 ','For reference, International Taxi (standard car) flat fare to Seoul: '],range(70000,95000),[', 통행료 포함',', tolls included']),
+    route:['1층 입국장 → 출입구 밖 → 승차장 '+(b?big(t):std(t))+' → 주소·미터기 확인','1F Arrivals → outside → stand '+(b?big(t):std(t))+' → show address, check meter'],
+    note:['고속도로·대교 통행료는 별도예요(금액 {v:TAXI-03}). 밤 10시~새벽 4시에는 할증이 붙어요.','Expressway and bridge tolls are extra (amount {v:TAXI-03}). A late-night surcharge applies 22:00–04:00.'],
+    chk:[['호객하는 사람을 따라가지 않았나요?','Did you ignore anyone offering a ride?'],['목적지 한글 주소를 바로 보여 줄 수 있나요?','Can you show your destination address in Korean?'],['미터기가 켜졌는지, 통행료가 별도인지 확인했나요?','Is the meter on, and do you know tolls are extra?']],
+    link:['https://www.airport.kr/ap_ko/986/subview.do','https://www.airport.kr/ap_en/1514/subview.do']};
+    function std(t){return t===1?'5C·6C·6D':'7C'} function big(t){return t===1?'7C/8C':'7D'}}
+};
+
+/* 4. 터미널 간 셔틀 --------------------------------------------------- */
+S.shuttle = {
+  mode:'shuttle', ic:'shuttle',
+  name:function(t){return t===1?['T1 → T2 무료 셔틀버스','Free shuttle, T1 to T2']:['T2 → T1 무료 셔틀버스','Free shuttle, T2 to T1']},
+  sub:['터미널을 잘못 찾았거나 환승할 때','Wrong terminal, or changing flights'],
+  dest:['셔틀','Shuttle'],
+  steps:function(t){var me=t===1?'T1':'T2', to=t===1?'T2':'T1', no=t===1?'04':'03', g=t===1?'8':'7'; return [
+    {at:['입국장 앞','Arrivals hall'],fl:'1F',o:[
+      O(0,'left','bus','bus',['버스','Bus'],'1F',['1층 밖 버스 타는 곳으로 간다','Go to the bus area outside 1F'],t===1?['앗, 1층 밖 셔틀은 장기주차장으로 가요! 터미널 간 셔틀은 3층에서 타요.','Oops, shuttles outside 1F go to long-term parking! The terminal shuttle leaves from 3F.']:['앗, 1층의 셔틀은 장기주차장으로 가요! 터미널 간 셔틀은 3층에서 타요.','Oops, the 1F shuttle goes to long-term parking! The terminal shuttle leaves from 3F.']),
+      O(0,'down','train','rail',['교통센터','Transportation Center'],'B1',['지하 1층으로 내려간다','Go down to B1'],['앗, 셔틀은 위층에서 타요! 다만 공항철도로도 옆 터미널에 갈 수는 있어요(유료).','Oops, the shuttle is upstairs! You can also reach the other terminal by AREX from here, but it is not free.']),
+      O(1,'up','shuttle','shuttle',['터미널 간 셔틀버스','Terminal Shuttle'],'3F',['3층으로 올라간다','Go up to 3F'])],
+      tip:['엘리베이터를 타고 3층에서 내리세요. 셔틀은 도착층이 아니라 출발층에서 타요.','Take the elevator to 3F. The shuttle leaves from Departures, not Arrivals.']},
+    {at:['3층 출발층','3F Departures'],fl:'3F',sg:1,q:[to+' 가는 셔틀은 어느 출입구 앞에서 탈까요?','Which exit is the shuttle to '+to+' at?'],o:t===1?[
+      O(0,'left','shuttle','ready',['3번 출입구','Exit 3'],'3F',['3번 출입구 앞 정류장으로 간다','Go to the stop at exit 3'],['앗, 여기서 타면 반대 방향이에요! 3번·12번 앞 버스는 국제업무단지와 화물터미널 쪽으로 가요.','Oops, that is the opposite direction! Buses at exits 3 and 12 go toward the business district and cargo area.']),
+      O(1,'up','shuttle','shuttle',['8번 출입구','Exit 8'],'3F',['8번 출입구 앞 정류장으로 간다','Go to the stop at exit 8']),
+      O(0,'right','shuttle','ready',['12번 출입구','Exit 12'],'3F',['12번 출입구 앞 정류장으로 간다','Go to the stop at exit 12'],['앗, 여기서 타면 반대 방향이에요! T2로 가는 버스는 가운데 8번 출입구 앞에 서요.','Oops, that is the opposite direction! The bus to T2 stops at exit 8, in the middle.'])]
+    :[
+      O(0,'left','shuttle','ready',['6번 출입구','Exit 6'],'3F',['6번 출입구 앞 정류장으로 간다','Go to the stop at exit 6'],['앗, 여기는 T1에서 온 셔틀이 내려 주는 곳이에요! 바로 옆 7번 출입구 앞에서 타세요.','Oops, this is where shuttles from T1 drop people off! Board next door at exit 7.']),
+      O(1,'right','shuttle','shuttle',['7번 출입구','Exit 7'],'3F',['7번 출입구 앞 정류장으로 간다','Go to the stop at exit 7'])],
+      tip:t===1?['T1에서 T2로 가는 버스는 "공항 04번"이에요.','The bus from T1 to T2 is route "Airport 04".']:['T2에서 T1으로 가는 버스는 "공항 03번"이에요. 정류장이 바뀔 수 있으니 현장 안내를 따르세요.','The bus from T2 to T1 is route "Airport 03". Follow on-site signs in case of changes.']},
+    {at:['3층 셔틀 정류장','3F shuttle stop'],fl:'3F',q:['버스가 왔어요. 무엇을 보고 탈까요?','The bus is here. What do you check?'],o:[
+      O(1,'left','shuttle','shuttle',['공항 '+no,'Airport '+no],'',['"공항 '+no+'"과 '+to+' 행 표시를 확인한다','Check for "Airport '+no+'" and '+to]),
+      O(0,'right','bus','ready',['시내버스','City bus'],'',['요금을 내는 시내버스를 탄다','Take a city bus and pay'],['앗, 터미널 간 셔틀은 무료예요! 교통카드를 찍는 버스라면 다른 노선이에요.','Oops, the terminal shuttle is free! If you have to tap a card, it is a different bus.'])],
+      tip:['중간에 P5 예약주차장에 설 수 있어요. '+to+' 안내가 나올 때까지 내리지 마세요.','The bus may stop at the P5 parking lot on the way. Stay on until '+to+' is announced.']}
+  ]},
+  end:function(t){var a=t===1; return {
+    title:a?['T2행 셔틀 정류장에 도착!','You made it to the T2 shuttle!']:['T1행 셔틀 정류장에 도착!','You made it to the T1 shuttle!'],
+    time:a?['버스로 약 15분 {v:SHT-02} + 대기. 배차 간격 10~20분','About 15 min by bus {v:SHT-02} plus waiting. Every 10–20 min']:['버스로 약 18분 {v:SHT-02} + 대기. 배차 간격 7~20분','About 18 min by bus {v:SHT-02} plus waiting. Every 7–20 min'],
+    fare:['무료 (US$0)','Free (US$0)'],
+    route:a?['1층 입국장 → 엘리베이터 → 3층 8번 출입구 앞 → 공항 04번 → T2 3층','1F Arrivals → elevator → 3F exit 8 → Airport 04 → T2 3F']:['1층 입국장 → 엘리베이터 → 3층 7번 출입구 앞 → 공항 03번 → T1 3층','1F Arrivals → elevator → 3F exit 7 → Airport 03 → T1 3F'],
+    note:a?['공식 운행시간 04:30~23:20. T1 정류장 막차 시각 {v:SHT-03}','Official hours 04:30–23:20. Last bus from the T1 stop {v:SHT-03}']:['공식 운행시간 04:30~23:35. T2 정류장 막차 시각 {v:SHT-03}','Official hours 04:30–23:35. Last bus from the T2 stop {v:SHT-03}'],
+    chk:[['내 항공편이 정말 '+(a?'T2':'T1')+'인지 다시 확인했나요?','Did you double-check that you need '+(a?'T2':'T1')+'?'],['1층이 아니라 3층 정류장에 있나요?','Are you at the 3F stop, not 1F?'],['P5 예약주차장에서 미리 내리지 않도록 기억했나요?','Will you stay on past the P5 parking lot?']],
+    link:['https://www.airport.kr/ap_ko/6600/subview.do','https://airport.kr/ap_en/6605/subview.do']}}
+};
+
+/* 5. 단기주차장 ------------------------------------------------------- */
+S.parking = {
+  mode:'park', ic:'park',
+  name:['단기주차장','Short-term parking'],
+  sub:['마중 나온 차, 세워 둔 내 차 찾기','Meeting a driver or finding your car'],
+  dest:['주차장','Parking'],
+  steps:function(t){return [
+    {at:['입국장 앞','Arrivals hall'],fl:'1F',o:[
+      O(1,'down','park','park',['단기주차장','Short-term Parking'],'P',['"단기주차장" 표지를 따라간다','Follow the "Short-term Parking" sign']),
+      O(0,'left','shuttle','shuttle',['장기주차장 셔틀','Long-term Parking Shuttle'],'1F',['장기주차장 셔틀을 타러 나간다','Go out to the long-term parking shuttle'],['앗, 장기주차장은 셔틀을 타고 가는 먼 곳이에요! 단기주차장은 걸어서 갈 수 있어요.','Oops, long-term parking is far away and needs a shuttle! Short-term parking is within walking distance.']),
+      UP3(['앗, 이쪽으로 가면 반대 방향이에요! 3층은 출발층이에요.','Oops, that is the opposite way! 3F is Departures.'])],
+      tip:['"단기"와 "장기"는 전혀 다른 장소예요. 첫 글자를 꼭 확인하세요.','Short-term and long-term parking are completely different places. Read the sign carefully.']},
+    {at:['엘리베이터 앞','Elevator hall'],fl:'1F',q:['차를 세운 층을 어떻게 확인할까요?','How do you find the right floor?'],o:[
+      O(0,'up','person','ready',['일단 가기','Just go'],'',['일단 가서 찾아본다','Go and look around'],['앗, 층마다 비슷해서 헤매기 쉬워요! 층과 구역 번호부터 확인하고 움직이세요.','Oops, the floors look alike and it is easy to get lost! Check the floor and zone first.']),
+      O(1,'down','park','park',['층·구역','Floor·Zone'],'P',['주차 사진이나 문자로 층·구역을 확인한다','Check the floor and zone in a photo or message'])],
+      tip:['터미널에서 주차장으로 이어지는 연결층은 {v:PRK-01}이에요. 단기주차장 "P" 표지를 따라가세요.','Which floor connects the terminal to the parking lot: {v:PRK-01}. Follow the short-term "P" signs.']},
+    t===1?{at:['주차장 연결 통로','Parking walkway'],fl:'P',sg:1,q:['메모에 "지하2층 H"라고 적혀 있어요. 어디로 갈까요?','Your note says "B2, zone H". Where do you go?'],o:[
+      O(0,'left','park','ready',['지하 2층 동편 A','B2 East A'],'',['지하 2층 동편 A구역','B2 East, zone A'],['앗, 이쪽은 반대편이에요! 지하 2층은 동편이 A, 서편이 H구역이에요.','Oops, that is the opposite side! On B2, East is zone A and West is zone H.']),
+      O(1,'right','park','park',['지하 2층 서편 H','B2 West H'],'',['지하 2층 서편 H구역','B2 West, zone H']),
+      O(0,'down','park','ready',['지하 3층','B3'],'',['지하 3층으로 더 내려간다','Go further down to B3'],['앗, 한 층 더 내려갔어요! 메모의 층은 지하 2층이에요.','Oops, one floor too far! Your note says B2.'])],
+      tip:['T1 단기주차장은 지상 1층부터 지하 3층까지 있고, 구역은 알파벳(A·C·D·H)으로 나뉘어요.','T1 short-term parking runs from 1F down to B3, with zones marked A, C, D and H.']}
+    :{at:['주차장 연결 통로','Parking walkway'],fl:'P',sg:1,q:['메모에 "245"라고 적혀 있어요. 어디로 갈까요?','Your note says "245". Where do you go?'],o:[
+      O(0,'left','park','ready',['서편 2층','West 2F'],'',['2층 서편','2F West'],['앗, 이쪽은 반대편이에요! 서편은 1로 시작해요(예: 145). 2로 시작하면 동편이에요.','Oops, that is the opposite side! West numbers start with 1, like 145. Numbers starting with 2 are East.']),
+      O(1,'right','park','park',['동편 2층','East 2F'],'',['2층 동편','2F East']),
+      O(0,'up','park','ready',['동편 4층','East 4F'],'',['4층 동편','4F East'],['앗, 두 층 더 올라갔어요! 4층 동편은 260번대예요. 245는 2층이에요.','Oops, two floors too high! 4F East is the 260s. 245 is on 2F.'])],
+      tip:['T2는 숫자로 찾아요. 1로 시작하면 서편, 2로 시작하면 동편이에요. 240번대는 2층이에요.','T2 uses numbers. A first digit of 1 means West and 2 means East. The 240s are on 2F.']},
+    {at:['단기주차장','Short-term parking'],fl:'P',q:['차를 찾았어요. 출차 전에 할 일은?','You found the car. What comes before leaving?'],o:[
+      O(1,'left','card','park',['요금 정산','Payment'],'',['요금과 결제 수단을 확인한다','Check the fee and how to pay']),
+      O(0,'right','exit','ready',['바로 출차','Just leave'],'',['짐만 싣고 바로 출발한다','Load up and drive off'],['앗, 주차요금 정산이 남았어요! 결제 수단을 미리 꺼내 두면 출구에서 당황하지 않아요.','Oops, you still need to pay! Have your card ready so you are not stuck at the exit.'])],
+      tip:['사전 정산기 위치와 앱 결제 방법은 {v:PRK-02}이에요. 신용카드와 교통카드를 준비해 두세요.','Pay-station locations and app payment: {v:PRK-02}. Have a credit or transit card ready.']}
+  ]},
+  end:function(t){return {
+    title:['단기주차장에 도착!','You made it to short-term parking!'],
+    time:['입국장에서 걸어서 이동 {v:PRK-03}','On foot from Arrivals {v:PRK-03}'],
+    fare:j(['최초 10분 무료, 기본 30분 ','First 10 min free, first 30 min '],won(1200),['<br>이후 15분마다 ','<br>Then every 15 min '],won(600),['<br>하루 최대 ','<br>Daily maximum '],won(24000)),
+    route:t===1?['1층 입국장 → 단기주차장 표지 → 층·구역(A·C·D·H) 확인 → 정산','1F Arrivals → Short-term Parking signs → floor and zone (A, C, D, H) → pay']:['1층 입국장 → 단기주차장 표지 → 구역 번호(1xx 서편·2xx 동편) 확인 → 정산','1F Arrivals → Short-term Parking signs → zone number (1xx West, 2xx East) → pay'],
+    note:['연결층 {v:PRK-01}. 차량 높이 제한은 2.1m예요. 하루 넘게 세울 땐 장기주차장이 더 저렴해요.','Connecting floor {v:PRK-01}. Height limit 2.1 m. For more than a day, long-term parking is cheaper.'],
+    chk:[['"장기"가 아니라 "단기" 표지를 따라가고 있나요?','Are you following Short-term, not Long-term, signs?'],['층과 구역 번호를 사진으로 남겼나요?','Do you have a photo of the floor and zone?'],['마중 온 분과 같은 터미널(T'+t+')인지 확인했나요?','Is your driver at the same terminal (T'+t+')?']],
+    link:['https://www.airport.kr/ap_ko/'+(t===1?'957':'958')+'/subview.do',t===1?'https://www.airport.kr/ap_en/1484/subview.do':HOME]}}
+};
+
+/* 6. 입국 직후 준비 --------------------------------------------------- */
+S.ready = {
+  mode:'ready', ic:'ready',
+  name:['입국 직후 필수 준비','First things after arrival'],
+  sub:['eSIM·유심 / 환전 / T-money','eSIM or SIM, cash, T-money'],
+  dest:['준비 끝','All set'],
+  steps:function(t){return [
+    {at:['입국장 앞','Arrivals hall'],fl:'1F',q:['가장 먼저 무엇을 할까요?','What should you do first?'],o:[
+      O(0,'right','exit','ready',['바로 이동','Leave now'],'',['인터넷 없이 바로 밖으로 나간다','Head out without internet'],['앗, 지도와 번역 앱을 못 쓸 수 있어요! 공항 안에서 데이터부터 연결하세요.','Oops, you may not have maps or translation! Get connected before you leave the airport.']),
+      O(1,'left','sim','ready',['로밍·유심','SIM·Roaming'],'1F',['데이터부터 연결한다 (eSIM·유심)','Get data first (eSIM or SIM)']),
+      UP3(['앗, 3층까지 올라가지 않아도 돼요! 도착층인 1층에도 통신사 로밍센터가 있어요.','Oops, no need to go up to 3F! There are roaming centers on this floor too.'])],
+      tip:['eSIM은 Wi-Fi에 연결한 상태에서 설치하세요. 유심은 여권이 필요할 수 있어요. 통신사 창구 위치와 시간은 {v:RDY-01}.','Install an eSIM while on Wi-Fi. A SIM may need your passport. Counter locations and hours: {v:RDY-01}.']},
+    {at:['1층 환전소 앞','1F currency exchange'],fl:'1F',q:['환율을 비교하고 싶다면 어떻게 환전할까요?','If you want to compare rates, how should you exchange cash?'],o:[
+      O(1,'left','money','ready',['조금만','A little'],'1F',['교통카드와 간식에 쓸 만큼만 바꾼다','Just enough for a transit card and snacks']),
+      O(0,'right','money','ready',['전부 환전','Everything'],'1F',['여행 경비를 여기서 전부 바꾼다','Exchange the whole trip budget here'],['앗, 잠깐만요! 카드가 되는 곳이 많고 환율도 비교해 볼 수 있으니, 우선 조금만 바꾸는 게 편해요.','Oops, wait! Cards are widely accepted and you can compare rates later, so a small amount is enough for now.'])],
+      tip:['환전할 때는 여권을 준비하세요. 환전소 위치와 운영시간은 {v:RDY-02}.','Have your passport ready to exchange money. Locations and hours: {v:RDY-02}.']},
+    {at:['1층 편의점 앞','1F convenience store'],fl:'1F',q:['지하철·버스용 교통카드는 어디서 살까요?','Where do you get a transit card?'],o:[
+      O(0,'left','ticket','express',['직통 창구','Express desk'],'B1',['직통열차 창구에서 산다','At the Express Train desk'],['앗, 여기는 직통열차 승차권을 파는 곳이에요! 교통카드는 편의점에서 찾아보세요.','Oops, that desk sells Express Train tickets! Try a convenience store for a transit card.']),
+      O(1,'up','card','ready',['편의점','Store'],'1F',['편의점에서 T-money 카드를 사고 충전한다','Buy and top up T-money at a convenience store']),
+      O(0,'right','person','ready',['길거리 판매','Street seller'],'',['카드를 파는 사람에게 산다','From someone selling cards'],['앗, 정식 판매처에서만 사세요! 편의점이나 역 발매기가 안전해요.','Oops, buy only from official sellers! Stores and station machines are safe.'])],
+      tip:['충전은 원화 현금이 필요할 수 있어요. 카드 가격과 결제 수단은 {v:RDY-03}.','You may need Korean cash to top up. Card price and payment methods: {v:RDY-03}.']},
+    {at:['1층 중앙','1F center'],fl:'1F',q:['출발하기 전에 마지막으로 할 일은?','One last thing before you go?'],o:[
+      O(1,'left','pin','ready',['주소 저장','Save address'],'',['숙소의 한글 주소와 전화번호를 저장한다','Save your hotel address in Korean and its phone number']),
+      O(0,'right','exit','ready',['그냥 출발','Just go'],'',['가면서 찾아본다','Look it up on the way'],['앗, 이동 중에 데이터가 끊기면 곤란해요! 화면을 캡처해 두면 택시에서도 바로 보여 줄 수 있어요.','Oops, what if you lose signal on the way? A screenshot also makes it easy to show a taxi driver.'])],
+      tip:['지금 있는 터미널은 T'+t+'예요. 만날 사람이 있다면 터미널 이름부터 알려 주세요.','You are at T'+t+'. If you are meeting someone, tell them the terminal first.']}
+  ]},
+  end:function(t){return {
+    title:['출발 준비 끝!','You are ready to go!'],
+    time:['창구 대기에 따라 달라요 {v:RDY-04}','Depends on the lines {v:RDY-04}'],
+    fare:['교통카드 구입비 + 충전금 {v:RDY-03}, eSIM·유심 요금은 통신사별로 달라요','Transit card price plus top-up {v:RDY-03}. eSIM and SIM prices vary by carrier'],
+    route:['1층에서 모두 해결: 데이터 연결 → 소액 환전 → T-money → 숙소 주소 저장','All on 1F: get data → a little cash → T-money → save your address'],
+    note:['로밍센터 {v:RDY-01}, 환전소 {v:RDY-02}','Roaming centers {v:RDY-01}, exchange counters {v:RDY-02}'],
+    chk:[['지도 앱이 데이터로 잘 열리나요?','Does your map app load on mobile data?'],['여권과 카드를 다시 넣었나요?','Did you put your passport and cards away?'],['숙소의 한글 주소를 캡처했나요?','Did you screenshot your address in Korean?']],
+    link:[HOME,'https://airport.kr/ap_en/1500/subview.do']}}
+};
+var ORDER=['arex','bus','taxi','shuttle','parking','ready'];
+
+/* ---------- 한눈에 보는 길 ----------
+   ask: 표지판 질문, pts: 그림의 지점 이름(단계 수 + 도착점), how: 단계별 할 일 (단계 수와 같아야 함) */
+var G={
+arex:function(t){return {ask:['공항철도를 타려면 어느 표지판을 따라갈까요?','Which sign leads to the train?'],
+  pts:[['입국장','Arrivals'],['교통센터','Transit'],['매표소','Tickets'],['개찰구','Gates'],['열차','Train']],
+  how:[['"공항철도" 표지판을 따라 지하 1층으로 내려가요.','Follow "Airport Railroad" down to B1.'],['교통센터에서 "공항철도" 쪽으로 곧장 가요.','In the Transportation Center, keep following "Airport Railroad".'],['직통열차나 일반열차 중 하나를 골라요.','Choose the Express or the All-Stop train.'],['직통은 주황색, 일반은 파란색 안내를 따라 서울역 방면으로 타요.','Follow orange for Express or blue for All-Stop, toward Seoul Station.']]}},
+bus:function(t){return {ask:['버스를 타려면 어느 표지판을 따라갈까요?','Which sign leads to the bus?'],
+  pts:t===1?[['입국장','Arrivals'],['매표소','Tickets'],['출입구','Exit'],['승차장','Stop'],['버스','Bus']]:[['입국장','Arrivals'],['터미널','Terminal'],['매표소','Tickets'],['승차장','Stop'],['버스','Bus']],
+  how:t===1?[['같은 1층에 있는 버스 매표소로 가요.','Go to the bus ticket counter on this floor.'],['숙소 근처로 가는 노선 번호를 확인해요.','Find the route number for your hotel area.'],['노선에 맞는 승차장을 확인하고 1층 밖으로 나가요.','Check your assigned bay, then go outside on 1F.'],['버스 앞의 번호와 행선지를 보고 타요.','Check the number and destination, then board.']]
+    :[['"버스" 표지판을 따라 지하 1층으로 내려가요.','Follow the "Bus" sign down to B1.'],['숙소 근처로 가는 노선 번호를 확인해요.','Find the route number for your hotel area.'],['타기 전에 승차권을 꼭 사요.','Buy your ticket before boarding.'],['버스 앞의 번호와 행선지를 보고 타요.','Check the number and destination, then board.']]}},
+taxi:function(t){return {ask:['택시를 타려면 어디로 갈까요?','Which way to the taxis?'],
+  pts:[['입국장','Arrivals'],['출입구','Exit'],['도로변','Curb'],['승차장','Stand'],['택시','Taxi']],
+  how:[['"택시" 표지판을 따라 1층 밖으로 나가요.','Follow the "Taxi" sign outside on 1F.'],['일반택시나 모범·대형택시 중 하나를 골라요.','Choose a standard taxi, or a Deluxe or Jumbo.'],t===1?['일반은 5C·6C·6D, 모범·대형은 7C/8C에서 타요.','Standard: 5C, 6C, 6D. Deluxe and Jumbo: 7C/8C.']:['서울행 일반은 7C, 모범·대형은 7D에서 타요.','Standard to Seoul: 7C. Deluxe and Jumbo: 7D.'],['주소를 보여 주고 미터기가 켜졌는지 봐요.','Show your address and check that the meter is on.']]}},
+shuttle:function(t){return {ask:['터미널 간 셔틀을 타려면 어느 표지판을 따라갈까요?','Which sign leads to the terminal shuttle?'],
+  pts:[['입국장','Arrivals'],['출발층','Departures'],['정류장','Stop'],['셔틀','Shuttle']],
+  how:[['엘리베이터를 타고 3층 출발층으로 올라가요.','Take the elevator up to Departures on 3F.'],t===1?['8번 출입구 앞 정류장으로 가요.','Go to the stop at exit 8.']:['7번 출입구 앞 정류장으로 가요.','Go to the stop at exit 7.'],t===1?['"공항 04번" T2행을 타요. 무료예요.','Take "Airport 04" to T2. It is free.']:['"공항 03번" T1행을 타요. 무료예요.','Take "Airport 03" to T1. It is free.']]}},
+parking:function(t){return {ask:['단기주차장으로 가려면 어느 표지판을 따라갈까요?','Which sign leads to short-term parking?'],
+  pts:[['입국장','Arrivals'],['층 확인','Check'],['통로','Walkway'],['주차장','Parking'],['내 차','My car']],
+  how:[['"장기"가 아니라 "단기주차장" 표지판을 따라가요.','Follow "Short-term Parking", not "Long-term".'],['차를 세운 층과 구역을 사진이나 문자로 확인해요.','Check the floor and zone in a photo or message.'],t===1?['구역 알파벳(A·C·D·H)을 찾아가요.','Find your zone letter: A, C, D or H.']:['구역 번호를 찾아가요. 1로 시작하면 서편, 2는 동편이에요.','Find your zone number. 1xx is West, 2xx is East.'],['요금과 결제 수단을 확인하고 나가요.','Check the fee and payment before you leave.']]}},
+ready:function(t){return {ask:['어디로 갈까요?','Which way?'],
+  pts:[['입국장','Arrivals'],['환전소','Exchange'],['편의점','Store'],['주소 저장','Address'],['출발','Go']],
+  how:[['eSIM이나 유심으로 데이터부터 연결해요.','Get data first, with an eSIM or SIM.'],['당장 쓸 현금만 조금 바꿔요.','Exchange just a little cash.'],['편의점에서 T-money 카드를 사고 충전해요.','Buy and top up a T-money card at a store.'],['숙소의 한글 주소와 전화번호를 저장해요.','Save your hotel address in Korean and its phone number.']]}}
+};
+var FLN={'3F':['3층','3F'],'1F':['1층','1F'],'B1':['지하 1층','B1'],'P':['주차장','Parking']}, LV={'3F':3,'1F':1,'B1':-1};
+
+/* ---------- 상태 ---------- */
+var st={lang:'ko',t:1,dest:null,step:0,choice:null,wrong:[],lastWrong:-1,ok:false,plan:false,picked:-1,done:false,peek:false,checked:{}};
+var app=document.getElementById('app'), live=document.getElementById('live');
+var qs={}, review=false;
+
+function save(k,v){try{localStorage.setItem('yji-sim-'+k,v)}catch(e){}}
+function load(k){try{return localStorage.getItem('yji-sim-'+k)}catch(e){return null}}
+function plain(a){return a[st.lang==='ko'?0:1]}
+function T(a){return plain(a).replace(/\{v:([A-Z]+-\d+)\}/g,function(_,id){
+  var s=st.lang==='ko'?'확인 필요':'To verify'; return '<span class="v" data-v="'+id+'">['+s+(review?' '+id:'')+']</span>'})}
+function P(k,e){return T([k,e])}
+function val(x){return typeof x==='function'?x(st.t):x}
+function css(v){return v.charAt(0)==='-'?'var('+v+')':v}
+function mode(m){var a=MODES[m],r=document.documentElement.style; r.setProperty('--m',css(a[0])); r.setProperty('--mt',css(a[1])); r.setProperty('--mi',css(a[2]))}
+function mc(m){return '--c:'+css(MODES[m][0])+';--ct:'+css(MODES[m][1])}
+function steps(){return S[st.dest].steps(st.t)}
+function optsOf(s){            // 색만 보고 정답을 알 수 없게, 비슷한 선택지는 같은 색으로 맞춤
+  var o=typeof s.o==='function'?s.o(st.choice):s.o, good=o.filter(function(a){return a.ok})[0];
+  o.forEach(function(a){if(a.mode==='ready'&&good&&a.ic!=='plane'&&a.ic!=='exit')a.mode=good.mode}); return o}
+
+function setUrl(){
+  try{var p=st.dest?'?t='+st.t+'&dest='+st.dest+'&lang='+st.lang:'?t='+st.t+'&lang='+st.lang; if(review)p+='&review=1';
+    history.replaceState(null,'',location.pathname+p)}catch(e){}
+}
+function shareUrl(){return location.href.split(/[?#]/)[0]+'?t='+st.t+'&dest='+st.dest+'&lang='+st.lang}
+
+/* ---------- 길 그림: 이 경로에서 쓰는 층만 그림 (실제 비율 아님) ---------- */
+function map(at){                 // at: 현재 지점 번호, -1이면 전체 보기
+  var ss=steps(),g=G[st.dest](st.t),fl=ss.map(function(s){return s.fl}),h='',i; fl.push(fl[fl.length-1]);
+  var rows=['3F','1F','B1','P'].filter(function(f){return fl.indexOf(f)>=0}),RH=76,n=fl.length,x0=86,dx=240/(n-1),M='var(--mi)',H=rows.length*RH;
+  var pt=fl.map(function(f,k){return [x0+dx*k,rows.indexOf(f)*RH+40]});
+  rows.forEach(function(f,k){var on=at>=0&&fl[at]===f;
+    h+='<rect y="'+k*RH+'" width="360" height="'+RH+'" fill="'+(on?'var(--mi)':'#fff')+'" opacity="'+(on?.1:1)+'"/>'+(k?'<path d="M0 '+k*RH+'H360" stroke="#dce5e8" stroke-width="1"/>':'')
+      +'<text x="10" y="'+(k*RH+45)+'" font-size="13" font-weight="750" fill="#526675">'+plain(FLN[f])+'</text>'});
+  for(i=0;i<n-1;i++){var a=pt[i],b=pt[i+1],mx=(a[0]+b[0])/2,done=i<at,up=b[1]<a[1];
+    h+='<path '+(at>=0&&i===at-(st.ok?0:1)?'id="leg" ':'')+'d="M'+a[0]+' '+a[1]+(a[1]===b[1]?'':'H'+mx+'V'+b[1])+'H'+b[0]+'" fill="none" stroke="'+(done||at<0?M:'#93A1AC')+'" stroke-width="4" stroke-linejoin="round"/>';
+    if(a[1]!==b[1])h+='<g transform="translate('+mx+' '+(a[1]+b[1])/2+')"><circle r="10" fill="#fff" stroke="var(--ink)" stroke-width="2"/><g transform="translate(-8 -8) scale(.667)" fill="none" stroke="var(--ink)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate('+(fl[i+1]==='P'?90:up?0:180)+' 12 12)">'+AR+'</g></g></g>'}
+  pt.forEach(function(q,k){var end=k===n-1,on=k===at,past=k<at,fill=on?'var(--ink)':past||at<0?'var(--m)':end?'var(--m)':'#fff',tc=on?'#fff':past||at<0||end?'var(--mt)':'#14202B';
+    h+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="12" fill="'+fill+'" stroke="var(--ink)" stroke-width="'+(on?3:1.5)+'"/>'
+      +(end?'<g transform="translate('+(q[0]-8)+' '+(q[1]-8)+') scale(.667)" fill="none" stroke="'+tc+'" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">'+IC[S[st.dest].ic]+'</g>':'<text x="'+q[0]+'" y="'+(q[1]+4.800)+'" font-size="13" font-weight="700" text-anchor="middle" fill="'+tc+'">'+(past?'✓':k+1)+'</text>')
+      +'<text class="ml" x="'+q[0]+'" y="'+(q[1]+28)+'" font-size="11" font-weight="'+(on||end?750:600)+'" text-anchor="middle" fill="#14202B" stroke="#fff" stroke-width="3" paint-order="stroke">'+plain(g.pts[k])+'</text>'
+      +(on?'<g transform="translate('+q[0]+' '+(q[1]-26)+')"><rect x="-18" y="-9" width="36" height="18" rx="9" fill="var(--ink)"/><text y="4.500" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">'+P('지금','You')+'</text></g>':'')});
+  var lab=g.pts.map(function(q,k){return plain(FLN[fl[k]])+' '+plain(q)}).join(', ');
+  return '<svg id="map" viewBox="0 0 360 '+H+'" role="img" aria-label="'+(at<0?P('전체 경로: ','Route: '):P('현재 '+(at+1)+'번 지점. 경로: ','You are at point '+(at+1)+'. Route: '))+lab+'">'+h+'</svg>';
+}
+
+/* ---------- 화면 ---------- */
+function render(focus){
+  document.documentElement.lang=st.lang;
+  document.title=st.lang==='ko'?'인천공항 도착 이동 시뮬레이터 | 영종인포':'Incheon Airport Arrival Navigator | Yeongjong Info';
+  [].forEach.call(document.querySelectorAll('[data-lang]'),function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-lang')===st.lang))});
+  if(review)[].forEach.call(document.querySelectorAll('.faq .v'),function(e){var b=e.textContent.replace(/ [A-Z]+-\d+\]$/,']');e.textContent=b.slice(0,-1)+' '+e.getAttribute('data-v')+']'});
+  app.dataset.screen=!st.dest?'home':st.done?'done':st.plan?'plan':'walk';
+  if(!st.dest)home(); else if(st.done)finish(); else if(st.plan)plan(); else walk();
+  setUrl();
+  if(focus){window.scrollTo(0,0); var h=app.querySelector('h1,h2'); if(h){h.tabIndex=-1; try{h.focus({preventScroll:true})}catch(e){}}}
+}
+function home(){
+  mode('ready');
+  app.innerHTML='<section class="hero"><div><div class="hero-eyebrow">'+ico('plane')+P('인천국제공항 · 도착층 1F','INCHEON AIRPORT · ARRIVALS 1F')+'</div><h1>'+P('입국장을 나왔어요.<br>이제 어디로 갈까요?','You’ve arrived.<br>Where to next?')+'</h1><p class="lead">'+P('터미널과 목적지를 선택해 이동 경로를 확인하고 표지판을 미리 연습해 보세요.','Choose your terminal and destination, preview the route, then practice with airport signs.')+'</p></div><div class="hero-route" aria-hidden="true"><span>'+ico('plane')+P('1층 입국장','1F Arrivals')+'</span><div class="trace"></div><span>'+ico('pin')+P('나의 목적지','Your destination')+'</span></div></section>'
+    +'<div class="section-title"><h2 id="ht">'+P('도착 터미널','Arrival terminal')+'</h2></div><div class="terms" role="group" aria-labelledby="ht">'
+    +[1,2].map(function(n){return '<button type="button" data-t="'+n+'" aria-pressed="'+(st.t===n)+'"><b>T'+n+'</b>'+P('제'+n+'터미널','Terminal '+n)+'</button>'}).join('')+'</div>'
+    +'<div class="section-title"><h2>'+P('이동할 목적지','Choose your destination')+'</h2><span class="selection">T'+st.t+' · '+P('1층 출발','Start at 1F')+'</span></div><ul class="dests">'+ORDER.map(function(k){var s=S[k];return '<li><button type="button" data-d="'+k+'"><span class="ic" style="'+mc(s.mode)+'">'+ico(s.ic)+'</span><span><b>'+T(val(s.name))+'</b><small>'+T(s.sub)+'</small></span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4l8 8-8 8"/></svg></button></li>'}).join('')+'</ul>';
+}
+function mapFigure(at){return '<div class="fig"><div class="map-heading">'+(st.dest==='ready'?P('준비 순서','Preparation sequence'):P('이동 경로','Route overview'))+'<span>'+P('모식도 · 실제 위치와 다름','Schematic · not to scale')+'</span></div><div class="map-wrap">'+map(at)+'</div></div>'}
+function routeBack(){return '<button class="back-link" type="button" data-a="home">'+arrow('left')+P('목적지 선택','Destinations')+'</button>'}
+function plan(){                  // 길을 먼저 보여 주는 화면
+  var sc=S[st.dest],g=G[st.dest](st.t); mode(sc.mode);
+  app.innerHTML='<div class="screen-top">'+routeBack()+'<div class="where"><span class="badge"><i>T'+st.t+'</i><span>'+T(val(sc.name))+'</span></span></div></div><h1>'+P('이렇게 가면 돼요','Here is the way')+'</h1>'+mapFigure(-1)
+    +'<ol class="how">'+g.how.map(function(x){return '<li><span>'+T(x)+'</span></li>'}).join('')+'</ol>'
+    +'<div class="plan-actions"><button type="button" class="pri" data-a="go">'+P('표지판 보며 연습하기','Practice with signs')+'</button><button type="button" class="sec" data-a="sum">'+P('요금·시간 바로 보기','See cost and time')+'</button></div>';
+}
+function flNote(a,s){             // 층이 바뀌는 선택지만 위/아래 화살표
+  if(!a.fl||!LV[a.fl])return ''; var d=LV[a.fl]-LV[s.fl];
+  return '<span class="fl">'+(d?arrow(d>0?'up':'down')+plain(FLN[a.fl]):P('같은 층','This floor'))+'</span>';
+}
+function choice(a,i,s,pickd){
+  var sign=(!s.q||s.sg)&&a.ic!=='person',other=a.sign[st.lang==='ko'?1:0],off=st.wrong.indexOf(i)>=0;
+  var tag=pickd?'div':'button',at=pickd?' class="'+(sign?'sign':'card')+' good"':' type="button" class="'+(sign?'sign':'card')+'" data-o="'+i+'"'+(off?' disabled':'');
+  return '<'+tag+at+'><span class="ar" style="'+mc(a.mode)+'">'+ico(a.ic)+'</span><span class="tx">'+(sign?'<b>'+plain(a.sign)+'</b>'+(other!==plain(a.sign)?'<small lang="'+(st.lang==='ko'?'en':'ko')+'">'+other+'</small>':''):T(a.label))+'</span>'+(sign?flNote(a,s):'')+'</'+tag+'>';
+}
+function walk(){
+  var sc=S[st.dest],ss=steps(),s=ss[st.step],o=optsOf(s),n=ss.length,h='',multi=o.filter(function(x){return x.ok}).length>1;
+  mode(st.dest==='arex'&&st.choice==='express'?'express':sc.mode);
+  h+='<div class="where"><span class="badge"><i>T'+st.t+(s.fl==='P'?'':' '+plain(FLN[s.fl]))+'</i><span>'+T(s.at)+'</span></span><span class="count">'+P((st.step+1)+'/'+n+'단계','Step '+(st.step+1)+'/'+n)+'</span></div>';
+  h+='<div class="progress" style="--steps:'+n+'" aria-hidden="true">'+ss.map(function(_,i){return '<span class="'+(i<st.step||(i===st.step&&st.ok)?'complete':i===st.step?'active':'')+'"></span>'}).join('')+'</div>'+mapFigure(st.step)+'<h2 class="ask">'+T(s.q||G[st.dest](st.t).ask)+'</h2>';
+  if(st.ok){var tip=typeof s.tip==='function'?s.tip(st.choice):s.tip;
+    h+='<div class="opts">'+choice(o[st.picked],st.picked,s,true)+'</div><div class="fb yes" id="fb"><strong>'+(multi?P('좋은 선택이에요!','Good choice!'):P('맞아요!','That is right!'))+'</strong><p>'+T(tip)+'</p></div><button type="button" class="pri" data-a="next">'+(st.step===n-1?P('도착 카드 보기','See your summary'):P('다음으로 이동','Keep going'))+'</button>'}
+  else{ if(st.lastWrong>=0)h+='<div class="fb no" id="fb"><p>'+T(o[st.lastWrong].fb)+'</p></div>';
+    h+='<div class="opts">'+o.map(function(a,i){return choice(a,i,s)}).join('')+'</div>'}
+  h+='<div class="row"><button type="button" class="txt" data-a="back">'+(st.step?P('이전 단계','Previous step'):P('길 다시 보기','See the route'))+'</button>'+(st.ok||multi?'':'<button type="button" class="txt" data-a="tell">'+P('답 알려 주세요','Show the answer')+'</button>')+'<button type="button" class="txt" data-a="home">'+P('처음으로','Start over')+'</button></div>';
+  app.innerHTML=h;
+}
+var VARS={arex:[['express',['직통열차','Express']],['all',['일반열차','All-Stop']]],bus:[['city',['서울 도심','Central Seoul']],['gn',['강남','Gangnam']]],taxi:[['std',['일반택시','Standard']],['big',['모범·대형','Deluxe · Jumbo']]]};
+function finish(){
+  var vs=VARS[st.dest]; if(vs&&!st.choice)st.choice=vs[0][0];
+  var e=S[st.dest].end(st.t,st.choice); mode(e.mode||S[st.dest].mode);
+  app.innerHTML='<div class="screen-top">'+routeBack()+'</div>'+(vs?'<div class="vars" role="group" aria-label="'+P('이용 유형 선택','Choose service type')+'">'+vs.map(function(v){return '<button type="button" data-a="var" data-v2="'+v[0]+'" aria-pressed="'+(st.choice===v[0])+'">'+T(v[1])+'</button>'}).join('')+'</div>':'')+'<section class="done"><header>'+ico(S[st.dest].ic)+'<div><h2>'+(st.peek?P('요금과 시간','Cost and time'):T(e.title))+'</h2><p>T'+st.t+' · '+T(val(S[st.dest].name))+'</p></div></header><dl>'
+    +'<div><dt>'+P('예상 소요시간','Estimated time')+'</dt><dd>'+T(e.time)+'</dd></div>'
+    +'<div><dt>'+P('대략 요금','Approximate cost')+'</dt><dd>'+T(e.fare)+'</dd></div>'
+    +'<div><dt>'+P('핵심 동선','Your route')+'</dt><dd>'+T(e.route)+'</dd></div>'
+    +'<div><dt>'+P('알아 두세요','Good to know')+'</dt><dd style="font-weight:400">'+T(e.note)+'</dd></div></dl>'
+    +'<div class="chk"><h3>'+P('실수 방지 체크리스트','Before you go')+'</h3>'+e.chk.map(function(c,i){return '<label><input type="checkbox" data-check="'+i+'"'+(st.checked[checkKey(i)]?' checked':'')+'><span>'+T(c)+'</span></label>'}).join('')+'</div></section>'
+    +'<div class="acts"><a class="pri" href="'+plain(e.link)+'" target="_blank" rel="noopener noreferrer">'+(plain(e.link).indexOf('airportrailroad')>0?P('공식 공항철도 안내 열기','Open official AREX info'):P('공식 인천공항 안내 열기','Open official airport info'))+'</a>'
+    +'<button type="button" class="sec" data-a="home">'+P('다른 경로 해보기','Try another route')+'</button>'
+    +'<button type="button" class="sec" data-a="replay">'+P('이 길 다시 보기','See this route again')+'</button><button type="button" class="sec" data-a="copy">'+P('이 경로 링크 복사하기','Copy link to this route')+'</button><div id="cp"></div></div>'
+    +(T(e.fare).indexOf('US$')>=0?'<p class="note">'+P('달러 금액은 참고용 고정 환율(US$1 = '+FX.toLocaleString('en-US')+'원)로 계산했어요. 실시간 환율이 아니에요.','US dollar amounts use a fixed reference rate (US$1 = ₩'+FX.toLocaleString('en-US')+'), not a live rate.')+'</p>':'');
+}
+function checkKey(i){return st.t+'|'+st.dest+'|'+(st.choice||'')+'|'+i}
+document.addEventListener('change',function(ev){var a=ev.target;if(a&&a.hasAttribute('data-check'))st.checked[checkKey(a.getAttribute('data-check'))]=a.checked});
+function reset(step){st.step=step;st.wrong=[];st.lastWrong=-1;st.ok=false;st.picked=-1}
+function start(d){st.dest=d;st.choice=null;st.checked={};st.done=false;st.peek=false;st.plan=true;reset(0);render(true)}
+function goHome(){st.dest=null;st.choice=null;st.done=false;reset(0);render(true)}
+function say(h){live.textContent=h.replace(/<[^>]+>/g,'')}
+function seeFb(){var f=document.getElementById('fb'); if(!f)return; var r=f.getBoundingClientRect(),b=st.ok?84:20,top=document.querySelector('.top').getBoundingClientRect().bottom+8; if(r.top<top||r.bottom+b>innerHeight){var y=Math.max(0,Math.min(pageYOffset+r.top-top,pageYOffset+r.bottom+b-innerHeight)); window.scrollTo(0,y)}}
+function pick(i){
+  if(st.ok||st.wrong.indexOf(i)>=0)return; var s=steps()[st.step],a=optsOf(s)[i]; if(!a)return;
+  if(a.ok){if(a.set)st.choice=a.set; st.ok=true; st.picked=i; st.lastWrong=-1; render(); seeFb();
+    var nb=app.querySelector('[data-a=next]'); if(nb)nb.focus({preventScroll:true});
+    say(P('맞아요!','That is right!')+' '+T(typeof s.tip==='function'?s.tip(st.choice):s.tip))}
+  else{st.wrong.push(i); st.lastWrong=i; render(); seeFb(); say(T(a.fb)); var o=app.querySelector('[data-o]:not(:disabled)'); if(o)o.focus({preventScroll:true})}
+}
+function copy(){
+  var u=shareUrl(),box=document.getElementById('cp');
+  var okay=function(){box.innerHTML='<p class="note">'+P('링크를 복사했어요. 원하는 곳에 붙여 넣으세요.','Link copied. Paste it anywhere.')+'</p>';say(box.innerHTML)};
+  var fail=function(){box.innerHTML='<p class="note">'+P('자동 복사가 안 돼요. 아래 주소를 길게 눌러 복사해 주세요.','Could not copy automatically. Press and hold the address below.')+'</p><input class="url" readonly aria-label="URL">';var f=box.querySelector('input');f.value=u;f.focus();f.select()};
+  var old=function(){var a=document.createElement('textarea'),r=false;a.value=u;a.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';document.body.appendChild(a);a.select();a.setSelectionRange(0,u.length);try{r=document.execCommand('copy')}catch(e){}a.remove();r?okay():fail()};
+  try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(okay,old);else old()}catch(e){old()}
+}
+
+document.addEventListener('click',function(ev){
+  var b=ev.target.closest&&ev.target.closest('[data-lang],[data-t],[data-d],[data-o],[data-a]'); if(!b)return; var v;
+  if(v=b.getAttribute('data-lang')){st.lang=v;save('lang',v);var y=pageYOffset;render();window.scrollTo(0,y)}
+  else if(v=b.getAttribute('data-t')){st.t=+v;save('t',v);render();var q=app.querySelector('[data-t="'+v+'"]');if(q)q.focus({preventScroll:true})}
+  else if(v=b.getAttribute('data-d'))start(v);
+  else if(v=b.getAttribute('data-o'))pick(+v);
+  else switch(b.getAttribute('data-a')){
+    case 'go':st.plan=false;render(true);break;
+    case 'sum':st.done=true;st.peek=true;render(true);break;
+    case 'var':st.choice=b.getAttribute('data-v2');render();var vb=app.querySelector('[data-v2="'+st.choice+'"]');if(vb)vb.focus({preventScroll:true});break;
+    case 'tell':optsOf(steps()[st.step]).some(function(a,i){if(a.ok)pick(i);return a.ok});break;
+    case 'next':if(st.step<steps().length-1)reset(st.step+1);else st.done=true;render(true);break;
+    case 'back':if(st.step)reset(st.step-1);else{reset(0);st.plan=true}render(true);break;
+    case 'replay':start(st.dest);break;
+    case 'home':goHome();break;
+    case 'copy':copy();break;
+  }
+});
+
+/* ---------- 시작: ?t=1&dest=arex&lang=ko ---------- */
+try{location.search.slice(1).split('&').forEach(function(p){var a=p.split('=');if(a[0])qs[a[0]]=decodeURIComponent(a[1]||'')})}catch(e){}
+review=qs.review==='1';
+var L=qs.lang||load('lang')||((navigator.language||'ko').slice(0,2)==='ko'?'ko':'en'); st.lang=L==='en'?'en':'ko';
+var t0=qs.t||load('t'); st.t=t0==='2'?2:1;
+if(ORDER.indexOf(qs.dest)>=0)start(qs.dest); else render();
+})();
+</script>
+
+<div class="low yj-foot-wrap">
+  <footer class="site-foot" aria-label="사이트 안내">
+    <p class="site-foot-lead">영종인포 · 영종구·인천 생활소식과 지원금</p>
+    <nav class="site-foot-nav" aria-label="영종인포 안내 링크">
+      <a href="about.html">사이트 소개</a>
+      <a href="contact.html">문의</a>
+      <a href="privacy.html">개인정보처리방침</a>
+      <a href="deadline.html">마감·일정</a>
+      <a href="index.html">영종인포 홈</a>
+    </nav>
+    <p class="site-foot-note">구청·공공기관 공개 자료를 직접 확인해 정리하고, 글마다 확인일과 근거를 남깁니다. 게시된 일정·금액은 기관 사정으로 달라질 수 있습니다.</p>
+  </footer>
+</div>
+</body>
+</html>

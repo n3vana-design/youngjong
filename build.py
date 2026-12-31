@@ -2392,6 +2392,283 @@ def deadline_banner_html(posts: list[dict], rel: str, lang: str = "ko") -> str:
     </section>"""
 
 
+# ---------------------------------------------------------------------------
+# 홈 「오늘의 영종 10초 보드」 — 첫 화면 맨 위 대시보드 (Q1 · Q3)
+#   · 인천공항 지금: 실시간 수치를 지어 넣지 않고 airport-live.html 허브로 보낸다.
+#   · 오늘 소무의도 물때·갯벌: tide-202612.json(소무의도)에서 빌드 때 압축 데이터를 만들어
+#     브라우저가 한국 시간 '오늘'을 다시 계산한다(다음 간조·주간 간조 등급·서해 7물때식).
+#   · 서해 7물때식은 바다타임 대조 규칙(음력 24·9=무시, 25·10=1물 … 7·22=13물, 8·23=조금)으로
+#     계산한다. tide-202612.json 의 mool8(8물때식)·mool7(매 이름)은 서해 7물때식 표기가 아니므로 쓰지 않는다.
+#   · 오늘·이번 주 영종 마감: events.json 을 브라우저에서 오늘 기준으로 다시 줄 세운다.
+#   · 10초 보드 아래 한 줄 행동 버튼(.yj10-act)은 내부 도구만 — 승인 전 제휴 링크·광고 박스 없음.
+#     수익 자리 설계: records/yeongjong-monetization-layout.md
+# ---------------------------------------------------------------------------
+YJ10_MOOL7_CYCLE = [
+    "무시", "1물", "2물", "3물", "4물", "5물", "6물", "7물",
+    "8물", "9물", "10물", "11물", "12물", "13물", "조금",
+]
+YJ10_GRADE_RULES = ((100, "넓게", "wide"), (200, "보통", "mid"), (300, "좁음", "low"))
+YJ10_WEEKDAYS = "월화수목금토일"
+YJ10_PHARMACY_SLUG = "2026-12-02-yeongjong-night-weekend-clinic-pharmacy"
+YJ10_ICON_PLANE = (
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" '
+    'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'
+    '<path d="M10.2 13.8 3 11.4l1.6-1.6 8.2.7 4.8-4.8a1.7 1.7 0 0 1 2.4 2.4l-4.8 4.8.7 8.2'
+    '-1.6 1.6-2.4-7.2-3.2 3.2.2 2.6-1.2 1.2-1-3.4-3.4-1 1.2-1.2 2.6.2 1.9-2.2z"/></svg>'
+)
+YJ10_ICON_WAVE = (
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" '
+    'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'
+    '<path d="M2.5 8.2c1.6-1.6 3.4-1.6 5 0s3.4 1.6 5 0 3.4-1.6 5 0 2.6 1.3 4 .6"/>'
+    '<path d="M2.5 13.2c1.6-1.6 3.4-1.6 5 0s3.4 1.6 5 0 3.4-1.6 5 0 2.6 1.3 4 .6"/>'
+    '<path d="M2.5 18.2c1.6-1.6 3.4-1.6 5 0s3.4 1.6 5 0 3.4-1.6 5 0 2.6 1.3 4 .6"/></svg>'
+)
+YJ10_ICON_CAL = (
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" '
+    'stroke-linecap="round" aria-hidden="true" focusable="false">'
+    '<rect x="3.2" y="5" width="17.6" height="15.5" rx="2.6"/>'
+    '<path d="M3.2 9.8h17.6M8 3v4M16 3v4"/></svg>'
+)
+
+
+def yj10_mool7(lunar: str) -> str:
+    """서해 7물때식(바다타임 기준): 음력 24·9일=무시, 25·10=1물 … 7·22=13물, 8·23=조금."""
+    try:
+        day = int(str(lunar).split(".")[1])
+    except (IndexError, ValueError):
+        return ""
+    return YJ10_MOOL7_CYCLE[(day - 24) % 15]
+
+
+def yj10_grade(cm: int | None) -> tuple[str, str]:
+    """주간 간조(일출~일몰) 조위 기준 갯벌 노출 등급 — 물때 달력 v3 와 같은 기준."""
+    if cm is None:
+        return "주간 간조 없음", "none"
+    for limit, label, code in YJ10_GRADE_RULES:
+        if cm <= limit:
+            return label, code
+    return "거의 없음", "thin"
+
+
+def _yj10_minutes(hhmm: str) -> int:
+    try:
+        h, m = str(hhmm).split(":")
+        return int(h) * 60 + int(m)
+    except (ValueError, AttributeError):
+        return -1
+
+
+def load_yj10_data(min_date: str = "") -> dict:
+    """10초 보드가 쓰는 압축 데이터(소무의도 간조 + events.json)를 빌드 때 만든다.
+
+    min_date(오늘)보다 앞선 날과 만조는 싣지 않는다 — 보드는 '오늘 이후 다음 간조'만 본다.
+    """
+    tides: dict[str, dict] = {}
+    tide_path = STATIC / "data" / "tide-202612.json"
+    if tide_path.exists():
+        raw = json.loads(tide_path.read_text(encoding="utf-8"))
+        days = raw.get("stations", {}).get("somuido", {}).get("days", {})
+        for iso, row in days.items():
+            if min_date and iso < min_date:
+                continue
+            sunrise = _yj10_minutes(row.get("sunrise", ""))
+            sunset = _yj10_minutes(row.get("sunset", ""))
+            lows: list[list] = []
+            daytime_low: int | None = None
+            for t in row.get("tides", []):
+                cm = t.get("cm")
+                if t.get("type") != "저" or cm is None:
+                    continue
+                lows.append([t.get("time", ""), cm])
+                m = _yj10_minutes(t.get("time", ""))
+                if sunrise >= 0 and sunset >= 0 and sunrise <= m <= sunset:
+                    if daytime_low is None or cm < daytime_low:
+                        daytime_low = cm
+            grade, code = yj10_grade(daytime_low)
+            tides[iso] = {
+                "l": row.get("lunar", ""),
+                "m": yj10_mool7(row.get("lunar", "")),
+                "g": grade,
+                "gc": code,
+                "lo": lows,
+            }
+    events: list[dict] = []
+    events_path = STATIC / "data" / "events.json"
+    if events_path.exists():
+        raw_events = json.loads(events_path.read_text(encoding="utf-8"))
+        for e in raw_events.get("events", []):
+            events.append({
+                "t": e.get("title", ""),
+                "s": e.get("start", ""),
+                "e": e.get("end", ""),
+                "k": e.get("kind", ""),
+                "tl": e.get("time_label", ""),
+                "l": e.get("link", ""),
+                "o": len(events),
+            })
+    return {"tides": tides, "events": events}
+
+
+def yj10_today_view(data: dict, today: str, now_hm: str) -> dict:
+    """빌드 시점(오늘) 기준 10초 보드 값. 브라우저에서는 yj10-board.js 가 같은 규칙으로 다시 계산한다."""
+    view: dict = {
+        "tide": "물때 계산기에서 오늘 물때 확인",
+        "grade": "",
+        "gc": "none",
+        "mool": "",
+        "lunar": "",
+        "events": [],
+    }
+    tide = data["tides"].get(today)
+    if tide:
+        view["grade"] = tide["g"]
+        view["gc"] = tide["gc"]
+        view["mool"] = f"서해 7물때 {tide['m']}" if tide["m"] else ""
+        view["lunar"] = f"음력 {tide['l']}" if tide["l"] else ""
+        nxt = None
+        label = ""
+        for t in tide["lo"]:
+            if _yj10_minutes(t[0]) >= _yj10_minutes(now_hm):
+                nxt = t
+                break
+        if nxt is None:
+            try:
+                tomorrow = (dt.date.fromisoformat(today) + dt.timedelta(days=1)).isoformat()
+            except ValueError:
+                tomorrow = ""
+            tm = data["tides"].get(tomorrow)
+            if tm and tm["lo"]:
+                nxt = tm["lo"][0]
+                label = "내일 "
+        if nxt is not None:
+            view["tide"] = f"다음 간조 {label}{nxt[0]} · {nxt[1]}cm"
+
+    rows = []
+    for e in data["events"]:
+        if not e["e"] or e["e"] < today:
+            continue
+        ongoing = e["s"] <= today
+        try:
+            if ongoing:
+                d = (dt.date.fromisoformat(e["e"]) - dt.date.fromisoformat(today)).days
+            else:
+                d = (dt.date.fromisoformat(e["s"]) - dt.date.fromisoformat(today)).days
+        except ValueError:
+            continue
+        tier = (0 if ongoing else 1) if d <= 7 else (2 if ongoing else 3)
+        rows.append((tier, d, e["o"], e, ongoing))
+    rows.sort(key=lambda r: (r[0], r[1], r[2]))
+    for _tier, d, _o, e, ongoing in rows[:2]:
+        if d == 0:
+            badge = "오늘 마감" if ongoing else "오늘 시작"
+        else:
+            badge = f"D-{d}"
+        view["events"].append({
+            "badge": badge,
+            "today": d == 0,
+            "title": e["t"],
+            "small": "" if (ongoing and d == 0) else e["tl"],
+            "link": e["l"],
+        })
+    return view
+
+
+def _yj10_event_li(ev: dict) -> str:
+    cls = " is-today" if ev.get("today") else ""
+    link = ev.get("link") or ""
+    if link:
+        extra = ' target="_blank" rel="noopener"' if link.startswith("http") else ""
+        title = f'<a href="{esc(link)}"{extra}>{esc(ev["title"])}</a>'
+    else:
+        title = f'<span class="yj10-evt">{esc(ev["title"])}</span>'
+    small = f'<small>{esc(ev["small"])}</small>' if ev.get("small") else ""
+    return f'<li><span class="yj10-dday{cls}">{esc(ev["badge"])}</span>{title}{small}</li>'
+
+
+def yj10_board_html(rel: str = "") -> str:
+    """홈 맨 위 「오늘의 영종 10초 보드」 HTML (한국어 홈 전용)."""
+    now = dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=9)
+    today = now.date()
+    data = load_yj10_data(today.isoformat())
+    view = yj10_today_view(data, today.isoformat(), now.strftime("%H:%M"))
+    ev_html = "".join(_yj10_event_li(ev) for ev in view["events"]) or (
+        '<li><span class="yj10-evt">이번 주 마감 일정은 없습니다</span></li>'
+    )
+    payload = json.dumps(
+        {"tides": data["tides"], "events": data["events"]},
+        ensure_ascii=False,
+        separators=(",", ":"),
+    ).replace("</", "<\\/")
+    date_label = f"{today.year}년 {today.month}월 {today.day}일 {YJ10_WEEKDAYS[today.weekday()]}요일"
+    grade_hidden = "" if view["grade"] else " hidden"
+    grade_text = ""
+    if view["grade"]:
+        grade_text = view["grade"] if view["grade"] == "주간 간조 없음" else f"갯벌 {view['grade']}"
+    pharmacy = f"{rel}posts/{YJ10_PHARMACY_SLUG}.html"
+    arex = f"{rel}posts/2026-12-05-incheon-airport-t2-arex-timetable-guide.html"
+    return f"""  <section class="yj10" aria-labelledby="yj10-title" data-yj10>
+    <div class="wrap">
+      <div class="yj10-card">
+        <div class="yj10-head">
+          <p class="yj10-title" id="yj10-title"><span class="yj10-dot" aria-hidden="true"></span>오늘의 영종 10초 보드</p>
+          <p class="yj10-date" data-today>{esc(date_label)}</p>
+        </div>
+        <div class="yj10-grid">
+          <a class="yj10-cell yj10-cell-air" href="{rel}airport-live.html">
+            <span class="yj10-ico" aria-hidden="true">{YJ10_ICON_PLANE}</span>
+            <span class="yj10-txt">
+              <span class="yj10-k">인천공항 지금</span>
+              <span class="yj10-v">출국장 대기·주차장 혼잡도</span>
+              <span class="yj10-meta">온라인 체크인·운영 정보까지 한곳에서</span>
+            </span>
+            <span class="yj10-go" aria-hidden="true">→</span>
+          </a>
+          <a class="yj10-cell yj10-cell-tide" href="{rel}tide-calculator.html">
+            <span class="yj10-ico" aria-hidden="true">{YJ10_ICON_WAVE}</span>
+            <span class="yj10-txt">
+              <span class="yj10-k">오늘 소무의도 물때·갯벌</span>
+              <span class="yj10-v" data-yj10-tide>{esc(view["tide"])}</span>
+              <span class="yj10-meta"><span class="yj10-grade" data-yj10-grade data-grade="{view["gc"]}"{grade_hidden}>{esc(grade_text)}</span> <span data-yj10-mool>{esc(view["mool"])}</span> <span data-yj10-lunar>{esc(view["lunar"])}</span></span>
+            </span>
+            <span class="yj10-go" aria-hidden="true">→</span>
+          </a>
+          <div class="yj10-cell yj10-cell-plan">
+            <span class="yj10-ico" aria-hidden="true">{YJ10_ICON_CAL}</span>
+            <div class="yj10-txt">
+              <span class="yj10-k">오늘·이번 주 영종 마감</span>
+              <ul class="yj10-ev" data-yj10-events>{ev_html}</ul>
+              <span class="yj10-meta"><a href="{pharmacy}">영종 심야약국·야간진료 안내 →</a></span>
+            </div>
+            <a class="yj10-go" href="{rel}events.html" aria-label="영종 행사 달력 열기">→</a>
+          </div>
+        </div>
+        <nav class="yj10-quick" aria-label="바로 가기">
+          <a href="{rel}airport-live.html">실시간 공항</a>
+          <a href="{rel}tide-calculator.html">물때 계산기</a>
+          <a href="{rel}print.html">출력용 달력</a>
+          <a href="{rel}events.html">행사 달력</a>
+        </nav>
+      </div>
+      <!-- ===== 애드센스 슬롯(승인 후 · 10초 보드 아래 1자리) =====
+           지금은 광고 코드를 넣지 않는다(빈 상자·안내 문구 노출 금지). 승인 후 이 주석 자리에
+           <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2269115436552694"
+                data-ad-slot="승인받은 슬롯ID" data-ad-format="auto" data-full-width-responsive="true"></ins>
+           <script>(adsbygoogle = window.adsbygoogle || []).push({{}});</script>
+           한 개만 붙여넣는다. 기준: records/yeongjong-monetization-layout.md
+      ===== /애드센스 슬롯 ===== -->
+      <div class="yj10-act" aria-label="공항 가는 날 한 줄 준비">
+        <p class="yj10-act-lead">공항 가는 날 1분 준비</p>
+        <a href="{rel}parking-calculator.html">주차요금 계산</a>
+        <a href="{rel}duty-free-calculator.html">면세한도 계산</a>
+        <a href="{arex}">T2 공항철도 시간표</a>
+      </div>
+      <script type="application/json" id="yj10-data">{payload}</script>
+      <script src="{rel}static/js/yj10-board.js?v=1" defer></script>
+    </div>
+  </section>
+"""
+
+
 def portal_home_body(posts: list[dict], rel: str, root: str, lang: str = "ko") -> str:
     # 홈 목록에는 색인에서 빼 둔 글(NOINDEX_POST_SLUGS)과 통합한 글(REDIRECT_POSTS)을 싣지 않는다.
     #   글 페이지·영문 짝·개별 URL 은 그대로 만들어 두므로 주소로 직접 들어가면 열린다.
@@ -2429,7 +2706,8 @@ def portal_home_body(posts: list[dict], rel: str, root: str, lang: str = "ko") -
     # 영문판처럼 넣을 글이 없으면 빈 줄도 남기지 않는다.
     guides = home_top_guides_html(posts, rel, lang)
     guides_part = guides + "\n" if guides else ""
-    return f"""  <div class="search-zone">
+    board = yj10_board_html(rel) if lang == "ko" else ""
+    return f"""{board}  <div class="search-zone">
     <div class="wrap">
       <div class="home-hero">
         <h1 class="home-title">{esc(hero_title)}</h1>
@@ -4540,6 +4818,9 @@ def verify_output() -> tuple[int, list[str]]:
         for target in href_re.findall(text):
             if target.startswith(("http://", "https://", "#", "mailto:", "//", "data:")):
                 continue
+            if "'+" in target or "+'" in target:
+                # 스크립트 안에서 문자열을 이어 붙이는 href="'+x+'" 자리 — 실제 링크가 아니다.
+                continue
             clean = target.split("#", 1)[0].split("?", 1)[0]
             if not clean:
                 continue
@@ -4560,6 +4841,7 @@ def verify_output() -> tuple[int, list[str]]:
         "static/printables/yeongjong-guide-ko-a4.pdf",
         "static/printables/yeongjong-guide-en-a4.pdf",
         "airport-live.html",
+        "airport-sim.html",
         "parking-calculator.html", "tide-calculator.html", "fishing-deals.html",
         "duty-free-calculator.html",
         "static/data/fishing-deals.json",
@@ -4594,6 +4876,7 @@ def verify_output() -> tuple[int, list[str]]:
 # 애드센스 심사 대비 기술 점검 항목
 FOOTER_CHECK_PAGES = (
     "airport-live.html",
+    "airport-sim.html",
     "duty-free-calculator.html",
     "fishing-deals.html",
     "parking-calculator.html",
@@ -4651,6 +4934,15 @@ def verify_adsense_readiness() -> list[str]:
             problems.append(f"{rel}: noindex 메타태그 누락")
         if f"{BASE_URL}/{rel}</loc>" in sitemap_text:
             problems.append(f"{rel}: noindex 페이지가 sitemap.xml 에 들어 있습니다")
+    sim = OUT / "airport-sim.html"
+    if not sim.exists():
+        problems.append("noindex 점검: airport-sim.html 파일이 없습니다")
+    else:
+        sim_text = sim.read_text(encoding="utf-8")
+        if '<meta name="robots" content="noindex, nofollow">' not in sim_text:
+            problems.append("airport-sim.html: noindex, nofollow 메타태그 누락")
+        if f"{BASE_URL}/airport-sim.html</loc>" in sitemap_text:
+            problems.append("airport-sim.html: noindex 페이지가 sitemap.xml 에 들어 있습니다")
     client = str(CONFIG.get("adsense_client", "")).strip()
     if client:
         for path in sorted(OUT.rglob("*.html")):
@@ -4819,6 +5111,9 @@ def build() -> tuple[int, int, int, int]:
     (OUT / "routine.html").write_text(render_special("routine.html"), encoding="utf-8")
     (OUT / "airport-live.html").write_text(
         render_special("airport-live.html"), encoding="utf-8"
+    )
+    (OUT / "airport-sim.html").write_text(
+        render_special("airport-sim.html"), encoding="utf-8"
     )
     (OUT / "parking-calculator.html").write_text(
         render_special("parking-calculator.html"), encoding="utf-8"

@@ -4021,6 +4021,445 @@ body.lang-en .tiles {
   }
 }
 
+/* ==========================================================================
+   홈 첫 화면 — 오늘의 영종 10초 보드 (Q1) + 한 줄 행동 버튼 (Q3)
+   · 첫 화면 맨 위 카드 하나: 인천공항 지금 · 오늘 소무의도 물때·갯벌 · 오늘/이번 주 마감
+   · 서해 7물때식·주간 간조 등급은 static/js/yj10-board.js 가 오늘 날짜로 다시 계산한다.
+   ========================================================================== */
+.yj10 {
+  padding: 18px 0 0;
+}
+
+.yj10-card {
+  position: relative;
+  overflow: hidden;
+  padding: 18px 18px 16px;
+  border-radius: 22px;
+  color: #fff;
+  background:
+    radial-gradient(90% 120% at 100% 0%, rgba(45, 212, 191, 0.22) 0%, rgba(45, 212, 191, 0) 55%),
+    linear-gradient(135deg, #11374b 0%, #0c2a3c 52%, #0a2130 100%);
+  box-shadow: 0 12px 28px rgba(10, 33, 48, 0.18);
+}
+
+.yj10-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin-bottom: 12px;
+}
+
+.yj10-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+  color: #fff;
+}
+
+.yj10-dot {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #2dd4bf;
+  box-shadow: 0 0 0 4px rgba(45, 212, 191, 0.2);
+}
+
+.yj10-date {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(226, 244, 247, 0.72);
+  white-space: nowrap;
+}
+
+.yj10-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.yj10-cell {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+  padding: 12px 13px;
+  border-radius: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.07);
+  color: #fff;
+  text-decoration: none;
+}
+
+a.yj10-cell {
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+a.yj10-cell:hover,
+a.yj10-cell:focus-visible {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(45, 212, 191, 0.6);
+}
+
+.yj10-ico {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: rgba(45, 212, 191, 0.16);
+  color: #5eead4;
+}
+
+.yj10-ico svg {
+  width: 19px;
+  height: 19px;
+}
+
+.yj10-txt {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+  min-width: 0;
+}
+
+.yj10-k {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #7fe6d8;
+}
+
+.yj10-v {
+  font-size: 15px;
+  font-weight: 750;
+  line-height: 1.35;
+  color: #fff;
+}
+
+.yj10-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 7px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: rgba(226, 244, 247, 0.8);
+}
+
+.yj10-meta a {
+  color: #9ff0e4;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.yj10-grade {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 800;
+  line-height: 1.4;
+  white-space: nowrap;
+  background: #5eead4;
+  color: #053b34;
+}
+
+.yj10-grade[data-grade="wide"] {
+  background: #34d399;
+  color: #052e22;
+}
+
+.yj10-grade[data-grade="low"] {
+  background: #fbbf24;
+  color: #422b00;
+}
+
+.yj10-grade[data-grade="thin"] {
+  background: #cbd5e1;
+  color: #1e293b;
+}
+
+.yj10-grade[data-grade="none"] {
+  background: #94a3b8;
+  color: #0f172a;
+}
+
+.yj10-go {
+  flex: none;
+  align-self: center;
+  font-size: 18px;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.yj10-ev {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.yj10-ev li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: 13.5px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.yj10-ev a,
+.yj10-evt {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #fff;
+  text-decoration: none;
+}
+
+.yj10-ev a:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.yj10-ev small {
+  flex: none;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: rgba(226, 244, 247, 0.62);
+  white-space: nowrap;
+}
+
+.yj10-dday {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  background: rgba(255, 255, 255, 0.16);
+  color: #eafffb;
+}
+
+.yj10-dday.is-today {
+  background: #f43f5e;
+  color: #fff;
+}
+
+.yj10-quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.yj10-quick a {
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 6px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.04);
+  color: #eafffb;
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  text-align: center;
+}
+
+.yj10-quick a:hover,
+.yj10-quick a:focus-visible {
+  border-color: #2dd4bf;
+  background: rgba(45, 212, 191, 0.16);
+  color: #fff;
+}
+
+.yj10-act {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin-top: 10px;
+  padding: 9px 12px;
+  border: 1px solid var(--hairline-soft);
+  border-radius: 16px;
+  background: var(--surface-soft);
+  font-size: 13px;
+}
+
+.yj10-act-lead {
+  margin: 0 2px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.yj10-act a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--hairline);
+  background: #fff;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.yj10-act a:hover,
+.yj10-act a:focus-visible {
+  border-color: var(--green);
+  color: var(--green);
+}
+
+@media (min-width: 744px) {
+  .yj10 {
+    padding-top: 24px;
+  }
+
+  .yj10-card {
+    padding: 22px 24px 20px;
+    border-radius: 24px;
+  }
+
+  .yj10-title {
+    font-size: 21px;
+  }
+
+  .yj10-grid {
+    gap: 12px;
+  }
+
+  .yj10-cell {
+    padding: 14px 15px;
+    gap: 11px;
+  }
+
+  .yj10-quick {
+    margin-top: 14px;
+  }
+
+  .yj10-quick a {
+    flex: 0 0 auto;
+    min-height: 42px;
+    padding: 6px 20px;
+    font-size: 13px;
+  }
+
+  .yj10-act {
+    margin-top: 8px;
+    padding: 10px 14px;
+  }
+}
+
+@media (max-width: 743px) {
+  .yj10 {
+    padding-top: 14px;
+  }
+
+  .yj10-card {
+    padding: 15px 14px 13px;
+    border-radius: 20px;
+  }
+
+  .yj10-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    margin-bottom: 10px;
+  }
+
+  .yj10-title {
+    font-size: 18px;
+    gap: 8px;
+  }
+
+  .yj10-date {
+    font-size: 11.5px;
+  }
+
+  .yj10-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 7px;
+  }
+
+  .yj10-cell {
+    padding: 10px 12px;
+    gap: 9px;
+    border-radius: 13px;
+  }
+
+  .yj10-ico {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+  }
+
+  .yj10-v {
+    font-size: 14.5px;
+  }
+
+  .yj10-quick {
+    margin-top: 10px;
+    gap: 5px;
+  }
+
+  .yj10-quick a {
+    min-height: 40px;
+    padding: 5px 2px;
+    font-size: 11.5px;
+    letter-spacing: -0.02em;
+  }
+
+  .yj10-act {
+    padding: 8px 10px;
+    gap: 6px;
+    border-radius: 14px;
+  }
+
+  .yj10-act-lead {
+    width: 100%;
+    margin: 0;
+  }
+
+  .yj10-act a {
+    flex: 1 1 auto;
+    justify-content: center;
+    min-height: 40px;
+    padding: 5px 10px;
+    font-size: 12.5px;
+  }
+}
+
 /* 인쇄 */
 @media print {
   .topbar,
