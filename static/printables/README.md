@@ -17,7 +17,7 @@
 
 1. 그달 조석 자료 받기 — `python3 yeongjong-site/tools/build_tide_data.py --months YYYY-MM`
    (국립해양조사원 스마트 조석예보 소무의도 DT_0093. `yeongjong-site/static/data/tide-202612.json` 에 그달 날짜가 쌓입니다.)
-2. `downloads/printables/src/tide.py` 의 그달 값 고치기
+2. `downloads/printables/src/tide_v3.py` 의 그달 값 고치기 (7물때식 표는 바다타임 그달 표와 31일 대조, 갯벌 등급은 주간 간조 기준)
    - `YEAR, MONTH`, `HOLIDAYS`(그달 공휴일)
    - `load_days()` 의 날짜 범위(지금은 1~31 하드코딩 → 그달 일수에 맞게), `n_rows`(5행이면 5)
    - 달력 제목·부제, 오른쪽 강조 카드(가장 낮은 간조 날짜·시각·조위), 하단 "달력에 찍을 날" 문구, 각주 출처의 확인 날짜, `c.setTitle/subject`
