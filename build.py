@@ -113,6 +113,10 @@ def post_noindex(post: dict) -> bool:
 REDIRECT_POSTS = {
     # 아이 꿈 수당 12/24 마감 → 출산지원금 글에 포인트 사용기한(2027-06-30) 등을 옮긴 뒤 통합.
     "2026-12-11-incheon-child-dream-allowance-deadline": "2026-12-08-birth-support-1000-man-child-allowance-2027",
+    # 2027-01-01 연말정산 통합 — 12월 체크리스트(카드·연금저축·청약)와 고향사랑기부제를
+    # 간소화 누락 서류 글에 옮긴 뒤 통합.
+    "2026-12-04-year-end-tax-checklist": "2026-12-18-year-end-tax-simplified-missing-documents",
+    "2026-12-14-hometown-love-donation-tax-credit": "2026-12-18-year-end-tax-simplified-missing-documents",
 }
 
 
@@ -122,11 +126,8 @@ def post_redirect_target(post: dict) -> str:
 
 # 아직 대표 글에 내용을 다 옮기기 전이라 본문은 그대로 두되(색인은 그대로),
 #   목록·분야·마감 캘린더·홈·검색 색인·사이트맵·피드에서는 먼저 빼 둔 글.
-#   2027-01-01 / 2027-01-05 로 통합 예정인 5편. 합치는 날 내용을 옮기고 REDIRECT_POSTS 로 옮긴다.
+#   2027-01-05 로 통합 예정인 3편. 합치는 날 내용을 옮기고 REDIRECT_POSTS 로 옮긴다.
 PENDING_MERGE_POST_SLUGS = {
-    # 2027-01-01 → 2026-12-18-year-end-tax-simplified-missing-documents
-    "2026-12-04-year-end-tax-checklist",
-    "2026-12-14-hometown-love-donation-tax-credit",
     # 2027-01-05 → 2026-12-02-yeongjong-haerugil-fishing-guide
     "2026-12-16-yeongjong-winter-tide-calendar",
     # 2027-01-05 → 2026-12-02-incheon-airport-parking-guide
