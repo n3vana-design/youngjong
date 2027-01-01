@@ -1,6 +1,6 @@
 # 출력용 자료실(`print.html`) PDF·PNG — 갱신 안내
 
-`print.html` 카드 3장이 내려받게 하는 A4 1장 PDF와 미리보기 PNG입니다.
+`print.html` 카드 4장이 내려받거나 바로 만들게 하는 A4 1장 PDF·자동 생성기와 미리보기 PNG입니다.
 `python3 build.py` 가 `static/` 폴더를 `docs/static/` 로 그대로 복사하므로, 파일을 바꾼 뒤 빌드·커밋하면 사이트에 올라갑니다.
 
 | 파일 | 내용 | 갱신 |
@@ -8,8 +8,10 @@
 | `2027-01-somuuido-tide-calendar-a4.pdf` · `.png` | 2027년 1월 소무의도·영종도 물때 달력 | 매달 1일 새 호로 교체 |
 | `yeongjong-guide-ko-a4.pdf` · `.png` | 영종도 한 장 안내도(국문) | 내용이 바뀔 때 점검 |
 | `yeongjong-guide-en-a4.pdf` · `.png` | 영종도·인천공항 영문 안내도 | 국문판과 함께 점검 |
+| `shop-sign-preview.png` | `shop-sign.html`(우리 가게 영종도 안내판 자동 생성기) 카드 썸네일 | 안내판 디자인을 고칠 때 `docs/shop-sign.html`의 `#sheet`를 예시 값으로 다시 캡처 |
 
 미리보기 PNG는 200dpi(1654×2339)입니다. PDF는 1쪽, A4(595.276×841.89pt).
+`shop-sign-preview.png`는 `docs/shop-sign.html`을 브라우저(1280px 화면)에서 열어 ‘예시 채우기’를 누른 뒤 안내판(`#sheet`)만 캡처한 것입니다(1340×1948, 팔레트 128색).
 
 ## 매달 1일 — 물때 달력 갈아 끼우기
 

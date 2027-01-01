@@ -3665,6 +3665,13 @@ DOWNLOAD_ICON = (
     '<path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 20h16"/></svg>'
 )
 
+PRINT_ICON = (
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
+    'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'
+    '<path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>'
+    '<rect x="6" y="14" width="12" height="8"/></svg>'
+)
+
 
 def build_printables() -> str:
     pdir = STATIC / "printables"
@@ -3699,17 +3706,43 @@ def build_printables() -> str:
       </div>
     </article>'''
         )
-    title = "무료 출력용 자료실 — 물때 달력 · 영종도 한 장 안내도"
+    # 가게 이름·와이파이를 넣어 바로 만드는 A4 안내판 자동 생성기 (shop-sign.html)
+    sign_png = "shop-sign-preview.png"
+    if not (pdir / sign_png).is_file():
+        raise SystemExit(f"static/printables: {sign_png} 파일이 없습니다.")
+    sign_dims = image_size(f"/static/printables/{sign_png}") or (1436, 2086)
+    sign_anchor = f"{BASE_URL}/shop-sign.html"
+    cards.append(
+        f'''    <article class="pr-card" id="shop-sign">
+      <a class="pr-thumb" href="shop-sign.html" aria-label="우리 가게 영종도 안내판 만들기 — A4 QR 안내판 자동 생성기">
+        <img src="static/printables/{esc(sign_png)}" alt="우리 가게 영종도 안내판 미리보기 — 가게 이름과 무료 와이파이·물때·야간 병원·인천공항 QR 4개가 든 A4 한 장" width="{sign_dims[0]}" height="{sign_dims[1]}" loading="lazy" decoding="async">
+        <span class="pr-zoom">미리보기 · 눌러서 내 가게 안내판 만들기</span>
+      </a>
+      <div class="pr-body">
+        <p class="pr-badge">A4 자동 생성기 · 무료 · 서버 전송 없음 · 2027-01-01 신설</p>
+        <h2 class="pr-title">우리 가게 영종도 안내판 (A4 QR 자동 생성기)</h2>
+        <p class="pr-desc">가게 이름과 와이파이 이름을 넣으면 <b>무료 Wi-Fi 자동 연결</b>, <b>오늘의 소무의도 물때·갯벌 안전</b>, <b>야간·주말 병원·약국</b>, <b>인천공항 버스·실시간 정보</b> QR 4개가 든 A4 안내판이 브라우저에서 바로 만들어집니다. 컬러/흑백·한·영 병기를 고르고 인쇄하거나 PDF로 저장하세요.</p>
+        <p class="pr-where"><b>이런 곳에 두세요</b>카페·식당·펜션·게스트하우스의 카운터, 테이블, 객실 벽면. 와이파이 정보는 서버로 보내지 않고 기기 안에서만 QR로 바뀝니다.</p>
+        <div class="pr-actions">
+          <a class="pr-dl" href="shop-sign.html">{PRINT_ICON}안내판 만들기</a>
+          <button class="pr-copy" type="button" data-copy-link="{esc(sign_anchor)}">링크 복사</button>
+        </div>
+        <p class="pr-link"><span class="pr-url">{esc(sign_anchor.replace('https://', ''))}</span>가게 이름만 바꿔 다시 열면 언제든 새 안내판을 만들 수 있습니다.</p>
+      </div>
+    </article>'''
+    )
+    title = "무료 출력용 자료실 — 물때 달력 · 영종도 한 장 안내도 · 우리 가게 안내판"
     desc = (
         "가게·펜션·게스트하우스·카페 사장님들이 직접 출력해 비치할 수 있는 "
-        "A4 1장 무료 자료(회원가입·광고 없음)."
+        "A4 1장 무료 자료(회원가입·광고 없음). 무료 PDF 3종과 가게 이름·와이파이를 "
+        "넣어 만드는 ‘우리 가게 영종도 안내판’ 자동 생성기."
     )
     body = f'''  <div class="wrap print-wrap">
     <header class="page-head">
       <p class="eyebrow">무료 출력용 자료실</p>
       <h1>{esc(title)}</h1>
       <p>{esc(desc)}</p>
-      <p class="page-head-meta">PDF 3종 · A4 1장 · 2026. 12. 31 기준 · 자유롭게 출력·배포</p>
+      <p class="page-head-meta">PDF 3종 + 가게 안내판 자동 생성기 1종 · A4 1장 · 2027. 1. 1. 기준 · 자유롭게 출력·배포</p>
     </header>
     <div class="pr-grid">
 {chr(10).join(cards)}
@@ -3723,6 +3756,7 @@ def build_printables() -> str:
       </ol>
       <p class="pr-more">종이에 담기지 않은 오늘 정보는 여기서 확인하세요.</p>
       <ul class="pr-related">
+        <li><a href="shop-sign.html">우리 가게 영종도 안내판 만들기</a></li>
         <li><a href="events.html">이번 달 행사·신청 마감</a></li>
         <li><a href="airport-live.html">인천공항 실시간 현황</a></li>
         <li><a href="tide-calculator.html">실미도 바닷길·물때 계산기</a></li>
@@ -4336,10 +4370,16 @@ SEARCH_TOOLS = [
         ["영종구", "행사", "일정", "신청", "마감", "축제", "접수", "달력"],
     ),
     (
-        "무료 출력용 자료실 — 물때 달력·영종도 한 장 안내도 PDF",
+        "무료 출력용 자료실 — 물때 달력·영종도 한 장 안내도 PDF·가게 안내판",
         "print.html",
-        "가게·펜션·게스트하우스·카페에 비치할 A4 1장 무료 출력용 PDF 3종(2027년 1월 소무의도 물때 달력, 영종도 한 장 안내도 국문·영문)을 내려받습니다. 회원가입·광고 없음.",
+        "가게·펜션·게스트하우스·카페에 비치할 A4 1장 무료 출력물(PDF 3종: 2027년 1월 소무의도 물때 달력, 영종도 한 장 안내도 국문·영문)과 가게 이름·와이파이로 만드는 우리 가게 영종도 안내판 자동 생성기를 제공합니다. 회원가입·광고 없음.",
         ["출력용", "PDF", "물때 달력", "소무의도", "영종도 안내도", "게스트하우스", "펜션", "카페", "A4", "무료"],
+    ),
+    (
+        "우리 가게 영종도 안내판 — A4 무료 출력용 QR 안내판 만들기",
+        "shop-sign.html",
+        "가게 이름과 와이파이 이름을 넣으면 무료 Wi-Fi 자동 연결, 오늘의 소무의도 물때·갯벌 안전, 야간·주말 병원·약국, 인천공항 버스·실시간 정보 QR 4개가 든 A4 1장 안내판을 만들어 인쇄하거나 PDF로 저장합니다. 입력값은 서버로 전송되지 않습니다.",
+        ["가게 안내판", "안내판", "QR", "와이파이", "WiFi", "A4", "출력", "PDF", "카페", "펜션", "게스트하우스", "무료"],
     ),
     (
         "낚시용품 할인 특가 보드",
@@ -4348,7 +4388,7 @@ SEARCH_TOOLS = [
         ["낚시용품", "할인", "특가", "쿠팡", "해루질", "겨울", "낚시대", "릴", "구명조끼", "머털낚시", "알리익스프레스", "할인코드", "일본직구"],
     ),
 ]
-TOOL_INDEX_DATE = "2026-12-08"
+TOOL_INDEX_DATE = "2027-01-01"
 
 
 # 생성형 AI 검색·답변 크롤러. robots.txt 에 이름을 적어 두면
@@ -4419,7 +4459,8 @@ LLMS_UTILITIES = [
     ("면세한도 계산기", "duty-free-calculator.html", "입국할 때 기본 면세 800달러와 주류 2L·400달러, 담배 200개비, 향수 100ml를 넘었는지 확인하고 예상 세액과 자진신고 감면액을 계산합니다."),
     ("마감 캘린더", "deadline.html", "영종구·인천의 신청 마감과 행사 종료일을 날짜순으로 모았습니다."),
     ("행사·신청 마감 달력", "events.html", "영종구 이번 달 행사와 신청 접수, 마감 기한을 한 화면에서 보고 D-day를 확인합니다."),
-    ("무료 출력용 자료실", "print.html", "펜션·게스트하우스·카페에 비치할 A4 1장 무료 출력용 PDF 3종(2027년 1월 소무의도 물때 달력, 영종도 한 장 안내도 국문·영문)을 내려받습니다. 회원가입·광고 없음."),
+    ("무료 출력용 자료실", "print.html", "펜션·게스트하우스·카페에 비치할 A4 1장 무료 출력용 PDF 3종(2027년 1월 소무의도 물때 달력, 영종도 한 장 안내도 국문·영문)과 가게 이름·와이파이로 만드는 우리 가게 영종도 안내판 자동 생성기입니다. 회원가입·광고 없음."),
+    ("우리 가게 영종도 안내판 (A4 QR 자동 생성기)", "shop-sign.html", "가게 이름과 와이파이 이름을 넣으면 무료 Wi-Fi 자동 연결, 오늘의 소무의도 물때·갯벌 안전, 야간·주말 병원·약국, 인천공항 버스·실시간 정보 QR 4개가 든 A4 1장 안내판을 만들어 인쇄하거나 PDF로 저장합니다. 입력값은 서버로 전송되지 않습니다."),
     ("통합검색", "search.html", "제목·요약·태그로 사이트 전체 글을 찾습니다."),
     ("매일 돈 버는 루틴", "routine.html", "네이버페이·출석체크처럼 하루 5분으로 챙기는 포인트 루틴입니다."),
     ("사이트 소개", "about.html", "영종인포가 무엇을 어떻게 확인해 쓰는지 밝힙니다."),
@@ -4604,6 +4645,7 @@ def build_sitemap(
     entries.append(("events.html", latest_ko, "daily", "0.7", []))
     entries.append(("routine.html", latest_ko, "daily", "0.6", []))
     entries.append(("print.html", latest_ko, "weekly", "0.8", []))
+    entries.append(("shop-sign.html", latest_ko, "weekly", "0.8", []))
     entries.append(("airport-live.html", latest_ko, "weekly", "0.9", []))
     entries.append(("parking-calculator.html", latest_ko, "monthly", "0.8", []))
     entries.append(("duty-free-calculator.html", latest_ko, "monthly", "0.8", []))
@@ -4844,6 +4886,7 @@ def verify_output() -> tuple[int, list[str]]:
         "airport-live.html",
         "airport-sim.html",
         "parking-calculator.html", "tide-calculator.html", "fishing-deals.html",
+        "shop-sign.html",
         "duty-free-calculator.html",
         "static/data/fishing-deals.json",
         "static/data/tide-202612.json",
@@ -4883,6 +4926,7 @@ FOOTER_CHECK_PAGES = (
     "parking-calculator.html",
     "print.html",
     "routine.html",
+    "shop-sign.html",
     "tide-calculator.html",
 )
 FOOTER_CHECK_LINKS = (
@@ -5121,6 +5165,9 @@ def build() -> tuple[int, int, int, int]:
     )
     (OUT / "tide-calculator.html").write_text(
         render_special("tide-calculator.html"), encoding="utf-8"
+    )
+    (OUT / "shop-sign.html").write_text(
+        render_special("shop-sign.html"), encoding="utf-8"
     )
     (OUT / "duty-free-calculator.html").write_text(
         render_special("duty-free-calculator.html"), encoding="utf-8"
