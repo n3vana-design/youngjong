@@ -11,8 +11,8 @@
 - 인용 시 출처로 사이트 이름(영종인포)과 해당 글 URL을 함께 적어 주세요.
 
 ## 주요 섹션
-- [생활소식](https://yeongjonginfo.com/category/life.html): 물때와 야간 진료, 동네 매장처럼 영종도 생활에 필요한 정보를 모았습니다. (글 14편)
-- [지원금·혜택](https://yeongjonginfo.com/category/benefits.html): 신청 기간을 놓치기 쉬운 지원금, 요금 감면, 교통비 환급을 모았습니다. (글 8편)
+- [생활소식](https://yeongjonginfo.com/category/life.html): 물때와 야간 진료, 동네 매장처럼 영종도 생활에 필요한 정보를 모았습니다. (글 16편)
+- [지원금·혜택](https://yeongjonginfo.com/category/benefits.html): 신청 기간을 놓치기 쉬운 지원금, 요금 감면, 교통비 환급을 모았습니다. (글 9편)
 - [문화·행사](https://yeongjonginfo.com/category/culture.html): 도서관, 청년공간, 계절 행사처럼 가까운 곳에서 즐길 거리를 소개합니다. (글 5편)
 - [공항·교통](https://yeongjonginfo.com/category/traffic.html): 인천공항 주차와 터미널 시설, 철도·버스 요금과 시간을 정리합니다. (글 13편)
 - [로컬 식도락](https://yeongjonginfo.com/category/food.html): 영종도 식당의 위치와 메뉴, 영업시간을 확인일과 함께 적습니다. (글 3편)
@@ -39,7 +39,9 @@
 - [매일 돈 버는 루틴](https://yeongjonginfo.com/routine.html): 네이버페이·출석체크처럼 하루 5분으로 챙기는 포인트 루틴입니다.
 - [사이트 소개](https://yeongjonginfo.com/about.html): 영종인포가 무엇을 어떻게 확인해 쓰는지 밝힙니다.
 
-## 전체 글 (37편, 최신순)
+## 전체 글 (39편, 최신순)
+- [영종구민 호텔·리조트 5곳 할인, 마켓카페 3+1이 내일 끝납니다](https://yeongjonginfo.com/posts/2027-01-02-yeongjong-hotel-resident-discount-5.html): 2027-01-02 · 지원금·혜택 · 영종구가 관내 호텔·리조트 4곳과 주민 할인 협약을 연장했고 인스파이어도 주중 혜택을 이어갑니다. 하얏트 리젠시 인천 마켓카페 디너 뷔페 3+1은 내일(1월 3일)까지이고, 주말 성인 4명이면 520,000원이 390,000원이 됩니다.
+- [영종 주유소 최저 1,779원, 40L 넣으면 휘발유·경유 얼마 차이?](https://yeongjonginfo.com/posts/2027-01-02-yeongjong-gas-station-price-40l.html): 2027-01-02 · 생활소식 · 2027년 1월 2일 18시 46분 오피넷 기준 영종구 주유소 15곳 가운데 휘발유 최저는 1,779원(영종대로 312 SK 스카이파크), 경유 최저는 1,810원(현대오일뱅크 직영 2곳)입니다.
 - [영종e음 카드 발급비 무료, 인천e음 쓰던 사람 또 발급받아야 하나](https://yeongjonginfo.com/posts/2027-01-02-yeongjong-eum-card-2027-guide.html): 2027-01-02 · 지원금·혜택 · 영종e음 카드는 2027년 신규 발급자에게 카드 발급비가 무료지만, 출시일·캐시백·가맹점·충전 한도는 아직 공고 전입니다. 인천e음은 2027년 캐시백 10%·월 50만 원 한도 방침이라 지금 쓰는 카드는 그대로 두고 공고만 기다리면 됩니다.
 - [오늘부터 쓰레기 주 6일, 심야약국도 4곳…2027년 영종구 달라지는 것](https://yeongjonginfo.com/posts/2027-01-01-yeongjong-2027-new-policies-life-welfare.html): 2027-01-01 · 생활소식 · 2027년 1월 1일부터 영종구는 재활용품·음식물류 폐기물을 일~금요일 내놓고, 구 금고는 하나은행으로 바뀝니다. 공공심야약국은 2곳→4곳으로 늘고, 1월 4일부터 도시가스 미공급 지역 난방비 30만 원 신청이 열립니다.
 - [방파제 낚시 금지, 시행 석 달 앞두고 해수부가 뒤집기로 했습니다](https://yeongjonginfo.com/posts/2026-12-31-mof-fishing-port-law-reversal-vs-haerujil.html): 2026-12-31 · 생활소식 · 해양수산부가 2026년 12월 30일 모든 어항에서 낚시를 허용하는 쪽으로 어촌·어항법 재개정을 추진한다고 밝혔습니다. 4월 22일 시행 전 개정이 끝나지 않으면 단속 유예도 검토합니다.
