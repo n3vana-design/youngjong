@@ -1922,6 +1922,69 @@ button {
   color: var(--nk-body);
 }
 
+/* 접기 박스 — 긴 세부 설명·근거·출처를 접어 둔다 (::: fold 제목) */
+.fold {
+  margin: 12px 0;
+  border: 1px solid var(--nk-hairline-strong);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.fold > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 52px;
+  padding: 14px 16px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--nk-ink);
+  cursor: pointer;
+  list-style: none;
+  -webkit-tap-highlight-color: transparent;
+  word-break: keep-all;
+}
+
+.fold > summary::-webkit-details-marker {
+  display: none;
+}
+
+.fold > summary::after {
+  content: "+";
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--mint-50);
+  color: var(--green-deep);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 25px;
+  text-align: center;
+}
+
+.fold[open] > summary::after {
+  content: "−";
+}
+
+.fold[open] > summary {
+  border-bottom: 1px solid var(--nk-hairline);
+}
+
+.fold-body {
+  padding: 2px 16px 18px;
+}
+
+.fold-body > :first-child {
+  margin-top: 14px;
+}
+
+.fold-body > :last-child {
+  margin-bottom: 0;
+}
+
 /* 글 끝 */
 .post-foot {
   margin-top: 34px;

@@ -613,12 +613,17 @@ def split_table_row(line: str) -> list[str]:
     return [cell.strip() for cell in row.split("|")]
 
 
-def render_markdown(md: str) -> tuple[str, list[tuple[int, str, str]]]:
-    """마크다운 본문을 HTML 로 바꾸고 (수준, id, 제목) 목차를 함께 돌려준다."""
+def render_markdown(
+    md: str, heading_box: list[int] | None = None
+) -> tuple[str, list[tuple[int, str, str]]]:
+    """마크다운 본문을 HTML 로 바꾸고 (수준, id, 제목) 목차를 함께 돌려준다.
+
+    heading_box 는 ::: 블록 안팎의 제목 번호(sec-N)를 이어 세기 위한 공유 상자다.
+    """
     lines = md.replace("\r\n", "\n").split("\n")
     out: list[str] = []
     toc: list[tuple[int, str, str]] = []
-    heading_no = 0
+    heading_no = heading_box if heading_box is not None else [0]
     i = 0
     total = len(lines)
     para: list[str] = []
@@ -669,11 +674,27 @@ def render_markdown(md: str) -> tuple[str, list[tuple[int, str, str]]]:
             title = head[1].strip() if len(head) > 1 else ""
             i += 1
             body: list[str] = []
-            while i < total and lines[i].strip() != ":::":
+            depth = 1
+            while i < total:
+                cur = lines[i].strip()
+                if cur == ":::":
+                    depth -= 1
+                    if depth == 0:
+                        break
+                elif cur.startswith(":::"):
+                    depth += 1
                 body.append(lines[i])
                 i += 1
             i += 1
-            inner_html, _ = render_markdown("\n".join(body))
+            inner_html, _ = render_markdown("\n".join(body), heading_no)
+            if kind in ("fold", "details"):
+                # ::: fold 제목 … ::: → 접어 두는 <details> 박스 (안의 마크다운은 그대로 렌더링)
+                out.append(
+                    '<details class="fold">'
+                    f'<summary class="fold-summary">{md_inline(title) if title else "자세히 보기"}</summary>'
+                    f'<div class="fold-body">{inner_html}</div></details>'
+                )
+                continue
             title_html = (
                 f'<p class="callout-title">{md_inline(title)}</p>' if title else ""
             )
@@ -702,10 +723,10 @@ def render_markdown(md: str) -> tuple[str, list[tuple[int, str, str]]]:
                 text = text[: fixed.start()].rstrip()
                 numbered = re.fullmatch(r"sec-(\d+)", hid)
                 if numbered:
-                    heading_no = int(numbered.group(1))
+                    heading_no[0] = int(numbered.group(1))
             else:
-                heading_no += 1
-                hid = f"sec-{heading_no}"
+                heading_no[0] += 1
+                hid = f"sec-{heading_no[0]}"
             if level in (2, 3):
                 toc.append((level, hid, text))
             out.append(f'<h{level} id="{hid}">{md_inline(text)}</h{level}>')
@@ -2822,9 +2843,16 @@ def related_posts(post: dict, posts: list[dict], limit: int = 5) -> list[dict]:
     return picked
 
 
+# 본문의 출처 절(보이는 제목 또는 출처를 담은 접기 박스) 위치.
+SOURCES_ANCHOR_RE = re.compile(
+    r'<h2 id="sec-\d+">(?=[^<]*(?:출처|Sources))'
+    r'|<details class="fold"[^>]*>\s*<summary[^>]*>(?=[^<]*(?:출처|Sources))'
+)
+
+
 def insert_before_sources(body_html: str, block: str) -> str:
     """FAQ 처럼 본문 내용 뒤·출처 앞에 끼워 넣을 때 쓴다."""
-    match = re.search(r'<h2 id="sec-\d+">(?=[^<]*(?:출처|Sources))', body_html)
+    match = SOURCES_ANCHOR_RE.search(body_html)
     if match:
         return body_html[: match.start()] + block + "\n" + body_html[match.start() :]
     return body_html + "\n" + block
@@ -2914,9 +2942,9 @@ def build_post(post: dict, posts: list[dict], en_slugs: frozenset[str] = frozens
     body_html = post["html"]
     if post.get("faqs"):
         body_html = insert_before_sources(body_html, faq_html(post, "ko"))
-    if re.search(r'<h2 id="sec-\d+">(?=[^<]*(?:출처|Sources))', body_html):
+    if SOURCES_ANCHOR_RE.search(body_html):
         body_html = re.sub(
-            r'<h2 id="sec-\d+">(?=[^<]*(?:출처|Sources))',
+            SOURCES_ANCHOR_RE,
             lambda m: AD_BOTTOM + "\n" + m.group(0),
             body_html,
             count=1,
